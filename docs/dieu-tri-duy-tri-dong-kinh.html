@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Điều trị duy trì động kinh: khởi trị, chọn thuốc, chỉnh liều</title>
+<style>
+  :root{
+    --bg:#FAFAF7; --surface:#FFFFFF; --ink:#211F1B; --ink-2:#6B6862;
+    --border:#E4E1D8; --accent:#2F4B8A; --accent-ink:#172447; --accent-bg:#E8EDF7;
+    --warn-bg:#FBEFE0; --warn-ink:#6B3E06; --warn-border:#EBCE9C;
+    --hl:#FFE58A;
+    --serif:"Source Serif 4","Iowan Old Style",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --sidebar-w:290px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.7; font-size:16px;}
+  a{color:var(--accent-ink);}
+  #progress{position:fixed; top:0; left:0; height:3px; background:var(--accent); width:0%; z-index:100; transition:width .1s linear;}
+  #topbar{display:none; position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 14px; align-items:center; gap:10px;}
+  #topbar button{background:none; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:14px; color:var(--ink); cursor:pointer;}
+  #topbar .ttl{font-family:var(--serif); font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .layout{display:flex; max-width:1180px; margin:0 auto;}
+  #sidebar{width:var(--sidebar-w); flex-shrink:0; position:sticky; top:0; align-self:flex-start; height:100vh; overflow-y:auto; padding:28px 18px 40px 28px; border-right:1px solid var(--border);}
+  #sidebar .eyebrow{font-size:11px; letter-spacing:.03em; color:var(--accent-ink); font-weight:600; margin-bottom:6px;}
+  #sidebar .doc-title{font-family:var(--serif); font-size:16.5px; font-weight:600; line-height:1.35; margin-bottom:14px;}
+  #readpct{font-size:12px; color:var(--ink-2); margin-bottom:18px;}
+  #toc{list-style:none; margin:0; padding:0; font-size:13.5px;}
+  #toc li{margin:0;}
+  #toc a{display:block; padding:6px 8px; border-radius:6px; color:var(--ink-2); text-decoration:none; border-left:2px solid transparent;}
+  #toc a.lvl2{font-weight:600; color:var(--ink); margin-top:6px;}
+  #toc a.lvl3{padding-left:20px; font-size:13px;}
+  #toc a.lvl4{padding-left:34px; font-size:12.5px; padding-top:3px; padding-bottom:3px;}
+  h4{scroll-margin-top:20px;}
+  #toc a:hover{background:var(--accent-bg);}
+  #toc a.active{border-left:2px solid var(--accent); color:var(--accent-ink); background:var(--accent-bg); font-weight:600;}
+  #sidebar-foot{margin-top:22px; padding-top:14px; border-top:1px solid var(--border);}
+  #sidebar-foot button{width:100%; background:none; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:12.5px; color:var(--ink-2); cursor:pointer;}
+  #sidebar-foot button:hover{border-color:var(--accent); color:var(--accent-ink);}
+  #hlcount{font-size:12px; color:var(--ink-2); margin-bottom:8px;}
+  main{flex:1; min-width:0; padding:44px 48px 120px; max-width:780px;}
+  .kicker{display:inline-block; background:var(--accent); color:#fff; font-size:11.5px; letter-spacing:.06em; font-weight:600; padding:4px 10px; border-radius:4px; margin-bottom:16px;}
+  h1{font-family:var(--serif); font-size:32px; line-height:1.22; font-weight:600; margin:0 0 10px;}
+  .byline{color:var(--ink-2); font-size:14px; margin-bottom:4px;}
+  .cite{color:var(--ink-2); font-size:12.5px; margin-bottom:30px; border-bottom:1px solid var(--border); padding-bottom:26px;}
+  h2{font-family:var(--serif); font-size:23px; font-weight:600; margin:44px 0 14px; scroll-margin-top:20px;}
+  h3{font-family:var(--serif); font-size:18.5px; font-weight:600; margin:30px 0 10px; scroll-margin-top:20px;}
+  p{margin:0 0 16px;}
+  .sup{font-size:11px; vertical-align:super; color:var(--accent-ink);}
+  strong{font-weight:600;}
+  .box{background:var(--accent-bg); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:20px 0;}
+  .box .box-title{font-weight:600; color:var(--accent-ink); font-size:13px; letter-spacing:.02em; margin-bottom:8px;}
+  .box ul{margin:0; padding-left:20px;}
+  .box li{margin-bottom:6px;}
+  .rec{background:#F1EFE6; border-left:3px solid var(--accent); border-radius:6px; padding:12px 16px; margin:14px 0; font-size:14.5px;}
+  .rec .num{font-weight:700; color:var(--accent-ink);}
+  .grade{display:inline-block; font-weight:700; font-size:11.5px; background:var(--accent); color:#fff; border-radius:4px; padding:1px 6px; margin-left:4px;}
+  .warn{background:var(--warn-bg); border:1px solid var(--warn-border); border-radius:10px; padding:16px 20px; margin:20px 0; color:var(--warn-ink); font-size:14.5px;}
+  table{width:100%; border-collapse:collapse; margin:18px 0 26px; font-size:13.5px;}
+  caption{caption-side:top; text-align:left; font-weight:600; font-size:13.5px; margin-bottom:8px; color:var(--ink);}
+  th,td{border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#F1EFE6; font-weight:600;}
+  tr:nth-child(even) td{background:#FCFCFA;}
+  .tbl-wrap{overflow-x:auto;}
+  ul,ol{padding-left:22px;}
+  li{margin-bottom:6px;}
+  .fig-caption{font-size:13px; color:var(--ink-2); font-style:italic; margin-top:8px;}
+  hr.sect{border:none; border-top:1px solid var(--border); margin:36px 0;}
+  mark.hl{background:var(--hl); padding:0 1px; border-radius:2px; cursor:pointer;}
+  #hlbtn{position:absolute; display:none; z-index:80; background:var(--ink); color:#fff; font-size:12.5px; padding:7px 12px; border-radius:6px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); user-select:none;}
+  #hlbtn:hover{background:#000;}
+  @media (max-width:880px){
+    #topbar{display:flex;}
+    .layout{flex-direction:column;}
+    #sidebar{position:fixed; top:0; left:0; height:100%; z-index:70; background:var(--surface); width:82vw; max-width:320px; transform:translateX(-100%); transition:transform .22s ease; box-shadow:8px 0 30px rgba(0,0,0,.12);}
+    #sidebar.open{transform:translateX(0);}
+    #overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:65;}
+    #overlay.show{display:block;}
+    main{padding:28px 20px 100px; max-width:100%;}
+    h1{font-size:25px;}
+  }
+  main{overflow-wrap:break-word;}
+  @media(max-width:700px){.tbl-wrap table{min-width:620px}.tbl-wrap table.wide{min-width:880px}}
+  .src{display:inline-block;font:600 11px/1.5 Inter,Arial,sans-serif;padding:0 6px;border-radius:4px;vertical-align:1px;white-space:nowrap;letter-spacing:.01em}
+  .s-ilae{background:#E8EDF7;color:#2F4B8A}.s-utd{background:#E3F2EA;color:#14532D}.s-aes{background:#F4E8F6;color:#5B2163}.s-goc{background:#FBEFE0;color:#6B3E06}.s-khac{background:#EFEDE7;color:#4A4741}
+  [data-theme="dark"] .s-ilae,.dark .s-ilae{background:#22304f;color:#c9d6f5}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="topbar"><button id="menuBtn" aria-label="Mục lục">☰ Mục lục</button><div class="ttl">Điều trị duy trì động kinh</div></div>
+<div id="overlay"></div>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="eyebrow">CHUYÊN ĐỀ THẦN KINH · TỔNG HỢP 2026</div>
+    <div class="doc-title">Điều trị duy trì động kinh: khởi trị, chọn thuốc, chỉnh liều</div>
+    <div id="readpct">Đã đọc: 0%</div>
+    <ul id="toc"></ul>
+    <div id="sidebar-foot">
+      <div id="hlcount">0 đoạn đã highlight</div>
+      <button id="clearHl">Xoá tất cả highlight</button>
+    </div>
+  </aside>
+
+  <main id="content">
+    <span class="kicker">CHUYÊN ĐỀ THẦN KINH · THỰC HÀNH KÊ ĐƠN</span>
+    <h1>Điều trị duy trì động kinh ở người lớn: khởi trị, chọn thuốc, chỉnh liều, theo dõi, ngưng thuốc</h1>
+    <div class="byline">Biên soạn: BS. Huỳnh Hữu Minh (với hỗ trợ của Claude) · tách và mở rộng từ chuyên đề "Co giật – cơn động kinh" · tổng hợp NICE NG217 (2022), ILAE, BNF/SmPC, UpToDate, MHRA</div>
+    <div class="cite">Liều cho người lớn có chức năng gan thận bình thường, trừ khi ghi khác. Tài liệu học tập — đối chiếu tờ hướng dẫn sử dụng chế phẩm tại khoa và Dược thư Quốc gia. Bài cấp cứu: <a href="co-giat-con-dong-kinh.html">Co giật – cơn động kinh, trạng thái động kinh</a> · dược lý chi tiết: <a href="duoc-ly-thuoc-tac-dong-than-kinh.html#h-asm">Dược lý thuốc thần kinh</a>.</div>
+
+    <div class="box">
+<div class="box-title">NHÃN NGUỒN</div>
+<p style="margin:0"><span class="src s-khac">NICE 2022</span> NICE NG217 Epilepsies ·
+<span class="src s-ilae">ILAE</span> ILAE 2014 (định nghĩa), ILAE 2010 (động kinh kháng thuốc) ·
+<span class="src s-aes">BNF/SmPC</span> liều, chỉnh liều theo nhãn thuốc ·
+<span class="src s-utd">UpToDate</span> chuyển tiếp sau trạng thái động kinh ·
+<span class="src s-goc">Bài gốc</span> chuyên đề co giật đã soạn.</p>
+</div>
+
+<div class="rec"><span class="num">BẢY NGUYÊN TẮC KÊ ĐƠN</span>
+<ol style="margin:6px 0 0 18px;padding:0">
+<li><strong>Đơn trị</strong>, chọn theo <strong>loại cơn</strong> trước, rồi theo <strong>người bệnh</strong> (giới, khả năng mang thai, tuổi, gan thận, thuốc đang dùng, gốc Á). <span class="src s-khac">NICE 2022</span> <span class="src s-goc">Bài gốc</span></li>
+<li><strong>Khởi đầu thấp, tăng chậm</strong> tới liều duy trì thấp nhất có hiệu quả — không nhảy thẳng tới liều tối đa (trừ levetiracetam/valproate đã nạp TM sau trạng thái động kinh). <span class="src s-aes">BNF/SmPC</span></li>
+<li>Còn cơn → trước khi tăng liều, hỏi <strong>tuân thủ, thiếu ngủ, rượu, thuốc tương tác</strong>; có thể định lượng nồng độ. <span class="src s-goc">Bài gốc</span></li>
+<li>Tăng tới <strong>liều tối đa dung nạp được</strong> rồi mới kết luận thất bại. <span class="src s-khac">NICE 2022</span></li>
+<li>Đổi thuốc theo kiểu <strong>thêm thuốc mới → đạt liều → mới giảm thuốc cũ</strong>; không ngưng đột ngột. <span class="src s-khac">NICE 2022</span> <span class="src s-goc">Bài gốc</span></li>
+<li>Thất bại <strong>2 thuốc phù hợp, dùng đúng, dung nạp tốt</strong> = động kinh kháng thuốc → chuyển chuyên khoa. <span class="src s-ilae">ILAE 2010</span></li>
+<li>Mỗi lần kê: <strong>kiểm tương tác</strong> (cảm ứng/ức chế men, thuốc tránh thai, kháng đông, carbapenem) và <strong>an toàn thai kỳ</strong> (valproate). <span class="src s-goc">Bài gốc</span></li>
+</ol></div>
+
+<h2 id="h-khoitri">1. Khi nào khởi trị</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 1. Quyết định khởi trị</caption>
+<tr><th>Tình huống</th><th>Quyết định</th></tr>
+<tr><td>Cơn không kích gợi <strong>đầu tiên</strong>, MRI và EEG bình thường</td><td>Thường <strong>chưa</strong> khởi trị; tư vấn an toàn, hẹn tái khám. Có thể khởi trị nếu bệnh nhân không chấp nhận nguy cơ tái phát (nghề nghiệp, lái xe) sau khi bàn bạc. <span class="src s-goc">Bài gốc</span> <span class="src s-khac">NICE 2022</span></td></tr>
+<tr><td>Cơn đầu tiên + nguy cơ tái phát ≥ 60% (MRI có tổn thương sinh động kinh, EEG có sóng động kinh, dấu thần kinh khu trú sẵn có)</td><td>Đủ tiêu chuẩn bệnh động kinh → <strong>khởi trị</strong>. <span class="src s-ilae">ILAE 2014</span></td></tr>
+<tr><td>Cơn <strong>thứ hai</strong> không kích gợi</td><td><strong>Khởi trị</strong> (nguy cơ tái phát &gt; 70%). <span class="src s-goc">Bài gốc</span></td></tr>
+<tr><td>Cơn có kích gợi (trong 7 ngày sau tổn thương não cấp, rối loạn chuyển hoá, độc chất, cai rượu)</td><td>Điều trị nguyên nhân; thuốc chống động kinh, nếu dùng, chỉ ngắn hạn. <span class="src s-goc">Bài gốc</span></td></tr>
+<tr><td>Sau trạng thái động kinh</td><td>Tiếp tục thuốc đã dùng ở hàng 2 bằng liều duy trì (mục 4). <span class="src s-utd">UpToDate</span></td></tr>
+</table></div>
+<p style="font-size:14px">Trước khi kê đơn đầu tiên: ghi rõ <strong>loại cơn</strong> (ILAE 2017), cân nặng, chức năng gan thận, Na⁺, công thức máu; hỏi <strong>khả năng mang thai, biện pháp tránh thai</strong>; người gốc Á cần xét nghiệm <strong>HLA-B*1502</strong> nếu định dùng carbamazepine (cũng tránh phenytoin, oxcarbazepine khi dương tính). <span class="src s-goc">Bài gốc</span> <span class="src s-aes">BNF/SmPC</span></p>
+
+<h2 id="h-chon">2. Chọn thuốc theo loại cơn và người bệnh</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 2. Thuốc hàng đầu theo loại cơn</caption>
+<tr><th>Loại cơn</th><th>Hàng đầu</th><th>Hàng hai / thêm vào</th><th>Tránh (làm nặng cơn)</th></tr>
+<tr><td><strong>Cục bộ</strong> (± tiến triển co cứng – co giật hai bên)</td><td><strong>lamotrigine</strong> hoặc <strong>levetiracetam</strong></td><td>carbamazepine, oxcarbazepine, zonisamide; thêm vào: lacosamide, brivaracetam, perampanel, topiramate, valproate</td><td>—</td></tr>
+<tr><td><strong>Toàn thể co cứng – co giật</strong></td><td><strong>valproate</strong> (nam; nữ không thể mang thai); nữ có thể mang thai: <strong>lamotrigine</strong> hoặc <strong>levetiracetam</strong></td><td>thêm vào: clobazam, lamotrigine, levetiracetam, perampanel, topiramate</td><td>carbamazepine, oxcarbazepine, phenytoin khi có kèm cơn vắng/giật cơ</td></tr>
+<tr><td><strong>Cơn vắng</strong></td><td><strong>ethosuximide</strong></td><td>valproate; lamotrigine</td><td>carbamazepine, oxcarbazepine, phenytoin, gabapentin, pregabalin, vigabatrin, tiagabine</td></tr>
+<tr><td><strong>Giật cơ</strong> (JME)</td><td><strong>valproate</strong> (nam); nữ có thể mang thai: <strong>levetiracetam</strong></td><td>brivaracetam, clobazam, topiramate, zonisamide</td><td>như cơn vắng; lamotrigine có thể làm nặng giật cơ</td></tr>
+<tr><td><strong>Mất trương lực / tăng trương lực</strong></td><td>valproate (nam); nữ có thể mang thai: lamotrigine</td><td>clobazam, rufinamide (chuyên khoa)</td><td>carbamazepine, oxcarbazepine, phenytoin</td></tr>
+<tr><td><strong>Không rõ loại / nhiều loại</strong></td><td colspan="2">phổ rộng: <strong>levetiracetam, lamotrigine, valproate</strong> (theo giới, thai)</td><td>thuốc chẹn kênh Na⁺ (carbamazepine, oxcarbazepine, phenytoin)</td></tr>
+</table></div>
+<p style="font-size:14px">Nhãn nguồn bảng 2: <span class="src s-khac">NICE 2022</span>. Bảng theo bài gốc (NICE 2012) xếp carbamazepine hàng đầu cho cơn cục bộ và toàn thể — vẫn đúng với nam giới không có cơn vắng/giật cơ; NICE 2022 đẩy lamotrigine và levetiracetam lên trước chủ yếu vì dung nạp và an toàn thai kỳ. <span class="src s-goc">Bài gốc</span></p>
+
+<div class="tbl-wrap"><table>
+<caption>Bảng 3. Chọn theo người bệnh</caption>
+<tr><th>Người bệnh</th><th>Ưu tiên</th><th>Tránh / thận trọng</th></tr>
+<tr><td>Nữ có khả năng mang thai</td><td>lamotrigine, levetiracetam</td><td><strong>valproate</strong> (chương trình phòng tránh thai bắt buộc); topiramate, carbamazepine, phenytoin, phenobarbital</td></tr>
+<tr><td>Người cao tuổi</td><td>lamotrigine, levetiracetam (liều thấp)</td><td>phenobarbital, phenytoin (té ngã, nhận thức, loãng xương); carbamazepine/oxcarbazepine (hạ Na⁺)</td></tr>
+<tr><td>Đang dùng warfarin, NOAC, hoá trị, kháng virus HIV, thuốc tránh thai</td><td>levetiracetam, lamotrigine, lacosamide</td><td>thuốc cảm ứng men: carbamazepine, phenytoin, phenobarbital</td></tr>
+<tr><td>Bệnh gan</td><td>levetiracetam, lacosamide (giảm liều), gabapentin</td><td>valproate; giảm liều carbamazepine, phenytoin, lamotrigine</td></tr>
+<tr><td>Bệnh thận</td><td>chỉnh liều levetiracetam, lacosamide, topiramate, gabapentin, pregabalin (mục 5)</td><td>topiramate, zonisamide khi có sỏi thận</td></tr>
+<tr><td>Trầm cảm, rối loạn tâm thần</td><td>lamotrigine, valproate</td><td>levetiracetam, perampanel, topiramate</td></tr>
+<tr><td>Rối loạn nhịp, block nhĩ thất</td><td>levetiracetam, valproate</td><td>lacosamide, carbamazepine, phenytoin</td></tr>
+<tr><td>Người gốc Á, HLA-B*1502 dương tính</td><td>levetiracetam, lamotrigine (vẫn cảnh giác ban)</td><td>carbamazepine, oxcarbazepine, phenytoin</td></tr>
+<tr><td>Thừa cân / muốn tránh tăng cân</td><td>levetiracetam, lamotrigine, topiramate</td><td>valproate, pregabalin, perampanel</td></tr>
+<tr><td>Sau đột quỵ (cơn muộn)</td><td>levetiracetam, lamotrigine</td><td>thuốc cảm ứng men (tương tác thuốc chống đông, statin)</td></tr>
+</table></div>
+<p style="font-size:14px">Nhãn nguồn bảng 3: <span class="src s-aes">BNF/SmPC</span> · <span class="src s-khac">NICE 2022</span> · <span class="src s-goc">Bài gốc</span>.</p>
+
+<h2 id="h-lieu">3. Liều và cách tăng từng thuốc</h2>
+<p>Bảng dưới là phần dùng hằng ngày. Cột "Đạt ổn định" cho biết sau bao lâu thì nồng độ và hiệu quả của một mức liều mới phản ánh đúng — <strong>đánh giá đáp ứng hoặc định lượng nồng độ trước mốc này là quá sớm</strong>.</p>
+<div class="tbl-wrap"><table class="wide">
+<caption>Bảng 4. Liều duy trì thuốc chống động kinh người lớn</caption>
+<tr><th>Thuốc</th><th>Khởi đầu</th><th>Cách tăng</th><th>Duy trì thường dùng</th><th>Tối đa</th><th>Đạt ổn định</th></tr>
+<tr><td><strong>Levetiracetam</strong> (Keppra)</td><td>250 mg × 2 lần/ngày (hoặc 500 mg × 2 nếu cần nhanh)</td><td>+250–500 mg mỗi lần, mỗi 2 tuần</td><td>500–1500 mg × 2</td><td>3000 mg/ngày</td><td>~2 ngày</td></tr>
+<tr><td><strong>Lamotrigine</strong> (Lamictal)</td><td colspan="2">Theo bảng 5 — phụ thuộc thuốc đi kèm</td><td>100–200 mg/ngày (đơn trị); 100–200 (có valproate); 200–400 (có cảm ứng men)</td><td>500 mg (đơn trị); 700 mg (có cảm ứng men)</td><td>5–7 ngày (lâu hơn khi có valproate)</td></tr>
+<tr><td><strong>Valproate</strong> (Depakine)</td><td>600 mg/ngày chia 1–2 lần (dạng Chrono 1 lần)</td><td>+150–300 mg mỗi 3 ngày</td><td>1000–2000 mg/ngày (20–30 mg/kg)</td><td>2500 mg/ngày</td><td>2–4 ngày</td></tr>
+<tr><td><strong>Carbamazepine</strong> (Tegretol; ưu tiên dạng CR)</td><td>100–200 mg × 1–2 lần</td><td>+100–200 mg mỗi 2 tuần</td><td>800–1200 mg/ngày chia 2</td><td>2000 mg/ngày</td><td>2–4 tuần (tự cảm ứng men)</td></tr>
+<tr><td><strong>Oxcarbazepine</strong> (Trileptal)</td><td>300 mg × 2</td><td>+300 mg mỗi lần, mỗi tuần</td><td>600–1200 mg × 2</td><td>2400 mg/ngày</td><td>2–3 ngày</td></tr>
+<tr><td><strong>Lacosamide</strong> (Vimpat)</td><td>50 mg × 2</td><td>+50 mg × 2 mỗi tuần</td><td>100–200 mg × 2</td><td>400 mg/ngày (bổ trợ); tới 600 mg/ngày đơn trị theo BNF</td><td>~3 ngày</td></tr>
+<tr><td><strong>Topiramate</strong> (Topamax)</td><td>25 mg tối</td><td>+25–50 mg mỗi 1–2 tuần</td><td>100–200 mg/ngày chia 2</td><td>500 mg/ngày</td><td>4–5 ngày</td></tr>
+<tr><td><strong>Zonisamide</strong></td><td>đơn trị 100 mg/ngày; bổ trợ 50 mg/ngày chia 2</td><td>tăng mỗi 1–2 tuần</td><td>300 mg/ngày</td><td>500 mg/ngày</td><td>~2 tuần</td></tr>
+<tr><td><strong>Brivaracetam</strong></td><td>50 mg × 2</td><td>chỉnh 25–100 mg × 2 theo đáp ứng</td><td>50–100 mg × 2</td><td>200 mg/ngày</td><td>~2 ngày</td></tr>
+<tr><td><strong>Perampanel</strong></td><td>2 mg tối</td><td>+2 mg mỗi 1–2 tuần</td><td>4–8 mg tối</td><td>12 mg</td><td>2–3 tuần</td></tr>
+<tr><td><strong>Phenytoin</strong> (Dilantin)</td><td>3–4 mg/kg/ngày (150–300 mg)</td><td><strong>Tăng nhỏ</strong> theo nồng độ (bảng 7)</td><td>300–400 mg/ngày</td><td>theo nồng độ</td><td>1–4 tuần (động học bậc 0)</td></tr>
+<tr><td><strong>Phenobarbital</strong> (Gardenal)</td><td>60 mg tối</td><td>+15–30 mg mỗi 2–3 tuần</td><td>60–180 mg tối</td><td>theo nồng độ</td><td>2–3 tuần</td></tr>
+<tr><td><strong>Ethosuximide</strong></td><td>500 mg/ngày</td><td>+250 mg mỗi 4–7 ngày</td><td>1000–1500 mg/ngày</td><td>2000 mg/ngày</td><td>~1–2 tuần</td></tr>
+<tr><td><strong>Clobazam</strong> (bổ trợ)</td><td>10 mg tối</td><td>tăng theo đáp ứng</td><td>10–30 mg/ngày</td><td>60 mg/ngày</td><td>~1 tuần; dung nạp sau vài tháng</td></tr>
+</table></div>
+<p style="font-size:14px">Nhãn nguồn bảng 4: <span class="src s-aes">BNF/SmPC</span>. Thời gian đạt ổn định ước theo ~5 lần thời gian bán thải.</p>
+
+<div class="tbl-wrap"><table>
+<caption>Bảng 5. Phác đồ tăng liều lamotrigine — bắt buộc tăng chậm để tránh SJS</caption>
+<tr><th>Bối cảnh</th><th>Tuần 1–2</th><th>Tuần 3–4</th><th>Sau đó</th></tr>
+<tr><td>Đơn trị (hoặc với thuốc không ảnh hưởng men)</td><td>25 mg × 1 lần/ngày</td><td>50 mg × 1 lần/ngày</td><td>+50–100 mg mỗi 1–2 tuần → 100–200 mg/ngày</td></tr>
+<tr><td><strong>Đang dùng valproate</strong></td><td><strong>25 mg cách ngày</strong></td><td>25 mg/ngày</td><td>+25–50 mg mỗi 1–2 tuần → 100–200 mg/ngày</td></tr>
+<tr><td>Đang dùng thuốc cảm ứng men, không valproate</td><td>50 mg/ngày</td><td>50 mg × 2</td><td>+100 mg mỗi 1–2 tuần → 200–400 mg/ngày</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-aes">BNF/SmPC</span>. Ban xuất hiện (thường trong 8 tuần đầu) → ngưng ngay trừ khi chắc chắn không do thuốc. <strong>Bỏ thuốc &gt; 5 lần thời gian bán thải</strong> (~5 ngày) → phải tăng lại từ đầu theo phác đồ. Thuốc tránh thai có ethinylestradiol <strong>giảm nồng độ lamotrigine ~50%</strong> (có thể cơn tăng; tuần nghỉ thuốc nồng độ tăng lại).</p>
+
+<h2 id="h-chuyen">4. Chuyển tiếp sau trạng thái động kinh hoặc từ TM sang uống</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 6. Từ liều nạp TM sang duy trì</caption>
+<tr><th>Thuốc đã nạp</th><th>Duy trì</th><th>Chuyển TM → uống</th></tr>
+<tr><td>Levetiracetam 60 mg/kg</td><td>500–1500 mg × 2, bắt đầu sau ~12 giờ; chỉnh theo thận</td><td>1:1</td></tr>
+<tr><td>Valproate 40 mg/kg</td><td>20–30 mg/kg/ngày chia 2–3 (thường 1–2 g/ngày), bắt đầu sau ~6–12 giờ; định lượng nồng độ khi nghi ngờ</td><td>1:1</td></tr>
+<tr><td>Fosphenytoin 20 mg PE/kg / phenytoin 20 mg/kg</td><td>khoảng 4–5 mg/kg/ngày (thường 300–400 mg/ngày) chia 2–3, bắt đầu sau 12–24 giờ; <strong>định lượng nồng độ</strong> (hiệu chỉnh albumin)</td><td>gần 1:1 (lưu ý dạng muối natri và dạng acid khác nhau ~8%)</td></tr>
+<tr><td>Lacosamide 200–400 mg</td><td>100–200 mg × 2</td><td>1:1</td></tr>
+<tr><td>Phenobarbital 20 mg/kg</td><td>1–3 mg/kg/ngày</td><td>1:1</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-utd">UpToDate</span> (nguyên tắc tiếp tục thuốc hàng 2) · <span class="src s-aes">BNF/SmPC</span> (liều duy trì, tỷ lệ chuyển). Khi bệnh nhân đã ổn, cân nhắc lại thuốc có phù hợp lâu dài không (ví dụ chuyển phenytoin sang levetiracetam/lamotrigine ở nữ trẻ, người già) — đổi theo mục 6.</p>
+
+<h2 id="h-tdm">5. Định lượng nồng độ và chỉnh liều theo gan thận</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 7. Nồng độ thuốc trong máu (lấy mẫu đáy, trước liều sáng, khi đã ổn định)</caption>
+<tr><th>Thuốc</th><th>Khoảng tham chiếu</th><th>Ghi chú thực hành</th></tr>
+<tr><td><strong>Phenytoin</strong></td><td>10–20 mg/L</td><td><strong>Luôn đo khi chỉnh liều.</strong> Albumin thấp/suy thận: hiệu chỉnh Winter–Tozer = nồng độ đo ÷ (0,2 × albumin g/dL + 0,1) hoặc đo phenytoin tự do (1–2 mg/L). Động học bậc 0: nồng độ &lt; 7 mg/L → tăng ~100 mg/ngày; 7–12 → tăng ~50 mg/ngày; &gt; 12 → tăng ~30 mg/ngày (25 mg). Ngộ độc: rung giật nhãn cầu → thất điều → lơ mơ</td></tr>
+<tr><td><strong>Carbamazepine</strong></td><td>4–12 mg/L</td><td>Đo lại sau ~4 tuần khi tự cảm ứng men xong; song thị, chóng mặt = gần ngưỡng độc</td></tr>
+<tr><td><strong>Valproate</strong></td><td>50–100 mg/L</td><td>Tương quan hiệu quả kém; đo khi nghi ngộ độc, không tuân thủ, tương tác (carbapenem), albumin thấp (phần tự do tăng)</td></tr>
+<tr><td><strong>Phenobarbital</strong></td><td>15–40 mg/L</td><td>Nồng độ cao → an thần, rung giật nhãn cầu</td></tr>
+<tr><td><strong>Lamotrigine</strong></td><td>(3–15 mg/L tham khảo)</td><td>Hữu ích nhất <strong>trong thai kỳ</strong> (đo trước khi mang thai làm mốc, rồi mỗi 1–3 tháng) và khi thêm/bớt valproate, thuốc tránh thai</td></tr>
+<tr><td><strong>Levetiracetam, lacosamide, các thuốc mới</strong></td><td>—</td><td>Không cần thường quy; đo khi nghi không tuân thủ, thai kỳ</td></tr>
+</table></div>
+<p style="font-size:14px">Nhãn nguồn bảng 7: <span class="src s-aes">BNF/SmPC</span> · <span class="src s-goc">Bài gốc</span>. <strong>Chỉ định đo nồng độ</strong>: nghi không tuân thủ, nghi ngộ độc, còn cơn dù liều đủ, thêm/bớt thuốc tương tác, thai kỳ, bệnh gan thận, và mọi lần chỉnh liều phenytoin. Không chỉnh liều chỉ vì một con số khi bệnh nhân hết cơn và không độc tính — <strong>điều trị người bệnh, không điều trị nồng độ</strong>.</p>
+
+<div class="tbl-wrap"><table>
+<caption>Bảng 8. Chỉnh liều theo chức năng thận (CrCl, mL/phút)</caption>
+<tr><th>Thuốc</th><th>Chỉnh liều</th><th>Lọc máu chu kỳ</th></tr>
+<tr><td><strong>Levetiracetam</strong></td><td>50–79: 500–1000 mg × 2 · 30–49: 250–750 mg × 2 · &lt; 30: 250–500 mg × 2</td><td>500–1000 mg/ngày + 250–500 mg sau lọc</td></tr>
+<tr><td><strong>Lacosamide</strong></td><td>CrCl ≤ 30: tối đa 250 mg/ngày (EMA) / 300 mg/ngày (FDA)</td><td>bổ sung tới 50% liều sau lọc</td></tr>
+<tr><td><strong>Topiramate</strong></td><td>CrCl &lt; 70: dùng ½ liều thường</td><td>bổ sung liều sau lọc</td></tr>
+<tr><td><strong>Gabapentin / pregabalin</strong></td><td>theo bảng CrCl (xem <a href="duoc-ly-thuoc-tac-dong-than-kinh.html#h-gaba-cc">Dược lý thuốc thần kinh</a>)</td><td>bổ sung sau lọc</td></tr>
+<tr><td><strong>Phenytoin, valproate</strong></td><td>không chỉnh liều theo CrCl, nhưng urê huyết + albumin thấp → <strong>phần tự do tăng</strong>: dựa vào nồng độ tự do hoặc hiệu chỉnh, không tăng liều theo nồng độ toàn phần thấp</td><td>ít bị lọc</td></tr>
+<tr><td><strong>Lamotrigine, carbamazepine</strong></td><td>thường không cần chỉnh; suy thận nặng: giảm liều duy trì lamotrigine</td><td>—</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-aes">BNF/SmPC</span>. <strong>Suy gan</strong>: tránh valproate; lamotrigine giảm ~50% (trung bình) đến ~75% (nặng, Child-Pugh C); carbamazepine, phenytoin giảm liều và theo dõi nồng độ; levetiracetam chỉ giảm khi suy gan nặng kèm suy thận; lacosamide tối đa 300 mg/ngày ở suy gan nhẹ – trung bình.</p>
+
+<h2 id="h-taiphat">6. Còn cơn hoặc tái phát khi đang điều trị — chỉnh thuốc từng bước</h2>
+<figure style="margin:18px 0;">
+<svg viewBox="0 0 900 640" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;background:#F7F3EA;border:1px solid var(--border);border-radius:10px" font-family="Inter, Arial, sans-serif" font-size="13">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6B6862"/></marker></defs>
+<rect x="290" y="16" width="320" height="46" rx="10" fill="#2F4B8A"/>
+<text x="450" y="38" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Còn cơn khi đang dùng thuốc</text>
+<text x="450" y="55" text-anchor="middle" fill="#E8EDF7" font-size="12">trước hết: có thật là cơn động kinh không? (ngất, PNES)</text>
+<g stroke="#6B6862" stroke-width="1.8" fill="none" marker-end="url(#a2)"><path d="M450 62 L450 86"/></g>
+<rect x="120" y="88" width="660" height="96" rx="10" fill="#FFFFFF" stroke="#C9D3EA" stroke-width="1.5"/>
+<text x="136" y="112" font-weight="700" fill="#172447">Bước 1 — Tìm nguyên nhân "giả thất bại"</text>
+<text x="136" y="136" fill="#211F1B">• Không tuân thủ (hay gặp nhất) · thiếu ngủ · rượu · sốt/nhiễm trùng · nôn, tiêu chảy</text>
+<text x="136" y="158" fill="#211F1B">• Thuốc tương tác: carbapenem, thuốc tránh thai (lamotrigine), thuốc cảm ứng men mới, tramadol, bupropion</text>
+<text x="136" y="178" fill="#211F1B">• Sai loại cơn → sai thuốc (carbamazepine cho cơn vắng/giật cơ) · định lượng nồng độ khi phù hợp</text>
+<g stroke="#6B6862" stroke-width="1.8" fill="none" marker-end="url(#a2)"><path d="M450 184 L450 208"/></g>
+<rect x="120" y="210" width="660" height="74" rx="10" fill="#FFFFFF" stroke="#C9D3EA" stroke-width="1.5"/>
+<text x="136" y="234" font-weight="700" fill="#172447">Bước 2 — Tăng liều thuốc hiện tại</text>
+<text x="136" y="258" fill="#211F1B">Tăng theo bậc ở bảng 4 tới liều tối đa dung nạp được; đánh giá sau khi đạt ổn định</text>
+<text x="136" y="276" fill="#6B6862" font-size="12">Có tác dụng phụ trước khi hết cơn = thuốc thất bại do dung nạp</text>
+<g stroke="#6B6862" stroke-width="1.8" fill="none" marker-end="url(#a2)"><path d="M450 284 L450 308"/></g>
+<rect x="120" y="310" width="660" height="96" rx="10" fill="#FBEFE0" stroke="#EBCE9C" stroke-width="1.5"/>
+<text x="136" y="334" font-weight="700" fill="#6B3E06">Bước 3 — Đơn trị thay thế (thuốc thứ 2)</text>
+<text x="136" y="358" fill="#211F1B">Thêm thuốc mới theo loại cơn, tăng tới liều hiệu quả → giảm dần thuốc cũ trong vài tuần</text>
+<text x="136" y="380" fill="#211F1B">Thuốc cũ có hiệu quả một phần mà thuốc mới chưa đủ → giữ cả hai (phối hợp)</text>
+<text x="136" y="400" fill="#6B6862" font-size="12">Ưu tiên phối hợp khác cơ chế: VD lamotrigine + levetiracetam; valproate + lamotrigine (giảm liều LTG)</text>
+<g stroke="#6B6862" stroke-width="1.8" fill="none" marker-end="url(#a2)"><path d="M450 406 L450 430"/></g>
+<rect x="120" y="432" width="660" height="74" rx="10" fill="#FDECEC" stroke="#E7A3A3" stroke-width="1.5"/>
+<text x="136" y="456" font-weight="700" fill="#7F1D1D">Bước 4 — Thất bại 2 thuốc phù hợp, dùng đúng = động kinh kháng thuốc</text>
+<text x="136" y="480" fill="#211F1B">Chuyển trung tâm động kinh: video-EEG xác định chẩn đoán, MRI 3T, đánh giá phẫu thuật,</text>
+<text x="136" y="498" fill="#211F1B">chế độ ăn sinh ceton, kích thích dây phế vị — không chỉ cộng thêm thuốc</text>
+<rect x="120" y="526" width="660" height="98" rx="10" fill="#E3F2EA" stroke="#9FD3B6" stroke-width="1.5"/>
+<text x="136" y="550" font-weight="700" fill="#14532D">Song song ở mọi bước</text>
+<text x="136" y="574" fill="#211F1B">• Nhật ký cơn · kiểm tra tương tác mỗi lần kê thuốc mới</text>
+<text x="136" y="596" fill="#211F1B">• Cơn chùm/kéo dài tại nhà: kế hoạch cứu (midazolam má/mũi 10 mg) cho người nhà</text>
+<text x="136" y="616" fill="#211F1B">• Tư vấn an toàn, lái xe, SUDEP</text>
+</svg>
+<div class="fig-caption">Hình 1 (tự vẽ). Chỉnh thuốc khi còn cơn. Nguồn: <span class="src s-khac">NICE 2022</span> (đơn trị thay thế, chuyển tuyến) · <span class="src s-ilae">ILAE 2010</span> (định nghĩa kháng thuốc) · <span class="src s-goc">Bài gốc</span> (tìm nguyên nhân, đổi thuốc).</div>
+</figure>
+
+<div class="tbl-wrap"><table>
+<caption>Bảng 9. Đổi thuốc — những tình huống dễ sai</caption>
+<tr><th>Tình huống</th><th>Làm gì</th></tr>
+<tr><td>Thêm valproate vào bệnh nhân đang dùng lamotrigine</td><td>Giảm liều lamotrigine khoảng 50% (valproate làm t½ lamotrigine tăng gấp đôi); theo dõi ban</td></tr>
+<tr><td>Ngưng valproate ở bệnh nhân đang dùng lamotrigine</td><td>Nồng độ lamotrigine <strong>giảm ~50%</strong> → cần tăng liều lamotrigine dần</td></tr>
+<tr><td>Ngưng carbamazepine / phenytoin / phenobarbital</td><td>Hết cảm ứng men sau 2–3 tuần → nồng độ các thuốc kia (lamotrigine, valproate, warfarin, thuốc tránh thai…) <strong>tăng lên</strong>; giảm liều tương ứng</td></tr>
+<tr><td>Chuyển carbamazepine → oxcarbazepine</td><td>Tỷ lệ khoảng 1:1,5 (200 mg carbamazepine ≈ 300 mg oxcarbazepine), có thể đổi trong vài ngày; theo dõi Na⁺</td></tr>
+<tr><td>Chuyển levetiracetam ↔ brivaracetam</td><td>Đổi ngay được; levetiracetam 1000 mg ≈ brivaracetam 100 mg/ngày (ước lượng ~10:1)</td></tr>
+<tr><td>Thêm thuốc tránh thai chứa ethinylestradiol ở bệnh nhân dùng lamotrigine</td><td>Lamotrigine giảm ~50% → tăng liều, đo nồng độ; ngưng thuốc tránh thai → giảm lại</td></tr>
+<tr><td>Bệnh nhân cần carbapenem mà đang dùng valproate</td><td>Đổi kháng sinh, hoặc thêm/chuyển tạm levetiracetam trong thời gian dùng carbapenem</td></tr>
+<tr><td>Đổi biệt dược / generic</td><td>Carbamazepine, phenytoin, phenobarbital, primidone (nhóm 1 MHRA): giữ <strong>cùng một nhà sản xuất</strong>; các thuốc khác đổi được nếu bệnh nhân đồng ý</td></tr>
+</table></div>
+<p style="font-size:14px">Nhãn nguồn bảng 9: <span class="src s-aes">BNF/SmPC</span> · <span class="src s-khac">MHRA 2013/2017</span> (phân nhóm đổi chế phẩm).</p>
+
+<h2 id="h-tt">7. Tương tác thuốc cần kiểm tra mỗi lần kê đơn</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 10. Tương tác quan trọng</caption>
+<tr><th>Thuốc chống động kinh</th><th>Ảnh hưởng thuốc khác</th><th>Bị thuốc khác ảnh hưởng</th></tr>
+<tr><td><strong>Cảm ứng men mạnh</strong>: carbamazepine, phenytoin, phenobarbital (oxcarbazepine, topiramate &gt; 200 mg: cảm ứng yếu với estrogen)</td><td>↓ thuốc tránh thai nội tiết (dùng vòng tránh thai, tiêm medroxyprogesterone), warfarin, NOAC (tránh phối hợp), statin, corticoid, nhiều hoá trị, thuốc kháng virus, lamotrigine, valproate</td><td>Carbamazepine ↑ bởi macrolid (clarithromycin, erythromycin), fluconazole, diltiazem, verapamil, isoniazid</td></tr>
+<tr><td><strong>Valproate</strong> (ức chế men)</td><td>↑ lamotrigine (×2), phenobarbital, đẩy phenytoin khỏi albumin</td><td>↓↓ bởi <strong>carbapenem</strong>; ↓ bởi thuốc cảm ứng men; ↓ bởi estrogen</td></tr>
+<tr><td><strong>Lamotrigine</strong></td><td>↓ nhẹ progestin</td><td>↑ bởi valproate; ↓ bởi ethinylestradiol, thuốc cảm ứng men, thai kỳ</td></tr>
+<tr><td><strong>Phenytoin</strong></td><td>Cảm ứng men (như trên)</td><td>↑ bởi amiodarone, fluconazole, isoniazid, valproate (tự do), omeprazole liều cao; ↓ bởi ăn qua sonde (ngưng ăn 1–2 giờ trước và sau liều)</td></tr>
+<tr><td><strong>Levetiracetam, lacosamide, gabapentin, pregabalin</strong></td><td>Gần như không</td><td>Gần như không (lacosamide: cộng hưởng kéo dài PR với chẹn beta, chẹn kênh Ca, thuốc chống loạn nhịp)</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-aes">BNF/SmPC</span>. Xem thêm bảng tương tác chung ở <a href="duoc-ly-thuoc-tac-dong-than-kinh.html#h-tt">Dược lý thuốc thần kinh</a>.</p>
+
+<h2 id="h-theodoi">8. Theo dõi định kỳ</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 11. Theo dõi theo thuốc</caption>
+<tr><th>Thuốc</th><th>Trước khi dùng</th><th>Trong điều trị</th><th>Dấu hiệu phải ngưng/đổi</th></tr>
+<tr><td>Valproate</td><td>Men gan, CTM – tiểu cầu, cân nặng; test thai, cam kết tránh thai ở nữ</td><td>Men gan, tiểu cầu 6 tháng đầu; NH₃ khi lơ mơ</td><td>Vàng da, đau bụng (viêm tuỵ), lơ mơ + NH₃ tăng, có thai</td></tr>
+<tr><td>Carbamazepine</td><td>HLA-B*1502 (người gốc Á), CTM, Na⁺, men gan</td><td>Na⁺, CTM, men gan; nồng độ ~4 tuần</td><td>Ban, sốt, loét niêm mạc (SJS/DRESS), giảm bạch cầu, Na⁺ &lt; 125</td></tr>
+<tr><td>Oxcarbazepine</td><td>Na⁺</td><td>Na⁺ (nhất là người già, dùng lợi tiểu)</td><td>Hạ Na⁺ có triệu chứng, ban</td></tr>
+<tr><td>Lamotrigine</td><td>—</td><td>Hỏi ban trong 8 tuần đầu</td><td>Bất kỳ ban nào chưa rõ nguyên nhân</td></tr>
+<tr><td>Levetiracetam</td><td>Tiền sử trầm cảm, tâm thần</td><td>Hỏi người nhà về cáu gắt, trầm cảm</td><td>Ý tưởng tự sát, loạn thần</td></tr>
+<tr><td>Phenytoin</td><td>Albumin</td><td>Nồng độ; răng lợi; folat, vitamin D</td><td>Thất điều, rung giật nhãn cầu, ban</td></tr>
+<tr><td>Topiramate, zonisamide</td><td>Tiền sử sỏi thận</td><td>Bicarbonate, cân nặng, nhận thức</td><td>Đau mắt, nhìn mờ cấp (glôcôm góc đóng), sỏi</td></tr>
+<tr><td>Lacosamide</td><td><strong>ECG</strong> (PR)</td><td>ECG khi tăng liều hoặc có bệnh tim</td><td>Block nhĩ thất, ngất</td></tr>
+<tr><td>Thuốc cảm ứng men, valproate dùng lâu</td><td>—</td><td>Vitamin D, sức khoẻ xương (DXA khi có yếu tố nguy cơ)</td><td>—</td></tr>
+</table></div>
+<p style="font-size:14px">Nhãn nguồn bảng 11: <span class="src s-aes">BNF/SmPC</span> · <span class="src s-goc">Bài gốc</span>. Mọi thuốc chống động kinh: hỏi tâm trạng, ý tưởng tự sát (cảnh báo FDA 2008).</p>
+
+<h2 id="h-thai">9. Phụ nữ tuổi sinh đẻ, thai kỳ, cho con bú</h2>
+<ul>
+<li><strong>Valproate:</strong> không dùng cho nữ có khả năng mang thai trừ khi không có lựa chọn khác và tham gia chương trình phòng tránh thai; nguy cơ dị tật ~10%, rối loạn phát triển thần kinh 30–40%. <span class="src s-goc">Bài gốc</span> MHRA 01/2024: không khởi trị cho bất kỳ ai &lt; 55 tuổi (cả nam) trừ khi 2 bác sĩ chuyên khoa xác nhận. <span class="src s-khac">MHRA 2024</span></li>
+<li><strong>Chuyển sang lamotrigine hoặc levetiracetam trước khi có thai</strong>; acid folic <strong>5 mg/ngày</strong> từ trước khi mang thai đến hết 3 tháng đầu (bài gốc ghi 4–5 mg). <span class="src s-khac">NICE 2022</span> <span class="src s-goc">Bài gốc</span></li>
+<li><strong>Có thai khi đang uống thuốc: không tự ngưng đột ngột</strong> — cơn co cứng – co giật nguy hiểm cho mẹ và thai hơn thuốc. Đang dùng valproate → hội chẩn chuyên khoa ngay. <span class="src s-goc">Bài gốc</span></li>
+<li><strong>Nồng độ lamotrigine giảm tới 50–70%</strong> trong thai kỳ (levetiracetam cũng giảm): đo nồng độ mốc trước thai, rồi mỗi 1–3 tháng, tăng liều khi nồng độ giảm &gt; 20–35% hoặc có cơn; <strong>giảm lại về liều trước thai trong 2–3 tuần sau sinh</strong> để tránh ngộ độc. <span class="src s-aes">BNF/SmPC</span> <span class="src s-goc">Bài gốc</span></li>
+<li><strong>Tránh thai:</strong> với thuốc cảm ứng men, ưu tiên vòng tránh thai (đồng hoặc levonorgestrel) hoặc tiêm medroxyprogesterone; không dùng thuốc tránh thai uống liều thường. <span class="src s-aes">BNF/SmPC</span></li>
+<li><strong>Cho con bú:</strong> phần lớn thuốc chống động kinh dùng được; theo dõi trẻ an thần, bú kém (nhất là phenobarbital, BZD, lamotrigine). <span class="src s-aes">BNF/SmPC</span></li>
+</ul>
+
+<h2 id="h-ngung">10. Ngưng thuốc</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 12. Cân nhắc và cách ngưng thuốc</caption>
+<tr><th>Nội dung</th><th>Thực hành</th></tr>
+<tr><td>Điều kiện</td><td>Hết cơn ít nhất <strong>2 năm</strong> (bài gốc: 2–4 năm); khám thần kinh và EEG bình thường; bàn bạc với bệnh nhân về nguy cơ tái phát, lái xe, nghề nghiệp. <span class="src s-khac">NICE 2022</span> <span class="src s-goc">Bài gốc</span></td></tr>
+<tr><td>Nguy cơ tái phát cao — thường không ngưng</td><td>JME và động kinh toàn thể di truyền khởi phát tuổi thiếu niên, tổn thương cấu trúc trên MRI, EEG còn sóng động kinh, nhiều thuốc mới kiểm soát được, khởi phát ở người lớn. <span class="src s-goc">Bài gốc</span></td></tr>
+<tr><td>Cách ngưng</td><td><strong>Từng thuốc một</strong>, giảm dần trong <strong>ít nhất 3 tháng</strong>; BZD và barbiturat có thể cần ≥ 6 tháng. Không bao giờ ngưng đột ngột. <span class="src s-khac">NICE 2022</span></td></tr>
+<tr><td>Tái phát khi đang giảm</td><td>Trở lại liều thấp nhất đã kiểm soát được cơn. <span class="src s-khac">NICE 2022</span></td></tr>
+</table></div>
+
+<h2 id="h-tuvan">11. Tư vấn mỗi lần tái khám</h2>
+<ul>
+<li><strong>Uống thuốc đều</strong>, đặt báo thức; quên một liều: uống ngay khi nhớ ra, trừ khi gần tới liều kế tiếp (không uống gấp đôi). <span class="src s-aes">BNF/SmPC</span></li>
+<li>Tránh thiếu ngủ, rượu; báo cho bác sĩ khi dùng thuốc mới (kể cả kháng sinh, thuốc tránh thai). <span class="src s-goc">Bài gốc</span></li>
+<li>An toàn: không bơi một mình, tránh làm việc trên cao, gần lửa, máy móc; tắm vòi sen thay vì bồn; lái xe theo quy định của luật. <span class="src s-goc">Bài gốc</span></li>
+<li><strong>Đột tử do động kinh (SUDEP)</strong>: nguy cơ giảm rõ khi kiểm soát tốt cơn co cứng – co giật, đặc biệt cơn về đêm. <span class="src s-khac">NICE 2022</span></li>
+<li>Bệnh nhân có cơn kéo dài/cơn chùm: <strong>kế hoạch cứu tại nhà</strong> (midazolam má hoặc mũi 10 mg), hướng dẫn người nhà gọi cấp cứu khi cơn &gt; 5 phút. <span class="src s-khac">NICE 2022</span> <span class="src s-utd">UpToDate</span></li>
+</ul>
+
+<h2 id="h-bay">12. Bẫy kê đơn</h2>
+<ol>
+<li>Kê carbamazepine cho động kinh <strong>không rõ loại cơn</strong> hoặc JME → làm nặng cơn vắng, giật cơ.</li>
+<li>Tăng lamotrigine nhanh, hoặc quên giảm liều khi có valproate → SJS.</li>
+<li>Ngưng valproate mà không tăng lamotrigine → cơn tái phát; ngưng carbamazepine mà không giảm các thuốc khác → ngộ độc.</li>
+<li>Phenytoin: tăng 100 mg khi nồng độ đã 15 mg/L → ngộ độc (động học bậc 0). Nồng độ "thấp" ở người albumin thấp → thực ra có thể đủ.</li>
+<li>Đo carbamazepine sau 1 tuần thấy đủ, 1 tháng sau tụt → do tự cảm ứng men.</li>
+<li>Nữ dùng thuốc cảm ứng men + thuốc tránh thai uống → mang thai ngoài ý muốn.</li>
+<li>Lamotrigine + thuốc tránh thai có estrogen → cơn tăng; mang thai → nồng độ giảm 50–70%; sau sinh không giảm liều → ngộ độc.</li>
+<li>Levetiracetam không giảm liều ở người suy thận → lơ mơ, rối loạn hành vi.</li>
+<li>Tưởng thất bại thuốc nhưng thật ra bệnh nhân bỏ thuốc, hoặc đó là cơn tâm lý.</li>
+<li>Thất bại 2 thuốc mà vẫn chỉ thêm thuốc thứ 3, thứ 4 thay vì chuyển trung tâm động kinh.</li>
+</ol>
+
+<h2 id="h-nguon">13. Nguồn tài liệu</h2>
+<ul style="font-size:14px">
+<li><span class="src s-khac">NICE 2022</span> NICE guideline NG217. Epilepsies in children, young people and adults. 04/2022 (cập nhật 2025).</li>
+<li><span class="src s-ilae">ILAE</span> Fisher RS, et al. A practical clinical definition of epilepsy. Epilepsia 2014;55:475–482. Kwan P, et al. Definition of drug resistant epilepsy: consensus proposal by the ILAE. Epilepsia 2010;51:1069–1077.</li>
+<li><span class="src s-aes">BNF/SmPC</span> British National Formulary (trực tuyến, 2026) — các chuyên luận thuốc chống động kinh; SmPC/nhãn FDA levetiracetam, lamotrigine, lacosamide, carbamazepine, valproate, phenytoin. Patsalos PN, et al. ILAE position paper on therapeutic drug monitoring of antiepileptic drugs. Epilepsia 2008;49:1239–1276.</li>
+<li><span class="src s-utd">UpToDate</span> Drislane FW. Convulsive status epilepticus in adults: Management. Cập nhật 03/2026.</li>
+<li><span class="src s-khac">MHRA</span> Drug Safety Update: valproate (01/2024, 09/2024); antiepileptic drugs — changing between products, nhóm 1–3 (2013, cập nhật 2017).</li>
+<li><span class="src s-goc">Bài gốc</span> Chuyên đề "Co giật – cơn động kinh" (ĐHYD TP.HCM, Hệ thần kinh bài 26; file lý thuyết nền).</li>
+</ul>
+
+  </main>
+</div>
+
+<div id="hlbtn">Đánh dấu</div>
+
+<script>
+(function(){
+  const content = document.getElementById('content');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const progress = document.getElementById('progress');
+  const readpct = document.getElementById('readpct');
+  const tocEl = document.getElementById('toc');
+  const hlbtn = document.getElementById('hlbtn');
+  const hlcount = document.getElementById('hlcount');
+  const clearHlBtn = document.getElementById('clearHl');
+  const STORAGE_KEY = 'hl-dieu-tri-duy-tri-dong-kinh';
+
+  menuBtn.addEventListener('click', ()=>{ sidebar.classList.add('open'); overlay.classList.add('show'); });
+  overlay.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+
+  const headings = Array.from(content.querySelectorAll('h2, h3, h4'));
+  const links = [];
+  headings.forEach(h=>{
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#'+h.id;
+    a.textContent = h.textContent;
+    a.className = h.tagName === 'H2' ? 'lvl2' : (h.tagName === 'H3' ? 'lvl3' : 'lvl4');
+    a.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+    li.appendChild(a);
+    tocEl.appendChild(li);
+    links.push({id:h.id, el:a});
+  });
+
+  function onScroll(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop/docHeight)*100)) : 0;
+    progress.style.width = pct + '%';
+    readpct.textContent = 'Đã đọc: ' + pct + '%';
+    let currentId = links[0] ? links[0].id : null;
+    for (const h of headings){
+      const rect = h.getBoundingClientRect();
+      if (rect.top - 90 <= 0) currentId = h.id;
+    }
+    links.forEach(l=> l.el.classList.toggle('active', l.id === currentId));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const blocks = Array.from(content.querySelectorAll('p, li, td'));
+  blocks.forEach((el, i)=>{ el.setAttribute('data-hid', 'b'+i); });
+
+  function getTextOffset(container, node, offset){
+    let total = 0; let found = false;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while(n = walker.nextNode()){
+      if (n === node){ total += offset; found = true; break; }
+      total += n.textContent.length;
+    }
+    return found ? total : null;
+  }
+
+  function wrapRange(container, start, end, hlid){
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let pos = 0; let n; const toWrap = [];
+    while(n = walker.nextNode()){
+      const len = n.textContent.length;
+      const nStart = pos, nEnd = pos+len;
+      if (nEnd > start && nStart < end){
+        const wStart = Math.max(0, start-nStart);
+        const wEnd = Math.min(len, end-nStart);
+        toWrap.push({node:n, wStart, wEnd});
+      }
+      pos += len;
+      if (pos >= end) break;
+    }
+    toWrap.reverse().forEach(({node, wStart, wEnd})=>{
+      const range = document.createRange();
+      range.setStart(node, wStart);
+      range.setEnd(node, wEnd);
+      const mark = document.createElement('mark');
+      mark.className = 'hl';
+      mark.setAttribute('data-hlid', hlid);
+      mark.title = 'Bấm để xoá highlight';
+      try{ range.surroundContents(mark); }catch(e){}
+    });
+  }
+
+  function loadHighlights(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list.forEach(item=>{
+      const container = content.querySelector('[data-hid="'+item.bid+'"]');
+      if (container) wrapRange(container, item.start, item.end, item.id);
+    });
+    updateHlCount();
+  }
+
+  function saveHighlight(bid, start, end, text){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    list.push({id, bid, start, end, text});
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateHlCount();
+  }
+
+  function removeHighlight(hlid){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list = list.filter(x=>x.id !== hlid);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    document.querySelectorAll('mark.hl[data-hlid="'+hlid+'"]').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  }
+
+  function updateHlCount(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    hlcount.textContent = list.length + ' đoạn đã highlight';
+  }
+
+  content.addEventListener('click', (e)=>{
+    if (e.target.tagName === 'MARK' && e.target.classList.contains('hl')){
+      const hlid = e.target.getAttribute('data-hlid');
+      if (confirm('Xoá highlight này?')) removeHighlight(hlid);
+    }
+  });
+
+  clearHlBtn.addEventListener('click', ()=>{
+    if (!confirm('Xoá toàn bộ highlight đã lưu?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('mark.hl').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  });
+
+  let pendingSelection = null;
+  document.addEventListener('mouseup', (e)=>{
+    if (e.target === hlbtn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0){ hlbtn.style.display='none'; return; }
+    const range = sel.getRangeAt(0);
+    const container = range.commonAncestorContainer;
+    const el = container.nodeType === 1 ? container : container.parentElement;
+    const block = el.closest ? el.closest('[data-hid]') : null;
+    if (!block || !content.contains(block)){ hlbtn.style.display='none'; return; }
+    const start = getTextOffset(block, range.startContainer, range.startOffset);
+    const end = getTextOffset(block, range.endContainer, range.endOffset);
+    if (start === null || end === null || end <= start){ hlbtn.style.display='none'; return; }
+    pendingSelection = { bid: block.getAttribute('data-hid'), start, end, text: sel.toString() };
+    const rect = range.getBoundingClientRect();
+    hlbtn.style.left = (window.scrollX + rect.left + rect.width/2 - 34) + 'px';
+    hlbtn.style.top = (window.scrollY + rect.top - 38) + 'px';
+    hlbtn.style.display = 'block';
+  });
+
+  hlbtn.addEventListener('mousedown', (e)=> e.preventDefault());
+  hlbtn.addEventListener('click', ()=>{
+    if (!pendingSelection) return;
+    const { bid, start, end } = pendingSelection;
+    const container = content.querySelector('[data-hid="'+bid+'"]');
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    if (container) wrapRange(container, start, end, id);
+    saveHighlight(bid, start, end, pendingSelection.text);
+    window.getSelection().removeAllRanges();
+    hlbtn.style.display = 'none';
+    pendingSelection = null;
+  });
+
+  document.addEventListener('mousedown', (e)=>{
+    if (e.target !== hlbtn) hlbtn.style.display = 'none';
+  });
+
+  loadHighlights();
+})();
+</script>
+</body>
+</html>
