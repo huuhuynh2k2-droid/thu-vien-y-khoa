@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Co giật – cơn động kinh ở người lớn: tiếp cận và xử trí</title>
+<style>
+  :root{
+    --bg:#FAFAF7; --surface:#FFFFFF; --ink:#211F1B; --ink-2:#6B6862;
+    --border:#E4E1D8; --accent:#2F4B8A; --accent-ink:#172447; --accent-bg:#E8EDF7;
+    --warn-bg:#FBEFE0; --warn-ink:#6B3E06; --warn-border:#EBCE9C;
+    --hl:#FFE58A;
+    --serif:"Source Serif 4","Iowan Old Style",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --sidebar-w:290px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.7; font-size:16px;}
+  a{color:var(--accent-ink);}
+  #progress{position:fixed; top:0; left:0; height:3px; background:var(--accent); width:0%; z-index:100; transition:width .1s linear;}
+  #topbar{display:none; position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 14px; align-items:center; gap:10px;}
+  #topbar button{background:none; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:14px; color:var(--ink); cursor:pointer;}
+  #topbar .ttl{font-family:var(--serif); font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .layout{display:flex; max-width:1180px; margin:0 auto;}
+  #sidebar{width:var(--sidebar-w); flex-shrink:0; position:sticky; top:0; align-self:flex-start; height:100vh; overflow-y:auto; padding:28px 18px 40px 28px; border-right:1px solid var(--border);}
+  #sidebar .eyebrow{font-size:11px; letter-spacing:.03em; color:var(--accent-ink); font-weight:600; margin-bottom:6px;}
+  #sidebar .doc-title{font-family:var(--serif); font-size:16.5px; font-weight:600; line-height:1.35; margin-bottom:14px;}
+  #readpct{font-size:12px; color:var(--ink-2); margin-bottom:18px;}
+  #toc{list-style:none; margin:0; padding:0; font-size:13.5px;}
+  #toc li{margin:0;}
+  #toc a{display:block; padding:6px 8px; border-radius:6px; color:var(--ink-2); text-decoration:none; border-left:2px solid transparent;}
+  #toc a.lvl2{font-weight:600; color:var(--ink); margin-top:6px;}
+  #toc a.lvl3{padding-left:20px; font-size:13px;}
+  #toc a.lvl4{padding-left:34px; font-size:12.5px; padding-top:3px; padding-bottom:3px;}
+  h4{scroll-margin-top:20px;}
+  #toc a:hover{background:var(--accent-bg);}
+  #toc a.active{border-left:2px solid var(--accent); color:var(--accent-ink); background:var(--accent-bg); font-weight:600;}
+  #sidebar-foot{margin-top:22px; padding-top:14px; border-top:1px solid var(--border);}
+  #sidebar-foot button{width:100%; background:none; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:12.5px; color:var(--ink-2); cursor:pointer;}
+  #sidebar-foot button:hover{border-color:var(--accent); color:var(--accent-ink);}
+  #hlcount{font-size:12px; color:var(--ink-2); margin-bottom:8px;}
+  main{flex:1; min-width:0; padding:44px 48px 120px; max-width:780px;}
+  .kicker{display:inline-block; background:var(--accent); color:#fff; font-size:11.5px; letter-spacing:.06em; font-weight:600; padding:4px 10px; border-radius:4px; margin-bottom:16px;}
+  h1{font-family:var(--serif); font-size:32px; line-height:1.22; font-weight:600; margin:0 0 10px;}
+  .byline{color:var(--ink-2); font-size:14px; margin-bottom:4px;}
+  .cite{color:var(--ink-2); font-size:12.5px; margin-bottom:30px; border-bottom:1px solid var(--border); padding-bottom:26px;}
+  h2{font-family:var(--serif); font-size:23px; font-weight:600; margin:44px 0 14px; scroll-margin-top:20px;}
+  h3{font-family:var(--serif); font-size:18.5px; font-weight:600; margin:30px 0 10px; scroll-margin-top:20px;}
+  p{margin:0 0 16px;}
+  .sup{font-size:11px; vertical-align:super; color:var(--accent-ink);}
+  strong{font-weight:600;}
+  .box{background:var(--accent-bg); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:20px 0;}
+  .box .box-title{font-weight:600; color:var(--accent-ink); font-size:13px; letter-spacing:.02em; margin-bottom:8px;}
+  .box ul{margin:0; padding-left:20px;}
+  .box li{margin-bottom:6px;}
+  .rec{background:#F1EFE6; border-left:3px solid var(--accent); border-radius:6px; padding:12px 16px; margin:14px 0; font-size:14.5px;}
+  .rec .num{font-weight:700; color:var(--accent-ink);}
+  .grade{display:inline-block; font-weight:700; font-size:11.5px; background:var(--accent); color:#fff; border-radius:4px; padding:1px 6px; margin-left:4px;}
+  .warn{background:var(--warn-bg); border:1px solid var(--warn-border); border-radius:10px; padding:16px 20px; margin:20px 0; color:var(--warn-ink); font-size:14.5px;}
+  table{width:100%; border-collapse:collapse; margin:18px 0 26px; font-size:13.5px;}
+  caption{caption-side:top; text-align:left; font-weight:600; font-size:13.5px; margin-bottom:8px; color:var(--ink);}
+  th,td{border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#F1EFE6; font-weight:600;}
+  tr:nth-child(even) td{background:#FCFCFA;}
+  .tbl-wrap{overflow-x:auto;}
+  ul,ol{padding-left:22px;}
+  li{margin-bottom:6px;}
+  .fig-caption{font-size:13px; color:var(--ink-2); font-style:italic; margin-top:8px;}
+  hr.sect{border:none; border-top:1px solid var(--border); margin:36px 0;}
+  mark.hl{background:var(--hl); padding:0 1px; border-radius:2px; cursor:pointer;}
+  #hlbtn{position:absolute; display:none; z-index:80; background:var(--ink); color:#fff; font-size:12.5px; padding:7px 12px; border-radius:6px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); user-select:none;}
+  #hlbtn:hover{background:#000;}
+  @media (max-width:880px){
+    #topbar{display:flex;}
+    .layout{flex-direction:column;}
+    #sidebar{position:fixed; top:0; left:0; height:100%; z-index:70; background:var(--surface); width:82vw; max-width:320px; transform:translateX(-100%); transition:transform .22s ease; box-shadow:8px 0 30px rgba(0,0,0,.12);}
+    #sidebar.open{transform:translateX(0);}
+    #overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:65;}
+    #overlay.show{display:block;}
+    main{padding:28px 20px 100px; max-width:100%;}
+    h1{font-size:25px;}
+  }
+  main{overflow-wrap:break-word;}
+  @media(max-width:700px){.tbl-wrap table{min-width:620px}}
+  .src{display:inline-block;font:600 11px/1.5 Inter,Arial,sans-serif;padding:0 6px;border-radius:4px;vertical-align:1px;white-space:nowrap;letter-spacing:.01em}
+  .s-ilae{background:#E8EDF7;color:#2F4B8A}.s-utd{background:#E3F2EA;color:#14532D}.s-aes{background:#F4E8F6;color:#5B2163}.s-goc{background:#FBEFE0;color:#6B3E06}.s-khac{background:#EFEDE7;color:#4A4741}
+  [data-theme="dark"] .s-ilae,.dark .s-ilae{background:#22304f;color:#c9d6f5}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="topbar"><button id="menuBtn" aria-label="Mục lục">☰ Mục lục</button><div class="ttl">Co giật – trạng thái động kinh</div></div>
+<div id="overlay"></div>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="eyebrow">CHUYÊN ĐỀ THẦN KINH · TỔNG HỢP 2026</div>
+    <div class="doc-title">Co giật – cơn động kinh: tiếp cận và xử trí</div>
+    <div id="readpct">Đã đọc: 0%</div>
+    <ul id="toc"></ul>
+    <div id="sidebar-foot">
+      <div id="hlcount">0 đoạn đã highlight</div>
+      <button id="clearHl">Xoá tất cả highlight</button>
+    </div>
+  </aside>
+
+  <main id="content">
+    <span class="kicker">CHUYÊN ĐỀ THẦN KINH · XỬ TRÍ LÂM SÀNG</span>
+    <h1>Co giật – cơn động kinh ở người lớn: tiếp cận và xử trí, trọng tâm trạng thái động kinh</h1>
+    <div class="byline">Biên soạn: BS. Huỳnh Hữu Minh (với hỗ trợ của Claude) · gộp bài gốc (ĐHYD TP.HCM, Hệ thần kinh bài 26 và file lý thuyết nền) với UpToDate "Convulsive status epilepticus in adults: Management" (F. W. Drislane, cập nhật 12/03/2026), ILAE 2014/2015/2017, AES 2016</div>
+    <div class="cite">Bản tổng hợp tóm lược bằng lời của người biên soạn, không phải bản dịch nguyên văn UpToDate. Liều cho người lớn, trừ khi ghi khác. Tài liệu học tập — đối chiếu phác đồ của bệnh viện.</div>
+
+    <div class="box">
+<div class="box-title">ĐỌC NHÃN NGUỒN</div>
+<p style="margin:0">Mỗi ý quan trọng có nhãn nguồn ở cuối:
+<span class="src s-ilae">ILAE 2014</span> định nghĩa bệnh động kinh ·
+<span class="src s-ilae">ILAE 2015</span> định nghĩa trạng thái động kinh (mốc t1, t2) ·
+<span class="src s-ilae">ILAE 2017</span> phân loại cơn và căn nguyên ·
+<span class="src s-utd">UpToDate</span> bài quản lý trạng thái động kinh co giật người lớn 2026 và sơ đồ đi kèm ·
+<span class="src s-aes">AES 2016</span> hướng dẫn Hội Động kinh Hoa Kỳ ·
+<span class="src s-goc">Bài gốc</span> chuyên đề đã soạn trước (giáo trình ĐHYD TP.HCM, file nền) ·
+<span class="src s-khac">Khác</span> nguồn bổ sung ghi tên cụ thể.
+Khi hai nguồn khác nhau, bài ghi cả hai và giải thích — <strong>UpToDate bổ sung, không thay thế bài gốc</strong>.</p>
+</div>
+
+<div class="rec"><span class="num">MỘT MÀN HÌNH — BN ĐANG CO GIẬT</span>
+<ol style="margin:6px 0 0 18px;padding:0">
+<li><strong>Bấm giờ.</strong> Giật &gt; 5 phút, hoặc ≥ 2 cơn không tỉnh giữa cơn = trạng thái động kinh. <span class="src s-ilae">ILAE 2015</span> <span class="src s-utd">UpToDate</span></li>
+<li><strong>Làm song song, không tuần tự:</strong> đường thở + oxy 100% + monitor; ≥ 2 đường truyền; <strong>đường huyết mao mạch</strong>; lấy máu xét nghiệm; <strong>tiêm BZD ngay</strong> — không chờ ven, không chờ EEG. <span class="src s-utd">UpToDate</span> <span class="src s-goc">Bài gốc</span></li>
+<li><strong>BZD đủ liều:</strong> có ven → lorazepam 0,1 mg/kg (hoặc 4 mg) / diazepam 0,15 mg/kg (≤ 10 mg); chưa có ven sau 3 phút → <strong>midazolam 10 mg tiêm bắp</strong>. <span class="src s-utd">UpToDate</span></li>
+<li><strong>Luôn cho thêm thuốc hàng 2 TM</strong>, kể cả khi đã hết giật: levetiracetam 60 mg/kg / fosphenytoin 20 mg PE/kg / valproate 40 mg/kg. <span class="src s-utd">UpToDate</span> <span class="src s-aes">AES 2016</span></li>
+<li><strong>Còn giật ~30 phút</strong> sau BZD + thuốc hàng 2 = kháng trị → NKQ, ICU, truyền midazolam/propofol, EEG liên tục. <span class="src s-utd">UpToDate</span></li>
+<li><strong>Hết giật mà không tỉnh sau 10–20 phút</strong> → EEG tìm trạng thái động kinh không co giật. <span class="src s-utd">UpToDate</span></li>
+</ol></div>
+
+<h2 id="h-dn">1. Định nghĩa, phân loại, chẩn đoán phân biệt</h2>
+
+<div class="tbl-wrap"><table>
+<caption>Bảng 1. Bốn khái niệm phải phân biệt</caption>
+<tr><th>Khái niệm</th><th>Định nghĩa</th><th>Hệ quả xử trí</th></tr>
+<tr><td><strong>Cơn co giật</strong> (seizure)</td><td>Triệu chứng thoáng qua do phóng điện bất thường, quá mức, đồng bộ của nhóm neuron. Là triệu chứng, chưa phải chẩn đoán. <span class="src s-goc">Bài gốc</span></td><td>Tìm nguyên nhân</td></tr>
+<tr><td><strong>Cơn có kích gợi</strong> (triệu chứng cấp)</td><td>Trong vòng 7 ngày sau tổn thương não cấp (đột quỵ, chấn thương, nhiễm trùng) hoặc do rối loạn toàn thân (chuyển hoá, độc chất, cai thuốc/rượu). <span class="src s-goc">Bài gốc</span></td><td>Điều trị nguyên nhân; thường không cần thuốc chống động kinh dài hạn</td></tr>
+<tr><td><strong>Bệnh động kinh</strong></td><td>1 trong 3: (1) ≥ 2 cơn không kích gợi cách nhau &gt; 24 giờ; (2) 1 cơn không kích gợi + nguy cơ tái phát ≥ 60% trong 10 năm (VD: MRI có tổn thương sinh động kinh, EEG có sóng động kinh); (3) chẩn đoán được một hội chứng động kinh. Hai cơn trong cùng 24 giờ tính là 1 biến cố. <span class="src s-ilae">ILAE 2014</span></td><td>Khởi trị thuốc theo loại cơn (mục 6)</td></tr>
+<tr><td><strong>Trạng thái động kinh</strong> co giật toàn thể</td><td>Cơn co giật toàn thể liên tục &gt; 5 phút, hoặc nhiều cơn mà giữa các cơn không trở về mức ý thức nền. <span class="src s-utd">UpToDate</span><br>Mốc <strong>t1 = 5 phút</strong> (phải điều trị), <strong>t2 = 30 phút</strong> (nguy cơ tổn thương thần kinh lâu dài). <span class="src s-ilae">ILAE 2015</span></td><td>Cấp cứu thần kinh, xử trí theo mốc thời gian (mục 3). Tử vong 20–30%. <span class="src s-goc">Bài gốc</span></td></tr>
+<tr><td><strong>Trạng thái động kinh kháng trị</strong></td><td>Không định nghĩa theo thời gian: vẫn còn cơn sau 2 thuốc dùng đúng và đủ liều (thường là BZD TM + 1 thuốc chống động kinh tác dụng dài). Khoảng 20% bệnh nhân. <span class="src s-utd">UpToDate</span></td><td>NKQ, ICU, truyền thuốc mê, EEG liên tục</td></tr>
+</table></div>
+
+<h3 id="h-pl">1.1. Phân loại cơn và căn nguyên</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 2. Phân loại cơn ILAE 2017 và gợi ý nhận diện</caption>
+<tr><th>Khởi phát</th><th>Thể</th><th>Nhận diện tại giường</th></tr>
+<tr><td rowspan="2"><strong>Cục bộ</strong> (một bán cầu)</td><td>Nhận thức bình thường (cũ: cục bộ đơn giản)</td><td>Tỉnh, nhớ cơn; aura là một cơn cục bộ</td></tr>
+<tr><td>Suy giảm nhận thức (cũ: cục bộ phức tạp)</td><td>Mất tiếp xúc, tự động (chép miệng, vân vê quần áo), lú lẫn sau cơn — hay gặp thuỳ thái dương. Có thể tiến triển thành co cứng – co giật hai bên</td></tr>
+<tr><td rowspan="2"><strong>Toàn thể</strong> (hai bán cầu ngay từ đầu)</td><td>Vận động: co cứng – co giật, giật cơ, mất trương lực</td><td>Giật cơ buổi sáng làm rơi đồ → gợi ý JME; mất trương lực → ngã sụp, chấn thương đầu</td></tr>
+<tr><td>Không vận động: cơn vắng</td><td>Trẻ em, nhìn chằm chằm 10–20 giây, không lú lẫn sau cơn, thở nhanh gây cơn, EEG gai – sóng 3 Hz</td></tr>
+<tr><td><strong>Không rõ</strong></td><td>—</td><td>Xếp tạm khi không ai chứng kiến/chưa có EEG; phân loại lại sau</td></tr>
+</table></div>
+<p style="font-size:14px">Nhãn nguồn bảng 2: <span class="src s-ilae">ILAE 2017</span> (khung phân loại) · <span class="src s-goc">Bài gốc</span> (gợi ý nhận diện). <strong>Sáu căn nguyên</strong> <span class="src s-ilae">ILAE 2017</span>: cấu trúc (xơ cứng hải mã, loạn sản vỏ, u, sẹo), gene (JME, Dravet), nhiễm trùng (di chứng viêm não, sán lợn), chuyển hoá, miễn dịch (anti-NMDA, lupus), không rõ. Một bệnh nhân có thể nhiều căn nguyên.</p>
+<p style="font-size:14px"><strong>Định khu theo aura</strong> <span class="src s-goc">Bài gốc</span>: thái dương — mùi khét, bồn chồn thượng vị dâng lên, déjà vu; trán — hành quân Jackson, lệch mắt/đầu sang bên đối diện ổ; đỉnh — kiến bò, tê nửa người; chẩm — chớp sáng. Yếu nửa người sau cơn hồi phục &lt; 48 giờ = liệt Todd (vẫn phải chụp não loại đột quỵ).</p>
+
+<h3 id="h-cdpb">1.2. Có phải cơn động kinh không?</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 3. Co giật – ngất – cơn tâm lý (PNES)</caption>
+<tr><th></th><th>Co giật</th><th>Ngất</th><th>Cơn tâm lý (PNES)</th></tr>
+<tr><td>Hoàn cảnh, tiền triệu</td><td>Bất kỳ lúc nào, cả khi ngủ; có thể có aura</td><td>Đứng lâu, đau, xúc động; tối sầm mắt, vã mồ hôi</td><td>Có người chứng kiến, bối cảnh stress</td></tr>
+<tr><td>Vận động</td><td>Co cứng – co giật đồng bộ, mắt mở</td><td>Ngã mềm; vài giật cơ &lt; 15 giây</td><td>Phi đồng bộ, lắc đầu, ưỡn cong; <strong>mắt nhắm chặt</strong>, cưỡng lại khi vạch</td></tr>
+<tr><td>Dấu gợi ý</td><td><strong>Cắn rìa bên lưỡi</strong>, tiểu không tự chủ, trật khớp vai ra sau</td><td>Cắn đầu lưỡi nếu ngã sấp</td><td>SpO₂ bình thường dù "giật" lâu</td></tr>
+<tr><td>Sau cơn</td><td><strong>Lú lẫn kéo dài</strong> (10–30 phút → giờ)</td><td>Tỉnh ngay khi nằm</td><td>Tỉnh nhanh, khóc</td></tr>
+<tr><td>Xác định</td><td>EEG, MRI</td><td>ECG, Holter, nghiệm pháp bàn nghiêng</td><td><strong>Video-EEG</strong></td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-goc">Bài gốc</span>. Với <strong>trạng thái động kinh co giật toàn thể</strong>, rất ít bệnh cảnh giống thật; ba chẩn đoán cần nghĩ tới: trạng thái động kinh chức năng (tâm lý), bệnh não có kèm giật cơ hoặc cử động bất thường, và rối loạn vận động (run, loạn trương lực — hiếm khi kèm giảm đáp ứng). <span class="src s-utd">UpToDate</span>. Lưu ý: khoảng 10% bệnh nhân trong thử nghiệm ESETT thực ra là cơn chức năng. <span class="src s-utd">UpToDate</span></p>
+
+<hr class="sect">
+
+<h2 id="h-dg">2. Đánh giá khẩn — làm trong lúc đã điều trị</h2>
+<p>Điều trị trạng thái động kinh phụ thuộc thời gian. Một nghiên cứu nhỏ cho thấy lập "báo động trạng thái động kinh" (giống báo động đột quỵ, báo động nhồi máu cơ tim) rút thời gian tới khi có thuốc hàng 2 từ 58 xuống 22 phút. <span class="src s-utd">UpToDate</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 4. Hỏi nhanh người nhà và khám tập trung</caption>
+<tr><th>Hỏi người nhà / người chăm sóc</th><th>Khám nhanh</th></tr>
+<tr><td>
+• Đã được cho BZD/thuốc chống động kinh trước viện chưa, liều bao nhiêu<br>
+• Có bệnh động kinh không; đang uống thuốc gì, có đổi/bỏ thuốc không<br>
+• Yếu tố khởi phát: sốt, bệnh cấp, độc chất, chấn thương, uống rượu nhiều hoặc mới ngưng rượu<br>
+• Từng bị trạng thái động kinh chưa, lần trước đáp ứng thuốc gì<br>
+• Bệnh nội khoa khác; đang điều trị lao (INH)?; có thai?
+</td><td>
+• Đường thở, nhịp thở, tuần hoàn<br>
+• Dấu chấn thương đầu, nhiễm khuẩn huyết, <strong>đồng tử không đều</strong>, dấu màng não<br>
+• Khám thần kinh nhanh: thể trạng thái động kinh (toàn thể, cục bộ, giật cơ), dấu khu trú gợi nguyên nhân<br>
+• Sau cơn: tìm rách rìa lưỡi, trật khớp vai, chấn thương <span class="src s-goc">Bài gốc</span>
+</td></tr>
+</table></div>
+<p style="font-size:14px">Nhãn nguồn bảng 4: <span class="src s-utd">UpToDate</span>, trừ dòng ghi khác.</p>
+
+<hr class="sect">
+
+<h2 id="h-se">3. Xử trí trạng thái động kinh co giật toàn thể</h2>
+
+<h3 id="h-so-do">3.1. Sơ đồ theo mốc thời gian</h3>
+<figure style="margin:18px 0;">
+<svg viewBox="0 0 900 1010" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;background:#F7F3EA;border:1px solid var(--border);border-radius:10px" font-family="Inter, Arial, sans-serif" font-size="13">
+<defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6B6862"/></marker></defs>
+<g font-weight="700" font-size="12" fill="#fff">
+<rect x="14" y="20" width="84" height="220" rx="8" fill="#2F4B8A"/><text x="56" y="120" text-anchor="middle">0–5</text><text x="56" y="138" text-anchor="middle">phút</text>
+<rect x="14" y="250" width="84" height="200" rx="8" fill="#B45309"/><text x="56" y="345" text-anchor="middle">ngay khi</text><text x="56" y="361" text-anchor="middle">nhập viện</text>
+<rect x="14" y="460" width="84" height="110" rx="8" fill="#B45309"/><text x="56" y="510" text-anchor="middle">5–10</text><text x="56" y="526" text-anchor="middle">phút</text>
+<rect x="14" y="580" width="84" height="100" rx="8" fill="#9A3412"/><text x="56" y="625" text-anchor="middle">10–15</text><text x="56" y="641" text-anchor="middle">phút</text>
+<rect x="14" y="690" width="84" height="120" rx="8" fill="#9A3412"/><text x="56" y="745" text-anchor="middle">15–30</text><text x="56" y="761" text-anchor="middle">phút</text>
+<rect x="14" y="820" width="84" height="176" rx="8" fill="#7F1D1D"/><text x="56" y="900" text-anchor="middle">&gt; 30</text><text x="56" y="916" text-anchor="middle">phút</text>
+</g>
+<rect x="112" y="20" width="560" height="220" rx="10" fill="#FFFFFF" stroke="#C9D3EA" stroke-width="1.5"/>
+<text x="128" y="44" font-weight="700" fill="#172447" font-size="14">Hồi sức — làm TẤT CẢ cùng lúc</text>
+<g fill="#211F1B"><text x="128" y="68">• Đường thở, oxy 100%; NKQ khi không giữ được đường thở/oxy</text>
+<text x="128" y="90">• Monitor tim – hô hấp, SpO₂ liên tục</text>
+<text x="128" y="112">• ≥ 2 đường truyền TM (hoặc đường tuỷ xương)</text>
+<text x="128" y="134">• Đường huyết mao mạch; điện giải, Ca, Mg, gan, CTM,</text>
+<text x="142" y="154">độc chất, nồng độ thuốc chống động kinh, β-hCG</text>
+<text x="128" y="176">• Sửa nguyên nhân: hạ đường huyết (thiamine 100 mg +</text>
+<text x="142" y="196">glucose 50% 50 ml), chuyển hoá, sốt/nhiễm trùng,</text>
+<text x="142" y="216">chấn thương sọ não nặng, tăng áp lực nội sọ</text></g>
+<g stroke="#6B6862" stroke-width="1.8" fill="none" marker-end="url(#a1)"><path d="M392 240 L392 254"/></g>
+<rect x="112" y="256" width="560" height="38" rx="8" fill="#2F4B8A"/>
+<text x="392" y="280" text-anchor="middle" fill="#fff" font-weight="700">Song song: liều BZD đầu tiên + liều thuốc chống động kinh hàng 2</text>
+<g stroke="#6B6862" stroke-width="1.8" fill="none" marker-end="url(#a1)"><path d="M250 294 L250 314"/><path d="M530 294 L530 314"/></g>
+<rect x="112" y="316" width="270" height="132" rx="10" fill="#FFFFFF" stroke="#EBCE9C" stroke-width="1.5"/>
+<text x="126" y="338" font-weight="700" fill="#6B3E06">CÓ đường TM / tuỷ xương</text>
+<g fill="#211F1B"><text x="126" y="362">• Đường 1: BZD TM</text><text x="140" y="380" fill="#6B6862">(lorazepam hoặc diazepam)</text>
+<text x="126" y="404">• Đường 2: thuốc hàng 2 TM</text><text x="140" y="422" fill="#6B6862">(levetiracetam, fosphenytoin,</text><text x="140" y="440" fill="#6B6862">hoặc valproate)</text></g>
+<rect x="402" y="316" width="270" height="132" rx="10" fill="#FFFFFF" stroke="#EBCE9C" stroke-width="1.5"/>
+<text x="416" y="338" font-weight="700" fill="#6B3E06">CHƯA có đường TM sau 3 phút</text>
+<g fill="#211F1B"><text x="416" y="362">• Midazolam tiêm bắp / má / mũi</text><text x="430" y="380" fill="#6B6862">hoặc diazepam hậu môn</text>
+<text x="416" y="404">• Tiếp tục lập đường truyền</text>
+<text x="416" y="426">• Có đường truyền → cho ngay</text><text x="430" y="444" fill="#6B6862">thuốc hàng 2</text></g>
+<g stroke="#6B6862" stroke-width="1.8" fill="none" marker-end="url(#a1)"><path d="M250 448 L250 466"/><path d="M530 448 L530 466"/></g>
+<rect x="112" y="468" width="560" height="98" rx="10" fill="#FBEFE0" stroke="#EBCE9C" stroke-width="1.5"/>
+<text x="128" y="492" font-weight="700" fill="#6B3E06">Đánh giá lại — còn giật sau điều trị đúng 5–10 phút</text>
+<text x="128" y="516" fill="#211F1B">→ Liều BZD thứ hai (thường lorazepam)</text>
+<text x="128" y="540" fill="#6B6862" font-size="12">Lorazepam không có trần liều tích luỹ xác định — theo đáp ứng cơn và huyết áp</text>
+<g stroke="#6B6862" stroke-width="1.8" fill="none" marker-end="url(#a1)"><path d="M392 566 L392 584"/></g>
+<rect x="112" y="586" width="560" height="90" rx="10" fill="#FFFFFF" stroke="#E7B9A5" stroke-width="1.5"/>
+<text x="128" y="610" font-weight="700" fill="#9A3412">Còn giật 10–15 phút</text>
+<text x="128" y="634" fill="#211F1B">• Hội chẩn thần kinh cấp cứu</text>
+<text x="128" y="656" fill="#211F1B">• EEG tại giường nếu chưa chắc còn trạng thái động kinh</text>
+<g stroke="#6B6862" stroke-width="1.8" fill="none" marker-end="url(#a1)"><path d="M392 676 L392 694"/></g>
+<rect x="112" y="696" width="560" height="112" rx="10" fill="#FFFFFF" stroke="#E7B9A5" stroke-width="1.5"/>
+<text x="128" y="720" font-weight="700" fill="#9A3412">Còn giật 15–30 phút</text>
+<text x="128" y="744" fill="#211F1B">• Đã dùng fosphenytoin → thêm 5–10 mg PE/kg (tổng ≤ 30 mg PE/kg)</text>
+<text x="142" y="764" fill="#211F1B">hoặc cho 1 thuốc hàng 2 chưa dùng</text>
+<text x="128" y="786" fill="#211F1B">• Chuẩn bị chuyển ICU có EEG liên tục, chuẩn bị đặt NKQ nhanh</text>
+<g stroke="#6B6862" stroke-width="1.8" fill="none" marker-end="url(#a1)"><path d="M392 808 L392 824"/></g>
+<rect x="112" y="826" width="560" height="170" rx="10" fill="#FDECEC" stroke="#E7A3A3" stroke-width="1.5"/>
+<text x="128" y="850" font-weight="700" fill="#7F1D1D">Còn giật &gt; 30 phút = kháng trị</text>
+<g fill="#211F1B"><text x="128" y="874">• Đặt NKQ nhanh, thở máy (nếu chưa)</text>
+<text x="128" y="896">• EEG liên tục</text>
+<text x="128" y="918">• Truyền liên tục midazolam (ưu tiên), propofol hoặc pentobarbital</text>
+<text x="128" y="940">• Vận mạch khi cần; duy trì nồng độ thuốc chống động kinh nền</text>
+<text x="128" y="962">• Chỉnh liều tới ức chế cơn lâm sàng và điện não 24–48 giờ,</text>
+<text x="142" y="982">rồi giảm chậm</text></g>
+<rect x="690" y="468" width="196" height="528" rx="10" fill="#E3F2EA" stroke="#9FD3B6" stroke-width="1.5"/>
+<text x="788" y="492" text-anchor="middle" font-weight="700" fill="#14532D">HẾT GIẬT</text>
+<text x="788" y="510" text-anchor="middle" fill="#14532D" font-size="12">(ở bất kỳ mốc nào)</text>
+<g fill="#211F1B" font-size="12.5">
+<text x="702" y="540">• Monitor tim – hô hấp</text><text x="714" y="558">tới khi hồi phục hẳn</text>
+<text x="702" y="586">• Khám thần kinh đầy đủ,</text><text x="714" y="604">tìm dấu khu trú</text>
+<text x="702" y="632">• Không tỉnh sau 1–2 giờ</text><text x="714" y="650">(thực tế: sau 10–20 phút</text><text x="714" y="668">bắt đầu nghi ngờ)</text><text x="714" y="686">→ EEG liên tục +</text><text x="714" y="704">hình ảnh não tìm</text><text x="714" y="722">trạng thái động kinh</text><text x="714" y="740">không co giật</text>
+<text x="702" y="768">• Tìm nguyên nhân:</text><text x="714" y="786">CT/MRI, chọc dịch</text><text x="714" y="804">não tuỷ khi chỉ định</text>
+<text x="702" y="832">• Không dùng flumazenil</text>
+<text x="702" y="860">• Duy trì thuốc hàng 2</text><text x="714" y="878">bằng liều uống/TM</text>
+</g>
+<g stroke="#2E7D4F" stroke-width="1.6" fill="none" stroke-dasharray="5 4" marker-end="url(#a1)"><path d="M672 520 L688 520"/><path d="M672 630 L688 630"/><path d="M672 750 L688 750"/><path d="M672 910 L688 910"/></g>
+</svg>
+<div class="fig-caption">Hình 1 (tự vẽ, tiếng Việt, theo nội dung sơ đồ "Approach to the treatment of convulsive status epilepticus in adults" của UpToDate, Graphic 74649 v23, kết hợp mốc thời gian của bài gốc và AES 2016). Mục tiêu: hết cơn lâm sàng <em>và</em> hết cơn trên điện não. Lý tưởng là hoàn tất BZD + thuốc hàng 2 trong 10–20 phút. <span class="src s-utd">UpToDate</span> <span class="src s-aes">AES 2016</span></div>
+</figure>
+<p style="font-size:14px"><strong>So với bài gốc:</strong> bài gốc chia 4 giai đoạn 0–5 / 5–20 / 20–40 / &gt; 40 phút (theo AES 2016). UpToDate khuyên <strong>cho thuốc hàng 2 cùng lúc với BZD</strong> (đường truyền thứ hai) thay vì chờ BZD thất bại, và mốc kháng trị là khoảng <strong>30 phút</strong>. Hai cách tiếp cận cùng thứ tự thuốc; UpToDate chỉ nén thời gian lại. Khi nhân lực ít, làm theo trình tự bài gốc vẫn đúng.</p>
+
+<h3 id="h-hs">3.2. Hồi sức: đường thở, tuần hoàn, xét nghiệm, sửa nguyên nhân</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 5. Hồi sức ban đầu — các điểm thực hành</caption>
+<tr><th>Việc</th><th>Chi tiết</th></tr>
+<tr><td><strong>Đường thở</strong></td><td>Tư thế mở đường thở, nằm nghiêng an toàn, hút đờm; không cho gì vào miệng <span class="src s-goc">Bài gốc</span>. Khi đang giật hoặc cắn chặt hàm, <strong>canuyn mũi hầu</strong> dễ đặt và an toàn hơn canuyn miệng hầu. Oxy 100%; ngưng thở/thiếu oxy thoáng qua → bóp bóng qua mặt nạ nếu giữ được đường thở và tự thở lại sớm. <span class="src s-utd">UpToDate</span></td></tr>
+<tr><td><strong>Chỉ định đặt NKQ nhanh</strong> (1 trong)</td><td>Đường thở không bảo vệ/không giữ được · ngưng thở hoặc thông khí không đủ · thiếu oxy · cần bảo vệ đường thở để chụp não khẩn (chấn thương, nghi đột quỵ hệ thân nền) · <strong>trạng thái động kinh kéo dài quá khoảng 10 phút</strong>. <span class="src s-utd">UpToDate</span></td></tr>
+<tr><td><strong>Thuốc khi đặt NKQ</strong></td><td>Khởi mê: <strong>propofol</strong> hợp lý (có tác dụng chống co giật); thay thế etomidate (tăng nhẹ nguy cơ co giật nhưng ưu tiên đặt an toàn) hoặc midazolam. Giãn cơ: succinylcholine ngắn (4–6 phút, đánh giá thần kinh lại sớm) nhưng <strong>tránh khi nguy cơ tăng K⁺, nhịp chậm, tiền sử tăng thân nhiệt ác tính</strong>; rocuronium/vecuronium kéo dài 30–40 phút, đảo ngược được bằng sugammadex. <span class="src s-utd">UpToDate</span></td></tr>
+<tr><td><strong>Cảnh báo giãn cơ</strong></td><td>Giãn cơ chỉ che cử động, <strong>không cắt cơn</strong>. Sau giãn cơ phải có EEG; không có EEG thì <strong>không thể kết luận</strong> đã hết cơn. <span class="src s-utd">UpToDate</span></td></tr>
+<tr><td><strong>Khí máu</strong></td><td>Hữu ích, nhưng quyết định đặt NKQ dựa vào lâm sàng: toan hỗn hợp (chuyển hoá + hô hấp) làm khí máu trông nặng hơn thực tế. Toan chuyển hoá thường tự hết khi cắt cơn, không cần điều trị riêng. <span class="src s-utd">UpToDate</span></td></tr>
+<tr><td><strong>Đường truyền</strong></td><td>≥ 2 đường ngoại biên ngay. Không lấy được ven trong 5 phút đầu → dùng đường không qua TM (midazolam tiêm bắp/mũi/má là lựa chọn đầu). Chậm hơn nữa → đường tuỷ xương: dùng được mọi BZD, phenytoin, levetiracetam. <strong>Không trì hoãn BZD để chờ ven.</strong> <span class="src s-utd">UpToDate</span></td></tr>
+<tr><td><strong>Huyết áp</strong></td><td>Trạng thái động kinh giai đoạn sớm <strong>không tự gây tụt huyết áp</strong> → tụt HA phải tìm nguyên nhân: nhiễm khuẩn huyết, tim, chảy máu do chấn thương, hoặc do thuốc (BZD, barbiturat, thuốc mê). Dịch tinh thể bolus 500–1000 ml, chưa đáp ứng → vận mạch. Nghi nhiễm khuẩn → cấy máu, kháng sinh phổ rộng. <span class="src s-utd">UpToDate</span></td></tr>
+<tr><td><strong>Xét nghiệm</strong></td><td>Đường huyết (máu + mao mạch), điện giải, Ca, P, Mg, chức năng gan, CTM, nồng độ thuốc chống động kinh, độc chất máu và nước tiểu, <strong>β-hCG ở nữ tuổi sinh đẻ</strong>. Cân nhắc <strong>troponin</strong> (tổn thương tim hay bị bỏ sót ở trạng thái kháng trị) và <strong>pyridoxine</strong> (thường thấp ở trạng thái động kinh không rõ nguyên nhân); lactate (giảm tưới máu, nhiễm trùng). Lấy mẫu chồng lấp với bước điều trị, không chờ. <span class="src s-utd">UpToDate</span></td></tr>
+</table></div>
+
+<div class="warn"><strong>Nguyên nhân đảo ngược được — sửa ngay, nhiều khi thuốc chống động kinh không cắt được cơn nếu chưa sửa:</strong>
+<ul>
+<li><strong>Hạ đường huyết:</strong> thiamine 100 mg TM + glucose 50% 50 ml. Không có ven → glucagon tiêm bắp hoặc glucose 50% qua tuỷ xương. <span class="src s-utd">UpToDate</span> Ở người nghiện rượu/suy dinh dưỡng, thiamine trước hoặc cùng lúc glucose (phòng Wernicke). <span class="src s-goc">Bài gốc</span></li>
+<li><strong>Hạ Na⁺ nặng, hạ Ca²⁺:</strong> hiếm nhưng gây trạng thái động kinh kháng thuốc. Hạ Na⁺: NaCl 3% 150 ml/20 phút, lặp tới Na tăng ~5 mmol/L; không tăng &gt; 10 mmol/L/24 giờ đầu. Hạ Ca²⁺: calcium gluconate 10% 10–20 ml TM trong 10 phút, monitor ECG; bù Mg khi thấp. <span class="src s-utd">UpToDate</span> (nguyên tắc) · <span class="src s-goc">Bài gốc</span> (liều; Hướng dẫn châu Âu 2014)</li>
+<li><strong>Ngộ độc isoniazid (INH):</strong> co giật kháng BZD, đang điều trị lao hoặc người nhà điều trị lao, đến từ vùng lưu hành lao → pyridoxine 1 g cho mỗi 1 g INH (không rõ lượng: 5 g TM). UpToDate khuyên <strong>cân nhắc pyridoxine ở mọi trạng thái động kinh kháng trị</strong>. <span class="src s-utd">UpToDate</span> <span class="src s-goc">Bài gốc</span></li>
+<li><strong>Nhiễm trùng thần kinh trung ương:</strong> cấy máu → kháng sinh (± acyclovir) ngay, rồi mới chụp não và chọc dịch não tuỷ. <span class="src s-utd">UpToDate</span> <span class="src s-goc">Bài gốc</span></li>
+<li><strong>Thai &gt; 20 tuần/hậu sản</strong> → coi là sản giật: MgSO₄ 4–6 g TM trong 15–20 phút, duy trì 1–2 g/giờ. <span class="src s-goc">Bài gốc</span></li>
+</ul></div>
+
+<h3 id="h-bzd">3.3. Hàng 1 — benzodiazepine</h3>
+<p>BZD là điều trị đầu tay vì cắt cơn nhanh (khuyến cáo mạnh, mức 1A). Chọn thuốc theo <strong>đường dùng</strong>: TM → <strong>lorazepam</strong>; tiêm bắp/mũi/má → <strong>midazolam</strong>; hậu môn → <strong>diazepam</strong>. <span class="src s-utd">UpToDate</span> <strong>Lỗi hay gặp nhất làm kéo dài cơn là cho BZD không đủ liều.</strong> <span class="src s-utd">UpToDate</span> <span class="src s-goc">Bài gốc</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 6. Benzodiazepine trong trạng thái động kinh người lớn</caption>
+<tr><th>Thuốc / đường</th><th>Liều</th><th>Đặc điểm</th></tr>
+<tr><td><strong>Lorazepam TM</strong> (hoặc tuỷ xương)</td><td>0,1 mg/kg, tốc độ ≤ 2 mg/phút; hoặc liều cố định <strong>4 mg</strong>. Chờ 3–5 phút đánh giá; còn giật → lặp lại</td><td>Tác dụng chống co giật kéo dài 4–12 giờ (ít phân bố vào mỡ); hiệu quả tối đa sau khoảng 2 phút. Không bền ở nhiệt độ phòng</td></tr>
+<tr><td><strong>Diazepam TM</strong></td><td>0,15 mg/kg (0,15–0,2 mg/kg theo bài gốc), tối đa <strong>10 mg/liều</strong>, ≤ 5 mg/phút</td><td>Vào não trong 10–20 giây, nhưng tác dụng &lt; 20 phút do tái phân bố vào mỡ: cắt cơn 50–80%, <strong>50% tái phát trong 2 giờ</strong> nếu không có thuốc hàng 2. Bền ở nhiệt độ phòng nên có sẵn trong hộp cấp cứu</td></tr>
+<tr><td><strong>Clonazepam TM</strong></td><td>0,015 mg/kg (thường 1 mg) bolus trong 30 giây</td><td>Dùng nhiều ở châu Âu; không có dạng TM ở Mỹ. Một nghiên cứu quan sát: ít chuyển kháng trị hơn lorazepam (có thể vì lorazepam hay bị cho thiếu liều)</td></tr>
+<tr><td><strong>Midazolam tiêm bắp</strong></td><td><strong>10 mg</strong> nếu &gt; 40 kg (hoặc 0,2 mg/kg); 5 mg nếu 13–40 kg <span class="src s-goc">Bài gốc</span></td><td>Lựa chọn số 1 khi chưa có ven. Bền ở nhiệt độ phòng</td></tr>
+<tr><td><strong>Midazolam má</strong></td><td>10 mg (0,2 mg/kg); có báo cáo 15–20 mg dung nạp tốt</td><td>Hấp thu nhanh hơn tiêm bắp, ít dữ liệu ở người lớn hơn</td></tr>
+<tr><td><strong>Midazolam mũi</strong></td><td>Dạng xịt 5 mg/0,1 ml: 1 nhát mỗi bên mũi = 10 mg. Không có dạng xịt: dùng dung dịch tiêm 5 mg/ml, 0,1 ml/lần, nhiều lần mỗi bên, tổng 10 mg</td><td>Dùng được tại nhà, không cần nhân viên y tế</td></tr>
+<tr><td><strong>Diazepam hậu môn / mũi</strong></td><td>Người lớn: <strong>0,2 mg/kg, tối đa 20 mg</strong></td><td>Bài gốc ghi 0,5 mg/kg là <strong>liều trẻ em</strong> (mục 5) — không mâu thuẫn</td></tr>
+</table></div>
+<p style="font-size:14px">Nhãn nguồn bảng 6: <span class="src s-utd">UpToDate</span>, trừ chỗ ghi khác.</p>
+<div class="rec"><span class="num">Bao nhiêu liều BZD?</span> Bài gốc theo AES 2016: lặp BZD 1 lần, <strong>không quá 2 liều</strong> rồi chuyển thuốc hàng 2 (nguy cơ suy hô hấp). <span class="src s-goc">Bài gốc</span> <span class="src s-aes">AES 2016</span> UpToDate bổ sung: với lorazepam <strong>không có trần liều tích luỹ xác định</strong> — liều thêm truyền ≤ 2 mg/phút, dừng theo đáp ứng cơn (lâm sàng, EEG) và huyết áp. <span class="src s-utd">UpToDate</span> Thực hành: 2 liều đủ là chuẩn; liều thứ 3 chỉ khi đã có người kiểm soát đường thở. Lo ngại ức chế hô hấp không nên làm giảm liều: trong thử nghiệm ngoại viện, nhóm dùng BZD <strong>ít biến chứng hô hấp – tuần hoàn hơn</strong> nhóm giả dược (10,6% và 10,3% so với 22,5%). <span class="src s-utd">UpToDate</span></div>
+<div class="tbl-wrap"><table>
+<caption>Bảng 7. Bằng chứng chính về BZD (theo UpToDate)</caption>
+<tr><th>Thử nghiệm</th><th>Thiết kế</th><th>Kết quả</th></tr>
+<tr><td>Ngoại viện, Alldredge 2001 (n = 205)</td><td>Lorazepam TM vs diazepam TM vs giả dược</td><td>Hết cơn trước khi tới viện: 59% vs 43% vs 21%</td></tr>
+<tr><td>VA, Treiman 1998 (n = 570)</td><td>Lorazepam 0,1 mg/kg vs phenytoin 18 mg/kg vs diazepam + phenytoin vs phenobarbital 15 mg/kg</td><td>Trạng thái động kinh rõ: hết cơn 65% vs 44% vs 56% vs 58% (chỉ lorazepam &gt; phenytoin có ý nghĩa). Thuốc đầu thất bại thì thuốc thứ hai chỉ cứu thêm 7%. Thể "kín đáo" (chỉ còn giật cơ nhẹ, máy mắt) đáp ứng kém với mọi phác đồ</td></tr>
+<tr><td>RAMPART (n = 898, ngoại viện)</td><td>Midazolam 10 mg tiêm bắp vs lorazepam 4 mg TM</td><td>Hết cơn khi tới viện 73% vs 63%. Lorazepam tác dụng nhanh hơn sau khi tiêm (1,6 vs 3,3 phút) nhưng mất 4,8 phút để lập ven (midazolam 1,2 phút)</td></tr>
+</table></div>
+
+<h3 id="h-asm2">3.4. Hàng 2 — thuốc chống động kinh tác dụng dài</h3>
+<p><strong>Luôn cho</strong>, kể cả khi BZD đã cắt cơn, đặc biệt nếu đã dùng diazepam hoặc midazolam (tác dụng ngắn). Ngoại lệ duy nhất: cơn đã dừng với lorazepam <em>và</em> nguyên nhân đảo ngược nhanh đã được sửa triệt để (ví dụ hạ đường huyết nặng). <strong>Tính liều theo cân nặng</strong>, tránh cho thiếu liều. <span class="src s-utd">UpToDate</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 8. Ba thuốc hàng 2 được ưu tiên (hiệu quả tương đương trong ESETT)</caption>
+<tr><th>Thuốc</th><th>Liều nạp người lớn</th><th>Cần biết</th></tr>
+<tr><td><strong>Levetiracetam</strong></td><td><strong>60 mg/kg TM, tối đa 4500 mg</strong>, truyền 5–15 phút (truyền nhanh 5 phút an toàn). Hướng dẫn NCS ghi 1000–3000 mg</td><td>Không tương tác, dung nạp tốt, ưu tiên khi suy gan, đang uống levetiracetam, khi phải dùng đường tuỷ xương. Ngày càng được dùng nhiều nhất</td></tr>
+<tr><td><strong>Fosphenytoin</strong></td><td><strong>20 mg PE/kg TM</strong>, 100–150 mg PE/phút. Còn giật sau 10 phút: thêm 5–10 mg PE/kg (tổng ≤ 30 mg PE/kg)</td><td>Tiền chất phenytoin, tan trong nước: ít kích ứng tĩnh mạch, truyền nhanh gấp 3 phenytoin. Monitor tim và sinh hiệu trong khi truyền <strong>và ≥ 15 phút sau</strong> (vẫn đang chuyển thành phenytoin). Tiêm bắp được nhưng không dùng cho trạng thái động kinh</td></tr>
+<tr><td><strong>Phenytoin</strong> (khi không có fosphenytoin)</td><td><strong>20 mg/kg TM</strong>, ≤ 50 mg/phút (≤ 1 mg/kg/phút); thêm 5–10 mg/kg nếu cần (tổng ≤ 30 mg/kg)</td><td><strong>Lỗi hay gặp: cho "1 g cố định"</strong> — thiếu liều với người &gt; 50 kg. Pha NaCl 0,9%; <strong>không truyền chung đường với BZD hay dịch có glucose</strong> (kết tủa). Tụt HA, loạn nhịp tăng theo tốc độ truyền (do dung môi propylen glycol) → giảm tốc độ khi có biến chứng; viêm tắc tĩnh mạch, hội chứng găng tay tím. CCĐ block AV độ II–III, nhịp chậm xoang <span class="src s-goc">Bài gốc</span></td></tr>
+<tr><td><strong>Valproate</strong></td><td><strong>40 mg/kg TM, tối đa 3000 mg</strong>, tốc độ tới 10 mg/kg/phút (cả liều trong ~4 phút)</td><td>Không ảnh hưởng HA, nhịp tim; ít an thần. Ưu tiên ở động kinh toàn thể nguyên phát, trạng thái động kinh cục bộ hoặc giật cơ. Cảnh giác: độc gan, bệnh não tăng NH₃ (khó phân biệt với lú lẫn sau cơn), <strong>rối loạn đông máu</strong> → thận trọng khi đang chảy máu, mới mổ thần kinh. Thuốc cảm ứng men làm giảm nồng độ valproate; valproate đẩy phenytoin khỏi albumin → phenytoin tự do tăng</td></tr>
+</table></div>
+<p style="font-size:14px">Nhãn nguồn bảng 8: <span class="src s-utd">UpToDate</span> (liều, tốc độ, đặc điểm) · <span class="src s-aes">AES 2016</span> (cùng ba thuốc, cùng liều). Bài gốc dùng cùng liều; tối đa fosphenytoin 1500 mg PE ở bài gốc là mức trần trong ESETT, UpToDate không đặt trần cho liều đầu.</p>
+
+<div class="tbl-wrap"><table>
+<caption>Bảng 9. Chọn thuốc hàng 2 theo bệnh nhân</caption>
+<tr><th>Tình huống</th><th>Nên chọn</th><th>Tránh / lưu ý</th></tr>
+<tr><td>Đang uống phenytoin, liều/nồng độ gần đây đủ</td><td>valproate hoặc levetiracetam</td><td>—</td></tr>
+<tr><td>Đang uống valproate, nồng độ đủ</td><td>fosphenytoin/phenytoin hoặc levetiracetam</td><td>—</td></tr>
+<tr><td>Đang uống phenytoin hoặc valproate, nồng độ thấp</td><td>nạp bổ sung chính thuốc đó, liều tương ứng phần thiếu</td><td>—</td></tr>
+<tr><td>Đang uống levetiracetam, không rõ nồng độ</td><td>fosphenytoin/phenytoin hoặc valproate; hoặc nạp lại levetiracetam (quá liều thoáng qua không nguy hiểm)</td><td>Không chờ định lượng levetiracetam</td></tr>
+<tr><td>Suy gan</td><td>levetiracetam</td><td>valproate</td></tr>
+<tr><td>Động kinh toàn thể nguyên phát, trạng thái giật cơ</td><td>valproate, levetiracetam</td><td>phenytoin, carbamazepine, oxcarbazepine, lacosamide (làm nặng cơn)</td></tr>
+<tr><td>Co giật do độc chất/thuốc (cocaine, thuốc tê, theophylline, lindane)</td><td>levetiracetam, valproate, phenobarbital</td><td><strong>phenytoin/fosphenytoin</strong> (kém hiệu quả, có thể làm cơn nặng hơn)</td></tr>
+<tr><td>Đang chảy máu, mới phẫu thuật thần kinh</td><td>levetiracetam</td><td>valproate (rối loạn đông máu)</td></tr>
+<tr><td>Nữ có thai / tuổi sinh đẻ</td><td>levetiracetam <span class="src s-goc">Bài gốc</span></td><td>valproate</td></tr>
+<tr><td>Phải dùng đường tuỷ xương</td><td>levetiracetam</td><td>—</td></tr>
+</table></div>
+<p style="font-size:14px">Nhãn nguồn bảng 9: <span class="src s-utd">UpToDate</span>, trừ dòng ghi khác.</p>
+
+<div class="rec"><span class="num">ESETT</span> (n = 384 trẻ em và người lớn, trạng thái động kinh kháng BZD): hết cơn + cải thiện ý thức ở phút 60 — levetiracetam 47%, fosphenytoin 45%, valproate 46%, tác dụng phụ tương tự. Fosphenytoin nhiều tụt HA, đặt NKQ hơn; levetiracetam nhiều tử vong hơn — đều không có ý nghĩa thống kê. Hạn chế: ~50% mở mù để chọn thuốc tiếp theo, ~10% thực ra là cơn chức năng, liều tính tối đa theo 75 kg (người nặng hơn bị thiếu liều/kg), không có EEG xác nhận. <span class="src s-utd">UpToDate</span></div>
+
+<p><strong>Thuốc hàng 2–3 thay thế</strong> (khi không có, dị ứng, tác dụng phụ với 3 thuốc trên; cũng hữu ích ở trạng thái động kinh cục bộ hoặc không co giật): <span class="src s-utd">UpToDate</span></p>
+<ul>
+<li><strong>Phenobarbital:</strong> 20 mg/kg TM, 30–50 mg/phút (chậm hơn ở người già). Hiệu quả ~60%, tương đương lorazepam; nhưng truyền chậm, t½ 87–100 giờ → an thần kéo dài, ức chế hô hấp và tụt HA nhiều hơn — sau BZD thường phải đặt NKQ. Bài gốc ghi 15–20 mg/kg. <span class="src s-goc">Bài gốc</span></li>
+<li><strong>Lacosamide:</strong> 200–400 mg TM bolus. Ưu điểm: giữ được ý thức tốt hơn. ECG trước và trong điều trị (kéo dài PR, hiếm block AV độ II–III); thận trọng bệnh tim, thuốc kéo dài PR.</li>
+</ul>
+
+<h3 id="h-kt">3.5. Trạng thái động kinh kháng trị</h3>
+<p>Còn giật ở khoảng 30 phút dù đã 2 liều BZD và 1–2 thuốc hàng 2 → chuẩn bị truyền liên tục thuốc mê; đặt NKQ và thở máy (nếu chưa), hội chẩn thần kinh, chuyển ICU có EEG liên tục. Duy trì nồng độ điều trị của thuốc chống động kinh nền (thường là thuốc đã dùng ở hàng 2). <span class="src s-utd">UpToDate</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 10. Truyền thuốc mê trong trạng thái động kinh kháng trị (theo sơ đồ UpToDate)</caption>
+<tr><th>Thuốc</th><th>Liều nạp</th><th>Truyền duy trì</th><th>Khi nào đổi / ngưng</th></tr>
+<tr><td><strong>Midazolam</strong> (ưu tiên)</td><td>0,2 mg/kg TM</td><td>Bắt đầu 0,1 mg/kg/giờ, tăng tới hết cơn; tối đa 3 mg/kg/giờ</td><td>Hết cơn → giữ 24 giờ rồi giảm dần. Còn cơn sau 45–60 phút → đổi propofol hoặc pentobarbital</td></tr>
+<tr><td><strong>Propofol</strong></td><td>1–2 mg/kg trong 5 phút; lặp 0,5–2 mg/kg tới hết cơn (tổng nạp ≤ 10 mg/kg)</td><td>20 mcg/kg/phút, tăng dần trong 20–60 phút. Cơn bùng: bolus 0,5–2 mg/kg mỗi 3–5 phút + tăng 5–10 mcg/kg/phút mỗi 5 phút. Tối đa 200 mcg/kg/phút; ≤ 5 mg/kg/giờ nếu truyền &gt; 48 giờ</td><td>Như midazolam. Giới hạn liều để tránh hội chứng truyền propofol</td></tr>
+<tr><td><strong>Pentobarbital</strong></td><td>5 mg/kg TM trong 10 phút (≤ 50 mg/phút), thêm 5 mg/kg nếu còn cơn</td><td>1 mg/kg/giờ, tăng tới hết cơn; tối đa 5 mg/kg/giờ</td><td>Hết cơn → giữ 24 giờ rồi giảm. Còn cơn → điều trị thay thế (chuyên khoa)</td></tr>
+</table></div>
+<p style="font-size:14px">Nhãn nguồn bảng 10: <span class="src s-utd">UpToDate</span>. Mục tiêu: ức chế cơn lâm sàng và điện não 24–48 giờ rồi giảm chậm; luôn kèm thở máy, theo dõi tim mạch, EEG liên tục, vận mạch khi cần. Bài gốc ghi mục tiêu "burst suppression" và có <strong>thiopental</strong> — barbiturat thay cho pentobarbital khi không có. <span class="src s-goc">Bài gốc</span></p>
+
+<h3 id="h-sau">3.6. Sau khi hết giật: hồi tỉnh, EEG, hình ảnh, chọc dịch não tuỷ</h3>
+<ul>
+<li><strong>Hồi tỉnh:</strong> đa số bắt đầu đáp ứng trong <strong>10–20 phút</strong> sau cơn. Hai lý do hay gặp nhất làm chậm tỉnh: <strong>thuốc an thần</strong> và <strong>cơn vẫn tiếp diễn dạng không co giật</strong> — không phân biệt được bằng lâm sàng → cần EEG. <strong>Không dùng flumazenil</strong> (gây co giật lại). <span class="src s-utd">UpToDate</span></li>
+<li><strong>Khám thần kinh lại đầy đủ</strong> khi hồi phục, tìm dấu bất đối xứng gợi nguyên nhân. <span class="src s-utd">UpToDate</span></li>
+<li><strong>EEG:</strong> trạng thái động kinh là biểu hiện đầu tiên của bệnh → EEG sớm nhất có thể. Bệnh nhân động kinh đã biết, tỉnh nhanh như mong đợi → có thể không cần. <strong>Mọi bệnh nhân không về mức ý thức bình thường → EEG liên tục.</strong> <span class="src s-utd">UpToDate</span></li>
+<li><strong>Vì sao EEG quan trọng</strong> (DeLorenzo, 164 bệnh nhân, EEG trong 30 phút sau khi hết giật): 62% không còn phóng điện (tử vong 13%); <strong>14% trạng thái động kinh không co giật</strong>, tất cả đều hôn mê, không có dấu co giật (tử vong 51%); 34% có cơn điện ngắt quãng (tử vong 32%). Phân tích ESETT: cơn điện gặp ở 13–15% <strong>kể cả ở bệnh nhân tưởng đã đáp ứng tốt</strong>. <span class="src s-utd">UpToDate</span></li>
+<li><strong>Hình ảnh não</strong> (sau khi kiểm soát cơn): trạng thái động kinh lần đầu, nghi khởi phát cục bộ, không hồi phục như mong đợi. CT ở cấp cứu; MRI cho nhiều thông tin nguyên nhân hơn. MRI ngay sau cơn có thể thấy tăng tín hiệu FLAIR/T2/DWI vỏ não, hải mã, đồi thị (pulvinar) — phần lớn hồi phục, một số để lại teo, xơ hải mã; khó phân biệt với tổn thương gây bệnh, có khi phải chụp lại. <span class="src s-utd">UpToDate</span> Chỉ định CT cấp ở cơn bất kỳ: dấu khu trú mới, rối loạn ý thức kéo dài, sốt/cổ cứng, chấn thương đầu, đang dùng thuốc chống đông, cơn đầu tiên &gt; 40 tuổi. <span class="src s-goc">Bài gốc</span></li>
+<li><strong>Chọc dịch não tuỷ:</strong> khi nghi nhiễm trùng thần kinh trung ương hoặc di căn màng não ở người có ung thư; chỉ sau khi hình ảnh loại khối choán chỗ. Ngoài các tình huống đó dễ gây nhiễu: cơn kéo dài có thể làm tăng nhẹ bạch cầu dịch não tuỷ. <span class="src s-utd">UpToDate</span></li>
+<li><strong>Theo dõi biến chứng:</strong> hô hấp (BZD), HA (phenytoin, thuốc mê), nhiệt độ, CK (tiêu cơ vân), lactate. <span class="src s-goc">Bài gốc</span></li>
+</ul>
+
+<h3 id="h-khac">3.7. Trạng thái động kinh vận động cục bộ và giật cơ</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 11. Các thể trạng thái động kinh có biểu hiện vận động khác</caption>
+<tr><th>Thể</th><th>Xử trí</th></tr>
+<tr><td><strong>Vận động cục bộ</strong></td><td>Cùng các thuốc như thể toàn thể nhưng <strong>ít khẩn cấp hơn</strong>, ưu tiên tránh an thần quá mức và tránh đặt NKQ.</td></tr>
+<tr><td>Do <strong>tăng đường huyết không toan ceton</strong></td><td>Sửa rối loạn chuyển hoá thường đủ cắt cơn; BZD nếu còn; thường không cần thuốc chống động kinh sau khi hết bệnh cấp.</td></tr>
+<tr><td><strong>Động kinh cục bộ liên tục</strong> (epilepsia partialis continua)</td><td>Thuốc giúp ngăn toàn thể hoá nhưng thường không dừng được giật khu trú; phẫu thuật khi tổn thương nhỏ, xác định rõ.</td></tr>
+<tr><td><strong>Giật cơ</strong> trong động kinh toàn thể di truyền (JME)</td><td>Dễ điều trị: BZD, valproate, levetiracetam. <strong>Tránh thuốc chẹn kênh Na⁺</strong> (carbamazepine, phenytoin, oxcarbazepine, lacosamide).</td></tr>
+<tr><td><strong>Giật cơ nặng</strong> (Dravet, Lennox-Gastaut, động kinh giật cơ tiến triển)</td><td>Thuốc như thể toàn thể; thường kèm cơn không co giật → cần EEG liên tục để chẩn đoán và biết khi nào hết cơn.</td></tr>
+<tr><td>Giật cơ do bệnh não toàn thân (urê huyết, nhiễm khuẩn huyết)</td><td>Thuốc như trên; kết cục phụ thuộc điều trị bệnh nền.</td></tr>
+<tr><td><strong>Giật cơ sau thiếu oxy não</strong> (sau ngưng tim)</td><td>BZD, valproate, levetiracetam giảm phóng điện và giật; tiên lượng do mức tổn thương não thiếu oxy quyết định, thường xấu (có ngoại lệ).</td></tr>
+</table></div>
+<p style="font-size:14px">Nhãn nguồn bảng 11: <span class="src s-utd">UpToDate</span>.</p>
+
+<hr class="sect">
+
+<h2 id="h-don">4. Cơn ngắn đơn lẻ và trẻ em</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 12. Cơn ngắn tự hết (người lớn)</caption>
+<tr><th>Lúc</th><th>Làm</th></tr>
+<tr><td>Trong cơn</td><td>Đặt nằm nơi an toàn, dẹp vật cứng, kê đầu, nằm nghiêng; <strong>không giữ chặt tay chân, không cho gì vào miệng</strong>; bấm giờ, quan sát khởi phát, mắt, tay chân để phân loại cơn.</td></tr>
+<tr><td>Sau cơn</td><td>ABC, SpO₂, <strong>đường huyết</strong>, sinh hiệu, khám thần kinh, tìm chấn thương (lưỡi, đầu, vai); tìm yếu tố kích gợi.</td></tr>
+<tr><td>Dùng thuốc cắt cơn khi</td><td>Cơn ≥ 5 phút hoặc lặp lại không tỉnh giữa cơn → mục 3.</td></tr>
+<tr><td>Nhập viện</td><td>Trạng thái động kinh; không hồi phục ý thức; nguyên nhân cấp cần điều trị; dấu khu trú mới; cơn chùm.</td></tr>
+<tr><td>Cho về</td><td>Cơn đơn lẻ, hồi phục hoàn toàn, khám và xét nghiệm bình thường, có người theo dõi → hẹn MRI, EEG ngoại trú, khám thần kinh.</td></tr>
+</table></div>
+<p style="font-size:14px">Nhãn nguồn bảng 12: <span class="src s-goc">Bài gốc</span>.</p>
+
+<div class="tbl-wrap"><table>
+<caption>Bảng 13. Trẻ em — cắt cơn và co giật do sốt (tóm tắt)</caption>
+<tr><th>Bước</th><th>Thuốc / liều</th></tr>
+<tr><td>0–5 phút</td><td>ABC, oxy, nằm nghiêng; hạ đường huyết → glucose 10% 2–5 ml/kg TM; hạ sốt</td></tr>
+<tr><td>BZD</td><td>Có ven: diazepam 0,2 mg/kg TM (tối đa 10 mg) hoặc lorazepam 0,1 mg/kg (tối đa 4 mg). Không ven: diazepam hậu môn 0,5 mg/kg; midazolam tiêm bắp 5 mg (13–40 kg) / 10 mg (&gt; 40 kg); midazolam mũi 0,2 mg/kg, má 0,5 mg/kg. Lặp 1 lần sau 5–10 phút</td></tr>
+<tr><td>Hàng 2</td><td>Như người lớn (levetiracetam 60 mg/kg, fosphenytoin 20 mg PE/kg, valproate 40 mg/kg, phenobarbital 15–20 mg/kg); tránh valproate ở trẻ nhỏ nghi bệnh chuyển hoá/ty thể</td></tr>
+<tr><td>Sơ sinh</td><td>Phenobarbital 20 mg/kg TM đầu tay; sửa đường, Ca, Mg; kháng trị không rõ nguyên nhân → thử pyridoxine 100 mg TM</td></tr>
+<tr><td>Co giật do sốt</td><td>6 tháng – 5 tuổi, không do nhiễm trùng thần kinh trung ương, không rối loạn chuyển hoá. <strong>Đơn thuần</strong>: toàn thể, &lt; 15 phút, 1 lần/24 giờ → không EEG, không chụp não thường quy. <strong>Phức tạp</strong>: cục bộ, ≥ 15 phút hoặc lặp lại trong 24 giờ</td></tr>
+</table></div>
+<p style="font-size:14px">Nhãn nguồn bảng 13: <span class="src s-goc">Bài gốc</span> (AES 2016, AAP 2011, ILAE 2023 sơ sinh, PALS 2020).</p>
+
+<hr class="sect">
+
+<h2 id="h-nn">5. Xử trí theo nguyên nhân (người lớn)</h2>
+<p>Cắt cơn theo mục 3 trong mọi trường hợp; bảng chỉ ghi điều trị nguyên nhân. Cơn triệu chứng cấp: điều trị nguyên nhân là chính, thuốc chống động kinh thường chỉ ngắn hạn. <span class="src s-goc">Bài gốc</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 14. Nguyên nhân cần nghĩ tới và việc phải làm</caption>
+<tr><th>Nguyên nhân</th><th>Gợi ý</th><th>Xử trí đặc hiệu</th></tr>
+<tr><td><strong>Bỏ thuốc</strong> ở BN động kinh</td><td>Nguyên nhân hay gặp nhất của tái phát</td><td>Định lượng nồng độ; nạp lại/chỉnh liều; tìm thiếu ngủ, rượu, nhiễm trùng, tương tác</td></tr>
+<tr><td><strong>Cai rượu</strong></td><td>12–48 giờ sau ngưng uống; run, vã mồ hôi</td><td>BZD là chính; thiamine 100 mg; bù Mg, K, dịch. <strong>Phenytoin không hiệu quả</strong></td></tr>
+<tr><td><strong>Viêm màng não vi khuẩn</strong></td><td>Sốt, cổ gượng, lú lẫn</td><td>Cấy máu → dexamethasone 0,15 mg/kg + ceftriaxone ± vancomycin (+ ampicillin nếu &gt; 50 tuổi/suy giảm miễn dịch) <strong>ngay</strong> → CT → LP</td></tr>
+<tr><td><strong>Viêm não HSV</strong></td><td>Sốt, rối loạn hành vi, cơn cục bộ thái dương</td><td>Acyclovir 10 mg/kg mỗi 8 giờ TM ngay, không chờ PCR; MRI, PCR dịch não tuỷ</td></tr>
+<tr><td><strong>Đột quỵ, xuất huyết não, XHDN</strong></td><td>Dấu khu trú, đau đầu sét đánh; &gt; 60 tuổi cơn đầu</td><td>Xử trí đột quỵ; không dự phòng thuốc chống động kinh thường quy ở nhồi máu</td></tr>
+<tr><td><strong>Huyết khối tĩnh mạch nội sọ</strong></td><td>Nữ trẻ, hậu sản, thuốc tránh thai; đau đầu tăng dần, phù gai</td><td>MRI + MRV; heparin kể cả khi có nhồi máu chảy máu</td></tr>
+<tr><td><strong>PRES / bệnh não tăng HA</strong></td><td>HA rất cao, rối loạn thị giác</td><td>Hạ HA ~25% trong giờ đầu; ngưng thuốc gây (ức chế calcineurin, hoá trị); loại sản giật</td></tr>
+<tr><td><strong>Sản giật</strong></td><td>Thai &gt; 20 tuần/hậu sản</td><td>MgSO₄ (liều mục 3.2); theo dõi phản xạ gân xương, nhịp thở; không dùng diazepam/phenytoin đầu tay</td></tr>
+<tr><td><strong>Ngộ độc INH, TCA, thuốc giảm ngưỡng</strong></td><td>Lao; QRS giãn (TCA); tramadol, bupropion, imipenem</td><td>INH → pyridoxine. TCA → NaHCO₃, tránh phenytoin. Cocaine/thuốc tê/theophylline → tránh phenytoin <span class="src s-utd">UpToDate</span></td></tr>
+<tr><td><strong>Viêm não tự miễn anti-NMDA</strong></td><td>Nữ trẻ, rối loạn tâm thần, rối loạn vận động miệng – mặt</td><td>Kháng thể dịch não tuỷ/máu, tìm u quái buồng trứng; corticoid, IVIG, thay huyết tương, cắt u</td></tr>
+<tr><td><strong>U não, di căn</strong></td><td>&gt; 40 tuổi cơn mới, thường cục bộ</td><td>MRI có thuốc; levetiracetam (ít tương tác hoá trị); corticoid giảm phù</td></tr>
+</table></div>
+<p style="font-size:14px">Nhãn nguồn bảng 14: <span class="src s-goc">Bài gốc</span> (kèm ESCMID 2016, IDSA 2008, Brain Trauma Foundation 2016, đồng thuận Graus 2016), trừ dòng ghi khác.</p>
+
+<hr class="sect">
+
+<h2 id="h-dt">6. Sau cấp cứu: khởi trị và điều trị duy trì</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 15. Khi nào khởi trị, chiến lược</caption>
+<tr><th>Tình huống</th><th>Quyết định</th></tr>
+<tr><td>Cơn không kích gợi đầu tiên</td><td>Thường <strong>không</strong> khởi trị, trừ khi nguy cơ tái phát ≥ 60% (MRI tổn thương sinh động kinh, EEG có sóng động kinh, dấu thần kinh khu trú sẵn có) — đủ tiêu chuẩn 2 <span class="src s-ilae">ILAE 2014</span></td></tr>
+<tr><td>Cơn thứ hai</td><td>Khởi trị (nguy cơ tái phát &gt; 70%)</td></tr>
+<tr><td>Cơn triệu chứng cấp</td><td>Điều trị nguyên nhân</td></tr>
+<tr><td>Sau trạng thái động kinh</td><td>Tiếp tục thuốc đã dùng ở hàng 2 bằng liều duy trì <span class="src s-utd">UpToDate</span></td></tr>
+<tr><td>Chiến lược</td><td>Đơn trị, liều thấp tăng chậm; thất bại → thêm thuốc 2, đạt liều rồi giảm thuốc 1. <strong>Thất bại 2 thuốc dùng đúng = động kinh kháng thuốc</strong> → chuyên khoa (phẫu thuật, chế độ ăn sinh ceton, kích thích thần kinh)</td></tr>
+</table></div>
+<p style="font-size:14px">Nhãn nguồn bảng 15: <span class="src s-goc">Bài gốc</span>, trừ dòng ghi khác.</p>
+
+<div class="tbl-wrap"><table>
+<caption>Bảng 16. Chọn thuốc theo loại cơn</caption>
+<tr><th>Loại cơn</th><th>Bài gốc (ILAE/NICE 2012)</th><th>Cập nhật NICE 2022 (NG217)</th><th>Tránh</th></tr>
+<tr><td>Cục bộ</td><td>carbamazepine, lamotrigine, oxcarbazepine, valproate, levetiracetam</td><td><strong>lamotrigine hoặc levetiracetam</strong> hàng đầu; carbamazepine, oxcarbazepine, zonisamide hàng hai</td><td>—</td></tr>
+<tr><td>Toàn thể co cứng – co giật</td><td>valproate, lamotrigine, carbamazepine, levetiracetam</td><td><strong>valproate</strong> (nam, nữ không thể mang thai); nữ có thể mang thai: <strong>lamotrigine hoặc levetiracetam</strong></td><td>carbamazepine, phenytoin nếu có kèm cơn vắng/giật cơ</td></tr>
+<tr><td>Cơn vắng</td><td>ethosuximide, valproate, lamotrigine</td><td>ethosuximide; rồi valproate</td><td>carbamazepine, oxcarbazepine, phenytoin, gabapentin, vigabatrin</td></tr>
+<tr><td>Giật cơ</td><td>valproate, levetiracetam, topiramate</td><td>valproate (nam); nữ có thể mang thai: levetiracetam</td><td>carbamazepine, oxcarbazepine, phenytoin, gabapentin, vigabatrin</td></tr>
+<tr><td>Không rõ / nhiều loại</td><td colspan="2">thuốc phổ rộng: levetiracetam, lamotrigine, valproate</td><td>thuốc chẹn kênh Na⁺</td></tr>
+</table></div>
+<p style="font-size:14px">Nhãn nguồn bảng 16: <span class="src s-goc">Bài gốc</span> (cột 2) · <span class="src s-khac">NICE NG217, 2022</span> (cột 3). NICE 2022 không phủ định bài gốc — chỉ đẩy lamotrigine/levetiracetam lên trước, chủ yếu vì an toàn thai kỳ.</p>
+
+<div class="tbl-wrap"><table>
+<caption>Bảng 17. An toàn thuốc và theo dõi</caption>
+<tr><th>Vấn đề</th><th>Điểm chính</th></tr>
+<tr><td>Valproate</td><td>CCĐ thai/nữ tuổi sinh đẻ (dị tật ống thần kinh, giảm IQ); tăng NH₃, độc gan – tuỵ, run, tăng cân. MHRA 2024: không khởi trị ở người &lt; 55 tuổi (cả nam) trừ khi 2 bác sĩ chuyên khoa xác nhận <span class="src s-khac">MHRA 2024</span></td></tr>
+<tr><td>Carbamazepine</td><td>Người gốc Á: xét nghiệm <strong>HLA-B*1502</strong> trước khi dùng (SJS/TEN); hạ Na⁺; cảm ứng men (tránh thai, warfarin)</td></tr>
+<tr><td>Lamotrigine</td><td>Tăng liều chậm; phối hợp valproate → nguy cơ SJS</td></tr>
+<tr><td>Khác</td><td>Phenytoin: phì đại lợi, rậm lông; vigabatrin: thu hẹp thị trường; topiramate: sỏi thận, chậm chạp</td></tr>
+<tr><td>Thai kỳ</td><td>Chuyển levetiracetam/lamotrigine trước khi có thai; acid folic 4–5 mg/ngày; có thai khi đang uống thuốc: không tự ngưng; theo dõi nồng độ, tăng liều trong thai kỳ, giảm sau sinh</td></tr>
+<tr><td>Ngưng thuốc</td><td>Hết cơn ≥ 2–4 năm, khám và EEG bình thường; giảm dần nhiều tháng; JME thường cần điều trị lâu dài</td></tr>
+<tr><td>Tư vấn</td><td>Tránh thiếu ngủ, rượu; không bơi một mình, làm việc trên cao, gần lửa, máy móc; hạn chế lái xe; SUDEP giảm khi kiểm soát tốt cơn</td></tr>
+</table></div>
+<p style="font-size:14px">Nhãn nguồn bảng 17: <span class="src s-goc">Bài gốc</span>, trừ dòng ghi khác. Chi tiết liều duy trì, tương tác: xem <a href="duoc-ly-thuoc-tac-dong-than-kinh.html#h-asm">Dược lý thuốc thần kinh — mục 4</a>.</p>
+
+<hr class="sect">
+
+<h2 id="h-bay">7. Bẫy lâm sàng và thi</h2>
+<ol>
+<li>Không tiêm thuốc chống động kinh khi chưa có <strong>đường huyết</strong>; nghiện rượu → thiamine trước/cùng lúc glucose. <span class="src s-goc">Bài gốc</span></li>
+<li>Không chờ lập ven: <strong>midazolam 10 mg tiêm bắp</strong> tốt hơn lorazepam TM ở ngoại viện (RAMPART). <span class="src s-utd">UpToDate</span></li>
+<li>Lỗi số 1: <strong>BZD thiếu liều</strong>. Lỗi số 2: <strong>phenytoin "1 g cố định"</strong>. <span class="src s-utd">UpToDate</span></li>
+<li>Đã hết giật sau BZD <strong>vẫn phải cho thuốc hàng 2</strong> (diazepam: 50% tái phát trong 2 giờ). <span class="src s-utd">UpToDate</span></li>
+<li>Ba thuốc hàng 2 hiệu quả <strong>ngang nhau (~45–47%)</strong> — chọn theo bệnh nhân. <span class="src s-utd">UpToDate</span></li>
+<li>Phenytoin: pha NaCl 0,9%, ≤ 50 mg/phút, monitor tim, <strong>không chung đường với BZD/glucose</strong>; tránh trong co giật do cocaine, thuốc tê, theophylline; không hiệu quả trong cai rượu. <span class="src s-utd">UpToDate</span> <span class="src s-goc">Bài gốc</span></li>
+<li>Tụt HA ở bệnh nhân trạng thái động kinh <strong>không phải do cơn</strong> → tìm nhiễm khuẩn huyết, tim, chảy máu, thuốc. <span class="src s-utd">UpToDate</span></li>
+<li>Giãn cơ che mất cơn → phải có EEG. Khí máu toan hỗn hợp làm đánh giá quá mức suy hô hấp. <span class="src s-utd">UpToDate</span></li>
+<li>Kháng BZD + đang điều trị lao → <strong>pyridoxine</strong>; cân nhắc pyridoxine ở mọi trạng thái kháng trị. <span class="src s-utd">UpToDate</span></li>
+<li>Hết giật mà không tỉnh 10–20 phút → <strong>EEG</strong>: 14% là trạng thái động kinh không co giật, tử vong 51%. Không flumazenil. <span class="src s-utd">UpToDate</span></li>
+<li>Trạng thái động kinh kháng trị <strong>không định nghĩa theo thời gian</strong> mà theo thất bại 2 thuốc đủ liều. <span class="src s-utd">UpToDate</span></li>
+<li>Giật cơ, cơn vắng, JME: <strong>tránh thuốc chẹn kênh Na⁺</strong> (kể cả lacosamide). <span class="src s-utd">UpToDate</span> <span class="src s-goc">Bài gốc</span></li>
+<li>Thai &gt; 20 tuần/hậu sản co giật → <strong>MgSO₄</strong>. <span class="src s-goc">Bài gốc</span></li>
+<li>Nghi viêm màng não: cấy máu → kháng sinh → hình ảnh → rồi mới LP. <span class="src s-utd">UpToDate</span> <span class="src s-goc">Bài gốc</span></li>
+<li>Cơn trong 7 ngày sau đột quỵ/chấn thương = có kích gợi, chưa phải bệnh động kinh; 1 cơn + MRI xơ cứng hải mã = đủ chẩn đoán động kinh. <span class="src s-ilae">ILAE 2014</span></li>
+<li>EEG thường quy bình thường không loại trừ động kinh (độ nhạy lần đầu ~50%). <span class="src s-goc">Bài gốc</span></li>
+</ol>
+
+<h2 id="h-nguon">8. Nguồn tài liệu</h2>
+<ul style="font-size:14px">
+<li><span class="src s-utd">UpToDate</span> Drislane FW. Convulsive status epilepticus in adults: Management. UpToDate (Garcia PA, Edlow JA, Rabinstein AA, eds; Dashe JF, deputy ed). Cập nhật 12/03/2026; tổng quan y văn tới 10/2026. Kèm Graphic 74649 v23.0 "Approach to the treatment of convulsive status epilepticus in adults".</li>
+<li><span class="src s-goc">Bài gốc</span> Chuyên đề "Co giật – cơn động kinh" (Notion, 11/2026), soạn từ: Các vấn đề lâm sàng thiết yếu của chương trình đào tạo Bác sĩ Y khoa (ĐHYD TP.HCM, NXB Y học) — Hệ thần kinh, bài 26; file lý thuyết nền Hệ thần kinh và các giác quan.</li>
+<li><span class="src s-ilae">ILAE 2014</span> Fisher RS, et al. ILAE official report: a practical clinical definition of epilepsy. Epilepsia 2014;55:475–482.</li>
+<li><span class="src s-ilae">ILAE 2015</span> Trinka E, et al. A definition and classification of status epilepticus — Report of the ILAE Task Force. Epilepsia 2015;56:1515–1523.</li>
+<li><span class="src s-ilae">ILAE 2017</span> Fisher RS, et al. Operational classification of seizure types by the ILAE. Epilepsia 2017;58:522–530. Scheffer IE, et al. ILAE classification of the epilepsies. Epilepsia 2017;58:512–521.</li>
+<li><span class="src s-aes">AES 2016</span> Glauser T, et al. Evidence-based guideline: treatment of convulsive status epilepticus in children and adults. Epilepsy Curr 2016;16:48–61. Brophy GM, et al. Guidelines for the evaluation and management of status epilepticus (Neurocritical Care Society). Neurocrit Care 2012;17:3–23.</li>
+<li>Thử nghiệm được UpToDate trích: Kapur J, et al. ESETT. N Engl J Med 2019;381:2103–2113. Silbergleit R, et al. RAMPART. N Engl J Med 2012;366:591–600. Alldredge BK, et al. N Engl J Med 2001;345:631–637. Treiman DM, et al. VA cooperative study. N Engl J Med 1998;339:792–798. DeLorenzo RJ, et al. Epilepsia 1998;39:833–840.</li>
+<li><span class="src s-khac">Khác</span> NICE NG217 Epilepsies in children, young people and adults (2022). MHRA Drug Safety Update: valproate (01/2024, 09/2024). ESCMID 2016 (viêm màng não), IDSA 2008 (viêm não), Hướng dẫn châu Âu 2014 (hạ natri máu), AAP 2011 (co giật do sốt), ILAE 2023 (co giật sơ sinh).</li>
+</ul>
+
+  </main>
+</div>
+
+<div id="hlbtn">Đánh dấu</div>
+
+<script>
+(function(){
+  const content = document.getElementById('content');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const progress = document.getElementById('progress');
+  const readpct = document.getElementById('readpct');
+  const tocEl = document.getElementById('toc');
+  const hlbtn = document.getElementById('hlbtn');
+  const hlcount = document.getElementById('hlcount');
+  const clearHlBtn = document.getElementById('clearHl');
+  const STORAGE_KEY = 'hl-co-giat-dong-kinh';
+
+  menuBtn.addEventListener('click', ()=>{ sidebar.classList.add('open'); overlay.classList.add('show'); });
+  overlay.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+
+  const headings = Array.from(content.querySelectorAll('h2, h3, h4'));
+  const links = [];
+  headings.forEach(h=>{
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#'+h.id;
+    a.textContent = h.textContent;
+    a.className = h.tagName === 'H2' ? 'lvl2' : (h.tagName === 'H3' ? 'lvl3' : 'lvl4');
+    a.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+    li.appendChild(a);
+    tocEl.appendChild(li);
+    links.push({id:h.id, el:a});
+  });
+
+  function onScroll(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop/docHeight)*100)) : 0;
+    progress.style.width = pct + '%';
+    readpct.textContent = 'Đã đọc: ' + pct + '%';
+    let currentId = links[0] ? links[0].id : null;
+    for (const h of headings){
+      const rect = h.getBoundingClientRect();
+      if (rect.top - 90 <= 0) currentId = h.id;
+    }
+    links.forEach(l=> l.el.classList.toggle('active', l.id === currentId));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const blocks = Array.from(content.querySelectorAll('p, li, td'));
+  blocks.forEach((el, i)=>{ el.setAttribute('data-hid', 'b'+i); });
+
+  function getTextOffset(container, node, offset){
+    let total = 0; let found = false;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while(n = walker.nextNode()){
+      if (n === node){ total += offset; found = true; break; }
+      total += n.textContent.length;
+    }
+    return found ? total : null;
+  }
+
+  function wrapRange(container, start, end, hlid){
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let pos = 0; let n; const toWrap = [];
+    while(n = walker.nextNode()){
+      const len = n.textContent.length;
+      const nStart = pos, nEnd = pos+len;
+      if (nEnd > start && nStart < end){
+        const wStart = Math.max(0, start-nStart);
+        const wEnd = Math.min(len, end-nStart);
+        toWrap.push({node:n, wStart, wEnd});
+      }
+      pos += len;
+      if (pos >= end) break;
+    }
+    toWrap.reverse().forEach(({node, wStart, wEnd})=>{
+      const range = document.createRange();
+      range.setStart(node, wStart);
+      range.setEnd(node, wEnd);
+      const mark = document.createElement('mark');
+      mark.className = 'hl';
+      mark.setAttribute('data-hlid', hlid);
+      mark.title = 'Bấm để xoá highlight';
+      try{ range.surroundContents(mark); }catch(e){}
+    });
+  }
+
+  function loadHighlights(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list.forEach(item=>{
+      const container = content.querySelector('[data-hid="'+item.bid+'"]');
+      if (container) wrapRange(container, item.start, item.end, item.id);
+    });
+    updateHlCount();
+  }
+
+  function saveHighlight(bid, start, end, text){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    list.push({id, bid, start, end, text});
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateHlCount();
+  }
+
+  function removeHighlight(hlid){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list = list.filter(x=>x.id !== hlid);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    document.querySelectorAll('mark.hl[data-hlid="'+hlid+'"]').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  }
+
+  function updateHlCount(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    hlcount.textContent = list.length + ' đoạn đã highlight';
+  }
+
+  content.addEventListener('click', (e)=>{
+    if (e.target.tagName === 'MARK' && e.target.classList.contains('hl')){
+      const hlid = e.target.getAttribute('data-hlid');
+      if (confirm('Xoá highlight này?')) removeHighlight(hlid);
+    }
+  });
+
+  clearHlBtn.addEventListener('click', ()=>{
+    if (!confirm('Xoá toàn bộ highlight đã lưu?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('mark.hl').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  });
+
+  let pendingSelection = null;
+  document.addEventListener('mouseup', (e)=>{
+    if (e.target === hlbtn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0){ hlbtn.style.display='none'; return; }
+    const range = sel.getRangeAt(0);
+    const container = range.commonAncestorContainer;
+    const el = container.nodeType === 1 ? container : container.parentElement;
+    const block = el.closest ? el.closest('[data-hid]') : null;
+    if (!block || !content.contains(block)){ hlbtn.style.display='none'; return; }
+    const start = getTextOffset(block, range.startContainer, range.startOffset);
+    const end = getTextOffset(block, range.endContainer, range.endOffset);
+    if (start === null || end === null || end <= start){ hlbtn.style.display='none'; return; }
+    pendingSelection = { bid: block.getAttribute('data-hid'), start, end, text: sel.toString() };
+    const rect = range.getBoundingClientRect();
+    hlbtn.style.left = (window.scrollX + rect.left + rect.width/2 - 34) + 'px';
+    hlbtn.style.top = (window.scrollY + rect.top - 38) + 'px';
+    hlbtn.style.display = 'block';
+  });
+
+  hlbtn.addEventListener('mousedown', (e)=> e.preventDefault());
+  hlbtn.addEventListener('click', ()=>{
+    if (!pendingSelection) return;
+    const { bid, start, end } = pendingSelection;
+    const container = content.querySelector('[data-hid="'+bid+'"]');
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    if (container) wrapRange(container, start, end, id);
+    saveHighlight(bid, start, end, pendingSelection.text);
+    window.getSelection().removeAllRanges();
+    hlbtn.style.display = 'none';
+    pendingSelection = null;
+  });
+
+  document.addEventListener('mousedown', (e)=>{
+    if (e.target !== hlbtn) hlbtn.style.display = 'none';
+  });
+
+  loadHighlights();
+})();
+</script>
+</body>
+</html>

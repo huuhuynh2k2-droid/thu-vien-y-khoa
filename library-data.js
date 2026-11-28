@@ -7,7 +7,7 @@
 // trong chuyên khoa đó (ví dụ bài Viêm phổi đầu tiên trong "hh"), tự đặt tên topic mới
 // hợp lý (ví dụ "Nhiễm trùng hô hấp") — không cần hỏi lại, trang sẽ tự tạo nhóm mới.
 window.LIBRARY = {
-  updated: "2026-11-26",
+  updated: "2026-11-28",
   dashboardUrl: "https://huuhuynh2k2-droid.github.io/on-thi-dashboard/",
   // "topic" mới trong "tm" (Tim mạch): "Kháng kết tập tiểu cầu" — nhóm này chưa từng có bài
   // nào trước đó nên tự tạo mới theo hướng dẫn ở trên.
@@ -491,6 +491,14 @@ window.LIBRARY = {
       cat: "Hạ kali máu",
       note: "Định nghĩa, nguyên nhân, đường uống và tĩnh mạch, liều dùng và theo dõi, giới hạn an toàn khi bù kali.",
       updated: "", url: "https://huuhuynh2k2-droid.github.io/ha-kali-mau/" },
+    // "topic" mới trong "tk" (Thần kinh): "Động kinh – co giật" — nhóm chưa có bài nào trước đó nên tự tạo mới.
+    { id: "tk-co-giat-con-dong-kinh", sp: "tk", topic: "Động kinh – co giật",
+      title: "Co giật – cơn động kinh ở người lớn: tiếp cận và xử trí, trọng tâm trạng thái động kinh (gộp bài gốc + UpToDate 2026)",
+      org: "Chuyên đề tổng hợp: bài gốc ĐHYD TP.HCM · UpToDate (Drislane, CSE in adults: Management, 03/2026) · ILAE 2014/2015/2017 · AES 2016 · NICE NG217", year: 2026,
+      doi: "", status: 2,
+      cat: "Xử trí lâm sàng · Tổng hợp nhiều nguồn có nhãn nguồn từng ý · Sơ đồ trạng thái động kinh tự vẽ · 17 bảng · 16 bẫy",
+      note: "Một màn hình xử trí BN đang co giật; định nghĩa (ILAE 2014 động kinh, ILAE 2015 t1/t2, kháng trị theo UpToDate), phân loại ILAE 2017, phân biệt ngất/PNES; đánh giá khẩn; sơ đồ trạng thái động kinh theo mốc 0–5 / 5–10 / 10–15 / 15–30 / > 30 phút (BZD + thuốc hàng 2 song song); hồi sức (canuyn mũi hầu, 5 chỉ định NKQ, propofol, succinylcholine vs rocuronium, giãn cơ che cơn → EEG, tụt HA không do cơn, troponin, pyridoxine); nguyên nhân đảo ngược; bảng BZD theo đường dùng (lorazepam không trần liều tích luỹ vs 2 liều theo AES) và bằng chứng VA, RAMPART; thuốc hàng 2 (levetiracetam 60 mg/kg, fosphenytoin 20 mg PE/kg + bổ sung 5–10, phenytoin không phải 1 g cố định, valproate 40 mg/kg 10 mg/kg/phút), chọn theo bệnh nhân, ESETT; phenobarbital, lacosamide; truyền midazolam/propofol/pentobarbital; sau cơn (EEG: 14% NCSE, ESETT 13–15%), hình ảnh, LP; thể cục bộ và giật cơ; cơn ngắn, trẻ em; xử trí theo nguyên nhân; khởi trị, chọn thuốc theo loại cơn (bài gốc + NICE 2022), an toàn thuốc.",
+      updated: "2026-11-28", url: "docs/co-giat-con-dong-kinh.html" },
     // "topic" mới trong "tk" (Thần kinh): "Dược lý thần kinh" — nhóm này chưa từng có bài nào trước đó nên tự tạo mới theo hướng dẫn ở trên.
     { id: "tk-duoc-ly-thuoc-than-kinh", sp: "tk", topic: "Dược lý thần kinh",
       title: "Dược lý các thuốc tác động thần kinh — phân loại, cơ chế, liều dùng, chống chỉ định (chống trầm cảm, chống động kinh, gabapentinoid, BZD, chống loạn thần, Parkinson, sa sút trí tuệ, nhóm \"bổ não\")",
