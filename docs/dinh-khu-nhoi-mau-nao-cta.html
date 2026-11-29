@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Định khu nhồi máu não trên lâm sàng — hội chứng mạch máu, NIHSS, ASPECTS, đọc CTA</title>
+<style>
+  :root{
+    --bg:#FAFAF7; --surface:#FFFFFF; --ink:#211F1B; --ink-2:#6B6862;
+    --border:#E4E1D8; --accent:#2F4B8A; --accent-ink:#172447; --accent-bg:#E8EDF7;
+    --warn-bg:#FBEFE0; --warn-ink:#6B3E06; --warn-border:#EBCE9C;
+    --hl:#FFE58A;
+    --serif:"Source Serif 4","Iowan Old Style",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --sidebar-w:290px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.7; font-size:16px;}
+  a{color:var(--accent-ink);}
+  #progress{position:fixed; top:0; left:0; height:3px; background:var(--accent); width:0%; z-index:100; transition:width .1s linear;}
+  #topbar{display:none; position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 14px; align-items:center; gap:10px;}
+  #topbar button{background:none; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:14px; color:var(--ink); cursor:pointer;}
+  #topbar .ttl{font-family:var(--serif); font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .layout{display:flex; max-width:1180px; margin:0 auto;}
+  #sidebar{width:var(--sidebar-w); flex-shrink:0; position:sticky; top:0; align-self:flex-start; height:100vh; overflow-y:auto; padding:28px 18px 40px 28px; border-right:1px solid var(--border);}
+  #sidebar .eyebrow{font-size:11px; letter-spacing:.03em; color:var(--accent-ink); font-weight:600; margin-bottom:6px;}
+  #sidebar .doc-title{font-family:var(--serif); font-size:16.5px; font-weight:600; line-height:1.35; margin-bottom:14px;}
+  #readpct{font-size:12px; color:var(--ink-2); margin-bottom:18px;}
+  #toc{list-style:none; margin:0; padding:0; font-size:13.5px;}
+  #toc li{margin:0;}
+  #toc a{display:block; padding:6px 8px; border-radius:6px; color:var(--ink-2); text-decoration:none; border-left:2px solid transparent;}
+  #toc a.lvl2{font-weight:600; color:var(--ink); margin-top:6px;}
+  #toc a.lvl3{padding-left:20px; font-size:13px;}
+  #toc a.lvl4{padding-left:34px; font-size:12.5px; padding-top:3px; padding-bottom:3px;}
+  h4{scroll-margin-top:20px;}
+  #toc a:hover{background:var(--accent-bg);}
+  #toc a.active{border-left:2px solid var(--accent); color:var(--accent-ink); background:var(--accent-bg); font-weight:600;}
+  #sidebar-foot{margin-top:22px; padding-top:14px; border-top:1px solid var(--border);}
+  #sidebar-foot button{width:100%; background:none; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:12.5px; color:var(--ink-2); cursor:pointer;}
+  #sidebar-foot button:hover{border-color:var(--accent); color:var(--accent-ink);}
+  #hlcount{font-size:12px; color:var(--ink-2); margin-bottom:8px;}
+  main{flex:1; min-width:0; padding:44px 48px 120px; max-width:780px;}
+  .kicker{display:inline-block; background:var(--accent); color:#fff; font-size:11.5px; letter-spacing:.06em; font-weight:600; padding:4px 10px; border-radius:4px; margin-bottom:16px;}
+  h1{font-family:var(--serif); font-size:32px; line-height:1.22; font-weight:600; margin:0 0 10px;}
+  .byline{color:var(--ink-2); font-size:14px; margin-bottom:4px;}
+  .cite{color:var(--ink-2); font-size:12.5px; margin-bottom:30px; border-bottom:1px solid var(--border); padding-bottom:26px;}
+  h2{font-family:var(--serif); font-size:23px; font-weight:600; margin:44px 0 14px; scroll-margin-top:20px;}
+  h3{font-family:var(--serif); font-size:18.5px; font-weight:600; margin:30px 0 10px; scroll-margin-top:20px;}
+  p{margin:0 0 16px;}
+  .sup{font-size:11px; vertical-align:super; color:var(--accent-ink);}
+  strong{font-weight:600;}
+  .box{background:var(--accent-bg); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:20px 0;}
+  .box .box-title{font-weight:600; color:var(--accent-ink); font-size:13px; letter-spacing:.02em; margin-bottom:8px;}
+  .box ul{margin:0; padding-left:20px;}
+  .box li{margin-bottom:6px;}
+  .rec{background:#F1EFE6; border-left:3px solid var(--accent); border-radius:6px; padding:12px 16px; margin:14px 0; font-size:14.5px;}
+  .rec .num{font-weight:700; color:var(--accent-ink);}
+  .grade{display:inline-block; font-weight:700; font-size:11.5px; background:var(--accent); color:#fff; border-radius:4px; padding:1px 6px; margin-left:4px;}
+  .warn{background:var(--warn-bg); border:1px solid var(--warn-border); border-radius:10px; padding:16px 20px; margin:20px 0; color:var(--warn-ink); font-size:14.5px;}
+  table{width:100%; border-collapse:collapse; margin:18px 0 26px; font-size:13.5px;}
+  caption{caption-side:top; text-align:left; font-weight:600; font-size:13.5px; margin-bottom:8px; color:var(--ink);}
+  th,td{border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#F1EFE6; font-weight:600;}
+  tr:nth-child(even) td{background:#FCFCFA;}
+  .tbl-wrap{overflow-x:auto;}
+  ul,ol{padding-left:22px;}
+  li{margin-bottom:6px;}
+  .fig-caption{font-size:13px; color:var(--ink-2); font-style:italic; margin-top:8px;}
+  hr.sect{border:none; border-top:1px solid var(--border); margin:36px 0;}
+  mark.hl{background:var(--hl); padding:0 1px; border-radius:2px; cursor:pointer;}
+  #hlbtn{position:absolute; display:none; z-index:80; background:var(--ink); color:#fff; font-size:12.5px; padding:7px 12px; border-radius:6px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); user-select:none;}
+  #hlbtn:hover{background:#000;}
+  @media (max-width:880px){
+    #topbar{display:flex;}
+    .layout{flex-direction:column;}
+    #sidebar{position:fixed; top:0; left:0; height:100%; z-index:70; background:var(--surface); width:82vw; max-width:320px; transform:translateX(-100%); transition:transform .22s ease; box-shadow:8px 0 30px rgba(0,0,0,.12);}
+    #sidebar.open{transform:translateX(0);}
+    #overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:65;}
+    #overlay.show{display:block;}
+    main{padding:28px 20px 100px; max-width:100%;}
+    h1{font-size:25px;}
+  }
+  main{overflow-wrap:break-word;}
+  @media(max-width:700px){.tbl-wrap table{min-width:620px}}
+  .src{display:inline-block;font:600 11px/1.5 Inter,Arial,sans-serif;padding:0 6px;border-radius:4px;vertical-align:1px;white-space:nowrap;letter-spacing:.01em}
+  .s-ilae{background:#E8EDF7;color:#2F4B8A}.s-utd{background:#E3F2EA;color:#14532D}.s-aes{background:#F4E8F6;color:#5B2163}.s-goc{background:#FBEFE0;color:#6B3E06}.s-khac{background:#EFEDE7;color:#4A4741}
+  [data-theme="dark"] .s-ilae,.dark .s-ilae{background:#22304f;color:#c9d6f5}
+
+  .s-a{background:#E8EDF7;color:#2F4B8A}.s-b{background:#E3F2EA;color:#14532D}.s-c{background:#F4E8F6;color:#5B2163}.s-d{background:#FBEFE0;color:#6B3E06}.s-e{background:#EFEDE7;color:#4A4741}.s-f{background:#FDE8E8;color:#8A1C1C}
+  .flow{margin:22px 0;display:flex;flex-direction:column;align-items:stretch}
+  .flow .st{background:var(--surface);border:1.5px solid var(--accent);border-radius:10px;padding:12px 16px;font-size:14.5px}
+  .flow .st b.h{display:block;color:var(--accent-ink);font-size:13px;letter-spacing:.03em;margin-bottom:4px}
+  .flow .st.red{border-color:#B42318;background:#FEF3F2}.flow .st.red b.h{color:#B42318}
+  .flow .st.grn{border-color:#15803D;background:#F0FDF4}.flow .st.grn b.h{color:#15803D}
+  .flow .ar{align-self:center;width:2px;height:26px;background:var(--accent);position:relative;margin:2px 0 8px}
+  .flow .ar:after{content:"";position:absolute;left:-6px;bottom:-8px;border:7px solid transparent;border-top:9px solid var(--accent)}
+  .flow .ar span{position:absolute;left:12px;top:2px;font-size:12px;color:var(--ink-2);white-space:nowrap}
+  .flow .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .order{background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #15803D;border-radius:8px;padding:12px 16px;margin:16px 0;font-size:14.5px}
+  .order .ot{font-weight:700;color:#14532D;font-size:13px;letter-spacing:.03em;margin-bottom:6px}
+  .order ol,.order ul{margin:0}
+  .trap{background:#FEF3F2;border:1px solid #FECDCA;border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14.5px}
+  .trap .tt{font-weight:700;color:#B42318;font-size:13px;margin-bottom:6px}
+  .easy{background:#FFFBEB;border:1px solid #FDE68A;border-left:4px solid #D97706;border-radius:8px;padding:14px 18px;margin:18px 0;font-size:15px}
+  .easy .et{font-weight:700;color:#92400E;font-size:13px;letter-spacing:.03em;margin-bottom:6px}
+  .fig{margin:22px 0;background:#fff;border:1px solid var(--line,#e5e7eb);border-radius:12px;padding:12px;overflow-x:auto}
+  .fig svg{display:block;width:100%;height:auto;cursor:zoom-in}
+  .fig.zoom svg{min-width:720px;cursor:zoom-out}
+  .fig .zh{font-size:12px;color:#6b7280;text-align:right;margin-bottom:4px}
+  @media(min-width:760px){.fig .zh{display:none}}
+  .fig figcaption{font-size:13.5px;color:var(--ink-2,#4b5563);margin-top:8px;line-height:1.5}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="topbar"><button id="menuBtn" aria-label="Mục lục">☰ Mục lục</button><div class="ttl">Định khu nhồi máu não và đọc CTA</div></div>
+<div id="overlay"></div>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="eyebrow">CHUYÊN ĐỀ THẦN KINH · ĐỘT QUỴ 2026</div>
+    <div class="doc-title">Định khu nhồi máu não và đọc CTA</div>
+    <div id="readpct">Đã đọc: 0%</div>
+    <ul id="toc"></ul>
+    <div id="sidebar-foot">
+      <div id="hlcount">0 đoạn đã highlight</div>
+      <button id="clearHl">Xoá tất cả highlight</button>
+    </div>
+  </aside>
+
+  <main id="content">
+<span class="kicker">CHUYÊN ĐỀ THẦN KINH · ĐỘT QUỴ — ĐỊNH KHU</span>
+<h1>Định khu nhồi máu não trên lâm sàng — giải phẫu chức năng mạch máu não, các hội chứng động mạch, ứng dụng NIHSS · POST-NIHSS · ASPECTS · PC-ASPECTS và đọc CTA tìm chỗ tắc</h1>
+<div class="byline">Biên soạn: BS. Huỳnh Hữu Minh (với hỗ trợ của Claude) · AHA/ASA 2026 Guideline for the Early Management of Acute Ischemic Stroke (bản dịch trong thư viện) · Blumenfeld, Neuroanatomy through Clinical Cases (3e) · Caplan's Stroke · Osborn's Brain (2e) · Barber 2000 (ASPECTS) · Puetz 2008 (pc-ASPECTS) · Alemseged 2022 (POST-NIHSS) · NIH Stroke Scale</div>
+<div class="cite">Bản tổng hợp tóm lược bằng lời của người biên soạn; các hình là sơ đồ tự vẽ (đã đơn giản hoá, không theo tỉ lệ giải phẫu thật). Sẽ đối chiếu, bổ sung thêm theo bài giảng giải phẫu mạch máu não người học gửi. Tài liệu học tập — đối chiếu phác đồ đột quỵ của bệnh viện.</div>
+
+<div class="box">
+<div class="box-title">ĐỌC NHÃN NGUỒN</div>
+<p style="margin:0"><span class="src s-a">AHA 2026</span> hướng dẫn nhồi máu não cấp · <span class="src s-b">Giải phẫu</span> Blumenfeld, Osborn, Caplan · <span class="src s-c">Thang điểm</span> bài gốc NIHSS, ASPECTS, pc-ASPECTS, POST-NIHSS · <span class="src s-d">Thử nghiệm</span> · <span class="src s-e">Khác</span>.</p>
+</div>
+
+<div class="box">
+<div class="box-title">MỘT MÀN HÌNH: TỪ TRIỆU CHỨNG ĐẾN CHỖ TẮC</div>
+<ol style="margin:0;padding-left:20px">
+<li><strong>Trước hay sau?</strong> Mất ngôn ngữ, lãng quên nửa người, lệch mắt về một bên, liệt mặt – tay nặng hơn chân → <strong>tuần hoàn trước</strong>. Chóng mặt, nhìn đôi, liệt dây sọ "bắt chéo", thất điều, bán manh đơn độc, rối loạn ý thức đột ngột → <strong>tuần hoàn sau</strong>. <span class="src s-b">Giải phẫu</span></li>
+<li><strong>Vỏ hay sâu?</strong> Có <strong>dấu hiệu vỏ não</strong> (ngôn ngữ, lãng quên, lệch mắt, bán manh, mất nhận thức cảm giác vỏ) → tổn thương vỏ, thường do <strong>huyết khối tắc mạch, nghi tắc mạch máu lớn</strong>. Liệt đều mặt – tay – chân, không dấu vỏ → <strong>ổ khuyết sâu</strong> (bao trong, cầu não). <span class="src s-b">Giải phẫu</span></li>
+<li><strong>Tay hay chân nặng hơn?</strong> Mặt – tay &gt; chân → động mạch não giữa; chân &gt; tay → động mạch não trước. <span class="src s-b">Giải phẫu</span></li>
+<li><strong>Chấm NIHSS</strong> — ≥ 6 kèm dấu vỏ → nghi tắc mạch máu lớn → <strong>chụp CTA cổ – sọ ngay</strong> (trong 24 giờ, không chờ creatinine). Tuần hoàn sau: NIHSS đánh giá thấp mức độ nặng → thêm <strong>POST-NIHSS</strong> (dáng đi, nuốt, ho). <span class="src s-a">AHA 2026</span> <span class="src s-c">Thang điểm</span></li>
+<li><strong>Đọc CT</strong>: ASPECTS (trước) / PC-ASPECTS (sau) để ước lượng lõi nhồi máu. <strong>Đọc CTA</strong> có hệ thống từ cung động mạch chủ đến nhánh xa, <strong>đối chiếu với hội chứng lâm sàng</strong> — lâm sàng và vị trí tắc phải khớp nhau. <span class="src s-a">AHA 2026</span></li>
+<li>Vị trí tắc quyết định điều trị: <strong>cảnh trong/M1, thân nền</strong> → lấy huyết khối tới 24 giờ; M2 ưu thế → hợp lý trong 6 giờ; M2 không ưu thế, nhánh xa, ACA, PCA → <strong>không</strong> lấy huyết khối (tiêu huyết khối nếu trong cửa sổ). <span class="src s-a">AHA 2026</span></li>
+</ol>
+</div>
+
+<h2 id="h-gp">1. Giải phẫu chức năng mạch máu não</h2>
+<div class="easy"><div class="et">NGUYÊN TẮC ĐỂ NHỚ</div>
+Não được nuôi bởi <strong>hai hệ</strong>: <strong>tuần hoàn trước</strong> (hai động mạch cảnh trong → động mạch não trước và não giữa, nuôi khoảng 2/3 trước bán cầu) và <strong>tuần hoàn sau</strong> (hai động mạch đốt sống → thân nền → động mạch não sau, nuôi thân não, tiểu não, đồi thị, thuỳ chẩm, mặt dưới thuỳ thái dương). Hai hệ nối với nhau qua <strong>đa giác Willis</strong>. Mỗi động mạch có hai loại nhánh: <strong>nhánh vỏ (nông)</strong> — có tuần hoàn bàng hệ màng mềm nên tắc thường gây ổ nhồi máu thay đổi tuỳ bàng hệ; và <strong>nhánh xuyên (sâu)</strong> — là động mạch tận, không có bàng hệ, tắc là nhồi máu (ổ khuyết, hạch nền, đồi thị, thân não).
+</div>
+
+<figure class="fig"><div class="zh">Chạm vào hình để phóng to / thu nhỏ</div>
+<svg viewBox="0 0 600 600" role="img" aria-label="Sơ đồ đa giác Willis và các đoạn động mạch não">
+<defs><marker id="w1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<style>.wl{font-size:14px;font-family:sans-serif;fill:#1f2937}.ws{font-size:12px;font-family:sans-serif;fill:#4b5563}.wb{font-size:14px;font-weight:bold;font-family:sans-serif}</style>
+<text x="300" y="22" text-anchor="middle" class="wb" style="fill:#374151">Nhìn từ mặt dưới não (phía trước ở trên)</text>
+<!-- ACA blue -->
+<path d="M262,150 L262,48" stroke="#2563EB" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M338,150 L338,48" stroke="#2563EB" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M205,222 L262,150" stroke="#2563EB" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M395,222 L338,150" stroke="#2563EB" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M262,150 L338,150" stroke="#0EA5E9" stroke-width="5" fill="none"/>
+<path d="M262,152 C240,160 228,172 222,186" stroke="#2563EB" stroke-width="2.5" fill="none"/>
+<text x="300" y="142" text-anchor="middle" class="ws" style="fill:#0369A1">Thông trước</text>
+<text x="225" y="178" class="wl" style="fill:#1D4ED8;font-weight:bold" text-anchor="end">A1</text>
+<text x="252" y="92" class="wl" style="fill:#1D4ED8;font-weight:bold" text-anchor="end">A2</text>
+<text x="348" y="92" class="wl" style="fill:#1D4ED8;font-weight:bold">A2</text>
+<text x="300" y="42" text-anchor="middle" class="ws">→ A3 quanh gối thể chai, A4–A5 trên thể chai</text>
+<text x="150" y="106" class="ws" text-anchor="end" style="fill:#1D4ED8">ĐM quặt ngược</text>
+<text x="150" y="120" class="ws" text-anchor="end" style="fill:#1D4ED8">Heubner</text>
+<path d="M154,116 L218,184" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="3 3"/>
+<!-- MCA red -->
+<path d="M205,222 L95,212" stroke="#DC2626" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path d="M395,222 L505,212" stroke="#DC2626" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path d="M95,212 C70,200 55,180 40,160" stroke="#DC2626" stroke-width="5" fill="none"/>
+<path d="M95,212 C72,225 58,245 42,265" stroke="#DC2626" stroke-width="5" fill="none"/>
+<path d="M505,212 C530,200 545,180 560,160" stroke="#DC2626" stroke-width="5" fill="none"/>
+<path d="M505,212 C528,225 542,245 558,265" stroke="#DC2626" stroke-width="5" fill="none"/>
+<path d="M175,219 L170,196 M160,218 L153,197 M145,216 L137,196" stroke="#F87171" stroke-width="2"/>
+<text x="150" y="245" class="wl" style="fill:#B91C1C;font-weight:bold" text-anchor="middle">M1</text>
+<text x="160" y="190" class="ws" style="fill:#B91C1C" text-anchor="middle">nhánh bèo vân</text>
+<text x="38" y="150" class="ws" style="fill:#B91C1C">M2 trên</text>
+<text x="38" y="285" class="ws" style="fill:#B91C1C">M2 dưới</text>
+<text x="450" y="245" class="wl" style="fill:#B91C1C;font-weight:bold" text-anchor="middle">M1</text>
+<text x="470" y="178" class="ws" style="fill:#B91C1C">M2 trên</text>
+<text x="520" y="285" class="ws" style="fill:#B91C1C">M2 dưới</text>
+<!-- ICA -->
+<circle cx="205" cy="225" r="16" fill="#FDBA74" stroke="#C2410C" stroke-width="2"/>
+<circle cx="395" cy="225" r="16" fill="#FDBA74" stroke="#C2410C" stroke-width="2"/>
+<text x="205" y="230" text-anchor="middle" class="ws" style="font-weight:bold;fill:#7C2D12">ICA</text>
+<text x="395" y="230" text-anchor="middle" class="ws" style="font-weight:bold;fill:#7C2D12">ICA</text>
+<!-- AChA -->
+<path d="M200,240 C185,265 175,285 160,300" stroke="#F97316" stroke-width="2.5" fill="none"/>
+<text x="150" y="315" class="ws" style="fill:#C2410C" text-anchor="end">ĐM mạch mạc trước</text>
+<!-- PComm -->
+<path d="M208,240 L232,330" stroke="#8B5CF6" stroke-width="4" fill="none"/>
+<path d="M392,240 L368,330" stroke="#8B5CF6" stroke-width="4" fill="none"/>
+<text x="250" y="290" class="ws" style="fill:#6D28D9">Thông sau</text>
+<!-- PCA purple -->
+<path d="M300,345 L232,330" stroke="#7C3AED" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M300,345 L368,330" stroke="#7C3AED" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M232,330 C190,340 150,365 120,400" stroke="#7C3AED" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M368,330 C410,340 450,365 480,400" stroke="#7C3AED" stroke-width="6" fill="none" stroke-linecap="round"/>
+<text x="262" y="358" class="wl" style="fill:#6D28D9;font-weight:bold" text-anchor="middle">P1</text>
+<text x="160" y="392" class="wl" style="fill:#6D28D9;font-weight:bold">P2</text>
+<text x="430" y="392" class="wl" style="fill:#6D28D9;font-weight:bold">P2</text>
+<path d="M290,348 L284,365 M300,349 L300,368 M310,348 L316,365" stroke="#A78BFA" stroke-width="2"/>
+<text x="412" y="306" class="ws" style="fill:#6D28D9">nhánh xuyên đồi thị</text>
+<text x="412" y="320" class="ws" style="fill:#6D28D9">(ĐM Percheron)</text><path d="M410,316 L312,358" stroke="#C4B5FD" stroke-width="1.5" stroke-dasharray="3 3"/>
+<!-- basilar green -->
+<path d="M300,345 L300,500" stroke="#059669" stroke-width="9" fill="none"/>
+<path d="M300,365 C330,368 360,372 395,385" stroke="#10B981" stroke-width="3.5" fill="none"/>
+<path d="M300,365 C270,368 240,372 205,385" stroke="#10B981" stroke-width="3.5" fill="none"/>
+<text x="402" y="420" class="ws" style="fill:#047857">ĐM tiểu não trên (SCA)</text>
+<path d="M300,440 C330,443 360,448 390,458" stroke="#10B981" stroke-width="3" fill="none"/>
+<path d="M300,440 C270,443 240,448 210,458" stroke="#10B981" stroke-width="3" fill="none"/>
+<text x="396" y="463" class="ws" style="fill:#047857">AICA</text>
+<path d="M300,410 L326,413 M300,425 L274,428" stroke="#6EE7B7" stroke-width="2"/>
+<text x="318" y="430" class="ws" style="fill:#047857">nhánh cầu não</text>
+<text x="290" y="470" class="wl" style="fill:#047857;font-weight:bold" text-anchor="end">Thân nền</text>
+<!-- vertebral -->
+<path d="M300,500 C285,520 265,545 255,585" stroke="#059669" stroke-width="7" fill="none"/>
+<path d="M300,500 C315,520 335,545 345,585" stroke="#059669" stroke-width="7" fill="none"/>
+<path d="M262,560 C235,560 215,565 195,575" stroke="#10B981" stroke-width="3" fill="none"/>
+<path d="M338,560 C365,560 385,565 405,575" stroke="#10B981" stroke-width="3" fill="none"/>
+<text x="190" y="572" class="ws" style="fill:#047857" text-anchor="end">PICA</text>
+<text x="410" y="590" class="ws" style="fill:#047857">PICA</text>
+<text x="300" y="596" text-anchor="middle" class="wl" style="fill:#047857;font-weight:bold">2 ĐM đốt sống (V4)</text>
+<!-- legend -->
+<rect x="430" y="40" width="160" height="112" rx="8" fill="#ffffff" stroke="#e5e7eb"/>
+<circle cx="446" cy="60" r="6" fill="#2563EB"/><text x="458" y="64" class="ws">ĐM não trước (ACA)</text>
+<circle cx="446" cy="82" r="6" fill="#DC2626"/><text x="458" y="86" class="ws">ĐM não giữa (MCA)</text>
+<circle cx="446" cy="104" r="6" fill="#7C3AED"/><text x="458" y="108" class="ws">ĐM não sau (PCA)</text>
+<circle cx="446" cy="126" r="6" fill="#059669"/><text x="458" y="130" class="ws">Đốt sống – thân nền</text>
+<circle cx="446" cy="146" r="6" fill="#FDBA74"/><text x="458" y="150" class="ws">ĐM cảnh trong (ICA)</text>
+</svg>
+<figcaption>Hình 1 (tự vẽ, sơ đồ hoá). Đa giác Willis và tên các đoạn. M1 cho các nhánh bèo vân (nhánh xuyên) nuôi hạch nền – bao trong; A1 và đoạn đầu A2 cho động mạch quặt ngược Heubner; P1 cho các nhánh xuyên đồi thị – não giữa; động mạch mạch mạc trước tách từ ICA ngay sau động mạch thông sau.</figcaption>
+</figure>
+
+<h3 id="h-gp-tr">1.1. Tuần hoàn trước</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 1. Các đoạn, nhánh và vùng cấp máu — tuần hoàn trước</caption>
+<tr><th>Động mạch / đoạn</th><th>Mốc giải phẫu</th><th>Nhánh quan trọng → vùng nuôi</th><th>Ý nghĩa lâm sàng</th></tr>
+<tr><td><strong>ICA</strong> (cảnh trong) — đoạn cổ, đá, xoang hang, mỏm yên (theo Bouthillier C1–C7)</td><td>Từ chỗ chia đôi cảnh chung (ngang C3–C4) → chia thành ACA và MCA ở đoạn tận</td><td>Động mạch mắt (võng mạc) · động mạch thông sau · <strong>động mạch mạch mạc trước</strong> (cánh tay sau bao trong, dải thị, thể gối ngoài, móc hồi hải mã)</td><td>Mù một mắt thoáng qua (amaurosis fugax) = tắc mạch động mạch mắt → báo động hẹp ICA. Tắc ICA có thể không triệu chứng nếu đa giác Willis tốt, hoặc gây nhồi máu cả vùng MCA + ACA</td></tr>
+<tr><td><strong>ACA — A1</strong></td><td>Từ ICA đến động mạch thông trước</td><td>Nhánh xuyên đậu vân trong → đầu nhân đuôi, cánh tay trước bao trong</td><td>Tắc A1 thường <strong>im lặng</strong> nếu thông trước tốt (A2 nhận máu từ bên kia)</td></tr>
+<tr><td><strong>ACA — A2 → A5</strong></td><td>A2 từ thông trước đến gối thể chai; A3 quanh gối; A4–A5 trên thể chai</td><td><strong>Quặt ngược Heubner</strong> (đầu nhân đuôi, bèo, cánh tay trước bao trong) · ổ mắt – trán · cực trán · <strong>viền thể chai, quanh thể chai</strong> → mặt trong thuỳ trán – đỉnh (vùng vận động – cảm giác của <strong>chân</strong>, vùng vận động phụ), thể chai</td><td>Liệt <strong>chân &gt; tay</strong>, mất động lực (abulia), tiểu không tự chủ, phản xạ nắm</td></tr>
+<tr><td><strong>MCA — M1</strong> (đoạn ngang)</td><td>Từ chỗ chia ICA đến ngưỡng thuỳ đảo (gối)</td><td><strong>Các nhánh bèo vân</strong> (10–15 nhánh) → nhân bèo, phần trên bao trong, thân nhân đuôi; nhánh thái dương trước</td><td>Tắc <strong>M1 gần</strong> → nhồi máu cả sâu (hạch nền) lẫn vỏ. Tắc <strong>M1 xa</strong> (sau chỗ tách nhánh bèo vân) → hạch nền được tha, chỉ nhồi máu vỏ</td></tr>
+<tr><td><strong>MCA — M2</strong> (đoạn thuỳ đảo)</td><td>Chạy trên thuỳ đảo, thường chia <strong>thân trên</strong> và <strong>thân dưới</strong> (có thể chia ba)</td><td>Thân trên → thuỳ trán ngoài (vận động mặt – tay, vùng Broca, vùng mắt trán) · thân dưới → thuỳ thái dương, đỉnh dưới (vùng Wernicke, tia thị, hồi góc)</td><td>Thân trên: liệt mặt – tay + mất ngôn ngữ vận động. Thân dưới: mất ngôn ngữ cảm nhận/lú lẫn, bán manh góc trên, ít liệt</td></tr>
+<tr><td><strong>M3</strong> (nắp) → <strong>M4</strong> (vỏ)</td><td>Ra khỏi rãnh Sylvius, toả trên mặt ngoài bán cầu</td><td>Các nhánh vỏ tận</td><td>Tắc nhánh nhỏ → hội chứng vỏ khu trú (mất ngôn ngữ đơn thuần, yếu tay đơn thuần)</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-b">Giải phẫu</span>. Biến thể hay gặp: <strong>A1 thiểu sản</strong> (một A1 nuôi cả hai A2 — tắc A1 bên trội có thể gây nhồi máu ACA hai bên), <strong>ACA đơn (azygos)</strong>, M1 chia sớm.</p>
+
+<h3 id="h-gp-sau">1.2. Tuần hoàn sau</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 2. Các đoạn, nhánh và vùng cấp máu — tuần hoàn sau</caption>
+<tr><th>Động mạch</th><th>Nhánh → vùng nuôi</th><th>Ý nghĩa lâm sàng</th></tr>
+<tr><td><strong>Đốt sống</strong> V1 (gốc → lỗ ngang C6), V2 (trong lỗ ngang), V3 (vòng quanh đốt đội), <strong>V4</strong> (trong sọ)</td><td>V4 cho <strong>PICA</strong> (hành não bên, mặt dưới tiểu não) và động mạch gai trước (hành não giữa); hai đốt sống hợp thành thân nền ở bờ dưới cầu não</td><td>Tắc V4/PICA → <strong>Wallenberg</strong>, nhồi máu tiểu não dưới. Một đốt sống thiểu sản thường gặp (bình thường)</td></tr>
+<tr><td><strong>Thân nền</strong></td><td>Nhánh xuyên cạnh giữa và mũ ngắn → cầu não · <strong>AICA</strong> → cầu não bên dưới, tiểu não trước dưới, <strong>tai trong</strong> (động mạch mê nhĩ) · <strong>SCA</strong> → mặt trên tiểu não, não giữa bên</td><td>Tắc thân nền: hôn mê, liệt tứ chi, hội chứng khoá trong, thường có tiền triệu dao động. AICA: chóng mặt + điếc đột ngột</td></tr>
+<tr><td><strong>PCA — P1</strong> (từ đỉnh thân nền đến thông sau)</td><td><strong>Nhánh xuyên đồi thị (cạnh giữa)</strong> → đồi thị giữa, não giữa; biến thể <strong>động mạch Percheron</strong> (một thân nuôi đồi thị giữa hai bên)</td><td>Tắc → nhồi máu đồi thị cạnh giữa ± não giữa: ngủ gà, liệt nhìn dọc, rối loạn trí nhớ; Weber</td></tr>
+<tr><td><strong>PCA — P2 → P4</strong></td><td>Nhánh đồi thị – gối (đồi thị bụng sau → cảm giác) · mạch mạc sau (gối thể, đồi thị sau) · nhánh thái dương dưới (hồi hải mã) · <strong>cựa – chẩm đỉnh</strong> (vỏ thị giác)</td><td>Bán manh đồng danh, mất cảm giác nửa người kiểu đồi thị, rối loạn trí nhớ, mất đọc không mất viết</td></tr>
+<tr><td><strong>Động mạch thông sau</strong></td><td>Nhánh củ – đồi thị (đồi thị trước)</td><td>PCA "bào thai" (PCA nhận máu chủ yếu từ ICA qua thông sau, P1 nhỏ) — gặp ~ 20–30%: tắc ICA có thể gây nhồi máu cả vùng PCA</td></tr>
+</table></div>
+
+<h3 id="h-gp-vung">1.3. Vùng cấp máu trên lát cắt ngang và đứng ngang</h3>
+<figure class="fig"><div class="zh">Chạm vào hình để phóng to / thu nhỏ</div>
+<svg viewBox="0 0 600 470" role="img" aria-label="Vùng cấp máu ACA, MCA, PCA và các nhánh sâu trên hai lát cắt ngang">
+<defs>
+<clipPath id="cp1"><ellipse cx="150" cy="235" rx="120" ry="175"/></clipPath>
+<clipPath id="cp2"><ellipse cx="450" cy="235" rx="120" ry="175"/></clipPath>
+</defs>
+<style>.vl{font-size:13px;font-family:sans-serif;fill:#111827}.vb{font-size:14px;font-weight:bold;font-family:sans-serif;fill:#111827}</style>
+<text x="150" y="40" text-anchor="middle" class="vb">A. Ngang mức hạch nền</text>
+<text x="450" y="40" text-anchor="middle" class="vb">B. Ngang mức trung tâm bán bầu dục</text>
+<g clip-path="url(#cp1)">
+<rect x="0" y="0" width="300" height="470" fill="#FECACA"/>
+<polygon points="150,40 92,40 112,170 150,178 188,170 208,40" fill="#BFDBFE"/>
+<polygon points="150,420 50,420 78,330 122,300 150,296 178,300 222,330 250,420" fill="#DDD6FE"/>
+</g>
+<ellipse cx="150" cy="235" rx="120" ry="175" fill="none" stroke="#374151" stroke-width="2"/>
+<line x1="150" y1="60" x2="150" y2="410" stroke="#374151" stroke-dasharray="4 4"/>
+<!-- deep structures left hemisphere (image left = patient right; schematic) -->
+<path d="M132,175 C118,180 112,200 120,212" stroke="#1E3A8A" stroke-width="10" fill="none" stroke-linecap="round" opacity=".55"/>
+<ellipse cx="102" cy="222" rx="18" ry="34" fill="#FDBA74" stroke="#C2410C"/>
+<path d="M126,200 L120,262" stroke="#F59E0B" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="132" cy="275" rx="15" ry="22" fill="#C4B5FD" stroke="#6D28D9"/>
+<path d="M120,250 L124,268" stroke="#FB923C" stroke-width="6" stroke-linecap="round"/>
+<!-- right side mirror -->
+<ellipse cx="198" cy="222" rx="18" ry="34" fill="#FDBA74" stroke="#C2410C"/>
+<ellipse cx="168" cy="275" rx="15" ry="22" fill="#C4B5FD" stroke="#6D28D9"/>
+<text x="150" y="112" text-anchor="middle" class="vl" style="font-weight:bold;fill:#1D4ED8">ACA</text>
+<text x="52" y="235" text-anchor="middle" class="vl" style="font-weight:bold;fill:#B91C1C">MCA</text>
+<text x="150" y="375" text-anchor="middle" class="vl" style="font-weight:bold;fill:#6D28D9">PCA</text>
+<g clip-path="url(#cp2)">
+<rect x="300" y="0" width="300" height="470" fill="#FECACA"/>
+<polygon points="450,40 398,40 405,250 425,330 450,340 475,330 495,250 502,40" fill="#BFDBFE"/>
+<polygon points="450,420 390,420 410,360 450,350 490,360 510,420" fill="#DDD6FE"/>
+</g>
+<ellipse cx="450" cy="235" rx="120" ry="175" fill="none" stroke="#374151" stroke-width="2"/>
+<line x1="450" y1="60" x2="450" y2="410" stroke="#374151" stroke-dasharray="4 4"/>
+<path d="M403,70 C405,160 407,250 428,330" stroke="#111827" stroke-width="2" stroke-dasharray="2 4" fill="none"/>
+<path d="M497,70 C495,160 493,250 472,330" stroke="#111827" stroke-width="2" stroke-dasharray="2 4" fill="none"/>
+<text x="450" y="180" text-anchor="middle" class="vl" style="font-weight:bold;fill:#1D4ED8">ACA</text>
+<text x="360" y="235" text-anchor="middle" class="vl" style="font-weight:bold;fill:#B91C1C">MCA</text>
+<text x="540" y="235" text-anchor="middle" class="vl" style="font-weight:bold;fill:#B91C1C">MCA</text>
+<text x="450" y="395" text-anchor="middle" class="vl" style="font-weight:bold;fill:#6D28D9">PCA</text>
+<text x="322" y="120" class="vl" style="font-size:11px">giáp ranh</text>
+<text x="322" y="134" class="vl" style="font-size:11px">ACA–MCA</text>
+<!-- legend -->
+<rect x="10" y="420" width="580" height="46" rx="8" fill="#ffffff" stroke="#e5e7eb"/>
+<rect x="22" y="430" width="12" height="12" fill="#BFDBFE"/><text x="40" y="441" class="vl">ACA</text>
+<rect x="82" y="430" width="12" height="12" fill="#FECACA"/><text x="100" y="441" class="vl">MCA (vỏ)</text>
+<rect x="172" y="430" width="12" height="12" fill="#DDD6FE"/><text x="190" y="441" class="vl">PCA</text>
+<rect x="232" y="430" width="12" height="12" fill="#FDBA74"/><text x="250" y="441" class="vl">nhân bèo (bèo vân – M1)</text>
+<rect x="420" y="430" width="12" height="12" fill="#F59E0B"/><text x="438" y="441" class="vl">bao trong</text>
+<rect x="22" y="448" width="12" height="12" fill="#93C5FD"/><text x="40" y="459" class="vl">đầu nhân đuôi (Heubner)</text>
+<rect x="232" y="448" width="12" height="12" fill="#FB923C"/><text x="250" y="459" class="vl">cánh tay sau bao trong (mạch mạc trước)</text>
+<rect x="510" y="448" width="12" height="12" fill="#C4B5FD"/><text x="528" y="459" class="vl">đồi thị</text>
+</svg>
+<figcaption>Hình 2 (tự vẽ, sơ đồ hoá; phía trước ở trên). A: ở mức hạch nền, ACA nuôi dải trước – giữa, PCA nuôi thuỳ chẩm và đồi thị, MCA nuôi phần lớn mặt ngoài và nhân bèo (qua nhánh bèo vân); cánh tay sau bao trong phần dưới do động mạch mạch mạc trước. B: ở mức cao, ACA nuôi một dải dọc đường giữa chạy ra sau tới thuỳ đỉnh — đường chấm là vùng giáp ranh ACA – MCA (nhồi máu khi tụt áp/hẹp ICA nặng).</figcaption>
+</figure>
+
+<figure class="fig"><div class="zh">Chạm vào hình để phóng to / thu nhỏ</div>
+<svg viewBox="0 0 600 400" role="img" aria-label="Lát cắt đứng ngang: vùng vận động chân do ACA, tay mặt do MCA, bao trong do nhánh xuyên">
+<style>.dhl{font-size:13px;font-family:sans-serif;fill:#111827}.dhb{font-size:14px;font-weight:bold;font-family:sans-serif}</style>
+<path d="M300,60 C210,55 120,95 85,170 C60,225 75,290 120,325 L300,325 Z" fill="#FECACA" stroke="#374151" stroke-width="2"/>
+<path d="M300,60 C265,60 240,68 228,82 L248,250 L300,250 Z" fill="#BFDBFE"/>
+<path d="M300,60 L300,325" stroke="#374151" stroke-width="2"/>
+<path d="M240,150 C220,190 215,230 228,262" stroke="#F59E0B" stroke-width="12" fill="none" stroke-linecap="round"/>
+<ellipse cx="268" cy="275" rx="22" ry="20" fill="#C4B5FD" stroke="#6D28D9"/>
+<!-- homunculus labels -->
+<text x="262" y="100" class="dhb" style="fill:#1D4ED8">Chân</text>
+<text x="150" y="110" class="dhb" style="fill:#B91C1C">Thân</text>
+<text x="105" y="165" class="dhb" style="fill:#B91C1C">Tay</text>
+<text x="85" y="232" class="dhb" style="fill:#B91C1C">Mặt</text>
+<text x="96" y="278" class="dhl" style="fill:#B91C1C">Lưỡi, nuốt</text>
+<text x="196" y="210" class="dhl" style="font-weight:bold;fill:#92400E" text-anchor="end">Bao trong</text>
+<text x="300" y="352" text-anchor="middle" class="dhl">Đường giữa (khe liên bán cầu)</text>
+<!-- explanation -->
+<rect x="330" y="50" width="260" height="290" rx="10" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="344" y="76" class="dhb" style="fill:#1D4ED8">ACA (xanh)</text>
+<text x="344" y="96" class="dhl">nuôi mặt trong bán cầu → vùng</text>
+<text x="344" y="114" class="dhl">vận động, cảm giác của CHÂN</text>
+<text x="344" y="132" class="dhl">→ liệt chân &gt; tay</text>
+<text x="344" y="164" class="dhb" style="fill:#B91C1C">MCA (đỏ)</text>
+<text x="344" y="184" class="dhl">nuôi mặt ngoài → MẶT, TAY</text>
+<text x="344" y="202" class="dhl">(+ ngôn ngữ, lệch mắt, lãng quên)</text>
+<text x="344" y="220" class="dhl">→ liệt mặt – tay &gt; chân</text>
+<text x="344" y="252" class="dhb" style="fill:#92400E">Bao trong (cam)</text>
+<text x="344" y="272" class="dhl">mặt – tay – chân dồn sát nhau</text>
+<text x="344" y="290" class="dhl">→ ổ khuyết nhỏ cũng liệt ĐỀU</text>
+<text x="344" y="308" class="dhl">mặt – tay – chân, không dấu vỏ</text>
+<text x="344" y="330" class="dhl" style="fill:#6D28D9">Đồi thị (tím): cảm giác nửa người</text>
+</svg>
+<figcaption>Hình 3 (tự vẽ). Lát cắt đứng ngang qua vùng vận động (một bán cầu) — bản đồ "người tí hon" vận động giải thích vì sao ACA gây liệt chân, MCA gây liệt mặt – tay, còn ổ khuyết bao trong gây liệt đều ba vùng.</figcaption>
+</figure>
+
+<h2 id="h-nt">2. Nguyên tắc định khu tại giường</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 3. Các "câu hỏi định khu" và dấu hiệu trả lời</caption>
+<tr><th>Câu hỏi</th><th>Gợi ý A</th><th>Gợi ý B</th></tr>
+<tr><td>Trước hay sau?</td><td><strong>Trước</strong>: mất ngôn ngữ, lãng quên, lệch mắt liên hợp, liệt mặt kiểu trung ương cùng bên liệt chi, mù một mắt (ICA)</td><td><strong>Sau</strong>: chóng mặt + dấu thân não, nhìn đôi, <strong>hội chứng bắt chéo</strong> (dây sọ một bên + liệt/rối loạn cảm giác chi bên kia), thất điều, bán manh đơn độc, liệt tứ chi, hôn mê đột ngột</td></tr>
+<tr><td>Vỏ hay dưới vỏ?</td><td><strong>Vỏ</strong>: ngôn ngữ, lãng quên, bán manh, lệch mắt, mất nhận thức cảm giác vỏ (không nhận đồ vật trong tay, không phân biệt 2 điểm), liệt không đều (mặt – tay &gt;&gt; chân)</td><td><strong>Sâu</strong> (ổ khuyết): liệt đều mặt – tay – chân hoặc rối loạn cảm giác đều nửa người, <strong>không</strong> dấu vỏ</td></tr>
+<tr><td>Bán cầu nào?</td><td><strong>Ưu thế</strong> (trái ở &gt; 95% người thuận tay phải, ~ 70% thuận tay trái): mất ngôn ngữ, hội chứng Gerstmann, mất dùng động tác hai bên</td><td><strong>Không ưu thế</strong> (phải): lãng quên nửa người trái, mất nhận biết bệnh (anosognosia), mất dùng động tác mặc quần áo, dựng hình</td></tr>
+<tr><td>Lệch mắt về phía nào?</td><td>Tổn thương <strong>bán cầu</strong> (vùng mắt trán): mắt nhìn <strong>về phía tổn thương</strong>, tức nhìn xa phía liệt</td><td>Tổn thương <strong>cầu não</strong>: mắt nhìn <strong>về phía liệt</strong> (xa tổn thương). Cơn co giật: nhìn xa ổ động kinh</td></tr>
+<tr><td>Liệt mặt kiểu gì?</td><td><strong>Trung ương</strong> (nửa dưới mặt, tha trán) cùng bên liệt chi → trên nhân (bán cầu, bao trong)</td><td><strong>Ngoại biên</strong> (cả trán) bên đối diện liệt chi → cầu não (Millard–Gubler)</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-b">Giải phẫu</span>. Quy tắc nhanh: tìm <strong>dây sọ bị ảnh hưởng</strong> để xác định tầng thân não (III–IV: não giữa; V–VIII: cầu não; IX–XII: hành não), rồi tìm bó dài bị ảnh hưởng (bó tháp, bó gai đồi thị, liềm giữa) để xác định trong – ngoài.</p>
+
+<h2 id="h-hc">3. Các hội chứng mạch máu</h2>
+<h3 id="h-hc-truoc">3.1. Tuần hoàn trước</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 4. Hội chứng tuần hoàn trước — từ vị trí tắc đến biểu hiện</caption>
+<tr><th>Vị trí tắc</th><th>Biểu hiện chính (bên đối diện tổn thương trừ khi ghi khác)</th><th>Giải thích giải phẫu</th></tr>
+<tr><td><strong>ICA đoạn tận ("tắc chữ T")</strong> — ICA + M1 + A1</td><td>Liệt nửa người <strong>nặng cả chân</strong>, mất cảm giác nửa người, bán manh, lệch mắt về bên tổn thương, mất ngôn ngữ toàn bộ (bán cầu ưu thế) hoặc lãng quên nặng (không ưu thế); có thể giảm ý thức. NIHSS thường &gt; 20</td><td>Mất cả MCA lẫn ACA — kể cả vùng chân (ACA)</td></tr>
+<tr><td><strong>ICA đoạn cổ</strong></td><td>Từ không triệu chứng đến hội chứng MCA; mù một mắt thoáng qua; nhồi máu vùng giáp ranh; hội chứng Horner + đau cổ (bóc tách)</td><td>Phụ thuộc bàng hệ đa giác Willis và màng mềm</td></tr>
+<tr><td><strong>M1 gần</strong></td><td>Liệt và mất cảm giác <strong>mặt – tay &gt; chân</strong> (chân thường cũng yếu do bao trong), bán manh, <strong>lệch mắt về bên tổn thương</strong>, mất ngôn ngữ toàn bộ (ưu thế) hoặc lãng quên, mất nhận biết bệnh (không ưu thế). NIHSS 15–25</td><td>Nhánh bèo vân (bao trong, hạch nền) + toàn bộ vỏ MCA</td></tr>
+<tr><td><strong>M1 xa</strong> (sau nhánh bèo vân)</td><td>Như M1 nhưng chân nhẹ hơn; trên DWI <strong>hạch nền được tha</strong></td><td>Nhánh bèo vân còn tưới</td></tr>
+<tr><td><strong>M2 thân trên</strong></td><td>Liệt <strong>mặt – tay</strong> (chân nhẹ/không), mất cảm giác vỏ ở tay; <strong>mất ngôn ngữ Broca</strong> (nói không lưu loát, hiểu tương đối tốt) nếu bán cầu ưu thế; lệch mắt</td><td>Thuỳ trán ngoài: vùng vận động mặt – tay, vùng Broca (hồi trán dưới), vùng mắt trán</td></tr>
+<tr><td><strong>M2 thân dưới</strong></td><td><strong>Mất ngôn ngữ Wernicke</strong> (nói lưu loát nhưng vô nghĩa, không hiểu lời) — dễ nhầm "lú lẫn, loạn thần"; bán manh/góc manh trên; <strong>ít hoặc không liệt</strong>. Bán cầu không ưu thế: lãng quên, mất dựng hình, sảng kích động</td><td>Thái dương sau, đỉnh dưới (Wernicke, hồi góc, tia thị Meyer)</td></tr>
+<tr><td><strong>Nhánh bèo vân</strong> (một nhánh xuyên)</td><td><strong>Ổ khuyết</strong>: liệt vận động đơn thuần mặt – tay – chân đều, không dấu vỏ</td><td>Bao trong, nhân bèo — bệnh mạch máu nhỏ (THA, ĐTĐ)</td></tr>
+<tr><td><strong>A1</strong></td><td><strong>Thường không triệu chứng</strong> nếu thông trước tốt. Nếu thông trước kém/A1 bên kia thiểu sản → hội chứng ACA (có thể cả hai bên). Kèm tắc nhánh xuyên đậu vân trong/Heubner → <strong>liệt mặt – tay + nói khó, mất động lực</strong> (đầu nhân đuôi, cánh tay trước bao trong)</td><td>A2 hai bên được nuôi qua thông trước</td></tr>
+<tr><td><strong>A2 – A3</strong> (một bên)</td><td>Liệt và mất cảm giác <strong>chân &gt;&gt; tay</strong>, mặt bình thường; <strong>mất động lực (abulia)</strong>, chậm chạp, phản xạ nắm, <strong>tiểu không tự chủ</strong>; mất ngôn ngữ vận động xuyên vỏ (ưu thế); "bàn tay người ngoài hành tinh", mất dùng động tác tay trái (thể chai)</td><td>Mặt trong trán – đỉnh (chân), vùng vận động phụ, hồi đai, thể chai, trung khu tiểu tiện ở mặt trong thuỳ trán</td></tr>
+<tr><td><strong>ACA hai bên</strong> (một A1 nuôi cả hai A2, ACA đơn)</td><td>Liệt hai chân (dễ nhầm tổn thương tuỷ), <strong>câm bất động</strong>, tiểu không tự chủ</td><td>Mặt trong hai thuỳ trán</td></tr>
+<tr><td><strong>Động mạch mạch mạc trước</strong></td><td>Tam chứng: <strong>liệt nửa người + mất cảm giác nửa người + bán manh</strong> (thường bán manh "hình nêm"), không mất ngôn ngữ/lãng quên đáng kể</td><td>Cánh tay sau bao trong (phần dưới), dải thị, thể gối ngoài</td></tr>
+<tr><td><strong>Vùng giáp ranh ACA – MCA</strong> (tụt áp, hẹp ICA nặng)</td><td>Yếu gốc chi (vai, đùi) — hai bên: "người trong thùng"; mất ngôn ngữ xuyên vỏ</td><td>Vùng nối tiếp cuối nguồn giữa hai động mạch</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-b">Giải phẫu</span>. Các hội chứng vỏ do tắc nhánh MCA ở bán cầu ưu thế cần nhận ra: <strong>Gerstmann</strong> (hồi góc: mất viết, mất tính, mất nhận biết ngón tay, nhầm phải – trái), <strong>mất ngôn ngữ dẫn truyền</strong> (bó cung: lặp lại kém). Bán cầu không ưu thế: <strong>lãng quên nửa người trái, mất nhận biết bệnh, mất dùng động tác mặc quần áo</strong> — BN thường bị "bỏ sót" vì NIHSS thấp và không than phiền.</p>
+
+<h3 id="h-hc-sau">3.2. Tuần hoàn sau</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 5. Hội chứng tuần hoàn sau</caption>
+<tr><th>Vị trí tắc</th><th>Biểu hiện</th><th>Giải thích</th></tr>
+<tr><td><strong>PCA — P2 trở ra</strong></td><td><strong>Bán manh đồng danh đối bên, thường tha hoàng điểm</strong> (vùng hoàng điểm có nuôi kép từ MCA); BN có thể không tự nhận ra. Ưu thế + thể chai lồi: <strong>mất đọc không mất viết</strong>; mất nhận biết màu, đồ vật. Hai bên: <strong>mù vỏ</strong> (có thể phủ nhận mù — Anton), mất nhận biết khuôn mặt. Thuỳ thái dương trong: rối loạn trí nhớ</td><td>Vỏ cựa (chẩm), hồi hải mã, lồi thể chai</td></tr>
+<tr><td><strong>PCA — P1 / nhánh xuyên đồi thị</strong></td><td>Nhồi máu đồi thị + não giữa ± chẩm: ngủ gà, liệt nhìn dọc, rối loạn trí nhớ, liệt dây III, liệt nửa người (Weber)</td><td>Nhánh xuyên đồi thị cạnh giữa, cuống não</td></tr>
+<tr><td><strong>Đồi thị bên</strong> (nhánh đồi thị – gối)</td><td><strong>Mất cảm giác nửa người</strong> (cả mặt) — ổ khuyết cảm giác đơn thuần; về sau <strong>đau trung ương kiểu Déjérine–Roussy</strong>; thất điều nửa người</td><td>Nhân bụng sau ngoài/giữa (chặng 3 đường cảm giác)</td></tr>
+<tr><td><strong>Động mạch Percheron</strong></td><td>Nhồi máu đồi thị cạnh giữa <strong>hai bên</strong> ± não giữa: ngủ gà/hôn mê đột ngột, liệt nhìn dọc, rối loạn trí nhớ, sảng — CT đầu thường bình thường, cần MRI</td><td>Một thân động mạch nuôi hai bên đồi thị giữa</td></tr>
+<tr><td><strong>Đỉnh thân nền</strong> ("top of the basilar")</td><td>Rối loạn ý thức, liệt nhìn dọc, đồng tử bất thường, ảo giác cuống não, bán manh/mù vỏ hai bên, rối loạn trí nhớ; ít liệt</td><td>Não giữa, đồi thị hai bên, chẩm hai bên</td></tr>
+<tr><td><strong>Thân nền</strong> (giữa – gần)</td><td>Liệt tứ chi hoặc nửa người hai bên luân phiên, liệt dây sọ hai bên, nói khó, nuốt khó, <strong>hội chứng khoá trong</strong> (chỉ còn chớp mắt, nhìn dọc), hôn mê; thường có <strong>tiền triệu dao động</strong> (chóng mặt, nhìn đôi, nói khó từng cơn) vài giờ – ngày trước</td><td>Mặt bụng cầu não hai bên (bó tháp hai bên)</td></tr>
+<tr><td><strong>Cầu não giữa</strong> (nhánh cạnh giữa)</td><td>Ổ khuyết: liệt nửa người đơn thuần, <strong>liệt nhẹ – thất điều cùng bên</strong>, nói khó – vụng một tay</td><td>Chân cầu não</td></tr>
+<tr><td><strong>Millard–Gubler / Foville</strong> (cầu não dưới bụng/lưng)</td><td>Liệt VI ± VII ngoại biên <strong>cùng bên</strong> + liệt nửa người <strong>đối bên</strong>; Foville thêm liệt nhìn ngang về phía tổn thương</td><td>Dây VI, VII, bó tháp; cạnh cầu não (PPRF)</td></tr>
+<tr><td><strong>AICA</strong> (cầu não bên dưới)</td><td>Chóng mặt, <strong>điếc đột ngột cùng bên</strong>, liệt mặt ngoại biên cùng bên, mất cảm giác mặt cùng bên, Horner, thất điều cùng bên; mất cảm giác đau – nhiệt thân đối bên</td><td>Động mạch mê nhĩ, nhân VII, VIII, cuống tiểu não giữa</td></tr>
+<tr><td><strong>Đốt sống V4 / PICA — hành não bên (Wallenberg)</strong></td><td>Xem Hình 4: <strong>cùng bên</strong> mất cảm giác đau – nhiệt mặt, Horner, thất điều, nuốt khó – khàn tiếng – nấc, chóng mặt – rung giật nhãn cầu; <strong>đối bên</strong> mất cảm giác đau – nhiệt thân chi. <strong>Không liệt</strong></td><td>Nhân và bó tủy sống dây V, bó gai đồi thị, nhân hoài nghi, đường giao cảm đi xuống, nhân tiền đình, cuống tiểu não dưới</td></tr>
+<tr><td><strong>Hành não giữa (Déjérine)</strong> — động mạch gai trước/đốt sống</td><td><strong>Lưỡi lệch về bên tổn thương</strong> (XII cùng bên) + liệt nửa người đối bên (tha mặt) + mất cảm giác sâu đối bên</td><td>Nhân XII, tháp hành, liềm giữa</td></tr>
+<tr><td><strong>Weber</strong> (cuống não)</td><td>Liệt dây III cùng bên + liệt nửa người đối bên</td><td>Dây III đi qua cuống não, bó tháp</td></tr>
+<tr><td><strong>Benedikt / Claude</strong> (não giữa)</td><td>Liệt III cùng bên + run/múa vờn (Benedikt) hoặc thất điều (Claude) đối bên</td><td>Nhân đỏ, cuống tiểu não trên</td></tr>
+<tr><td><strong>Tiểu não</strong> — PICA (dưới) / SCA (trên)</td><td>PICA: chóng mặt, nôn, <strong>thất điều thân không đứng được</strong> — dễ nhầm viêm thần kinh tiền đình (dùng HINTS). SCA: thất điều chi, nói khó. Nhồi máu lớn: phù, chèn thân não, não úng thuỷ ngày 2–4</td><td>—</td></tr>
+</table></div>
+
+<figure class="fig"><div class="zh">Chạm vào hình để phóng to / thu nhỏ</div>
+<svg viewBox="0 0 600 420" role="img" aria-label="Lát cắt hành não: vùng bên do PICA/đốt sống và vùng giữa do động mạch gai trước, các cấu trúc và triệu chứng">
+<style>.ml{font-size:13px;font-family:sans-serif;fill:#111827}.mb{font-size:14px;font-weight:bold;font-family:sans-serif}</style>
+<text x="180" y="28" text-anchor="middle" class="mb" style="fill:#374151">Hành não (cắt ngang, mặt lưng ở trên)</text>
+<path d="M180,60 C260,60 320,105 320,180 C320,260 255,320 180,320 C105,320 40,260 40,180 C40,105 100,60 180,60 Z" fill="#F9FAFB" stroke="#374151" stroke-width="2"/>
+<path d="M180,60 L180,320" stroke="#9CA3AF" stroke-dasharray="4 4"/>
+<!-- lateral wedge (left side = lesion side) -->
+<path d="M40,180 C40,120 80,80 120,68 L150,175 L118,265 C80,250 40,220 40,180 Z" fill="#FECACA" opacity=".85"/>
+<!-- medial (ASA) -->
+<path d="M180,190 L150,175 L130,300 C150,315 165,320 180,320 Z" fill="#BFDBFE" opacity=".9"/>
+<!-- structures -->
+<circle cx="82" cy="160" r="12" fill="#F59E0B"/><text x="82" y="164" text-anchor="middle" class="ml" style="font-size:10px;font-weight:bold">V</text>
+<circle cx="110" cy="200" r="11" fill="#EF4444"/><text x="110" y="204" text-anchor="middle" class="ml" style="font-size:10px;font-weight:bold;fill:#fff">GĐ</text>
+<circle cx="118" cy="140" r="10" fill="#8B5CF6"/><text x="118" y="144" text-anchor="middle" class="ml" style="font-size:10px;font-weight:bold;fill:#fff">X</text>
+<circle cx="96" cy="230" r="9" fill="#111827"/><text x="96" y="234" text-anchor="middle" class="ml" style="font-size:9px;font-weight:bold;fill:#fff">GC</text>
+<circle cx="125" cy="95" r="10" fill="#10B981"/><text x="125" y="99" text-anchor="middle" class="ml" style="font-size:9px;font-weight:bold;fill:#fff">TĐ</text>
+<circle cx="70" cy="110" r="10" fill="#0EA5E9"/><text x="70" y="114" text-anchor="middle" class="ml" style="font-size:9px;font-weight:bold;fill:#fff">TN</text>
+<rect x="150" y="270" width="26" height="36" rx="8" fill="#2563EB"/><text x="163" y="292" text-anchor="middle" class="ml" style="font-size:10px;font-weight:bold;fill:#fff">Tháp</text>
+<rect x="158" y="210" width="16" height="50" rx="6" fill="#1E40AF"/><text x="166" y="240" text-anchor="middle" class="ml" style="font-size:9px;font-weight:bold;fill:#fff">LG</text>
+<circle cx="168" cy="108" r="10" fill="#0369A1"/><text x="168" y="112" text-anchor="middle" class="ml" style="font-size:9px;font-weight:bold;fill:#fff">XII</text>
+<text x="80" y="345" class="ml" style="fill:#B91C1C;font-weight:bold">Vùng bên — PICA / ĐM đốt sống</text>
+<text x="80" y="363" class="ml" style="fill:#1D4ED8;font-weight:bold">Vùng giữa — ĐM gai trước</text>
+<text x="80" y="385" class="ml" style="fill:#4b5563">(vẽ tổn thương ở bên trái hình)</text>
+<!-- legend right -->
+<rect x="340" y="40" width="252" height="370" rx="10" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="352" y="62" class="mb" style="fill:#B91C1C">Wallenberg (vùng đỏ)</text>
+<text x="352" y="84" class="ml"><tspan style="font-weight:bold">V</tspan> nhân/bó tủy sống V → mất đau,</text>
+<text x="352" y="100" class="ml">   nhiệt mặt CÙNG bên</text>
+<text x="352" y="120" class="ml"><tspan style="font-weight:bold">GĐ</tspan> bó gai đồi thị → mất đau, nhiệt</text>
+<text x="352" y="136" class="ml">   thân – chi ĐỐI bên</text>
+<text x="352" y="156" class="ml"><tspan style="font-weight:bold">X</tspan> nhân hoài nghi → nuốt khó,</text>
+<text x="352" y="172" class="ml">   khàn tiếng, nấc</text>
+<text x="352" y="192" class="ml"><tspan style="font-weight:bold">GC</tspan> giao cảm xuống → Horner cùng bên</text>
+<text x="352" y="212" class="ml"><tspan style="font-weight:bold">TĐ</tspan> nhân tiền đình → chóng mặt,</text>
+<text x="352" y="228" class="ml">   nôn, rung giật nhãn cầu</text>
+<text x="352" y="248" class="ml"><tspan style="font-weight:bold">TN</tspan> cuống tiểu não dưới → thất điều</text>
+<text x="352" y="264" class="ml">   cùng bên</text>
+<text x="352" y="296" class="mb" style="fill:#1D4ED8">Déjérine (vùng xanh)</text>
+<text x="352" y="318" class="ml"><tspan style="font-weight:bold">Tháp</tspan> → liệt nửa người ĐỐI bên</text>
+<text x="352" y="338" class="ml"><tspan style="font-weight:bold">LG</tspan> liềm giữa → mất cảm giác sâu</text>
+<text x="352" y="354" class="ml">   ĐỐI bên</text>
+<text x="352" y="374" class="ml"><tspan style="font-weight:bold">XII</tspan> → lưỡi lệch về phía tổn thương</text>
+<text x="352" y="398" class="ml" style="fill:#4b5563">Wallenberg KHÔNG liệt (tháp ở giữa)</text>
+</svg>
+<figcaption>Hình 4 (tự vẽ, sơ đồ hoá). Hành não: tổn thương vùng bên (PICA/đốt sống) gây Wallenberg với các triệu chứng "bắt chéo" mặt cùng bên – thân đối bên; vùng giữa (động mạch gai trước) gây liệt nửa người đối bên và lưỡi lệch về bên tổn thương. Logic này áp dụng cho mọi tầng thân não: dây sọ cùng bên + bó dài đối bên.</figcaption>
+</figure>
+
+<h3 id="h-hc-khuyet">3.3. Các hội chứng ổ khuyết (lacunar)</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 6. Năm hội chứng ổ khuyết kinh điển (ổ &lt; 15–20 mm, tắc một nhánh xuyên)</caption>
+<tr><th>Hội chứng</th><th>Biểu hiện</th><th>Vị trí hay gặp</th></tr>
+<tr><td>Vận động đơn thuần</td><td>Liệt mặt – tay – chân tương đối đều, không cảm giác, không dấu vỏ</td><td>Cánh tay sau bao trong, chân cầu não</td></tr>
+<tr><td>Cảm giác đơn thuần</td><td>Tê nửa người cả mặt</td><td>Đồi thị bụng sau</td></tr>
+<tr><td>Cảm giác – vận động</td><td>Phối hợp hai loại trên</td><td>Đồi thị – bao trong</td></tr>
+<tr><td>Liệt nhẹ – thất điều</td><td>Yếu và thất điều cùng một bên (thất điều nặng hơn mức yếu)</td><td>Cầu não, bao trong, vành tia</td></tr>
+<tr><td>Nói khó – vụng một tay</td><td>Nói khó, vụng bàn tay, liệt mặt nhẹ</td><td>Chân cầu não, gối bao trong</td></tr>
+</table></div>
+<div class="warn"><strong>Hội chứng cảnh báo bao trong</strong> ("capsular warning syndrome"): các đợt liệt nửa người vận động đơn thuần lặp lại nhiều lần trong vài giờ — nguy cơ nhồi máu hoàn toàn cao; cũng có dạng ở cầu não. Không được coi là "cơn thiếu máu thoáng qua thông thường". Ổ khuyết vẫn có chỉ định tiêu huyết khối nếu trong cửa sổ và gây tàn phế. <span class="src s-e">Khác</span> <span class="src s-a">AHA 2026</span></div>
+
+<h2 id="h-td">4. Thang điểm: dùng thế nào và đọc ra điều gì</h2>
+<h3 id="h-td-nihss">4.1. NIHSS — mỗi mục phản ánh vùng não nào</h3>
+<p><strong>Mục đích</strong>: đo mức độ nặng thiếu sót thần kinh (0–42), quyết định điều trị tái tưới máu (NIHSS ≥ 6 cho lấy huyết khối tuần hoàn trước, ≥ 10 cho thân nền), theo dõi diễn tiến (tăng ≥ 4 điểm = xấu đi đáng kể → chụp lại), tiên lượng, và <strong>gợi ý vị trí tổn thương</strong>. Nguyên tắc chấm: <em>chấm đúng cái thấy, không chấm cái nghĩ</em>; chấm theo thứ tự; không quay lại sửa. <span class="src s-c">Thang điểm</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 7. 15 mục NIHSS, cách chấm và ý nghĩa định khu</caption>
+<tr><th>Mục</th><th>Chấm</th><th>Phản ánh / bẫy</th></tr>
+<tr><td>1a. Ý thức</td><td>0 tỉnh · 1 ngủ gà, kích thích nhẹ tỉnh · 2 phải kích thích mạnh/lặp lại · 3 hôn mê, chỉ đáp ứng phản xạ</td><td>Giảm ý thức sớm: tắc thân nền, đỉnh thân nền, Percheron, nhồi máu bán cầu rất lớn. Nhồi máu bán cầu đơn thuần thường còn tỉnh</td></tr>
+<tr><td>1b. Hỏi tháng, tuổi</td><td>0 đúng cả hai · 1 đúng một · 2 sai cả hai</td><td>BN mất ngôn ngữ/sững sờ chấm 2; đặt NKQ, nói khó nặng không do mất ngôn ngữ chấm 1</td></tr>
+<tr><td>1c. Làm theo lệnh (nhắm – mở mắt, nắm – mở tay lành)</td><td>0 làm đúng cả hai · 1 một · 2 không</td><td>Mất ngôn ngữ cảm nhận (M2 thân dưới), giảm ý thức</td></tr>
+<tr><td>2. Nhìn ngang</td><td>0 bình thường · 1 liệt nhìn một phần (thắng được bằng mắt búp bê) · 2 lệch mắt cưỡng bức</td><td><strong>Lệch mắt = dấu vỏ mạnh của tắc mạch máu lớn</strong> (vùng mắt trán). Liệt dây III, IV, VI đơn độc chấm 1</td></tr>
+<tr><td>3. Thị trường</td><td>0 bình thường · 1 bán manh một phần · 2 bán manh hoàn toàn · 3 mù hai bên (kể cả mù vỏ)</td><td>PCA, tia thị (M2 thân dưới), mạch mạc trước. Bán manh hoàn toàn được coi là thiếu sót gây tàn phế</td></tr>
+<tr><td>4. Liệt mặt</td><td>0 bình thường · 1 nhẹ (mờ rãnh mũi má) · 2 một phần (liệt gần hoàn toàn nửa dưới) · 3 hoàn toàn (cả trên và dưới)</td><td>Liệt mặt kiểu trung ương: MCA, bao trong; kiểu ngoại biên (điểm 3) đi kèm liệt chi đối bên: cầu não</td></tr>
+<tr><td>5a, 5b. Vận động tay trái, phải (giơ 90° ngồi / 45° nằm, 10 giây)</td><td>0 không trôi · 1 trôi trước 10 giây · 2 có cố gắng chống trọng lực · 3 không chống trọng lực · 4 không cử động (UN: cụt chi, cứng khớp)</td><td>Tay &gt; chân: MCA; đều: bao trong, cầu não</td></tr>
+<tr><td>6a, 6b. Vận động chân (30°, 5 giây)</td><td>Như trên</td><td>Chân &gt; tay: ACA; liệt hai chân: ACA hai bên, (loại trừ tuỷ)</td></tr>
+<tr><td>7. Thất điều chi (ngón tay – mũi, gót – gối)</td><td>0 không · 1 một chi · 2 hai chi (chỉ chấm khi không tương xứng với mức yếu; liệt hoàn toàn chấm 0)</td><td>Tiểu não, cầu não. <strong>Không đánh giá dáng đi/thất điều thân</strong> → bỏ sót nhồi máu tiểu não</td></tr>
+<tr><td>8. Cảm giác (châm kim)</td><td>0 bình thường · 1 giảm nhẹ – vừa · 2 mất nặng/hoàn toàn (hôn mê chấm 2)</td><td>Đồi thị, vỏ đỉnh, bao trong; mất cảm giác "bắt chéo" (Wallenberg) cũng chấm</td></tr>
+<tr><td>9. Ngôn ngữ (gọi tên tranh, mô tả tranh, đọc câu)</td><td>0 bình thường · 1 mất ngôn ngữ nhẹ – vừa · 2 nặng · 3 câm, mất ngôn ngữ toàn bộ (hôn mê chấm 3)</td><td>Bán cầu ưu thế (MCA). Mất ngôn ngữ nặng = gây tàn phế dù NIHSS thấp</td></tr>
+<tr><td>10. Nói khó</td><td>0 bình thường · 1 nhẹ – vừa · 2 nặng, không hiểu được (UN: đặt NKQ)</td><td>Không định khu (bán cầu, bao trong, thân não, tiểu não)</td></tr>
+<tr><td>11. Lãng quên / mất chú ý (kích thích đồng thời hai bên: thị giác, xúc giác)</td><td>0 không · 1 mất chú ý một thể thức · 2 lãng quên nặng &gt; 1 thể thức</td><td><strong>Bán cầu không ưu thế</strong> (đỉnh phải). Dấu vỏ mạnh của tắc mạch máu lớn bên phải</td></tr>
+</table></div>
+<div class="warn"><strong>Giới hạn của NIHSS — hiểu để không bỏ sót</strong>
+<ul style="margin:6px 0 0">
+<li><strong>Thiên lệch về bán cầu trái</strong>: 7 điểm liên quan ngôn ngữ (1b, 1c, 9) nhưng lãng quên chỉ 2 điểm → cùng thể tích nhồi máu, bán cầu phải cho NIHSS thấp hơn ~ 4 điểm.</li>
+<li><strong>Đánh giá thấp tuần hoàn sau</strong>: không chấm dáng đi, thất điều thân, nuốt khó, chóng mặt, nhìn đôi tinh tế → nhồi máu tiểu não, hành não có thể NIHSS 0–2 mà BN không đứng được, sặc → dùng thêm POST-NIHSS.</li>
+<li><strong>NIHSS thấp không loại trừ tắc mạch máu lớn</strong> (M2 thân dưới với mất ngôn ngữ đơn độc, bàng hệ tốt) — quyết định tiêu huyết khối dựa trên <strong>thiếu sót có gây tàn phế không</strong> (bán manh hoàn toàn, mất ngôn ngữ nặng, lãng quên nặng, yếu không chống trọng lực), không chỉ con số. <span class="src s-a">AHA 2026</span></li>
+</ul></div>
+
+<h3 id="h-td-lvo">4.2. Dự đoán tắc mạch máu lớn tại giường</h3>
+<ul>
+<li><strong>Dấu vỏ</strong> (lệch mắt, mất ngôn ngữ, lãng quên, bán manh) + liệt nặng là dấu hiệu gợi ý mạnh nhất; NIHSS càng cao xác suất tắc mạch máu lớn càng tăng (≥ 10 rất gợi ý). <span class="src s-c">Thang điểm</span></li>
+<li><strong>RACE</strong> (tiền viện, 0–9): liệt mặt (0–2), tay (0–2), chân (0–2), lệch mắt (0–1), mất ngôn ngữ nếu liệt phải (0–2) hoặc mất nhận biết/lãng quên nếu liệt trái (0–2). <strong>RACE &gt; 4</strong> → nghi tắc mạch máu lớn, ưu tiên chuyển thẳng trung tâm can thiệp. <span class="src s-a">AHA 2026</span></li>
+<li>Bất kể thang điểm: <strong>nghi tắc mạch máu lớn trong 24 giờ → CTA cổ – sọ càng nhanh càng tốt</strong>, không chờ creatinine; trong 4,5 giờ không để CTA làm chậm tiêu huyết khối. <span class="src s-a">AHA 2026</span></li>
+</ul>
+
+<h3 id="h-td-post">4.3. POST-NIHSS — cho tuần hoàn sau</h3>
+<p><strong>Mục đích</strong>: NIHSS đánh giá thấp mức nặng của đột quỵ tuần hoàn sau → BN NIHSS thấp có thể bị bỏ qua điều trị tái tưới máu. POST-NIHSS được xây dựng ở BN tuần hoàn sau mức nhẹ – vừa (NIHSS &lt; 10) để <strong>tiên lượng chính xác hơn</strong> kết cục 3 tháng. <span class="src s-c">Alemseged 2022</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 8. POST-NIHSS = NIHSS + 3 mục cộng thêm</caption>
+<tr><th>Mục thêm</th><th>Điểm cộng</th><th>Cách đánh giá tại giường</th><th>Phản ánh</th></tr>
+<tr><td>Ho bất thường</td><td>+ 5</td><td>Ho yếu, không ho được theo yêu cầu, ho sặc</td><td>Hành não (nhân hoài nghi), nguy cơ viêm phổi hít</td></tr>
+<tr><td>Nuốt khó</td><td>+ 4</td><td>Sàng lọc nuốt thất bại (trong nghiên cứu: chuyên viên ngôn ngữ trị liệu đánh giá trong 48 giờ)</td><td>Hành não, thân não hai bên</td></tr>
+<tr><td>Thất điều dáng đi/thân</td><td>+ 3</td><td>Không ngồi vững, không đứng/đi được không hỗ trợ</td><td>Thuỳ nhộng tiểu não, đường tiền đình – tiểu não</td></tr>
+</table></div>
+<p style="font-size:14px">Ở nhóm kiểm định, diện tích dưới đường cong dự báo kết cục xấu của POST-NIHSS cao hơn NIHSS (0,82 so với 0,73). Đây là công cụ tiên lượng – nghiên cứu, <strong>chưa phải tiêu chí chỉ định điều trị</strong> trong hướng dẫn; ý nghĩa thực hành: luôn khám dáng đi, nuốt, ho ở BN nghi tuần hoàn sau dù NIHSS thấp. <span class="src s-c">Alemseged 2022</span></p>
+
+<h3 id="h-td-aspects">4.4. ASPECTS — ước lượng lõi nhồi máu vùng MCA trên CT</h3>
+<p><strong>Mục đích</strong>: định lượng <strong>thay đổi thiếu máu sớm</strong> trên CT không cản quang (hoặc DWI) trong vùng MCA để ước lượng kích thước lõi nhồi máu → chọn BN lấy huyết khối, tiên lượng chảy máu và kết cục. Chỉ áp dụng cho <strong>vùng MCA</strong>. <span class="src s-c">Barber 2000</span></p>
+<figure class="fig"><div class="zh">Chạm vào hình để phóng to / thu nhỏ</div>
+<svg viewBox="0 0 600 470" role="img" aria-label="Sơ đồ 10 vùng ASPECTS ở mức hạch nền và trên hạch nền">
+<defs><clipPath id="ac1"><ellipse cx="150" cy="235" rx="125" ry="175"/></clipPath><clipPath id="ac2"><ellipse cx="450" cy="235" rx="125" ry="175"/></clipPath></defs>
+<style>.asl{font-size:14px;font-family:sans-serif;fill:#111827}.ass{font-size:12px;font-family:sans-serif;fill:#374151}</style>
+<text x="150" y="40" text-anchor="middle" class="asl" style="font-weight:bold">A. Mức hạch nền (7 vùng)</text>
+<text x="450" y="40" text-anchor="middle" class="asl" style="font-weight:bold">B. Trên hạch nền (3 vùng)</text>
+<g clip-path="url(#ac1)"><rect x="0" y="0" width="300" height="470" fill="#E5E7EB"/>
+<polygon points="150,235 -62,-104 -80,-92 -98,-79 -115,-65 -131,-49 -146,-34 -161,-17 -174,1 -187,19 -198,38 -208,58 -218,78 -226,98" fill="#FCA5A5" stroke="#fff" stroke-width="2"/>
+<polygon points="150,235 -226,98 -233,120 -239,143 -244,166 -247,189 -249,212 -250,235 -249,258 -247,281 -244,304 -239,327 -233,350 -226,372" fill="#F87171" stroke="#fff" stroke-width="2"/>
+<polygon points="150,235 -226,372 -218,392 -208,412 -198,432 -187,451 -174,469 -161,487 -146,504 -131,519 -115,535 -98,549 -80,562 -62,574" fill="#FCA5A5" stroke="#fff" stroke-width="2"/>
+</g>
+<ellipse cx="150" cy="235" rx="92" ry="140" fill="#F9FAFB"/>
+<ellipse cx="150" cy="235" rx="125" ry="175" fill="none" stroke="#374151" stroke-width="2"/>
+<line x1="150" y1="70" x2="150" y2="400" stroke="#9CA3AF" stroke-dasharray="4 4"/>
+<text x="65" y="171" text-anchor="middle" class="asl" style="font-weight:bold">M1</text>
+<text x="40" y="240" text-anchor="middle" class="asl" style="font-weight:bold">M2</text>
+<text x="65" y="309" text-anchor="middle" class="asl" style="font-weight:bold">M3</text>
+<text x="150" y="85" text-anchor="middle" class="ass">ACA</text>
+<text x="150" y="393" text-anchor="middle" class="ass">PCA</text>
+<g clip-path="url(#ac2)"><rect x="300" y="0" width="300" height="470" fill="#E5E7EB"/>
+<polygon points="450,235 238,-104 220,-92 202,-79 185,-65 169,-49 154,-34 139,-17 126,1 113,19 102,38 92,58 82,78 74,98" fill="#FDBA74" stroke="#fff" stroke-width="2"/>
+<polygon points="450,235 74,98 67,120 61,143 56,166 53,189 51,212 50,235 51,258 53,281 56,304 61,327 67,350 74,372" fill="#FB923C" stroke="#fff" stroke-width="2"/>
+<polygon points="450,235 74,372 82,392 92,412 102,432 113,451 126,469 139,487 154,504 169,519 185,535 202,549 220,562 238,574" fill="#FDBA74" stroke="#fff" stroke-width="2"/>
+</g>
+<ellipse cx="450" cy="235" rx="92" ry="140" fill="#F9FAFB"/>
+<ellipse cx="450" cy="235" rx="125" ry="175" fill="none" stroke="#374151" stroke-width="2"/>
+<line x1="450" y1="70" x2="450" y2="400" stroke="#9CA3AF" stroke-dasharray="4 4"/>
+<text x="365" y="171" text-anchor="middle" class="asl" style="font-weight:bold">M4</text>
+<text x="340" y="240" text-anchor="middle" class="asl" style="font-weight:bold">M5</text>
+<text x="365" y="309" text-anchor="middle" class="asl" style="font-weight:bold">M6</text>
+<text x="450" y="85" text-anchor="middle" class="ass">ACA</text>
+<text x="450" y="393" text-anchor="middle" class="ass">PCA</text>
+<path d="M144,155 C120,160 116,195 126,215" stroke="#93C5FD" stroke-width="5" fill="none"/>
+<ellipse cx="126" cy="180" rx="13" ry="20" fill="#60A5FA" stroke="#1D4ED8"/>
+<text x="126" y="185" text-anchor="middle" class="asl" style="font-weight:bold;fill:#fff">C</text>
+<path d="M120,207 L114,277" stroke="#FACC15" stroke-width="9" stroke-linecap="round"/>
+<text x="136" y="265" text-anchor="middle" class="asl" style="font-weight:bold;font-size:12px">IC</text>
+<ellipse cx="90" cy="237" rx="17" ry="38" fill="#34D399" stroke="#047857"/>
+<text x="90" y="242" text-anchor="middle" class="asl" style="font-weight:bold">L</text>
+<path d="M64,180 C54,215 54,255 64,290" stroke="#A78BFA" stroke-width="10" fill="none" stroke-linecap="round"/>
+<text x="46" y="175" text-anchor="middle" class="asl" style="font-weight:bold;fill:#5B21B6">I</text>
+<ellipse cx="130" cy="295" rx="14" ry="22" fill="#E5E7EB" stroke="#9CA3AF"/>
+<text x="130" y="299" text-anchor="middle" class="ass" style="font-size:10px">đồi thị</text>
+<text x="112" y="333" class="ass" style="fill:#4b5563">(không tính)</text>
+<text x="162" y="215" class="ass">C nhân đuôi · L nhân bèo</text>
+<text x="162" y="233" class="ass">IC bao trong · I thuỳ đảo</text>
+<text x="162" y="251" class="ass">M1–M3: vỏ MCA</text>
+<text x="162" y="267" class="ass">trước – bên – sau</text>
+<text x="462" y="225" class="ass">M4–M6: vỏ MCA</text>
+<text x="462" y="241" class="ass">trước – bên – sau,</text>
+<text x="462" y="257" class="ass">phía trên M1–M3</text>
+<rect x="20" y="425" width="560" height="38" rx="8" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="300" y="449" text-anchor="middle" class="asl">ASPECTS = 10 − số vùng có thay đổi thiếu máu sớm (so với bên lành)</text>
+</svg>
+<figcaption>Hình 5 (tự vẽ, sơ đồ hoá). 10 vùng ASPECTS trên hai mức cắt: mức hạch nền (C, L, IC, I, M1, M2, M3) và mức ngay trên hạch nền (M4, M5, M6). Lưu ý: M1–M6 ở đây là <strong>tên vùng vỏ</strong>, không phải tên đoạn động mạch M1, M2.</figcaption>
+</figure>
+<ul>
+<li><strong>Cách đọc</strong>: cửa sổ hẹp (độ rộng ~ 30–40 HU, mức ~ 30–40 HU), so sánh hai bên; một vùng bị trừ khi có <strong>giảm tỷ trọng</strong> hoặc <strong>xoá ranh giới chất xám – chất trắng / mất dải thuỳ đảo / xoá nhân bèo</strong>. Chỉ sưng (xoá rãnh) đơn thuần không giảm tỷ trọng thường không trừ. Tổn thương phải ở ít nhất 20% diện tích vùng. <span class="src s-c">Barber 2000</span></li>
+<li><strong>Đọc kết quả</strong>: 10 = bình thường; ASPECTS ≥ 6 ≈ lõi nhỏ – vừa; 3–5 = <strong>lõi lớn</strong>; 0–2 = lõi rất lớn. ASPECTS ≤ 7 ≈ nhồi máu &gt; 1/3 vùng MCA (ngưỡng chống chỉ định cũ của tiêu huyết khối trong ECASS). <span class="src s-c">Thang điểm</span></li>
+<li><strong>Ứng dụng AHA 2026</strong> (tắc ICA/M1, NIHSS ≥ 6): 0–6 giờ ASPECTS 3–10 → lấy huyết khối (Rankin trước 0–1, mức 1); ASPECTS 0–2 → hợp lý nếu &lt; 80 tuổi, Rankin 0–1, không hiệu ứng khối (mức 2a). 6–24 giờ: ASPECTS ≥ 6 → mức 1; ASPECTS 3–5 → mức 1 nếu &lt; 80 tuổi, không hiệu ứng khối (thận trọng khi vùng giảm tỷ trọng rõ ≥ 26 ml). Lõi lớn: tỷ lệ độc lập chức năng chỉ ~ 20% dù gấp đôi nội khoa → bàn với gia đình. <span class="src s-a">AHA 2026</span></li>
+<li><strong>Liên hệ lâm sàng</strong>: IC và L bị trừ → liệt nặng cả chân (nhánh bèo vân — tắc M1 gần/ICA); I + M1–M3 → hội chứng vỏ; vùng M2–M3 bên trái → mất ngôn ngữ cảm nhận. ASPECTS rất thấp mà NIHSS nhẹ → nghĩ lại thời gian khởi phát (tổn thương cũ?) hoặc chẩn đoán khác. <span class="src s-b">Giải phẫu</span></li>
+</ul>
+
+<h3 id="h-td-pc">4.5. PC-ASPECTS — cho tuần hoàn sau</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 9. PC-ASPECTS (10 điểm, trừ khi có tổn thương thiếu máu)</caption>
+<tr><th>Vùng</th><th>Điểm trừ</th></tr>
+<tr><td>Đồi thị trái / phải</td><td>1 / 1</td></tr>
+<tr><td>Tiểu não trái / phải</td><td>1 / 1</td></tr>
+<tr><td>Vùng PCA (chẩm) trái / phải</td><td>1 / 1</td></tr>
+<tr><td><strong>Não giữa</strong> (bất kỳ phần nào)</td><td><strong>2</strong></td></tr>
+<tr><td><strong>Cầu não</strong> (bất kỳ phần nào)</td><td><strong>2</strong></td></tr>
+<tr><td colspan="2">Thân não bị trừ gấp đôi vì nhồi máu thân não quyết định tiên lượng. Gốc đánh giá trên ảnh nguồn CTA (giảm cản quang nhu mô), cũng dùng trên CT/DWI. <strong>AHA 2026</strong>: lấy huyết khối tắc thân nền khi PC-ASPECTS ≥ 6 (không nhồi máu thân não rộng), Rankin trước 0–1, NIHSS ≥ 10 → mức 1 (ATTENTION, BAOCHE); NIHSS 6–9: chưa xác lập (mức 2b)</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-c">Puetz 2008</span> <span class="src s-a">AHA 2026</span>. CT không cản quang kém nhạy với hố sau (nhiễu xương) — PC-ASPECTS trên CT thường đánh giá thấp tổn thương; DWI chính xác hơn.</p>
+
+<h2 id="h-cta">5. Đọc CTA tìm chỗ tắc và đối chiếu lâm sàng</h2>
+<h3 id="h-cta-ql">5.1. Quy trình đọc có hệ thống</h3>
+<div class="flow">
+<div class="st"><b class="h">BƯỚC 0 — CT KHÔNG CẢN QUANG (trước CTA)</b>Loại trừ chảy máu · chấm ASPECTS/PC-ASPECTS · tìm <strong>dấu tăng tỷ trọng động mạch</strong> (huyết khối tươi): "dấu MCA tăng tỷ trọng" (M1), "dấu chấm" (M2 trong rãnh Sylvius), thân nền tăng tỷ trọng.</div>
+<div class="ar"></div>
+<div class="st"><b class="h">BƯỚC 1 — BẮT ĐẦU TỪ TRIỆU CHỨNG</b>Từ hội chứng lâm sàng dự đoán động mạch cần nhìn trước (bảng 10), nhưng vẫn đọc toàn bộ — có thể tắc nhiều chỗ (tắc kép cảnh – M1).</div>
+<div class="ar"></div>
+<div class="st"><b class="h">BƯỚC 2 — CỔ: CUNG ĐỘNG MẠCH CHỦ → GỐC CÁC NHÁNH → CHỖ CHIA ĐÔI CẢNH → ICA CỔ → ĐỐT SỐNG V1–V3</b>Hẹp nặng/tắc gốc ICA (xơ vữa), <strong>bóc tách</strong> (thuôn nhọn kiểu ngọn lửa, lòng kép, máu tụ thành), "dấu sợi chỉ" (gần tắc). ICA không ngấm thuốc ở pha sớm có thể là <strong>giả tắc</strong> do tắc ở đoạn tận (dòng chảy ứ) — kiểm tra pha muộn/CTA đa pha.</div>
+<div class="ar"></div>
+<div class="st"><b class="h">BƯỚC 3 — TRONG SỌ: ICA đá – xoang hang – đoạn tận → M1 → M2 → A1, A2 → V4 → thân nền → P1, P2</b>Dùng ảnh tái tạo cường độ tối đa (MIP) dày 10–20 mm mặt phẳng ngang và đứng ngang; <strong>so sánh hai bên</strong>: đứt cụt đột ngột, chỗ cắt hình "khum", giảm số nhánh ở thuỳ đảo/rãnh Sylvius một bên ("thiếu nhánh"), thân nền không ngấm.</div>
+<div class="ar"></div>
+<div class="st"><b class="h">BƯỚC 4 — BÀNG HỆ VÀ MÔ NÃO</b>Đánh giá bàng hệ màng mềm vùng MCA (thang Tan 0–3: 0 không có, 1 ≤ 50%, 2 &gt; 50% nhưng &lt; 100%, 3 = 100% so với bên lành) — bàng hệ kém → lõi lan nhanh. Xem ảnh nguồn CTA: vùng giảm ngấm nhu mô ≈ lõi. Có CT tưới máu: lõi (lưu lượng máu não tương đối &lt; 30%), vùng giảm tưới máu (Tmax &gt; 6 giây), tỷ lệ bất tương xứng.</div>
+<div class="ar"></div>
+<div class="st grn"><b class="h">BƯỚC 5 — ĐỐI CHIẾU LÂM SÀNG – HÌNH ẢNH</b>Vị trí tắc có giải thích được toàn bộ triệu chứng không? Không khớp → tìm chỗ tắc thứ hai, nghĩ biến thể giải phẫu (PCA bào thai, A1 thiểu sản), hoặc chẩn đoán khác (co giật – liệt Todd, hạ đường huyết, migraine).</div>
+</div>
+<p style="font-size:14px"><span class="src s-a">AHA 2026</span> <span class="src s-b">Osborn</span></p>
+
+<h3 id="h-cta-dh">5.2. Các kiểu tắc động mạch cảnh trong đoạn tận</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 10. Tắc ICA đoạn tận theo hình dạng huyết khối</caption>
+<tr><th>Kiểu</th><th>Hình ảnh</th><th>Lâm sàng</th></tr>
+<tr><td><strong>Chữ I</strong></td><td>Tắc ICA, M1 và A1 còn được nuôi qua thông trước/thông sau</td><td>Thay đổi, phụ thuộc bàng hệ</td></tr>
+<tr><td><strong>Chữ L</strong></td><td>Tắc ICA + M1; A1 thông (máu từ bên kia qua thông trước)</td><td>Hội chứng MCA đầy đủ; chân ít bị hơn</td></tr>
+<tr><td><strong>Chữ T</strong></td><td>Tắc ICA + M1 + A1 (hoặc thông trước kém)</td><td>MCA + ACA: liệt nặng cả chân, NIHSS rất cao, tiên lượng xấu nhất; phù não ác tính</td></tr>
+</table></div>
+
+<h3 id="h-cta-dc">5.3. Bảng đối chiếu: chỗ tắc → hội chứng → hướng xử trí</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 11. Từ vị trí tắc trên CTA đến biểu hiện và quyết định (AHA 2026)</caption>
+<tr><th>Chỗ tắc</th><th>Hội chứng dự kiến</th><th>NIHSS thường gặp</th><th>Lấy huyết khối?</th></tr>
+<tr><td>ICA đoạn tận (T/L)</td><td>MCA ± ACA đầy đủ, lệch mắt, mất ngôn ngữ toàn bộ/lãng quên, liệt nặng</td><td>&gt; 15–20</td><td><strong>Có</strong>: 0–24 giờ theo ASPECTS (mức 1)</td></tr>
+<tr><td>Tắc kép ICA cổ + M1</td><td>Như M1; có thể dao động</td><td>Cao</td><td><strong>Có</strong>; xử trí tổn thương cảnh khi can thiệp</td></tr>
+<tr><td>M1</td><td>Mặt – tay &gt; chân, bán manh, lệch mắt, ngôn ngữ/lãng quên</td><td>12–25</td><td><strong>Có</strong> (mức 1 khi NIHSS ≥ 6)</td></tr>
+<tr><td>M2 ưu thế (nuôi ≥ 50% vùng MCA)</td><td>Gần giống M1 nhưng nhẹ hơn</td><td>6–15</td><td><strong>Hợp lý</strong> 0–6 giờ, NIHSS ≥ 6, ASPECTS ≥ 6, Rankin 0–1 (mức 2a)</td></tr>
+<tr><td>M2 không ưu thế, M3, nhánh xa</td><td>Hội chứng vỏ khu trú: thân trên (Broca + mặt – tay), thân dưới (Wernicke, bán manh)</td><td>2–10</td><td><strong>Không</strong> (mức 3: không lợi ích — ESCAPE-MeVO, DISTAL 2025). Tiêu huyết khối nếu trong cửa sổ và gây tàn phế</td></tr>
+<tr><td>A1</td><td>Thường không triệu chứng; nếu không có thông trước → ACA ± hai bên; Heubner → mặt – tay, nói khó</td><td>0–8</td><td>Không (vùng ACA: mức 3)</td></tr>
+<tr><td>A2/A3</td><td>Chân &gt; tay, abulia, tiểu không tự chủ</td><td>2–8</td><td>Không; tiêu huyết khối nếu trong cửa sổ</td></tr>
+<tr><td>P1</td><td>Đồi thị + não giữa (± chẩm): ngủ gà, liệt nhìn dọc, Weber, bán manh</td><td>Thay đổi</td><td>Vùng PCA: không lấy huyết khối thường quy (mức 3)</td></tr>
+<tr><td>P2</td><td>Bán manh đồng danh tha hoàng điểm, mất cảm giác kiểu đồi thị, rối loạn trí nhớ</td><td>2–6</td><td>Không; tiêu huyết khối nếu gây tàn phế (bán manh hoàn toàn)</td></tr>
+<tr><td><strong>Thân nền</strong></td><td>Hôn mê, liệt tứ chi, khoá trong, liệt dây sọ hai bên, tiền triệu dao động</td><td>Thường ≥ 10 (có thể thấp ở đỉnh thân nền)</td><td><strong>Có</strong>: ≤ 24 giờ, NIHSS ≥ 10, PC-ASPECTS ≥ 6 (mức 1)</td></tr>
+<tr><td>V4 / PICA</td><td>Wallenberg, nhồi máu tiểu não dưới</td><td>0–5 (đánh giá thấp)</td><td>Không thường quy; theo dõi phù tiểu não</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-a">AHA 2026</span> <span class="src s-d">Thử nghiệm</span>. NIHSS là khoảng tham khảo thực hành, thay đổi theo bàng hệ và bán cầu.</p>
+
+<h3 id="h-cta-bay">5.4. Bẫy khi đọc CTA</h3>
+<ul>
+<li><strong>Giả tắc ICA</strong>: ICA cổ không ngấm ở pha động mạch do tắc đoạn tận làm dòng chảy ứ — hình "ngọn lửa" thuôn dần; pha muộn thấy ngấm. Đừng kết luận tắc ICA cổ mạn tính và bỏ sót tắc đoạn tận. <span class="src s-b">Osborn</span></li>
+<li><strong>Thông trước, PCA bào thai, A1 thiểu sản</strong> làm lâm sàng "không khớp" vị trí tắc. <span class="src s-b">Giải phẫu</span></li>
+<li><strong>Tắc M2 dễ bị bỏ sót</strong> trên ảnh ngang mỏng — đọc trên MIP, so sánh số nhánh thuỳ đảo hai bên; đối chiếu với triệu chứng (mất ngôn ngữ đơn độc). <span class="src s-b">Osborn</span></li>
+<li><strong>Đốt sống thiểu sản</strong> (thường bên phải) là biến thể, không phải tắc; thân nền ngấm thuốc nhờ PComm (từ trên xuống) có thể che lấp tắc đoạn giữa thân nền. <span class="src s-b">Osborn</span></li>
+<li>Hẹp nội sọ xơ vữa (hay gặp ở người châu Á) có thể giống tắc huyết khối — quan trọng khi can thiệp (có thể cần đặt stent/nong). <span class="src s-e">Khác</span></li>
+</ul>
+
+<h2 id="h-qg">6. Lâm sàng khi đã quá giờ tiêu huyết khối</h2>
+<div class="flow">
+<div class="st"><b class="h">THỜI ĐIỂM BÌNH THƯỜNG CUỐI CÙNG (không phải lúc phát hiện)</b>Thức dậy với đột quỵ = tính từ lúc đi ngủ. Hỏi kỹ nhân chứng, điện thoại, tin nhắn cuối cùng.</div>
+<div class="ar"></div>
+<div class="row">
+<div class="st"><b class="h">≤ 4,5 GIỜ</b>Tiêu huyết khối nếu thiếu sót gây tàn phế: <strong>tenecteplase 0,25 mg/kg (tối đa 25 mg) tiêm nhanh</strong> hoặc alteplase 0,9 mg/kg (tối đa 90 mg; 10% tiêm nhanh, 90% truyền 60 phút). Không để CTA làm chậm; nghi tắc mạch lớn → vẫn tiêm và chuyển can thiệp ngay.</div>
+<div class="st"><b class="h">4,5–9 GIỜ / THỨC DẬY, KHÔNG RÕ GIỜ</b>MRI bất tương xứng khuếch tán – FLAIR (trong 4,5 giờ từ lúc phát hiện) hoặc tưới máu tự động (lõi &lt; 70 ml, tỷ lệ &gt; 1,2, chênh &gt; 10 ml — kiểu EXTEND) → tiêu huyết khối có thể có lợi (mức 2a), nếu <strong>không</strong> có chỉ định lấy huyết khối.</div>
+<div class="st red"><b class="h">ĐẾN 24 GIỜ — NGHI TẮC MẠCH LỚN</b>CTA cổ – sọ ngay ± tưới máu. Tắc ICA/M1 (NIHSS ≥ 6) hoặc thân nền (NIHSS ≥ 10) → <strong>lấy huyết khối</strong> theo ASPECTS/PC-ASPECTS. Trong 4,5–24 giờ, tenecteplase thêm vào trước lấy huyết khối không cải thiện kết cục (TIMELESS) → không trì hoãn can thiệp.</div>
+</div>
+</div>
+<p style="font-size:14px">Hình 6 (tự vẽ theo AHA 2026). <span class="src s-a">AHA 2026</span>. Chi tiết liều, chống chỉ định, huyết áp trước – sau tái tưới máu: xem bộ AHA/ASA 2026 và QĐ 3312 trong thư viện. Huyết áp trước tiêu huyết khối ≤ 185/110, trong 24 giờ sau ≤ 180/105; sau lấy huyết khối thành công, <strong>không hạ huyết áp tâm thu tích cực &lt; 140</strong> (các thử nghiệm BP-TARGET, ENCHANTED2/MT, OPTIMAL-BP: hại hoặc không lợi). <span class="src s-d">Thử nghiệm</span></p>
+
+<h2 id="h-yl">7. Ví dụ định khu – xử trí hoàn chỉnh</h2>
+<div class="order"><div class="ot">NAM 66 TUỔI, RUNG NHĨ BỎ THUỐC, THỨC DẬY LÚC 6 GIỜ (ĐI NGỦ 22 GIỜ) VỚI LIỆT NỬA NGƯỜI PHẢI</div>
+<ol>
+<li><strong>Khám</strong>: mắt lệch sang trái, liệt mặt trung ương phải, tay phải không chống trọng lực, chân phải trôi, mất ngôn ngữ toàn bộ, bán manh phải. NIHSS 19.</li>
+<li><strong>Định khu</strong>: dấu vỏ bán cầu trái (ngôn ngữ, lệch mắt về bên tổn thương, bán manh) + mặt – tay &gt; chân → <strong>MCA trái, nghi M1 hoặc ICA đoạn tận</strong>; cơ chế nghi huyết khối từ tim (rung nhĩ).</li>
+<li><strong>Thời gian</strong>: bình thường cuối 22 giờ → đến viện 7 giờ = 9 giờ → ngoài cửa sổ 4,5 giờ chuẩn, trong cửa sổ 24 giờ lấy huyết khối.</li>
+<li><strong>Hình ảnh</strong>: CT không cản quang: ASPECTS 7 (trừ L, I, M2) + dấu M1 tăng tỷ trọng; CTA: <strong>tắc M1 trái đoạn gần</strong>, bàng hệ Tan 2; tưới máu: lõi 22 ml, vùng giảm tưới máu 140 ml.</li>
+<li><strong>Đối chiếu</strong>: tổn thương L + I (nhánh bèo vân) khớp tắc M1 gần và chân cũng yếu; lâm sàng – hình ảnh khớp.</li>
+<li><strong>Quyết định</strong>: lấy huyết khối 6–24 giờ, ASPECTS ≥ 6, Rankin trước 0 → mức 1; không tiêu huyết khối (ngoài cửa sổ, sắp can thiệp). Sau can thiệp: chụp lại 24 giờ, huyết áp không hạ quá thấp, khởi kháng đông cho rung nhĩ theo kích thước ổ nhồi máu.</li>
+</ol></div>
+
+<h2 id="h-bay">8. Bẫy hay gặp</h2>
+<div class="trap"><div class="tt">10 SAI LẦM ĐỊNH KHU – CHỈ ĐỊNH</div>
+<ol style="margin:0">
+<li>Coi BN mất ngôn ngữ Wernicke là "lú lẫn, loạn thần" → bỏ lỡ tắc M2 thân dưới.</li>
+<li>BN liệt nửa người trái NIHSS 4 nhưng lãng quên nặng, không nhận biết bệnh → đánh giá "nhẹ", không tiêu huyết khối.</li>
+<li>Không cho BN đứng dậy, không thử nuốt → NIHSS 1 nhưng nhồi máu tiểu não/hành não.</li>
+<li>Lệch mắt về phía liệt mà kết luận tổn thương bán cầu (thực tế: cầu não hoặc cơn co giật).</li>
+<li>Liệt hai chân đột ngột chỉ nghĩ tuỷ sống — quên ACA hai bên.</li>
+<li>Nhầm vùng ASPECTS M1–M6 với đoạn động mạch M1–M6.</li>
+<li>Đọc CTA ICA cổ không ngấm là "tắc mạn tính" — bỏ sót tắc đoạn tận (giả tắc).</li>
+<li>Lấy huyết khối cho M2 không ưu thế, ACA, PCA theo quán tính — AHA 2026 xếp mức 3 (không lợi).</li>
+<li>Tính thời gian từ lúc phát hiện thay vì lúc bình thường cuối cùng.</li>
+<li>Chờ creatinine mới chụp CTA; hoặc chụp CTA làm chậm tiêu huyết khối trong 4,5 giờ.</li>
+</ol></div>
+
+<h2 id="h-tl">9. Tài liệu chính</h2>
+<ul style="font-size:14px">
+<li>AHA/ASA. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke (bản dịch đầy đủ 6 phần và sơ đồ trong thư viện, thư mục Đột quỵ).</li>
+<li>Blumenfeld H. Neuroanatomy through Clinical Cases. 3rd ed. Sinauer/Oxford; 2021 — chương 10 (mạch máu não), 14 (thân não).</li>
+<li>Caplan LR, et al. Caplan's Stroke: A Clinical Approach. 6th ed. 2023.</li>
+<li>Osborn AG, et al. Osborn's Brain: Imaging, Pathology, and Anatomy. 2nd ed. 2018 — chương giải phẫu động mạch, đột quỵ.</li>
+<li>Brott T, et al. Measurements of acute cerebral infarction: a clinical examination scale (NIHSS). Stroke 1989;20:864–70.</li>
+<li>Barber PA, et al. Validity and reliability of a quantitative CT score in predicting outcome of hyperacute stroke before thrombolytic therapy (ASPECTS). Lancet 2000;355:1670–4.</li>
+<li>Puetz V, et al. Extent of hypoattenuation on CT angiography source images predicts functional outcome in patients with basilar artery occlusion (pc-ASPECTS). Stroke 2008;39:2485–90.</li>
+<li>Alemseged F, et al. Posterior National Institutes of Health Stroke Scale improves prognostic accuracy in posterior circulation stroke. Stroke 2022;53:1247–55.</li>
+<li>Pérez de la Ossa N, et al. Design and validation of a prehospital stroke scale to predict large arterial occlusion: the RACE scale. Stroke 2014;45:87–91.</li>
+<li>Tan IYL, et al. CT angiography clinical and radiological collateral score. AJNR 2009;30:525–31.</li>
+<li>Goyal M, et al. Endovascular treatment of stroke due to medium-vessel occlusion (ESCAPE-MeVO). N Engl J Med 2025. · Psychogios M, et al. Endovascular treatment for stroke due to occlusion of medium or distal vessels (DISTAL). N Engl J Med 2025.</li>
+</ul>
+
+<script id="fig-zoom-js">document.querySelectorAll(".fig svg").forEach(function(s){s.addEventListener("click",function(){s.closest(".fig").classList.toggle("zoom")})});</script>
+
+</main>
+</div>
+
+<div id="hlbtn">Đánh dấu</div>
+
+<script>
+(function(){
+  const content = document.getElementById('content');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const progress = document.getElementById('progress');
+  const readpct = document.getElementById('readpct');
+  const tocEl = document.getElementById('toc');
+  const hlbtn = document.getElementById('hlbtn');
+  const hlcount = document.getElementById('hlcount');
+  const clearHlBtn = document.getElementById('clearHl');
+  const STORAGE_KEY = 'hl-dinh-khu-nhoi-mau-nao-cta';
+
+  menuBtn.addEventListener('click', ()=>{ sidebar.classList.add('open'); overlay.classList.add('show'); });
+  overlay.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+
+  const headings = Array.from(content.querySelectorAll('h2, h3, h4'));
+  const links = [];
+  headings.forEach(h=>{
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#'+h.id;
+    a.textContent = h.textContent;
+    a.className = h.tagName === 'H2' ? 'lvl2' : (h.tagName === 'H3' ? 'lvl3' : 'lvl4');
+    a.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+    li.appendChild(a);
+    tocEl.appendChild(li);
+    links.push({id:h.id, el:a});
+  });
+
+  function onScroll(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop/docHeight)*100)) : 0;
+    progress.style.width = pct + '%';
+    readpct.textContent = 'Đã đọc: ' + pct + '%';
+    let currentId = links[0] ? links[0].id : null;
+    for (const h of headings){
+      const rect = h.getBoundingClientRect();
+      if (rect.top - 90 <= 0) currentId = h.id;
+    }
+    links.forEach(l=> l.el.classList.toggle('active', l.id === currentId));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const blocks = Array.from(content.querySelectorAll('p, li, td'));
+  blocks.forEach((el, i)=>{ el.setAttribute('data-hid', 'b'+i); });
+
+  function getTextOffset(container, node, offset){
+    let total = 0; let found = false;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while(n = walker.nextNode()){
+      if (n === node){ total += offset; found = true; break; }
+      total += n.textContent.length;
+    }
+    return found ? total : null;
+  }
+
+  function wrapRange(container, start, end, hlid){
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let pos = 0; let n; const toWrap = [];
+    while(n = walker.nextNode()){
+      const len = n.textContent.length;
+      const nStart = pos, nEnd = pos+len;
+      if (nEnd > start && nStart < end){
+        const wStart = Math.max(0, start-nStart);
+        const wEnd = Math.min(len, end-nStart);
+        toWrap.push({node:n, wStart, wEnd});
+      }
+      pos += len;
+      if (pos >= end) break;
+    }
+    toWrap.reverse().forEach(({node, wStart, wEnd})=>{
+      const range = document.createRange();
+      range.setStart(node, wStart);
+      range.setEnd(node, wEnd);
+      const mark = document.createElement('mark');
+      mark.className = 'hl';
+      mark.setAttribute('data-hlid', hlid);
+      mark.title = 'Bấm để xoá highlight';
+      try{ range.surroundContents(mark); }catch(e){}
+    });
+  }
+
+  function loadHighlights(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list.forEach(item=>{
+      const container = content.querySelector('[data-hid="'+item.bid+'"]');
+      if (container) wrapRange(container, item.start, item.end, item.id);
+    });
+    updateHlCount();
+  }
+
+  function saveHighlight(bid, start, end, text){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    list.push({id, bid, start, end, text});
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateHlCount();
+  }
+
+  function removeHighlight(hlid){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list = list.filter(x=>x.id !== hlid);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    document.querySelectorAll('mark.hl[data-hlid="'+hlid+'"]').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  }
+
+  function updateHlCount(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    hlcount.textContent = list.length + ' đoạn đã highlight';
+  }
+
+  content.addEventListener('click', (e)=>{
+    if (e.target.tagName === 'MARK' && e.target.classList.contains('hl')){
+      const hlid = e.target.getAttribute('data-hlid');
+      if (confirm('Xoá highlight này?')) removeHighlight(hlid);
+    }
+  });
+
+  clearHlBtn.addEventListener('click', ()=>{
+    if (!confirm('Xoá toàn bộ highlight đã lưu?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('mark.hl').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  });
+
+  let pendingSelection = null;
+  document.addEventListener('mouseup', (e)=>{
+    if (e.target === hlbtn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0){ hlbtn.style.display='none'; return; }
+    const range = sel.getRangeAt(0);
+    const container = range.commonAncestorContainer;
+    const el = container.nodeType === 1 ? container : container.parentElement;
+    const block = el.closest ? el.closest('[data-hid]') : null;
+    if (!block || !content.contains(block)){ hlbtn.style.display='none'; return; }
+    const start = getTextOffset(block, range.startContainer, range.startOffset);
+    const end = getTextOffset(block, range.endContainer, range.endOffset);
+    if (start === null || end === null || end <= start){ hlbtn.style.display='none'; return; }
+    pendingSelection = { bid: block.getAttribute('data-hid'), start, end, text: sel.toString() };
+    const rect = range.getBoundingClientRect();
+    hlbtn.style.left = (window.scrollX + rect.left + rect.width/2 - 34) + 'px';
+    hlbtn.style.top = (window.scrollY + rect.top - 38) + 'px';
+    hlbtn.style.display = 'block';
+  });
+
+  hlbtn.addEventListener('mousedown', (e)=> e.preventDefault());
+  hlbtn.addEventListener('click', ()=>{
+    if (!pendingSelection) return;
+    const { bid, start, end } = pendingSelection;
+    const container = content.querySelector('[data-hid="'+bid+'"]');
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    if (container) wrapRange(container, start, end, id);
+    saveHighlight(bid, start, end, pendingSelection.text);
+    window.getSelection().removeAllRanges();
+    hlbtn.style.display = 'none';
+    pendingSelection = null;
+  });
+
+  document.addEventListener('mousedown', (e)=>{
+    if (e.target !== hlbtn) hlbtn.style.display = 'none';
+  });
+
+  loadHighlights();
+})();
+</script>
+</body>
+</html>
