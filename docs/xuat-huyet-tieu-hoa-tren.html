@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xuất huyết tiêu hoá trên — ESGE 2026, ACG 2021, Baveno VII</title>
+<style>
+  :root{
+    --bg:#FAFAF7; --surface:#FFFFFF; --ink:#211F1B; --ink-2:#6B6862;
+    --border:#E4E1D8; --accent:#2F4B8A; --accent-ink:#172447; --accent-bg:#E8EDF7;
+    --warn-bg:#FBEFE0; --warn-ink:#6B3E06; --warn-border:#EBCE9C;
+    --hl:#FFE58A;
+    --serif:"Source Serif 4","Iowan Old Style",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --sidebar-w:290px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.7; font-size:16px;}
+  a{color:var(--accent-ink);}
+  #progress{position:fixed; top:0; left:0; height:3px; background:var(--accent); width:0%; z-index:100; transition:width .1s linear;}
+  #topbar{display:none; position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 14px; align-items:center; gap:10px;}
+  #topbar button{background:none; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:14px; color:var(--ink); cursor:pointer;}
+  #topbar .ttl{font-family:var(--serif); font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .layout{display:flex; max-width:1180px; margin:0 auto;}
+  #sidebar{width:var(--sidebar-w); flex-shrink:0; position:sticky; top:0; align-self:flex-start; height:100vh; overflow-y:auto; padding:28px 18px 40px 28px; border-right:1px solid var(--border);}
+  #sidebar .eyebrow{font-size:11px; letter-spacing:.03em; color:var(--accent-ink); font-weight:600; margin-bottom:6px;}
+  #sidebar .doc-title{font-family:var(--serif); font-size:16.5px; font-weight:600; line-height:1.35; margin-bottom:14px;}
+  #readpct{font-size:12px; color:var(--ink-2); margin-bottom:18px;}
+  #toc{list-style:none; margin:0; padding:0; font-size:13.5px;}
+  #toc li{margin:0;}
+  #toc a{display:block; padding:6px 8px; border-radius:6px; color:var(--ink-2); text-decoration:none; border-left:2px solid transparent;}
+  #toc a.lvl2{font-weight:600; color:var(--ink); margin-top:6px;}
+  #toc a.lvl3{padding-left:20px; font-size:13px;}
+  #toc a.lvl4{padding-left:34px; font-size:12.5px; padding-top:3px; padding-bottom:3px;}
+  h4{scroll-margin-top:20px;}
+  #toc a:hover{background:var(--accent-bg);}
+  #toc a.active{border-left:2px solid var(--accent); color:var(--accent-ink); background:var(--accent-bg); font-weight:600;}
+  #sidebar-foot{margin-top:22px; padding-top:14px; border-top:1px solid var(--border);}
+  #sidebar-foot button{width:100%; background:none; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:12.5px; color:var(--ink-2); cursor:pointer;}
+  #sidebar-foot button:hover{border-color:var(--accent); color:var(--accent-ink);}
+  #hlcount{font-size:12px; color:var(--ink-2); margin-bottom:8px;}
+  main{flex:1; min-width:0; padding:44px 48px 120px; max-width:780px;}
+  .kicker{display:inline-block; background:var(--accent); color:#fff; font-size:11.5px; letter-spacing:.06em; font-weight:600; padding:4px 10px; border-radius:4px; margin-bottom:16px;}
+  h1{font-family:var(--serif); font-size:32px; line-height:1.22; font-weight:600; margin:0 0 10px;}
+  .byline{color:var(--ink-2); font-size:14px; margin-bottom:4px;}
+  .cite{color:var(--ink-2); font-size:12.5px; margin-bottom:30px; border-bottom:1px solid var(--border); padding-bottom:26px;}
+  h2{font-family:var(--serif); font-size:23px; font-weight:600; margin:44px 0 14px; scroll-margin-top:20px;}
+  h3{font-family:var(--serif); font-size:18.5px; font-weight:600; margin:30px 0 10px; scroll-margin-top:20px;}
+  p{margin:0 0 16px;}
+  .sup{font-size:11px; vertical-align:super; color:var(--accent-ink);}
+  strong{font-weight:600;}
+  .box{background:var(--accent-bg); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:20px 0;}
+  .box .box-title{font-weight:600; color:var(--accent-ink); font-size:13px; letter-spacing:.02em; margin-bottom:8px;}
+  .box ul{margin:0; padding-left:20px;}
+  .box li{margin-bottom:6px;}
+  .rec{background:#F1EFE6; border-left:3px solid var(--accent); border-radius:6px; padding:12px 16px; margin:14px 0; font-size:14.5px;}
+  .rec .num{font-weight:700; color:var(--accent-ink);}
+  .grade{display:inline-block; font-weight:700; font-size:11.5px; background:var(--accent); color:#fff; border-radius:4px; padding:1px 6px; margin-left:4px;}
+  .warn{background:var(--warn-bg); border:1px solid var(--warn-border); border-radius:10px; padding:16px 20px; margin:20px 0; color:var(--warn-ink); font-size:14.5px;}
+  table{width:100%; border-collapse:collapse; margin:18px 0 26px; font-size:13.5px;}
+  caption{caption-side:top; text-align:left; font-weight:600; font-size:13.5px; margin-bottom:8px; color:var(--ink);}
+  th,td{border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#F1EFE6; font-weight:600;}
+  tr:nth-child(even) td{background:#FCFCFA;}
+  .tbl-wrap{overflow-x:auto;}
+  ul,ol{padding-left:22px;}
+  li{margin-bottom:6px;}
+  .fig-caption{font-size:13px; color:var(--ink-2); font-style:italic; margin-top:8px;}
+  hr.sect{border:none; border-top:1px solid var(--border); margin:36px 0;}
+  mark.hl{background:var(--hl); padding:0 1px; border-radius:2px; cursor:pointer;}
+  #hlbtn{position:absolute; display:none; z-index:80; background:var(--ink); color:#fff; font-size:12.5px; padding:7px 12px; border-radius:6px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); user-select:none;}
+  #hlbtn:hover{background:#000;}
+  @media (max-width:880px){
+    #topbar{display:flex;}
+    .layout{flex-direction:column;}
+    #sidebar{position:fixed; top:0; left:0; height:100%; z-index:70; background:var(--surface); width:82vw; max-width:320px; transform:translateX(-100%); transition:transform .22s ease; box-shadow:8px 0 30px rgba(0,0,0,.12);}
+    #sidebar.open{transform:translateX(0);}
+    #overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:65;}
+    #overlay.show{display:block;}
+    main{padding:28px 20px 100px; max-width:100%;}
+    h1{font-size:25px;}
+  }
+  main{overflow-wrap:break-word;}
+  @media(max-width:700px){.tbl-wrap table{min-width:620px}}
+  .src{display:inline-block;font:600 11px/1.5 Inter,Arial,sans-serif;padding:0 6px;border-radius:4px;vertical-align:1px;white-space:nowrap;letter-spacing:.01em}
+  .s-ilae{background:#E8EDF7;color:#2F4B8A}.s-utd{background:#E3F2EA;color:#14532D}.s-aes{background:#F4E8F6;color:#5B2163}.s-goc{background:#FBEFE0;color:#6B3E06}.s-khac{background:#EFEDE7;color:#4A4741}
+  [data-theme="dark"] .s-ilae,.dark .s-ilae{background:#22304f;color:#c9d6f5}
+
+  .s-a{background:#E8EDF7;color:#2F4B8A}.s-b{background:#E3F2EA;color:#14532D}.s-c{background:#F4E8F6;color:#5B2163}.s-d{background:#FBEFE0;color:#6B3E06}.s-e{background:#EFEDE7;color:#4A4741}.s-f{background:#FDE8E8;color:#8A1C1C}
+  .flow{margin:22px 0;display:flex;flex-direction:column;align-items:stretch}
+  .flow .st{background:var(--surface);border:1.5px solid var(--accent);border-radius:10px;padding:12px 16px;font-size:14.5px}
+  .flow .st b.h{display:block;color:var(--accent-ink);font-size:13px;letter-spacing:.03em;margin-bottom:4px}
+  .flow .st.red{border-color:#B42318;background:#FEF3F2}.flow .st.red b.h{color:#B42318}
+  .flow .st.grn{border-color:#15803D;background:#F0FDF4}.flow .st.grn b.h{color:#15803D}
+  .flow .ar{align-self:center;width:2px;height:26px;background:var(--accent);position:relative;margin:2px 0 8px}
+  .flow .ar:after{content:"";position:absolute;left:-6px;bottom:-8px;border:7px solid transparent;border-top:9px solid var(--accent)}
+  .flow .ar span{position:absolute;left:12px;top:2px;font-size:12px;color:var(--ink-2);white-space:nowrap}
+  .flow .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .order{background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #15803D;border-radius:8px;padding:12px 16px;margin:16px 0;font-size:14.5px}
+  .order .ot{font-weight:700;color:#14532D;font-size:13px;letter-spacing:.03em;margin-bottom:6px}
+  .order ol,.order ul{margin:0}
+  .trap{background:#FEF3F2;border:1px solid #FECDCA;border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14.5px}
+  .trap .tt{font-weight:700;color:#B42318;font-size:13px;margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="topbar"><button id="menuBtn" aria-label="Mục lục">☰ Mục lục</button><div class="ttl">Xuất huyết tiêu hoá trên</div></div>
+<div id="overlay"></div>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="eyebrow">CHUYÊN ĐỀ CẤP CỨU NỘI KHOA · 2026</div>
+    <div class="doc-title">Xuất huyết tiêu hoá trên</div>
+    <div id="readpct">Đã đọc: 0%</div>
+    <ul id="toc"></ul>
+    <div id="sidebar-foot">
+      <div id="hlcount">0 đoạn đã highlight</div>
+      <button id="clearHl">Xoá tất cả highlight</button>
+    </div>
+  </aside>
+
+  <main id="content">
+<span class="kicker">CHUYÊN ĐỀ CẤP CỨU NỘI KHOA · TIÊU HOÁ</span>
+<h1>Xuất huyết tiêu hoá trên ở người lớn — sinh lý bệnh, phân tầng nguy cơ, hồi sức, PPI, nội soi theo Forrest, xuất huyết do vỡ giãn tĩnh mạch thực quản (Baveno VII)</h1>
+<div class="byline">Biên soạn: BS. Huỳnh Hữu Minh (với hỗ trợ của Claude) · ESGE 2021 và cập nhật ESGE 2026 (xuất huyết do loét) · ACG 2021 · International Consensus Group 2019 (Barkun) · Baveno VII (2022) · AASLD 2024 (tăng áp cửa) · HALT-IT (2020)</div>
+<div class="cite">Bản tổng hợp tóm lược bằng lời của người biên soạn. Liều cho người lớn. Tài liệu học tập — đối chiếu phác đồ bệnh viện và khả năng nội soi tại chỗ.</div>
+
+<div class="box">
+<div class="box-title">ĐỌC NHÃN NGUỒN</div>
+<p style="margin:0"><span class="src s-a">ESGE</span> 2021/2026 · <span class="src s-b">ACG</span> 2021 · <span class="src s-c">Baveno VII</span> · <span class="src s-d">Sinh lý</span> · <span class="src s-e">Khác</span>.</p>
+</div>
+
+<div class="box">
+<div class="box-title">MỘT MÀN HÌNH: NÔN MÁU / ĐI NGOÀI PHÂN ĐEN</div>
+<ol style="margin:0;padding-left:20px">
+<li><strong>Đánh giá huyết động</strong> (mạch, HA, chỉ số sốc = mạch/HA tâm thu &gt; 1), 2 đường truyền lớn, nhóm máu – phản ứng chéo, CTM, đông máu, ure, creatinin. <span class="src s-a">ESGE</span></li>
+<li><strong>Truyền máu hạn chế</strong>: hồng cầu khi Hb &lt; 7 g/dL (đích 7–9); bệnh tim mạch: ngưỡng 8, đích ≥ 10. Dịch tinh thể vừa đủ. <span class="src s-a">ESGE</span> <span class="src s-b">ACG</span></li>
+<li><strong>Glasgow–Blatchford ≤ 1</strong> → có thể cho về, nội soi ngoại trú. <span class="src s-a">ESGE</span> <span class="src s-b">ACG</span></li>
+<li><strong>PPI liều cao TM</strong> trước nội soi (esomeprazol/pantoprazol 80 mg); <strong>erythromycin 250 mg TM</strong> 30–120 phút trước nội soi. <strong>Không dùng acid tranexamic.</strong> <span class="src s-a">ESGE</span></li>
+<li><strong>Nghi vỡ giãn tĩnh mạch</strong> (xơ gan): <strong>terlipressin hoặc somatostatin/octreotid ngay</strong> + <strong>ceftriaxon 1 g/ngày</strong> + nội soi thắt trong 12 giờ. <span class="src s-c">Baveno VII</span></li>
+<li><strong>Nội soi trong 24 giờ</strong> sau hồi sức (sớm hơn nếu vẫn không ổn định dù đã hồi sức); cầm máu khi Forrest Ia, Ib, IIa; sau đó PPI liều cao 72 giờ. <span class="src s-a">ESGE 2026</span></li>
+</ol>
+</div>
+
+<h2 id="h-nn">1. Nguyên nhân</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 1. Nguyên nhân xuất huyết tiêu hoá trên</caption>
+<tr><th>Nguyên nhân</th><th>Tỷ lệ ước tính</th><th>Gợi ý</th></tr>
+<tr><td><strong>Loét dạ dày – tá tràng</strong></td><td>30–50%</td><td>H. pylori, NSAID/aspirin, kháng đông, stress (ICU); đau thượng vị</td></tr>
+<tr><td><strong>Vỡ giãn tĩnh mạch thực quản – dạ dày</strong></td><td>10–20% (cao hơn ở Việt Nam do viêm gan B, C, rượu)</td><td>Xơ gan: vàng da, cổ trướng, lách to, sao mạch, tiểu cầu thấp</td></tr>
+<tr><td>Viêm thực quản trào ngược, viêm dạ dày trợt</td><td>10–15%</td><td>Thường chảy máu ít</td></tr>
+<tr><td>Hội chứng Mallory–Weiss</td><td>5%</td><td>Nôn khan nhiều rồi nôn máu (rượu)</td></tr>
+<tr><td>Ung thư thực quản, dạ dày</td><td>2–5%</td><td>Sụt cân, thiếu máu mạn, nuốt nghẹn</td></tr>
+<tr><td>Dieulafoy, dị dạng mạch, GAVE, chảy máu đường mật, rò động mạch chủ – ruột</td><td>Hiếm</td><td>Chảy máu ồ ạt tái diễn; tiền sử ghép mạch chủ</td></tr>
+</table></div>
+
+<h2 id="h-sl">2. Sinh lý bệnh — giải thích từng can thiệp</h2>
+<ul>
+<li><strong>Loét chảy máu</strong>: ổ loét ăn mòn thành động mạch dưới niêm mạc (loét mặt sau hành tá tràng → động mạch vị tá tràng; bờ cong nhỏ → động mạch vị trái). <strong>Acid và pepsin ức chế ngưng tập tiểu cầu và làm tiêu cục máu đông</strong> ở pH &lt; 6; pH ≥ 6 cục máu ổn định. → <strong>PPI liều cao nâng pH dạ dày &gt; 6</strong> để giữ cục máu đông trên ổ loét, giảm chảy máu tái phát. <span class="src s-d">Sinh lý</span></li>
+<li><strong>Hb ban đầu có thể bình thường</strong> do mất máu toàn phần (chưa pha loãng); Hb giảm sau 24–72 giờ khi dịch kẽ tràn vào lòng mạch và khi truyền dịch. <strong>Ure tăng</strong> (tỷ ure/creatinin cao) do hấp thu protein máu ở ruột non và giảm tưới máu thận — gợi ý chảy máu đường trên. <span class="src s-d">Sinh lý</span></li>
+<li><strong>Giãn tĩnh mạch</strong>: xơ gan làm tăng sức cản trong gan + tăng dòng máu tạng (giãn mạch tạng do NO) → chênh áp tĩnh mạch gan (HVPG) ≥ 10 mmHg hình thành giãn tĩnh mạch, ≥ 12 mmHg có nguy cơ vỡ. <span class="src s-d">Sinh lý</span>
+<ul>
+<li><strong>Thuốc vận mạch tạng</strong> (terlipressin — chủ vận V1; somatostatin/octreotid — ức chế glucagon và các peptid giãn mạch tạng) co mạch tạng → giảm dòng cửa và áp lực cửa → cầm máu, giảm tái chảy máu.</li>
+<li><strong>Truyền máu/dịch quá nhiều làm tăng áp lực cửa</strong> → tái chảy máu → truyền hạn chế (Hb đích 7–8).</li>
+<li><strong>Chảy máu làm vi khuẩn chuyển vị từ ruột</strong> → nhiễm trùng (viêm phúc mạc tự phát, nhiễm khuẩn huyết) ở ~ 50% BN xơ gan, làm tăng tái chảy máu và tử vong → <strong>kháng sinh dự phòng</strong> giảm tử vong.</li>
+<li><strong>Protein máu trong ruột → NH₃</strong> → bệnh não gan → lactulose.</li>
+</ul></li>
+</ul>
+
+<h2 id="h-dg">3. Đánh giá và phân tầng nguy cơ</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 2. Glasgow–Blatchford (GBS) — trước nội soi</caption>
+<tr><th>Yếu tố</th><th>Điểm</th></tr>
+<tr><td>Ure máu (mmol/L): 6,5–7,9 / 8–9,9 / 10–24,9 / ≥ 25</td><td>2 / 3 / 4 / 6</td></tr>
+<tr><td>Hb nam (g/dL): 12–12,9 / 10–11,9 / &lt; 10</td><td>1 / 3 / 6</td></tr>
+<tr><td>Hb nữ (g/dL): 10–11,9 / &lt; 10</td><td>1 / 6</td></tr>
+<tr><td>HA tâm thu (mmHg): 100–109 / 90–99 / &lt; 90</td><td>1 / 2 / 3</td></tr>
+<tr><td>Mạch ≥ 100 · đi ngoài phân đen · ngất · bệnh gan · suy tim</td><td>1 · 1 · 2 · 2 · 2</td></tr>
+<tr><td colspan="2"><strong>GBS 0–1</strong>: nguy cơ rất thấp → có thể điều trị ngoại trú, nội soi ngoại trú (ESGE, ACG). GBS cao → cần can thiệp (truyền máu, nội soi cầm máu, mổ)</td></tr>
+</table></div>
+<ul>
+<li>Thang Rockall đầy đủ (sau nội soi), AIMS65 (albumin &lt; 30 g/L, INR &gt; 1,5, rối loạn ý thức, HA tâm thu ≤ 90, tuổi ≥ 65) tiên lượng tử vong. <span class="src s-a">ESGE</span></li>
+<li><strong>Không đặt sonde dạ dày thường quy</strong> để chẩn đoán/tiên lượng. <span class="src s-a">ESGE</span></li>
+<li>Huyết động không ổn định, nôn máu đỏ tươi, đi ngoài máu đỏ kèm sốc → xuất huyết lớn; máu đỏ qua hậu môn + sốc có thể vẫn từ đường trên (~ 15%). <span class="src s-e">Khác</span></li>
+</ul>
+
+<h2 id="h-dl">4. Dược lý</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 3. Thuốc dùng trong xuất huyết tiêu hoá trên</caption>
+<tr><th>Thuốc</th><th>Liều</th><th>Cơ chế – lưu ý</th></tr>
+<tr><td><strong>PPI TM</strong> (esomeprazol, pantoprazol, omeprazol)</td><td>Trước nội soi: 80 mg TM bolus, rồi 40 mg mỗi 12 giờ (hoặc truyền 8 mg/giờ). Sau nội soi nguy cơ cao: <strong>liều cao 72 giờ</strong> — 80 mg bolus + 8 mg/giờ liên tục, <strong>hoặc</strong> bolus ngắt quãng 40 mg ≥ 2 lần/ngày (tương đương) → sau đó uống 40 mg × 2 lần/ngày đến ngày 14 → 1 lần/ngày</td><td>Ức chế không hồi phục bơm H⁺/K⁺-ATPase; nâng pH &gt; 6 ổn định cục máu. Trước nội soi: giảm tổn thương nguy cơ cao, không giảm tử vong — không được trì hoãn nội soi</td></tr>
+<tr><td><strong>Erythromycin</strong></td><td>250 mg TM truyền 5–30 phút, 30–120 phút trước nội soi</td><td>Chủ vận motilin → làm rỗng dạ dày, nội soi rõ hơn, giảm nội soi lại. Kiểm tra QTc</td></tr>
+<tr><td><strong>Terlipressin</strong></td><td>2 mg TM mỗi 4 giờ × 48 giờ đầu (hoặc đến khi cầm máu 24 giờ), sau đó 1 mg mỗi 4 giờ; tổng 2–5 ngày</td><td>Chủ vận V1 co mạch tạng. CCĐ/thận trọng: bệnh mạch vành, bệnh mạch ngoại biên, loạn nhịp; tác dụng phụ: thiếu máu ngón/ruột, hạ Na⁺, đau bụng</td></tr>
+<tr><td><strong>Somatostatin</strong></td><td>250 µg TM bolus (lặp lại được trong giờ đầu), truyền 250–500 µg/giờ × 2–5 ngày</td><td>Ức chế peptid giãn mạch tạng; ít tác dụng phụ tim mạch</td></tr>
+<tr><td><strong>Octreotid</strong></td><td>50 µg TM bolus, truyền 25–50 µg/giờ × 2–5 ngày</td><td>Tương tự somatostatin, bán huỷ dài hơn</td></tr>
+<tr><td><strong>Ceftriaxon</strong></td><td>1 g TM/ngày, tối đa 7 ngày (ngưng khi hết chảy máu và đã ngưng thuốc vận mạch)</td><td>Dự phòng nhiễm khuẩn ở xơ gan có xuất huyết tiêu hoá (bất kỳ nguyên nhân)</td></tr>
+<tr><td>Lactulose</td><td>25 ml × 2–3 lần/ngày (hoặc nhiều hơn) để đi ngoài 2–3 lần</td><td>Phòng bệnh não gan ở xơ gan</td></tr>
+<tr><td>PCC 4 yếu tố + vitamin K</td><td>Theo INR (25–50 U/kg) + vitamin K 10 mg TM</td><td>Xuất huyết đe doạ tính mạng do warfarin; không trì hoãn nội soi chờ INR về bình thường</td></tr>
+<tr><td>Acid tranexamic</td><td><strong>Không dùng</strong></td><td>HALT-IT (n = 12.009): không giảm tử vong, tăng huyết khối tĩnh mạch và co giật</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-a">ESGE</span> <span class="src s-b">ACG</span> <span class="src s-c">Baveno VII</span> <span class="src s-e">HALT-IT</span></p>
+
+<h2 id="h-dt">5. Xử trí xuất huyết không do giãn tĩnh mạch (loét)</h2>
+<h3 id="h-dt-hs">5.1. Trước nội soi</h3>
+<ul>
+<li><strong>Hồi sức</strong>: dịch tinh thể đủ để duy trì tưới máu, tránh quá tải; tư thế nằm, oxy; NKQ bảo vệ đường thở khi nôn máu ồ ạt, rối loạn ý thức. <span class="src s-a">ESGE</span></li>
+<li><strong>Truyền hồng cầu</strong>: ngưỡng Hb 7 g/dL, đích 7–9 (Villanueva 2013: chiến lược hạn chế giảm tử vong và tái chảy máu). Bệnh tim mạch: ngưỡng 8, đích ≥ 10. Chảy máu ồ ạt, sốc: truyền theo lâm sàng, không chờ Hb. <span class="src s-a">ESGE</span></li>
+<li>Tiểu cầu &lt; 50 G/L kèm đang chảy máu → truyền tiểu cầu; không cần sửa INR trước nội soi trừ khi rất cao (&gt; 2,5) — nội soi vẫn làm được khi INR ≤ 2,5. <span class="src s-a">ESGE</span></li>
+<li><strong>Thuốc chống huyết khối</strong>: aspirin dự phòng tiên phát → ngưng; aspirin dự phòng thứ phát → tiếp tục hoặc dùng lại sớm (trong 3–5 ngày). Kháng tiểu cầu kép sau đặt stent → không ngưng cả hai, hội chẩn tim mạch. Warfarin chảy máu nặng → ngưng, PCC + vitamin K. DOAC → ngưng; đảo ngược (idarucizumab, andexanet/PCC) chỉ khi đe doạ tính mạng. <span class="src s-a">ESGE</span> <span class="src s-b">ACG</span></li>
+<li><strong>Thời điểm nội soi</strong>: sớm ≤ 24 giờ sau hồi sức. ESGE 2026: không khuyến cáo nội soi cấp cứu (≤ 6 giờ) hoặc khẩn (≤ 12 giờ) trừ khi BN vẫn không ổn định huyết động dù đã hồi sức đủ. <span class="src s-a">ESGE 2026</span></li>
+</ul>
+
+<h3 id="h-dt-fr">5.2. Phân loại Forrest và chỉ định cầm máu</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 4. Forrest — nguy cơ tái chảy máu nếu không điều trị nội soi và xử trí</caption>
+<tr><th>Forrest</th><th>Hình ảnh</th><th>Tái chảy máu (không can thiệp)</th><th>Xử trí</th></tr>
+<tr><td><strong>Ia</strong></td><td>Máu phun thành tia</td><td>~ 55–90%</td><td rowspan="3"><strong>Cầm máu nội soi</strong>: tiêm adrenalin <strong>chỉ khi phối hợp</strong> với phương pháp thứ hai (nhiệt hoặc kẹp clip); kẹp clip/đốt nhiệt đơn độc được. Chảy máu đang hoạt động khó: bột cầm máu TC-325 (tạm thời) hoặc clip qua đầu ống (OTSC). Sau đó PPI liều cao 72 giờ</td></tr>
+<tr><td><strong>Ib</strong></td><td>Máu rỉ</td><td>~ 10–55%</td></tr>
+<tr><td><strong>IIa</strong></td><td>Mạch máu lộ không chảy</td><td>~ 40–50%</td></tr>
+<tr><td><strong>IIb</strong></td><td>Cục máu đông bám</td><td>~ 20–35%</td><td>Rửa/lấy cục máu, điều trị mạch máu bên dưới nếu có; PPI liều cao</td></tr>
+<tr><td>IIc</td><td>Chấm sắc tố phẳng</td><td>~ 5–10%</td><td>Không cần cầm máu; PPI uống liều chuẩn, cho ăn sớm</td></tr>
+<tr><td>III</td><td>Đáy sạch</td><td>&lt; 5%</td><td>Không cầm máu; PPI uống; có thể ra viện sớm</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-a">ESGE</span> <span class="src s-b">ACG</span></p>
+
+<h3 id="h-dt-sau">5.3. Sau nội soi</h3>
+<ul>
+<li><strong>PPI liều cao 72 giờ</strong> (truyền liên tục hoặc bolus ≥ 2 lần/ngày) cho tổn thương nguy cơ cao đã cầm máu; sau đó PPI uống 2 lần/ngày đến ngày 14, rồi 1 lần/ngày; thời gian tổng tuỳ nguyên nhân (loét: 6–8 tuần; tiếp tục lâu dài nếu cần tiếp tục aspirin/kháng đông/NSAID). <span class="src s-a">ESGE</span> <span class="src s-b">ACG</span></li>
+<li><strong>Chảy máu tái phát</strong>: nội soi lại cầm máu (có thể dùng OTSC); thất bại → <strong>nút mạch qua catheter</strong> (TAE); thất bại → phẫu thuật. Không nội soi kiểm tra thường quy khi đã cầm máu tốt. <span class="src s-a">ESGE</span> <span class="src s-b">ACG</span></li>
+<li><strong>H. pylori</strong>: xét nghiệm ở mọi BN loét chảy máu (sinh thiết khi nội soi); kết quả âm tính trong giai đoạn chảy máu cấp hoặc đang dùng PPI có thể âm tính giả → xét nghiệm lại sau. Diệt trừ (phác đồ 4 thuốc có bismuth 14 ngày) và kiểm tra lại sau điều trị ≥ 4 tuần (ngưng PPI 2 tuần). <span class="src s-a">ESGE</span></li>
+<li><strong>NSAID</strong>: tránh; nếu bắt buộc: coxib + PPI. <strong>Dùng lại kháng đông</strong> sau khi cầm máu, thường trong khoảng 7–14 ngày tuỳ nguy cơ huyết khối (sớm hơn nếu van cơ học, huyết khối gần đây). Aspirin dự phòng thứ phát dùng lại sớm (giảm tử vong). <span class="src s-a">ESGE</span> <span class="src s-b">ACG</span></li>
+<li>Cho ăn lỏng trong 24 giờ sau cầm máu nếu ổn; tổn thương nguy cơ thấp cho ăn ngay.</li>
+</ul>
+
+<h2 id="h-tmtq">6. Xuất huyết do vỡ giãn tĩnh mạch thực quản (Baveno VII)</h2>
+<div class="flow">
+<div class="st red"><b class="h">NGHI VỠ GIÃN TĨNH MẠCH (xơ gan + XHTH)</b>Hồi sức, bảo vệ đường thở (NKQ trước nội soi khi nôn máu ồ ạt, bệnh não gan) · Truyền hồng cầu hạn chế: ngưỡng Hb 7, đích 7–8 · Không sửa INR bằng huyết tương tươi đông lạnh (INR không phản ánh đông máu ở xơ gan); không acid tranexamic.</div>
+<div class="ar"><span>NGAY, trước nội soi</span></div>
+<div class="st"><b class="h">THUỐC VẬN MẠCH TẠNG + KHÁNG SINH</b><strong>Terlipressin</strong> 2 mg TM mỗi 4 giờ (hoặc <strong>somatostatin</strong> 250 µg bolus + 250–500 µg/giờ, hoặc <strong>octreotid</strong> 50 µg + 50 µg/giờ) × 2–5 ngày · <strong>Ceftriaxon 1 g/ngày</strong> tối đa 7 ngày · Lactulose phòng bệnh não gan · PPI TM có thể cho đến khi nội soi loại trừ loét, ngưng sau nội soi nếu không chỉ định.</div>
+<div class="ar"><span>trong 12 giờ</span></div>
+<div class="st"><b class="h">NỘI SOI</b>Giãn tĩnh mạch thực quản → <strong>thắt bằng vòng cao su (EVL)</strong> · Giãn tĩnh mạch dạ dày phình vị (GOV2, IGV1) → tiêm keo cyanoacrylat.</div>
+<div class="ar"><span>đánh giá nguy cơ</span></div>
+<div class="st grn"><b class="h">TIPS DỰ PHÒNG SỚM ("pre-emptive")</b>Trong 72 giờ (tốt nhất &lt; 24 giờ) cho BN nguy cơ cao: <strong>Child–Pugh C 10–13 điểm</strong>, hoặc <strong>Child–Pugh B &gt; 7 điểm có chảy máu đang hoạt động khi nội soi</strong>, hoặc HVPG &gt; 20 mmHg.</div>
+<div class="ar"><span>thất bại cầm máu / tái chảy máu sớm</span></div>
+<div class="st red"><b class="h">CỨU VÃN</b>Bóng chèn (Sengstaken–Blakemore, tối đa 24 giờ) hoặc stent thực quản tự giãn làm cầu nối → <strong>TIPS cứu vãn</strong>. Sau giai đoạn cấp: <strong>chẹn beta không chọn lọc</strong> (propranolol hoặc carvedilol) + thắt tĩnh mạch nhắc lại mỗi 2–4 tuần đến hết giãn.</div>
+</div>
+<p style="font-size:14px">Hình 1 (tự vẽ theo Baveno VII). <span class="src s-c">Baveno VII</span> <span class="src s-e">AASLD 2024</span></p>
+
+<h2 id="h-yl">7. Y lệnh mẫu</h2>
+<div class="order"><div class="ot">NAM 58 TUỔI, ĐAU KHỚP DÙNG DICLOFENAC, ĐI NGOÀI PHÂN ĐEN 2 NGÀY, NGẤT 1 LẦN: MẠCH 115, HA 95/60, Hb 7,4, URE 18 mmol/L (GBS ~ 14)</div>
+<ol>
+<li>Nằm đầu bằng, thở oxy; 2 đường truyền 18G; nhóm máu, phản ứng chéo 2 đơn vị; CTM, đông máu, ure, creatinin, gan, lactate; ECG, troponin (&gt; 50 tuổi, thiếu máu).</li>
+<li>Ringer lactat 500 ml nhanh, đánh giá lại; truyền 1 đơn vị hồng cầu khối (Hb &lt; 8 nếu có bệnh tim mạch; không bệnh tim: ngưỡng 7), kiểm tra Hb sau truyền.</li>
+<li><strong>Esomeprazol 80 mg TM</strong>, sau đó 40 mg TM mỗi 12 giờ đến khi nội soi.</li>
+<li><strong>Erythromycin 250 mg TM</strong> truyền 30 phút, 30–120 phút trước nội soi (QTc bình thường).</li>
+<li>Nhịn ăn; ngưng diclofenac; nội soi trong 24 giờ (sớm hơn nếu vẫn sốc sau hồi sức).</li>
+<li>Nội soi Forrest Ia/Ib/IIa → cầm máu kép, sau đó <strong>esomeprazol 80 mg bolus + 8 mg/giờ × 72 giờ</strong> (hoặc 40 mg × 2–3 lần/ngày TM), rồi 40 mg uống × 2 lần/ngày đến ngày 14, rồi 40 mg/ngày × 6–8 tuần.</li>
+<li>Sinh thiết/test H. pylori → diệt trừ; tránh NSAID; chuyển paracetamol cho đau khớp.</li>
+</ol></div>
+<div class="order"><div class="ot">NỮ 52 TUỔI, XƠ GAN DO VIÊM GAN B, NÔN MÁU ĐỎ TƯƠI 500 ml, HA 90/55, Hb 8,1, Child–Pugh B9</div>
+<ol>
+<li>Hồi sức, bảo vệ đường thở; truyền hồng cầu khi Hb &lt; 7, đích 7–8; không huyết tương tươi để sửa INR.</li>
+<li><strong>Terlipressin 2 mg TM ngay</strong>, sau đó mỗi 4 giờ (không có: somatostatin 250 µg bolus + 250 µg/giờ, hoặc octreotid 50 µg + 50 µg/giờ).</li>
+<li><strong>Ceftriaxon 1 g TM/ngày</strong>; lactulose 25 ml × 3 lần/ngày.</li>
+<li>Nội soi trong 12 giờ → thắt tĩnh mạch thực quản; nếu đang chảy máu khi soi (Child B &gt; 7) → hội chẩn <strong>TIPS sớm trong 72 giờ</strong>.</li>
+<li>Theo dõi Na⁺ (terlipressin), creatinin (hội chứng gan – thận), ý thức.</li>
+<li>Ngày 3–5: ngưng vận mạch khi ổn; bắt đầu carvedilol 6,25 mg/ngày → 12,5 mg (hoặc propranolol); hẹn thắt nhắc lại 2–4 tuần; tiếp tục kháng virus viêm gan B.</li>
+</ol></div>
+
+<h2 id="h-bay">8. Bẫy hay gặp</h2>
+<div class="trap"><div class="tt">9 SAI LẦM</div>
+<ol style="margin:0">
+<li>Truyền máu "cho đủ" Hb 10 ở mọi BN — tăng tái chảy máu, nhất là giãn tĩnh mạch.</li>
+<li>Dùng acid tranexamic thường quy (HALT-IT: không lợi, tăng huyết khối).</li>
+<li>Trì hoãn nội soi chờ INR bình thường; hoặc truyền huyết tương tươi để sửa INR ở xơ gan.</li>
+<li>Quên kháng sinh dự phòng ở BN xơ gan xuất huyết tiêu hoá.</li>
+<li>Chờ nội soi mới cho terlipressin/somatostatin khi nghi vỡ giãn tĩnh mạch.</li>
+<li>Tiêm adrenalin đơn độc để cầm máu ổ loét (phải phối hợp phương pháp thứ hai).</li>
+<li>Ngưng aspirin dự phòng thứ phát kéo dài sau cầm máu (tăng tử vong tim mạch).</li>
+<li>Kết luận H. pylori âm tính từ một test làm khi đang chảy máu và dùng PPI.</li>
+<li>Đánh giá mức mất máu bằng Hb lúc nhập viện.</li>
+</ol></div>
+
+<h2 id="h-tl">9. Tài liệu chính</h2>
+<ul style="font-size:14px">
+<li>Gralnek IM, et al. Endoscopic diagnosis and management of nonvariceal upper gastrointestinal hemorrhage: ESGE Guideline — Update 2021. Endoscopy 2021;53:300–32. · ESGE. Endoscopic diagnosis and management of peptic ulcer bleeding: Guideline — Update 2026. Endoscopy 2026; doi:10.1055/a-2863-8314.</li>
+<li>Laine L, et al. ACG Clinical Guideline: Upper Gastrointestinal and Ulcer Bleeding. Am J Gastroenterol 2021;116:899–917.</li>
+<li>Barkun AN, et al. Management of nonvariceal upper GI bleeding: International Consensus Group. Ann Intern Med 2019;171:805–22.</li>
+<li>de Franchis R, et al. Baveno VII — Renewing consensus in portal hypertension. J Hepatol 2022;76:959–74.</li>
+<li>Kaplan DE, et al. AASLD Practice Guidance on risk stratification and management of portal hypertension and varices in cirrhosis. Hepatology 2024;79:1180–211.</li>
+<li>HALT-IT Trial Collaborators. Effects of a high-dose 24-h infusion of tranexamic acid on death and thromboembolic events in patients with acute GI bleeding. Lancet 2020;395:1927–36.</li>
+<li>Villanueva C, et al. Transfusion strategies for acute upper gastrointestinal bleeding. N Engl J Med 2013;368:11–21.</li>
+</ul>
+
+</main>
+</div>
+
+<div id="hlbtn">Đánh dấu</div>
+
+<script>
+(function(){
+  const content = document.getElementById('content');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const progress = document.getElementById('progress');
+  const readpct = document.getElementById('readpct');
+  const tocEl = document.getElementById('toc');
+  const hlbtn = document.getElementById('hlbtn');
+  const hlcount = document.getElementById('hlcount');
+  const clearHlBtn = document.getElementById('clearHl');
+  const STORAGE_KEY = 'hl-xuat-huyet-tieu-hoa-tren';
+
+  menuBtn.addEventListener('click', ()=>{ sidebar.classList.add('open'); overlay.classList.add('show'); });
+  overlay.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+
+  const headings = Array.from(content.querySelectorAll('h2, h3, h4'));
+  const links = [];
+  headings.forEach(h=>{
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#'+h.id;
+    a.textContent = h.textContent;
+    a.className = h.tagName === 'H2' ? 'lvl2' : (h.tagName === 'H3' ? 'lvl3' : 'lvl4');
+    a.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+    li.appendChild(a);
+    tocEl.appendChild(li);
+    links.push({id:h.id, el:a});
+  });
+
+  function onScroll(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop/docHeight)*100)) : 0;
+    progress.style.width = pct + '%';
+    readpct.textContent = 'Đã đọc: ' + pct + '%';
+    let currentId = links[0] ? links[0].id : null;
+    for (const h of headings){
+      const rect = h.getBoundingClientRect();
+      if (rect.top - 90 <= 0) currentId = h.id;
+    }
+    links.forEach(l=> l.el.classList.toggle('active', l.id === currentId));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const blocks = Array.from(content.querySelectorAll('p, li, td'));
+  blocks.forEach((el, i)=>{ el.setAttribute('data-hid', 'b'+i); });
+
+  function getTextOffset(container, node, offset){
+    let total = 0; let found = false;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while(n = walker.nextNode()){
+      if (n === node){ total += offset; found = true; break; }
+      total += n.textContent.length;
+    }
+    return found ? total : null;
+  }
+
+  function wrapRange(container, start, end, hlid){
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let pos = 0; let n; const toWrap = [];
+    while(n = walker.nextNode()){
+      const len = n.textContent.length;
+      const nStart = pos, nEnd = pos+len;
+      if (nEnd > start && nStart < end){
+        const wStart = Math.max(0, start-nStart);
+        const wEnd = Math.min(len, end-nStart);
+        toWrap.push({node:n, wStart, wEnd});
+      }
+      pos += len;
+      if (pos >= end) break;
+    }
+    toWrap.reverse().forEach(({node, wStart, wEnd})=>{
+      const range = document.createRange();
+      range.setStart(node, wStart);
+      range.setEnd(node, wEnd);
+      const mark = document.createElement('mark');
+      mark.className = 'hl';
+      mark.setAttribute('data-hlid', hlid);
+      mark.title = 'Bấm để xoá highlight';
+      try{ range.surroundContents(mark); }catch(e){}
+    });
+  }
+
+  function loadHighlights(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list.forEach(item=>{
+      const container = content.querySelector('[data-hid="'+item.bid+'"]');
+      if (container) wrapRange(container, item.start, item.end, item.id);
+    });
+    updateHlCount();
+  }
+
+  function saveHighlight(bid, start, end, text){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    list.push({id, bid, start, end, text});
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateHlCount();
+  }
+
+  function removeHighlight(hlid){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list = list.filter(x=>x.id !== hlid);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    document.querySelectorAll('mark.hl[data-hlid="'+hlid+'"]').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  }
+
+  function updateHlCount(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    hlcount.textContent = list.length + ' đoạn đã highlight';
+  }
+
+  content.addEventListener('click', (e)=>{
+    if (e.target.tagName === 'MARK' && e.target.classList.contains('hl')){
+      const hlid = e.target.getAttribute('data-hlid');
+      if (confirm('Xoá highlight này?')) removeHighlight(hlid);
+    }
+  });
+
+  clearHlBtn.addEventListener('click', ()=>{
+    if (!confirm('Xoá toàn bộ highlight đã lưu?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('mark.hl').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  });
+
+  let pendingSelection = null;
+  document.addEventListener('mouseup', (e)=>{
+    if (e.target === hlbtn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0){ hlbtn.style.display='none'; return; }
+    const range = sel.getRangeAt(0);
+    const container = range.commonAncestorContainer;
+    const el = container.nodeType === 1 ? container : container.parentElement;
+    const block = el.closest ? el.closest('[data-hid]') : null;
+    if (!block || !content.contains(block)){ hlbtn.style.display='none'; return; }
+    const start = getTextOffset(block, range.startContainer, range.startOffset);
+    const end = getTextOffset(block, range.endContainer, range.endOffset);
+    if (start === null || end === null || end <= start){ hlbtn.style.display='none'; return; }
+    pendingSelection = { bid: block.getAttribute('data-hid'), start, end, text: sel.toString() };
+    const rect = range.getBoundingClientRect();
+    hlbtn.style.left = (window.scrollX + rect.left + rect.width/2 - 34) + 'px';
+    hlbtn.style.top = (window.scrollY + rect.top - 38) + 'px';
+    hlbtn.style.display = 'block';
+  });
+
+  hlbtn.addEventListener('mousedown', (e)=> e.preventDefault());
+  hlbtn.addEventListener('click', ()=>{
+    if (!pendingSelection) return;
+    const { bid, start, end } = pendingSelection;
+    const container = content.querySelector('[data-hid="'+bid+'"]');
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    if (container) wrapRange(container, start, end, id);
+    saveHighlight(bid, start, end, pendingSelection.text);
+    window.getSelection().removeAllRanges();
+    hlbtn.style.display = 'none';
+    pendingSelection = null;
+  });
+
+  document.addEventListener('mousedown', (e)=>{
+    if (e.target !== hlbtn) hlbtn.style.display = 'none';
+  });
+
+  loadHighlights();
+})();
+</script>
+</body>
+</html>

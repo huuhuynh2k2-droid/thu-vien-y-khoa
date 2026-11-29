@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Viêm màng não – viêm não ở người lớn — dịch não tuỷ, kháng sinh, dexamethason, acyclovir</title>
+<style>
+  :root{
+    --bg:#FAFAF7; --surface:#FFFFFF; --ink:#211F1B; --ink-2:#6B6862;
+    --border:#E4E1D8; --accent:#2F4B8A; --accent-ink:#172447; --accent-bg:#E8EDF7;
+    --warn-bg:#FBEFE0; --warn-ink:#6B3E06; --warn-border:#EBCE9C;
+    --hl:#FFE58A;
+    --serif:"Source Serif 4","Iowan Old Style",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --sidebar-w:290px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.7; font-size:16px;}
+  a{color:var(--accent-ink);}
+  #progress{position:fixed; top:0; left:0; height:3px; background:var(--accent); width:0%; z-index:100; transition:width .1s linear;}
+  #topbar{display:none; position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 14px; align-items:center; gap:10px;}
+  #topbar button{background:none; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:14px; color:var(--ink); cursor:pointer;}
+  #topbar .ttl{font-family:var(--serif); font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .layout{display:flex; max-width:1180px; margin:0 auto;}
+  #sidebar{width:var(--sidebar-w); flex-shrink:0; position:sticky; top:0; align-self:flex-start; height:100vh; overflow-y:auto; padding:28px 18px 40px 28px; border-right:1px solid var(--border);}
+  #sidebar .eyebrow{font-size:11px; letter-spacing:.03em; color:var(--accent-ink); font-weight:600; margin-bottom:6px;}
+  #sidebar .doc-title{font-family:var(--serif); font-size:16.5px; font-weight:600; line-height:1.35; margin-bottom:14px;}
+  #readpct{font-size:12px; color:var(--ink-2); margin-bottom:18px;}
+  #toc{list-style:none; margin:0; padding:0; font-size:13.5px;}
+  #toc li{margin:0;}
+  #toc a{display:block; padding:6px 8px; border-radius:6px; color:var(--ink-2); text-decoration:none; border-left:2px solid transparent;}
+  #toc a.lvl2{font-weight:600; color:var(--ink); margin-top:6px;}
+  #toc a.lvl3{padding-left:20px; font-size:13px;}
+  #toc a.lvl4{padding-left:34px; font-size:12.5px; padding-top:3px; padding-bottom:3px;}
+  h4{scroll-margin-top:20px;}
+  #toc a:hover{background:var(--accent-bg);}
+  #toc a.active{border-left:2px solid var(--accent); color:var(--accent-ink); background:var(--accent-bg); font-weight:600;}
+  #sidebar-foot{margin-top:22px; padding-top:14px; border-top:1px solid var(--border);}
+  #sidebar-foot button{width:100%; background:none; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:12.5px; color:var(--ink-2); cursor:pointer;}
+  #sidebar-foot button:hover{border-color:var(--accent); color:var(--accent-ink);}
+  #hlcount{font-size:12px; color:var(--ink-2); margin-bottom:8px;}
+  main{flex:1; min-width:0; padding:44px 48px 120px; max-width:780px;}
+  .kicker{display:inline-block; background:var(--accent); color:#fff; font-size:11.5px; letter-spacing:.06em; font-weight:600; padding:4px 10px; border-radius:4px; margin-bottom:16px;}
+  h1{font-family:var(--serif); font-size:32px; line-height:1.22; font-weight:600; margin:0 0 10px;}
+  .byline{color:var(--ink-2); font-size:14px; margin-bottom:4px;}
+  .cite{color:var(--ink-2); font-size:12.5px; margin-bottom:30px; border-bottom:1px solid var(--border); padding-bottom:26px;}
+  h2{font-family:var(--serif); font-size:23px; font-weight:600; margin:44px 0 14px; scroll-margin-top:20px;}
+  h3{font-family:var(--serif); font-size:18.5px; font-weight:600; margin:30px 0 10px; scroll-margin-top:20px;}
+  p{margin:0 0 16px;}
+  .sup{font-size:11px; vertical-align:super; color:var(--accent-ink);}
+  strong{font-weight:600;}
+  .box{background:var(--accent-bg); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:20px 0;}
+  .box .box-title{font-weight:600; color:var(--accent-ink); font-size:13px; letter-spacing:.02em; margin-bottom:8px;}
+  .box ul{margin:0; padding-left:20px;}
+  .box li{margin-bottom:6px;}
+  .rec{background:#F1EFE6; border-left:3px solid var(--accent); border-radius:6px; padding:12px 16px; margin:14px 0; font-size:14.5px;}
+  .rec .num{font-weight:700; color:var(--accent-ink);}
+  .grade{display:inline-block; font-weight:700; font-size:11.5px; background:var(--accent); color:#fff; border-radius:4px; padding:1px 6px; margin-left:4px;}
+  .warn{background:var(--warn-bg); border:1px solid var(--warn-border); border-radius:10px; padding:16px 20px; margin:20px 0; color:var(--warn-ink); font-size:14.5px;}
+  table{width:100%; border-collapse:collapse; margin:18px 0 26px; font-size:13.5px;}
+  caption{caption-side:top; text-align:left; font-weight:600; font-size:13.5px; margin-bottom:8px; color:var(--ink);}
+  th,td{border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#F1EFE6; font-weight:600;}
+  tr:nth-child(even) td{background:#FCFCFA;}
+  .tbl-wrap{overflow-x:auto;}
+  ul,ol{padding-left:22px;}
+  li{margin-bottom:6px;}
+  .fig-caption{font-size:13px; color:var(--ink-2); font-style:italic; margin-top:8px;}
+  hr.sect{border:none; border-top:1px solid var(--border); margin:36px 0;}
+  mark.hl{background:var(--hl); padding:0 1px; border-radius:2px; cursor:pointer;}
+  #hlbtn{position:absolute; display:none; z-index:80; background:var(--ink); color:#fff; font-size:12.5px; padding:7px 12px; border-radius:6px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); user-select:none;}
+  #hlbtn:hover{background:#000;}
+  @media (max-width:880px){
+    #topbar{display:flex;}
+    .layout{flex-direction:column;}
+    #sidebar{position:fixed; top:0; left:0; height:100%; z-index:70; background:var(--surface); width:82vw; max-width:320px; transform:translateX(-100%); transition:transform .22s ease; box-shadow:8px 0 30px rgba(0,0,0,.12);}
+    #sidebar.open{transform:translateX(0);}
+    #overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:65;}
+    #overlay.show{display:block;}
+    main{padding:28px 20px 100px; max-width:100%;}
+    h1{font-size:25px;}
+  }
+  main{overflow-wrap:break-word;}
+  @media(max-width:700px){.tbl-wrap table{min-width:620px}}
+  .src{display:inline-block;font:600 11px/1.5 Inter,Arial,sans-serif;padding:0 6px;border-radius:4px;vertical-align:1px;white-space:nowrap;letter-spacing:.01em}
+  .s-ilae{background:#E8EDF7;color:#2F4B8A}.s-utd{background:#E3F2EA;color:#14532D}.s-aes{background:#F4E8F6;color:#5B2163}.s-goc{background:#FBEFE0;color:#6B3E06}.s-khac{background:#EFEDE7;color:#4A4741}
+  [data-theme="dark"] .s-ilae,.dark .s-ilae{background:#22304f;color:#c9d6f5}
+
+  .s-a{background:#E8EDF7;color:#2F4B8A}.s-b{background:#E3F2EA;color:#14532D}.s-c{background:#F4E8F6;color:#5B2163}.s-d{background:#FBEFE0;color:#6B3E06}.s-e{background:#EFEDE7;color:#4A4741}.s-f{background:#FDE8E8;color:#8A1C1C}
+  .flow{margin:22px 0;display:flex;flex-direction:column;align-items:stretch}
+  .flow .st{background:var(--surface);border:1.5px solid var(--accent);border-radius:10px;padding:12px 16px;font-size:14.5px}
+  .flow .st b.h{display:block;color:var(--accent-ink);font-size:13px;letter-spacing:.03em;margin-bottom:4px}
+  .flow .st.red{border-color:#B42318;background:#FEF3F2}.flow .st.red b.h{color:#B42318}
+  .flow .st.grn{border-color:#15803D;background:#F0FDF4}.flow .st.grn b.h{color:#15803D}
+  .flow .ar{align-self:center;width:2px;height:26px;background:var(--accent);position:relative;margin:2px 0 8px}
+  .flow .ar:after{content:"";position:absolute;left:-6px;bottom:-8px;border:7px solid transparent;border-top:9px solid var(--accent)}
+  .flow .ar span{position:absolute;left:12px;top:2px;font-size:12px;color:var(--ink-2);white-space:nowrap}
+  .flow .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .order{background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #15803D;border-radius:8px;padding:12px 16px;margin:16px 0;font-size:14.5px}
+  .order .ot{font-weight:700;color:#14532D;font-size:13px;letter-spacing:.03em;margin-bottom:6px}
+  .order ol,.order ul{margin:0}
+  .trap{background:#FEF3F2;border:1px solid #FECDCA;border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14.5px}
+  .trap .tt{font-weight:700;color:#B42318;font-size:13px;margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="topbar"><button id="menuBtn" aria-label="Mục lục">☰ Mục lục</button><div class="ttl">Viêm màng não – viêm não</div></div>
+<div id="overlay"></div>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="eyebrow">CHUYÊN ĐỀ THẦN KINH · NHIỄM TRÙNG 2026</div>
+    <div class="doc-title">Viêm màng não – viêm não</div>
+    <div id="readpct">Đã đọc: 0%</div>
+    <ul id="toc"></ul>
+    <div id="sidebar-foot">
+      <div id="hlcount">0 đoạn đã highlight</div>
+      <button id="clearHl">Xoá tất cả highlight</button>
+    </div>
+  </aside>
+
+  <main id="content">
+<span class="kicker">CHUYÊN ĐỀ THẦN KINH · NHIỄM TRÙNG THẦN KINH</span>
+<h1>Viêm màng não – viêm não ở người lớn — sinh lý bệnh, đọc dịch não tuỷ, kháng sinh kinh nghiệm, dexamethason, acyclovir, lao màng não, Streptococcus suis</h1>
+<div class="byline">Biên soạn: BS. Huỳnh Hữu Minh (với hỗ trợ của Claude) · ESCMID 2016 · IDSA 2004/2008 · NICE NG240 (2024) · WHO guidelines on meningitis 2025 · IDSA encephalitis 2008 · WHO TB 2022 · thử nghiệm tại Việt Nam (Mai 2007, Thwaites 2004, ACT HIV 2023)</div>
+<div class="cite">Bản tổng hợp tóm lược bằng lời của người biên soạn. Liều cho người lớn, thận bình thường. Đối chiếu dịch tễ kháng thuốc và phác đồ tại bệnh viện.</div>
+
+<div class="box">
+<div class="box-title">ĐỌC NHÃN NGUỒN</div>
+<p style="margin:0"><span class="src s-a">ESCMID</span> 2016 · <span class="src s-b">IDSA</span> 2004/2008 · <span class="src s-c">WHO/NICE</span> WHO 2025, NICE NG240 · <span class="src s-d">Sinh lý</span> · <span class="src s-e">Khác</span> thử nghiệm ghi tên.</p>
+</div>
+
+<div class="box">
+<div class="box-title">MỘT MÀN HÌNH: NGHI VIÊM MÀNG NÃO MỦ</div>
+<ol style="margin:0;padding-left:20px">
+<li><strong>Cấy máu 2 bộ ngay.</strong> <span class="src s-a">ESCMID</span></li>
+<li>Không có chỉ định CT → <strong>chọc dò tuỷ sống ngay</strong> rồi kháng sinh (cửa – kim &lt; 1 giờ). Có chỉ định CT (khiếm khuyết khu trú, co giật mới, GCS &lt; 10, suy giảm miễn dịch nặng) → <strong>dexamethason + kháng sinh TRƯỚC</strong>, rồi CT, rồi chọc dò. <span class="src s-a">ESCMID</span></li>
+<li><strong>Dexamethason 10 mg TM mỗi 6 giờ × 4 ngày</strong>, liều đầu trước hoặc cùng lúc kháng sinh. <span class="src s-a">ESCMID</span> <span class="src s-c">WHO/NICE</span></li>
+<li><strong>Ceftriaxon 2 g TM mỗi 12 giờ + vancomycin</strong> 15–20 mg/kg mỗi 8–12 giờ; <strong>+ ampicillin 2 g mỗi 4 giờ</strong> nếu &gt; 50 tuổi, suy giảm miễn dịch, nghiện rượu, thai (Listeria). <span class="src s-a">ESCMID</span> <span class="src s-b">IDSA</span></li>
+<li>Lú lẫn, thay đổi hành vi, co giật, dấu thần kinh khu trú → nghĩ viêm não → <strong>thêm acyclovir 10 mg/kg mỗi 8 giờ</strong> ngay. <span class="src s-b">IDSA</span></li>
+<li>Nghi não mô cầu: cách ly giọt bắn 24 giờ đầu điều trị, <strong>dự phòng người tiếp xúc gần</strong> (ciprofloxacin 500 mg liều duy nhất). <span class="src s-c">WHO/NICE</span></li>
+</ol>
+</div>
+
+<h2 id="h-sl">1. Sinh lý bệnh</h2>
+<div class="flow">
+<div class="st"><b class="h">① XÂM NHẬP</b>Vi khuẩn cư trú ở mũi họng (phế cầu, não mô cầu) → vào máu (vỏ polysaccharid giúp thoát thực bào) → qua hàng rào máu – não tại đám rối mạch mạc. Đường khác: lan trực tiếp từ viêm tai, xoang, vỡ nền sọ (rò dịch não tuỷ); qua đường tiêu hoá (Listeria, S. suis); sau phẫu thuật thần kinh.</div>
+<div class="ar"></div>
+<div class="st"><b class="h">② NHÂN LÊN TRONG KHOANG DƯỚI NHỆN</b>Dịch não tuỷ gần như không có bổ thể, kháng thể, tế bào thực bào → vi khuẩn nhân lên rất nhanh. Kháng sinh phải đạt <strong>nồng độ diệt khuẩn trong dịch não tuỷ</strong> (thấm kém qua hàng rào) → liều cao hơn liều thông thường (ceftriaxon 2 g mỗi 12 giờ, ampicillin 2 g mỗi 4 giờ, meropenem 2 g mỗi 8 giờ).</div>
+<div class="ar"></div>
+<div class="st red"><b class="h">③ PHẢN ỨNG VIÊM — NGUỒN GỐC CỦA TỔN THƯƠNG</b>Thành phần vỏ vi khuẩn (đặc biệt khi bị <strong>ly giải bởi kháng sinh</strong>) → TNF-α, IL-1 → bạch cầu đa nhân vào khoang dưới nhện, phá hàng rào máu não → <strong>phù não</strong> (vận mạch, độc tế bào, kẽ do tắc dòng chảy dịch não tuỷ) → tăng áp lực nội sọ; viêm mạch → nhồi máu não, huyết khối xoang tĩnh mạch; viêm ốc tai → <strong>điếc</strong>; tổn thương dây sọ; não úng thuỷ. Glucose dịch não tuỷ giảm do giảm vận chuyển qua hàng rào và tăng tiêu thụ.<br><em>Ý nghĩa:</em> <strong>dexamethason trước/cùng liều kháng sinh đầu</strong> giảm phản ứng viêm do ly giải vi khuẩn → giảm tử vong (phế cầu) và di chứng điếc.</div>
+</div>
+<p style="font-size:14px"><span class="src s-d">Sinh lý</span>. <strong>Viêm não</strong>: tổn thương nhu mô não (virus trực tiếp, hoặc tự miễn) → rối loạn ý thức, hành vi, co giật, dấu khu trú — khác viêm màng não thuần tuý (ý thức thường còn tốt ở giai đoạn sớm). HSV-1 ưa thuỳ thái dương trong và thuỳ trán ổ mắt (qua đường khứu giác/dây V).</p>
+
+<h2 id="h-nn">2. Nguyên nhân theo đối tượng</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 1. Tác nhân viêm màng não mủ ở người lớn</caption>
+<tr><th>Đối tượng</th><th>Tác nhân hay gặp</th></tr>
+<tr><td>18–50 tuổi, cộng đồng</td><td>Phế cầu (S. pneumoniae), não mô cầu (N. meningitidis), H. influenzae</td></tr>
+<tr><td>&gt; 50 tuổi, nghiện rượu, ĐTĐ, ung thư, corticoid/ức chế miễn dịch, thai</td><td>Như trên + <strong>Listeria monocytogenes</strong> (kháng tự nhiên cephalosporin → cần ampicillin), trực khuẩn Gram âm</td></tr>
+<tr><td><strong>Việt Nam</strong>: tiếp xúc/ăn thịt lợn, tiết canh, giết mổ lợn</td><td><strong>Streptococcus suis</strong> — nguyên nhân hàng đầu viêm màng não mủ người lớn ở nhiều vùng Việt Nam; hay kèm <strong>điếc</strong> (50–70%), sốc nhiễm khuẩn, ban xuất huyết hoại tử, viêm khớp</td></tr>
+<tr><td>Sau phẫu thuật thần kinh, dẫn lưu não thất, chấn thương xuyên</td><td>Tụ cầu (S. aureus, tụ cầu không đông huyết tương), Gram âm (Pseudomonas, Acinetobacter)</td></tr>
+<tr><td>Rò dịch não tuỷ, vỡ nền sọ</td><td>Phế cầu</td></tr>
+<tr><td>HIV, suy giảm miễn dịch tế bào</td><td>Cryptococcus, lao, Listeria, toxoplasma (áp xe)</td></tr>
+</table></div>
+
+<h2 id="h-cd">3. Chẩn đoán</h2>
+<h3 id="h-cd-ls">3.1. Lâm sàng</h3>
+<ul>
+<li>Tam chứng kinh điển <strong>sốt – cứng gáy – rối loạn ý thức</strong> chỉ có ở &lt; 50% BN; nhưng <strong>~95% có ≥ 2/4</strong> triệu chứng: đau đầu, sốt, cứng gáy, rối loạn ý thức. Kernig, Brudzinski có độ nhạy thấp — âm tính không loại trừ. <span class="src s-a">ESCMID</span></li>
+<li>Gợi ý tác nhân: ban xuất huyết hoại tử lan nhanh → não mô cầu (nhiễm khuẩn huyết tối cấp, Waterhouse–Friderichsen); điếc + tiếp xúc lợn → S. suis; viêm tai/xoang, nghiện rượu, cắt lách → phế cầu; dấu thân não (trám não) → Listeria. <span class="src s-e">Khác</span></li>
+<li>Người già, suy giảm miễn dịch: có thể chỉ lú lẫn, sốt nhẹ. <span class="src s-e">Khác</span></li>
+</ul>
+<h3 id="h-cd-ct">3.2. Khi nào chụp CT trước chọc dò?</h3>
+<p>ESCMID 2016: dấu thần kinh khu trú (trừ liệt dây sọ), co giật mới khởi phát, rối loạn ý thức nặng (GCS &lt; 10), suy giảm miễn dịch nặng. IDSA thêm: tiền sử bệnh thần kinh trung ương, phù gai thị. <strong>Không để CT làm chậm kháng sinh</strong>: cấy máu → dexamethason + kháng sinh → CT → chọc dò (cấy dịch não tuỷ vẫn dương ~ 50–70% trong 4 giờ đầu sau kháng sinh; PCR, kháng nguyên vẫn dùng được). <span class="src s-a">ESCMID</span> <span class="src s-b">IDSA</span></p>
+<p style="font-size:14px"><strong>Chống chỉ định chọc dò</strong>: dấu tụt kẹt/khối choán chỗ trên CT, rối loạn đông máu (tiểu cầu &lt; 50 G/L, INR &gt; 1,5, đang dùng kháng đông liều điều trị), nhiễm trùng da vùng chọc, sốc chưa ổn định, suy hô hấp. <span class="src s-e">Khác</span></p>
+
+<h3 id="h-cd-dnt">3.3. Đọc dịch não tuỷ</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 2. Dịch não tuỷ theo nguyên nhân</caption>
+<tr><th></th><th>Áp lực mở (cmH₂O)</th><th>Tế bào (/mm³)</th><th>Protein (g/L)</th><th>Glucose DNT / máu</th><th>Khác</th></tr>
+<tr><td>Bình thường</td><td>10–20</td><td>&lt; 5, lympho</td><td>0,15–0,45</td><td>&gt; 0,6</td><td>—</td></tr>
+<tr><td><strong>Vi khuẩn</strong></td><td>&gt; 25–30</td><td>1000–5000, <strong>đa nhân</strong> (có thể &lt; 100 giai đoạn rất sớm)</td><td>&gt; 1 (thường 1–5)</td><td><strong>&lt; 0,4</strong> (glucose DNT &lt; 2,2 mmol/L)</td><td>Lactate DNT &gt; 3,5 mmol/L; nhuộm Gram (+ 60–90%), cấy, PCR, kháng nguyên</td></tr>
+<tr><td><strong>Virus</strong></td><td>Bình thường/tăng nhẹ</td><td>10–500, lympho (sớm có thể đa nhân)</td><td>&lt; 1</td><td>Bình thường</td><td>PCR HSV, enterovirus, VZV</td></tr>
+<tr><td><strong>Lao</strong></td><td>Tăng</td><td>50–500, lympho (sớm hỗn hợp)</td><td><strong>Rất cao 1–5</strong></td><td>Thấp (&lt; 0,5)</td><td>Nhuộm Ziehl–Neelsen (kém nhạy), <strong>Xpert MTB/RIF Ultra</strong>, cấy MGIT, ADA</td></tr>
+<tr><td><strong>Nấm (Cryptococcus)</strong></td><td><strong>Rất cao</strong> (thường &gt; 25)</td><td>0–100, lympho (có thể rất ít ở HIV)</td><td>Tăng nhẹ</td><td>Thấp/bình thường</td><td><strong>Kháng nguyên CrAg</strong> (nhạy &gt; 95%), mực tàu</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-a">ESCMID</span> <span class="src s-e">Khác</span>. Chạm mạch: trừ 1 bạch cầu cho mỗi ~500–1000 hồng cầu; protein tăng ~0,01 g/L mỗi 1000 hồng cầu. Hồng cầu nhiều không giảm dần qua các ống + tiêm truyền lâm sàng viêm não → nghĩ HSV (viêm não hoại tử xuất huyết).</p>
+
+<h2 id="h-dl">4. Dược lý kháng sinh và thuốc hỗ trợ</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 3. Liều cho viêm màng não (cao hơn liều thường)</caption>
+<tr><th>Thuốc</th><th>Liều người lớn</th><th>Phổ và lưu ý</th></tr>
+<tr><td><strong>Ceftriaxon</strong></td><td>2 g TM mỗi 12 giờ</td><td>Phế cầu, não mô cầu, H. influenzae, S. suis, nhiều Gram âm. <strong>Không diệt Listeria</strong></td></tr>
+<tr><td>Cefotaxim</td><td>2 g TM mỗi 4–6 giờ</td><td>Thay ceftriaxon</td></tr>
+<tr><td><strong>Vancomycin</strong></td><td>15–20 mg/kg mỗi 8–12 giờ (nạp 25–30 mg/kg), đáy 15–20 mg/L</td><td>Phế cầu kháng cephalosporin, tụ cầu. Không dùng đơn độc cho phế cầu (thấm kém khi dùng dexamethason)</td></tr>
+<tr><td><strong>Ampicillin</strong></td><td>2 g TM mỗi 4 giờ (12 g/ngày)</td><td>Listeria (± gentamicin); dị ứng penicillin → TMP-SMX 5 mg/kg (theo TMP) mỗi 6–12 giờ</td></tr>
+<tr><td>Meropenem</td><td>2 g TM mỗi 8 giờ</td><td>Gram âm đa kháng, sau phẫu thuật thần kinh; diệt Listeria</td></tr>
+<tr><td>Cefepim / ceftazidim</td><td>2 g TM mỗi 8 giờ</td><td>Pseudomonas sau phẫu thuật thần kinh</td></tr>
+<tr><td>Moxifloxacin</td><td>400 mg/ngày</td><td>Phương án khi dị ứng β-lactam nặng</td></tr>
+<tr><td><strong>Dexamethason</strong></td><td>0,15 mg/kg (thực hành 10 mg) TM mỗi 6 giờ × 4 ngày</td><td>Liều đầu trước 10–20 phút hoặc cùng lúc kháng sinh đầu; đã cho kháng sinh &gt; 4 giờ thì lợi ích không rõ. Ngưng nếu không phải viêm màng não vi khuẩn hoặc tác nhân không phải phế cầu/H. influenzae (nhiều hướng dẫn); với S. suis vẫn có lợi (giảm điếc)</td></tr>
+<tr><td><strong>Acyclovir</strong></td><td>10 mg/kg TM mỗi 8 giờ (truyền ≥ 1 giờ), chỉnh theo CrCl; cân nặng lý tưởng ở người béo phì</td><td>HSV, VZV. Bù đủ nước — lắng tinh thể gây tổn thương thận cấp; kiểm tra creatinin mỗi 1–2 ngày</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-a">ESCMID</span> <span class="src s-b">IDSA</span>. <strong>Bằng chứng dexamethason</strong>: de Gans (NEJM 2002) giảm tử vong và kết cục xấu ở phế cầu; Mai NTH (NEJM 2007, Việt Nam) có lợi ở viêm màng não vi khuẩn được xác định vi sinh, phần lớn là S. suis (giảm tử vong và điếc), nhưng không lợi ở ca chỉ nghi ngờ; thử nghiệm ở châu Phi (nhiều HIV, đến muộn) không thấy lợi. <span class="src s-e">Khác</span></p>
+
+<h2 id="h-dt">5. Điều trị</h2>
+<h3 id="h-dt-kn">5.1. Kháng sinh kinh nghiệm</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 4. Phác đồ kinh nghiệm</caption>
+<tr><th>Bệnh cảnh</th><th>Phác đồ</th></tr>
+<tr><td>18–50 tuổi, cộng đồng</td><td>Ceftriaxon 2 g mỗi 12 giờ + vancomycin (nơi có phế cầu kháng cephalosporin) + dexamethason</td></tr>
+<tr><td>&gt; 50 tuổi / suy giảm miễn dịch / nghiện rượu / thai</td><td>Trên + <strong>ampicillin 2 g mỗi 4 giờ</strong></td></tr>
+<tr><td>Sau phẫu thuật thần kinh, dẫn lưu, chấn thương xuyên</td><td>Vancomycin + cefepim/ceftazidim hoặc meropenem (không dexamethason thường quy)</td></tr>
+<tr><td>Dị ứng β-lactam nặng</td><td>Vancomycin + moxifloxacin (hoặc chloramphenicol) + TMP-SMX (Listeria)</td></tr>
+<tr><td>Nghi viêm não</td><td>Thêm <strong>acyclovir 10 mg/kg mỗi 8 giờ</strong> (± doxycyclin nếu nghi rickettsia/sốt mò)</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-a">ESCMID</span> <span class="src s-b">IDSA</span> <span class="src s-c">WHO 2025</span> (ceftriaxon/cefotaxim là kháng sinh kinh nghiệm chuẩn).</p>
+
+<h3 id="h-dt-dich">5.2. Điều trị đích và thời gian</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 5. Theo tác nhân</caption>
+<tr><th>Tác nhân</th><th>Thuốc</th><th>Thời gian</th></tr>
+<tr><td>Não mô cầu</td><td>Ceftriaxon (hoặc penicillin G nếu nhạy)</td><td>5–7 ngày</td></tr>
+<tr><td>Phế cầu</td><td>Nhạy penicillin: penicillin G/ampicillin; MIC cephalosporin &lt; 0,5: ceftriaxon; kháng: ceftriaxon + vancomycin ± rifampicin</td><td>10–14 ngày</td></tr>
+<tr><td>H. influenzae</td><td>Ceftriaxon</td><td>7–10 ngày</td></tr>
+<tr><td>S. suis</td><td>Ceftriaxon (hoặc penicillin G)</td><td>10–14 ngày</td></tr>
+<tr><td>Listeria</td><td>Ampicillin ± gentamicin</td><td>≥ 21 ngày</td></tr>
+<tr><td>Trực khuẩn Gram âm</td><td>Theo kháng sinh đồ (ceftriaxon, cefepim, meropenem)</td><td>21 ngày</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-a">ESCMID</span>. Không cải thiện sau 48 giờ → chọc dò lại, MRI tìm áp xe, mủ dưới màng cứng, viêm não thất, huyết khối xoang.</p>
+
+<h3 id="h-dt-ht">5.3. Hỗ trợ và biến chứng</h3>
+<ul>
+<li><strong>Tăng áp lực nội sọ</strong>: đầu cao 30°, an thần, thẩm thấu (mannitol/NaCl ưu trương) khi tụt kẹt, dẫn lưu não thất khi não úng thuỷ. <span class="src s-a">ESCMID</span></li>
+<li><strong>Co giật</strong>: điều trị như trạng thái động kinh; không dự phòng thường quy. <span class="src s-a">ESCMID</span></li>
+<li><strong>Dịch</strong>: duy trì đẳng tích (không hạn chế dịch thường quy); theo dõi hạ Na⁺ (SIADH, mất muối não). <span class="src s-a">ESCMID</span></li>
+<li><strong>Sốc, DIC</strong> (não mô cầu, S. suis): xử trí như sốc nhiễm khuẩn; hydrocortison khi sốc kháng trị. <span class="src s-e">Khác</span></li>
+<li><strong>Điếc</strong>: đo thính lực trước khi ra viện (S. suis, phế cầu); điếc hai bên sâu → cấy ốc tai sớm (trước khi ốc tai cốt hoá). <span class="src s-c">NICE NG240</span></li>
+</ul>
+
+<h3 id="h-dt-dp">5.4. Dự phòng người tiếp xúc (não mô cầu)</h3>
+<p>Người sống cùng nhà, tiếp xúc gần trong 7 ngày trước khởi bệnh, nhân viên y tế tiếp xúc dịch tiết đường thở không bảo hộ (đặt NKQ, hút đờm): <strong>ciprofloxacin 500 mg uống liều duy nhất</strong>, hoặc rifampicin 600 mg mỗi 12 giờ × 2 ngày, hoặc ceftriaxon 250 mg tiêm bắp liều duy nhất (thai phụ). Cách ly giọt bắn tới 24 giờ sau kháng sinh hiệu quả. Báo cáo dịch tễ. <span class="src s-c">WHO/NICE</span></p>
+
+<h3 id="h-vn">5.5. Viêm não</h3>
+<ul>
+<li><strong>Nhận diện</strong>: sốt + rối loạn ý thức/hành vi kéo dài ≥ 24 giờ + ≥ 2 trong: co giật, dấu khu trú, tăng bạch cầu DNT ≥ 5/mm³, bất thường nhu mô trên hình ảnh, EEG bất thường. <span class="src s-e">Khác</span></li>
+<li><strong>HSV-1</strong> (nguyên nhân tản phát hay gặp nhất): thay đổi hành vi, mất ngôn ngữ, ảo khứu, co giật; MRI tăng tín hiệu T2/FLAIR, khuếch tán hạn chế ở thuỳ thái dương trong ± thuỳ đảo, trán ổ mắt; EEG sóng nhọn chu kỳ thái dương; PCR HSV DNT (có thể âm trong 72 giờ đầu → chọc lại sau 3–7 ngày nếu vẫn nghi). <strong>Acyclovir 10 mg/kg mỗi 8 giờ TM × 14–21 ngày</strong>, bắt đầu ngay theo kinh nghiệm — tử vong 70% nếu không điều trị, ~ 20% khi điều trị. <span class="src s-b">IDSA 2008</span></li>
+<li><strong>Viêm não Nhật Bản</strong> (Việt Nam, trẻ em – thanh thiếu niên, mùa hè, vùng lúa nước): đồi thị, hạch nền, triệu chứng giống Parkinson; IgM DNT; điều trị hỗ trợ; tiêm phòng. <span class="src s-e">Khác</span></li>
+<li><strong>Viêm não tự miễn</strong> (anti-NMDAR: nữ trẻ, triệu chứng tâm thần, rối loạn vận động miệng – mặt, rối loạn thần kinh tự chủ, giảm thông khí; tìm u quái buồng trứng; anti-LGI1: người lớn tuổi, cơn co cứng mặt – tay, hạ Na⁺): kháng thể máu và DNT; methylprednisolon 1 g × 5 ngày ± IVIG 2 g/kg hoặc thay huyết tương; cắt u. <span class="src s-e">Graus 2016</span></li>
+</ul>
+
+<h3 id="h-lao">5.6. Lao màng não</h3>
+<ul>
+<li>Khởi phát bán cấp (&gt; 5 ngày), liệt dây sọ (VI, III), não úng thuỷ, nhồi máu hạch nền; DNT lympho, protein rất cao, glucose thấp. Xpert MTB/RIF Ultra DNT (lấy ≥ 6 ml). <span class="src s-e">Khác</span></li>
+<li><strong>Điều trị</strong>: 2RHZE/10RH (tổng ≥ 12 tháng) — rifampicin 10 mg/kg (nhiều chuyên gia dùng liều cao hơn), isoniazid 5 mg/kg, pyrazinamid 25 mg/kg, ethambutol 15–20 mg/kg; kèm pyridoxin. <span class="src s-c">WHO 2022</span></li>
+<li><strong>Dexamethason</strong> (Thwaites, NEJM 2004, Việt Nam: giảm tử vong): 0,4 mg/kg/ngày TM tuần 1, giảm dần trong 6–8 tuần (người HIV âm tính). Thử nghiệm ACT HIV (NEJM 2023, Việt Nam – Indonesia): <strong>không có lợi ở người HIV dương tính</strong>. <span class="src s-e">Khác</span></li>
+</ul>
+
+<h3 id="h-nam">5.7. Viêm màng não do Cryptococcus (HIV)</h3>
+<p>WHO 2022: amphotericin B liposome <strong>liều đơn 10 mg/kg</strong> + flucytosin 100 mg/kg/ngày × 14 ngày + fluconazol 1200 mg/ngày × 14 ngày; rồi fluconazol 800 mg/ngày × 8 tuần, duy trì 200 mg/ngày. <strong>Chọc dò giải áp</strong> lặp lại khi áp lực mở &gt; 25 cmH₂O (rút tới &lt; 20 hoặc giảm 50%). Hoãn ARV 4–6 tuần (phòng hội chứng viêm phục hồi miễn dịch). Không dùng corticoid. <span class="src s-c">WHO 2022</span></p>
+
+<h2 id="h-yl">6. Y lệnh mẫu</h2>
+<div class="order"><div class="ot">NAM 55 TUỔI, LÀM NGHỀ GIẾT MỔ LỢN, SỐT 40 °C, ĐAU ĐẦU, CỨNG GÁY, Ù TAI HAI BÊN, GCS 14, KHÔNG DẤU KHU TRÚ</div>
+<ol>
+<li>Cấy máu 2 bộ; CTM, CRP/PCT, sinh hoá, đông máu, lactate.</li>
+<li>Không có chỉ định CT → chọc dò tuỷ sống ngay: áp lực mở, tế bào, protein, glucose (kèm glucose máu cùng lúc), lactate, nhuộm Gram, cấy, PCR.</li>
+<li><strong>Dexamethason 10 mg TM</strong> (trước 10–20 phút hoặc cùng lúc kháng sinh), sau đó mỗi 6 giờ × 4 ngày.</li>
+<li><strong>Ceftriaxon 2 g TM mỗi 12 giờ</strong> + vancomycin 20 mg/kg TM mỗi 12 giờ (ngưng khi xác định S. suis/phế cầu nhạy) + ampicillin 2 g TM mỗi 4 giờ (&gt; 50 tuổi, đến khi loại trừ Listeria).</li>
+<li>Theo dõi sinh hiệu, GCS, đồng tử mỗi 1–2 giờ; Na⁺ mỗi ngày; dịch đẳng trương.</li>
+<li>Xác định S. suis → ceftriaxon đơn trị 10–14 ngày; đo thính lực trước ra viện; tư vấn an toàn thực phẩm, bảo hộ khi giết mổ.</li>
+</ol></div>
+
+<h2 id="h-bay">7. Bẫy hay gặp</h2>
+<div class="trap"><div class="tt">8 SAI LẦM</div>
+<ol style="margin:0">
+<li>Chờ CT rồi mới cho kháng sinh — mỗi giờ chậm làm tăng tử vong.</li>
+<li>Cho dexamethason sau kháng sinh vài giờ (mất lợi ích), hoặc quên hẳn.</li>
+<li>Dùng liều ceftriaxon 1–2 g/ngày như viêm phổi.</li>
+<li>Quên ampicillin ở người &gt; 50 tuổi, nghiện rượu, ung thư (Listeria kháng cephalosporin).</li>
+<li>Không thêm acyclovir khi có lú lẫn/hành vi bất thường/co giật; ngưng acyclovir chỉ vì PCR HSV âm tính lần đầu trong 72 giờ.</li>
+<li>Không bù nước khi dùng acyclovir (suy thận cấp do tinh thể).</li>
+<li>Bỏ qua tiền sử ăn tiết canh, giết mổ lợn; không đo thính lực.</li>
+<li>Quên dự phòng cho người tiếp xúc gần và nhân viên y tế khi nghi não mô cầu.</li>
+</ol></div>
+
+<h2 id="h-tl">8. Tài liệu chính</h2>
+<ul style="font-size:14px">
+<li>van de Beek D, et al. ESCMID guideline: diagnosis and treatment of acute bacterial meningitis. Clin Microbiol Infect 2016;22 Suppl 3:S37–62.</li>
+<li>Tunkel AR, et al. Practice guidelines for the management of bacterial meningitis (IDSA). Clin Infect Dis 2004;39:1267–84. · Tunkel AR, et al. The management of encephalitis (IDSA). Clin Infect Dis 2008;47:303–27.</li>
+<li>NICE NG240. Meningitis (bacterial) and meningococcal disease: recognition, diagnosis and management. 2024.</li>
+<li>WHO guidelines on meningitis diagnosis, treatment and care. Geneva: WHO; 2025.</li>
+<li>Mai NTH, et al. Dexamethasone in Vietnamese adolescents and adults with bacterial meningitis. N Engl J Med 2007;357:2431–40.</li>
+<li>Thwaites GE, et al. Dexamethasone for the treatment of tuberculous meningitis in adolescents and adults. N Engl J Med 2004;351:1741–51. · Donovan J, et al. Adjunctive dexamethasone for tuberculous meningitis in HIV-positive adults (ACT HIV). N Engl J Med 2023;389:1357–67.</li>
+<li>WHO. Guidelines for diagnosing, preventing and managing cryptococcal disease among adults, adolescents and children living with HIV. 2022.</li>
+<li>Graus F, et al. A clinical approach to diagnosis of autoimmune encephalitis. Lancet Neurol 2016;15:391–404.</li>
+</ul>
+
+</main>
+</div>
+
+<div id="hlbtn">Đánh dấu</div>
+
+<script>
+(function(){
+  const content = document.getElementById('content');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const progress = document.getElementById('progress');
+  const readpct = document.getElementById('readpct');
+  const tocEl = document.getElementById('toc');
+  const hlbtn = document.getElementById('hlbtn');
+  const hlcount = document.getElementById('hlcount');
+  const clearHlBtn = document.getElementById('clearHl');
+  const STORAGE_KEY = 'hl-viem-mang-nao-viem-nao';
+
+  menuBtn.addEventListener('click', ()=>{ sidebar.classList.add('open'); overlay.classList.add('show'); });
+  overlay.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+
+  const headings = Array.from(content.querySelectorAll('h2, h3, h4'));
+  const links = [];
+  headings.forEach(h=>{
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#'+h.id;
+    a.textContent = h.textContent;
+    a.className = h.tagName === 'H2' ? 'lvl2' : (h.tagName === 'H3' ? 'lvl3' : 'lvl4');
+    a.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+    li.appendChild(a);
+    tocEl.appendChild(li);
+    links.push({id:h.id, el:a});
+  });
+
+  function onScroll(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop/docHeight)*100)) : 0;
+    progress.style.width = pct + '%';
+    readpct.textContent = 'Đã đọc: ' + pct + '%';
+    let currentId = links[0] ? links[0].id : null;
+    for (const h of headings){
+      const rect = h.getBoundingClientRect();
+      if (rect.top - 90 <= 0) currentId = h.id;
+    }
+    links.forEach(l=> l.el.classList.toggle('active', l.id === currentId));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const blocks = Array.from(content.querySelectorAll('p, li, td'));
+  blocks.forEach((el, i)=>{ el.setAttribute('data-hid', 'b'+i); });
+
+  function getTextOffset(container, node, offset){
+    let total = 0; let found = false;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while(n = walker.nextNode()){
+      if (n === node){ total += offset; found = true; break; }
+      total += n.textContent.length;
+    }
+    return found ? total : null;
+  }
+
+  function wrapRange(container, start, end, hlid){
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let pos = 0; let n; const toWrap = [];
+    while(n = walker.nextNode()){
+      const len = n.textContent.length;
+      const nStart = pos, nEnd = pos+len;
+      if (nEnd > start && nStart < end){
+        const wStart = Math.max(0, start-nStart);
+        const wEnd = Math.min(len, end-nStart);
+        toWrap.push({node:n, wStart, wEnd});
+      }
+      pos += len;
+      if (pos >= end) break;
+    }
+    toWrap.reverse().forEach(({node, wStart, wEnd})=>{
+      const range = document.createRange();
+      range.setStart(node, wStart);
+      range.setEnd(node, wEnd);
+      const mark = document.createElement('mark');
+      mark.className = 'hl';
+      mark.setAttribute('data-hlid', hlid);
+      mark.title = 'Bấm để xoá highlight';
+      try{ range.surroundContents(mark); }catch(e){}
+    });
+  }
+
+  function loadHighlights(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list.forEach(item=>{
+      const container = content.querySelector('[data-hid="'+item.bid+'"]');
+      if (container) wrapRange(container, item.start, item.end, item.id);
+    });
+    updateHlCount();
+  }
+
+  function saveHighlight(bid, start, end, text){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    list.push({id, bid, start, end, text});
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateHlCount();
+  }
+
+  function removeHighlight(hlid){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list = list.filter(x=>x.id !== hlid);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    document.querySelectorAll('mark.hl[data-hlid="'+hlid+'"]').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  }
+
+  function updateHlCount(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    hlcount.textContent = list.length + ' đoạn đã highlight';
+  }
+
+  content.addEventListener('click', (e)=>{
+    if (e.target.tagName === 'MARK' && e.target.classList.contains('hl')){
+      const hlid = e.target.getAttribute('data-hlid');
+      if (confirm('Xoá highlight này?')) removeHighlight(hlid);
+    }
+  });
+
+  clearHlBtn.addEventListener('click', ()=>{
+    if (!confirm('Xoá toàn bộ highlight đã lưu?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('mark.hl').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  });
+
+  let pendingSelection = null;
+  document.addEventListener('mouseup', (e)=>{
+    if (e.target === hlbtn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0){ hlbtn.style.display='none'; return; }
+    const range = sel.getRangeAt(0);
+    const container = range.commonAncestorContainer;
+    const el = container.nodeType === 1 ? container : container.parentElement;
+    const block = el.closest ? el.closest('[data-hid]') : null;
+    if (!block || !content.contains(block)){ hlbtn.style.display='none'; return; }
+    const start = getTextOffset(block, range.startContainer, range.startOffset);
+    const end = getTextOffset(block, range.endContainer, range.endOffset);
+    if (start === null || end === null || end <= start){ hlbtn.style.display='none'; return; }
+    pendingSelection = { bid: block.getAttribute('data-hid'), start, end, text: sel.toString() };
+    const rect = range.getBoundingClientRect();
+    hlbtn.style.left = (window.scrollX + rect.left + rect.width/2 - 34) + 'px';
+    hlbtn.style.top = (window.scrollY + rect.top - 38) + 'px';
+    hlbtn.style.display = 'block';
+  });
+
+  hlbtn.addEventListener('mousedown', (e)=> e.preventDefault());
+  hlbtn.addEventListener('click', ()=>{
+    if (!pendingSelection) return;
+    const { bid, start, end } = pendingSelection;
+    const container = content.querySelector('[data-hid="'+bid+'"]');
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    if (container) wrapRange(container, start, end, id);
+    saveHighlight(bid, start, end, pendingSelection.text);
+    window.getSelection().removeAllRanges();
+    hlbtn.style.display = 'none';
+    pendingSelection = null;
+  });
+
+  document.addEventListener('mousedown', (e)=>{
+    if (e.target !== hlbtn) hlbtn.style.display = 'none';
+  });
+
+  loadHighlights();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rối loạn ý thức: hôn mê và sảng — khám, phân biệt, xử trí theo nguyên nhân</title>
+<style>
+  :root{
+    --bg:#FAFAF7; --surface:#FFFFFF; --ink:#211F1B; --ink-2:#6B6862;
+    --border:#E4E1D8; --accent:#2F4B8A; --accent-ink:#172447; --accent-bg:#E8EDF7;
+    --warn-bg:#FBEFE0; --warn-ink:#6B3E06; --warn-border:#EBCE9C;
+    --hl:#FFE58A;
+    --serif:"Source Serif 4","Iowan Old Style",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --sidebar-w:290px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.7; font-size:16px;}
+  a{color:var(--accent-ink);}
+  #progress{position:fixed; top:0; left:0; height:3px; background:var(--accent); width:0%; z-index:100; transition:width .1s linear;}
+  #topbar{display:none; position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 14px; align-items:center; gap:10px;}
+  #topbar button{background:none; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:14px; color:var(--ink); cursor:pointer;}
+  #topbar .ttl{font-family:var(--serif); font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .layout{display:flex; max-width:1180px; margin:0 auto;}
+  #sidebar{width:var(--sidebar-w); flex-shrink:0; position:sticky; top:0; align-self:flex-start; height:100vh; overflow-y:auto; padding:28px 18px 40px 28px; border-right:1px solid var(--border);}
+  #sidebar .eyebrow{font-size:11px; letter-spacing:.03em; color:var(--accent-ink); font-weight:600; margin-bottom:6px;}
+  #sidebar .doc-title{font-family:var(--serif); font-size:16.5px; font-weight:600; line-height:1.35; margin-bottom:14px;}
+  #readpct{font-size:12px; color:var(--ink-2); margin-bottom:18px;}
+  #toc{list-style:none; margin:0; padding:0; font-size:13.5px;}
+  #toc li{margin:0;}
+  #toc a{display:block; padding:6px 8px; border-radius:6px; color:var(--ink-2); text-decoration:none; border-left:2px solid transparent;}
+  #toc a.lvl2{font-weight:600; color:var(--ink); margin-top:6px;}
+  #toc a.lvl3{padding-left:20px; font-size:13px;}
+  #toc a.lvl4{padding-left:34px; font-size:12.5px; padding-top:3px; padding-bottom:3px;}
+  h4{scroll-margin-top:20px;}
+  #toc a:hover{background:var(--accent-bg);}
+  #toc a.active{border-left:2px solid var(--accent); color:var(--accent-ink); background:var(--accent-bg); font-weight:600;}
+  #sidebar-foot{margin-top:22px; padding-top:14px; border-top:1px solid var(--border);}
+  #sidebar-foot button{width:100%; background:none; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:12.5px; color:var(--ink-2); cursor:pointer;}
+  #sidebar-foot button:hover{border-color:var(--accent); color:var(--accent-ink);}
+  #hlcount{font-size:12px; color:var(--ink-2); margin-bottom:8px;}
+  main{flex:1; min-width:0; padding:44px 48px 120px; max-width:780px;}
+  .kicker{display:inline-block; background:var(--accent); color:#fff; font-size:11.5px; letter-spacing:.06em; font-weight:600; padding:4px 10px; border-radius:4px; margin-bottom:16px;}
+  h1{font-family:var(--serif); font-size:32px; line-height:1.22; font-weight:600; margin:0 0 10px;}
+  .byline{color:var(--ink-2); font-size:14px; margin-bottom:4px;}
+  .cite{color:var(--ink-2); font-size:12.5px; margin-bottom:30px; border-bottom:1px solid var(--border); padding-bottom:26px;}
+  h2{font-family:var(--serif); font-size:23px; font-weight:600; margin:44px 0 14px; scroll-margin-top:20px;}
+  h3{font-family:var(--serif); font-size:18.5px; font-weight:600; margin:30px 0 10px; scroll-margin-top:20px;}
+  p{margin:0 0 16px;}
+  .sup{font-size:11px; vertical-align:super; color:var(--accent-ink);}
+  strong{font-weight:600;}
+  .box{background:var(--accent-bg); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:20px 0;}
+  .box .box-title{font-weight:600; color:var(--accent-ink); font-size:13px; letter-spacing:.02em; margin-bottom:8px;}
+  .box ul{margin:0; padding-left:20px;}
+  .box li{margin-bottom:6px;}
+  .rec{background:#F1EFE6; border-left:3px solid var(--accent); border-radius:6px; padding:12px 16px; margin:14px 0; font-size:14.5px;}
+  .rec .num{font-weight:700; color:var(--accent-ink);}
+  .grade{display:inline-block; font-weight:700; font-size:11.5px; background:var(--accent); color:#fff; border-radius:4px; padding:1px 6px; margin-left:4px;}
+  .warn{background:var(--warn-bg); border:1px solid var(--warn-border); border-radius:10px; padding:16px 20px; margin:20px 0; color:var(--warn-ink); font-size:14.5px;}
+  table{width:100%; border-collapse:collapse; margin:18px 0 26px; font-size:13.5px;}
+  caption{caption-side:top; text-align:left; font-weight:600; font-size:13.5px; margin-bottom:8px; color:var(--ink);}
+  th,td{border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#F1EFE6; font-weight:600;}
+  tr:nth-child(even) td{background:#FCFCFA;}
+  .tbl-wrap{overflow-x:auto;}
+  ul,ol{padding-left:22px;}
+  li{margin-bottom:6px;}
+  .fig-caption{font-size:13px; color:var(--ink-2); font-style:italic; margin-top:8px;}
+  hr.sect{border:none; border-top:1px solid var(--border); margin:36px 0;}
+  mark.hl{background:var(--hl); padding:0 1px; border-radius:2px; cursor:pointer;}
+  #hlbtn{position:absolute; display:none; z-index:80; background:var(--ink); color:#fff; font-size:12.5px; padding:7px 12px; border-radius:6px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); user-select:none;}
+  #hlbtn:hover{background:#000;}
+  @media (max-width:880px){
+    #topbar{display:flex;}
+    .layout{flex-direction:column;}
+    #sidebar{position:fixed; top:0; left:0; height:100%; z-index:70; background:var(--surface); width:82vw; max-width:320px; transform:translateX(-100%); transition:transform .22s ease; box-shadow:8px 0 30px rgba(0,0,0,.12);}
+    #sidebar.open{transform:translateX(0);}
+    #overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:65;}
+    #overlay.show{display:block;}
+    main{padding:28px 20px 100px; max-width:100%;}
+    h1{font-size:25px;}
+  }
+  main{overflow-wrap:break-word;}
+  @media(max-width:700px){.tbl-wrap table{min-width:620px}}
+  .src{display:inline-block;font:600 11px/1.5 Inter,Arial,sans-serif;padding:0 6px;border-radius:4px;vertical-align:1px;white-space:nowrap;letter-spacing:.01em}
+  .s-ilae{background:#E8EDF7;color:#2F4B8A}.s-utd{background:#E3F2EA;color:#14532D}.s-aes{background:#F4E8F6;color:#5B2163}.s-goc{background:#FBEFE0;color:#6B3E06}.s-khac{background:#EFEDE7;color:#4A4741}
+  [data-theme="dark"] .s-ilae,.dark .s-ilae{background:#22304f;color:#c9d6f5}
+
+  .s-a{background:#E8EDF7;color:#2F4B8A}.s-b{background:#E3F2EA;color:#14532D}.s-c{background:#F4E8F6;color:#5B2163}.s-d{background:#FBEFE0;color:#6B3E06}.s-e{background:#EFEDE7;color:#4A4741}.s-f{background:#FDE8E8;color:#8A1C1C}
+  .flow{margin:22px 0;display:flex;flex-direction:column;align-items:stretch}
+  .flow .st{background:var(--surface);border:1.5px solid var(--accent);border-radius:10px;padding:12px 16px;font-size:14.5px}
+  .flow .st b.h{display:block;color:var(--accent-ink);font-size:13px;letter-spacing:.03em;margin-bottom:4px}
+  .flow .st.red{border-color:#B42318;background:#FEF3F2}.flow .st.red b.h{color:#B42318}
+  .flow .st.grn{border-color:#15803D;background:#F0FDF4}.flow .st.grn b.h{color:#15803D}
+  .flow .ar{align-self:center;width:2px;height:26px;background:var(--accent);position:relative;margin:2px 0 8px}
+  .flow .ar:after{content:"";position:absolute;left:-6px;bottom:-8px;border:7px solid transparent;border-top:9px solid var(--accent)}
+  .flow .ar span{position:absolute;left:12px;top:2px;font-size:12px;color:var(--ink-2);white-space:nowrap}
+  .flow .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .order{background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #15803D;border-radius:8px;padding:12px 16px;margin:16px 0;font-size:14.5px}
+  .order .ot{font-weight:700;color:#14532D;font-size:13px;letter-spacing:.03em;margin-bottom:6px}
+  .order ol,.order ul{margin:0}
+  .trap{background:#FEF3F2;border:1px solid #FECDCA;border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14.5px}
+  .trap .tt{font-weight:700;color:#B42318;font-size:13px;margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="topbar"><button id="menuBtn" aria-label="Mục lục">☰ Mục lục</button><div class="ttl">Hôn mê và sảng</div></div>
+<div id="overlay"></div>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="eyebrow">CHUYÊN ĐỀ THẦN KINH · TỔNG HỢP 2026</div>
+    <div class="doc-title">Hôn mê và sảng</div>
+    <div id="readpct">Đã đọc: 0%</div>
+    <ul id="toc"></ul>
+    <div id="sidebar-foot">
+      <div id="hlcount">0 đoạn đã highlight</div>
+      <button id="clearHl">Xoá tất cả highlight</button>
+    </div>
+  </aside>
+
+  <main id="content">
+<span class="kicker">CHUYÊN ĐỀ THẦN KINH · RỐI LOẠN Ý THỨC</span>
+<h1>Rối loạn ý thức ở bệnh nhân nội khoa: hôn mê và sảng — sinh lý bệnh, khám hôn mê, phân biệt cấu trúc với chuyển hoá, xử trí theo nguyên nhân, phòng và điều trị sảng</h1>
+<div class="byline">Biên soạn: BS. Huỳnh Hữu Minh (với hỗ trợ của Claude) · Plum & Posner's Diagnosis and Treatment of Stupor and Coma (5e) · Neurocritical Care Society ENLS · NICE CG103 Delirium (cập nhật 2023) · DSM-5-TR · 4AT, CAM/CAM-ICU · PADIS 2018 · AASLD/EASL bệnh não gan</div>
+<div class="cite">Bản tổng hợp tóm lược bằng lời của người biên soạn. Liều cho người lớn. Tài liệu học tập — đối chiếu phác đồ bệnh viện. Liên kết: Co giật – trạng thái động kinh, Xuất huyết não, Viêm màng não, DKA – HHS trong thư viện.</div>
+
+<div class="box">
+<div class="box-title">ĐỌC NHÃN NGUỒN</div>
+<p style="margin:0"><span class="src s-a">Plum & Posner</span> · <span class="src s-b">ENLS</span> Neurocritical Care Society · <span class="src s-c">NICE CG103</span> · <span class="src s-d">Sinh lý</span> · <span class="src s-e">Khác</span>.</p>
+</div>
+
+<div class="box">
+<div class="box-title">MỘT MÀN HÌNH: BỆNH NHÂN HÔN MÊ — 10 PHÚT ĐẦU</div>
+<ol style="margin:0;padding-left:20px">
+<li><strong>ABC</strong>, cố định cột sống cổ nếu chấn thương; GCS ≤ 8 hoặc không bảo vệ đường thở → NKQ. <span class="src s-b">ENLS</span></li>
+<li><strong>Đường huyết mao mạch ngay</strong>: &lt; 3,9 mmol/L → glucose 30% 50–100 ml (hoặc 50% 50 ml) TM; <strong>thiamin 100–500 mg TM trước/cùng lúc</strong> ở người nghiện rượu, suy dinh dưỡng. <span class="src s-b">ENLS</span></li>
+<li><strong>Đồng tử co nhỏ + thở chậm</strong> → naloxon 0,04–0,4 mg TM, chuẩn độ. <span class="src s-b">ENLS</span></li>
+<li><strong>Đồng tử, vận nhãn, đáp ứng vận động hai bên có cân xứng không?</strong> Không cân xứng / đồng tử giãn một bên → <strong>tổn thương cấu trúc, CT sọ ngay</strong>; dấu tụt kẹt → thẩm thấu, hội chẩn ngoại thần kinh. <span class="src s-a">Plum & Posner</span></li>
+<li><strong>Sốt + cứng gáy/không rõ nguyên nhân</strong> → cấy máu, kháng sinh + acyclovir ngay. <strong>Giật nhẹ mi/mặt, mắt lệch, không tỉnh sau co giật</strong> → EEG tìm trạng thái động kinh không co giật. <span class="src s-b">ENLS</span></li>
+<li>Xét nghiệm song song: điện giải (Na⁺, Ca²⁺), ure, creatinin, gan, NH₃, khí máu (CO₂), CTM, độc chất, COHb, TSH, cortisol, cấy. <span class="src s-b">ENLS</span></li>
+</ol>
+</div>
+
+<h2 id="h-sl">1. Sinh lý bệnh ý thức</h2>
+<ul>
+<li>Ý thức gồm hai thành phần: <strong>thức tỉnh</strong> (arousal) do <strong>hệ lưới hoạt hoá đi lên</strong> (ARAS) ở trần cầu não trên – não giữa chiếu lên đồi thị và vỏ não (chất dẫn truyền acetylcholin, noradrenalin, serotonin, dopamin, histamin, orexin); và <strong>nhận biết</strong> (awareness) do vỏ não hai bán cầu. <span class="src s-d">Sinh lý</span></li>
+<li><strong>Hôn mê chỉ xảy ra khi</strong>: (1) tổn thương/rối loạn chức năng lan toả <strong>cả hai bán cầu</strong> (chuyển hoá, độc chất, thiếu oxy, viêm não, co giật); (2) tổn thương <strong>thân não vùng ARAS</strong> (xuất huyết cầu não, nhồi máu thân nền); hoặc (3) <strong>khối choán chỗ một bên gây đè đẩy</strong>, tụt kẹt chèn ép thân não. Tổn thương một bán cầu đơn thuần không gây hôn mê. <span class="src s-a">Plum & Posner</span></li>
+<li><strong>Bệnh não chuyển hoá – nhiễm độc</strong> ảnh hưởng sớm đến vỏ não và ARAS nhưng thường <strong>tha phản xạ đồng tử</strong> (đường đồng tử đề kháng tốt) — đó là dấu phân biệt quan trọng nhất với tổn thương cấu trúc. <span class="src s-a">Plum & Posner</span></li>
+<li><strong>Sảng</strong> là suy não cấp: mất cân bằng chất dẫn truyền (<strong>thiếu acetylcholin, thừa dopamin</strong>), viêm thần kinh (cytokin từ nhiễm trùng, phẫu thuật qua hàng rào máu não, hoạt hoá vi bào đệm), suy chuyển hoá oxy hoá, mất kết nối mạng lưới não, rối loạn nhịp melatonin và cortisol. Giải thích vì sao thuốc kháng cholinergic, BZD gây sảng và vì sao thuốc kháng dopamin có thể giảm kích động. <span class="src s-d">Sinh lý</span></li>
+</ul>
+<div class="tbl-wrap"><table>
+<caption>Bảng 1. Các hội chứng tụt kẹt</caption>
+<tr><th>Thể</th><th>Cơ chế</th><th>Dấu hiệu</th></tr>
+<tr><td><strong>Tụt kẹt hồi móc (thái dương)</strong></td><td>Khối thái dương/hố giữa đẩy hồi móc qua bờ lều tiểu não, chèn dây III và cuống não</td><td><strong>Đồng tử giãn cùng bên</strong> (dây III, sợi phó giao cảm ở ngoài nên bị trước), sau đó liệt vận nhãn; liệt nửa người đối bên (có thể cùng bên — khuyết Kernohan, dấu định khu giả); hôn mê</td></tr>
+<tr><td><strong>Tụt kẹt trung tâm</strong></td><td>Khối hai bên/đường giữa đẩy gian não xuống</td><td>Lơ mơ tăng dần, đồng tử nhỏ còn phản xạ → trung gian cố định; thở Cheyne–Stokes → tăng thông khí trung ương; mất vỏ → mất não</td></tr>
+<tr><td>Tụt kẹt dưới liềm</td><td>Hồi đai trượt dưới liềm não</td><td>Chèn động mạch não trước → yếu chân đối bên</td></tr>
+<tr><td><strong>Tụt kẹt hạnh nhân tiểu não</strong></td><td>Khối hố sau, chọc dò khi có khối</td><td>Cứng gáy, nghiêng đầu, ngừng thở đột ngột, tam chứng Cushing (THA, mạch chậm, thở bất thường)</td></tr>
+</table></div>
+
+<h2 id="h-kham">2. Khám bệnh nhân hôn mê</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 2. Thang Glasgow (GCS) và FOUR</caption>
+<tr><th>GCS</th><th>Điểm</th></tr>
+<tr><td>Mắt (E): tự mở 4 · gọi mở 3 · đau mở 2 · không 1</td><td>1–4</td></tr>
+<tr><td>Lời nói (V): định hướng 5 · lẫn lộn 4 · từ không phù hợp 3 · âm vô nghĩa 2 · không 1 (NKQ: ghi "T")</td><td>1–5</td></tr>
+<tr><td>Vận động (M): làm theo lệnh 6 · định vị kích thích đau 5 · co rút tránh 4 · gấp bất thường (mất vỏ) 3 · duỗi (mất não) 2 · không 1</td><td>1–6</td></tr>
+<tr><td colspan="2" style="font-size:13px">FOUR (mắt, vận động, phản xạ thân não, hô hấp; mỗi mục 0–4): đánh giá được BN đặt NKQ, phát hiện hội chứng khoá trong và mất phản xạ thân não tốt hơn GCS.</td></tr>
+</table></div>
+<div class="tbl-wrap"><table>
+<caption>Bảng 3. Định khu bằng đồng tử, vận nhãn, hô hấp, vận động</caption>
+<tr><th>Dấu</th><th>Kiểu</th><th>Gợi ý</th></tr>
+<tr><td rowspan="5"><strong>Đồng tử</strong></td><td>Nhỏ, còn phản xạ, cân xứng</td><td>Chuyển hoá – nhiễm độc; tổn thương gian não</td></tr>
+<tr><td>Giãn một bên, mất phản xạ</td><td>Dây III — tụt kẹt hồi móc, phình động mạch thông sau</td></tr>
+<tr><td>Trung gian (4–6 mm), cố định</td><td>Tổn thương não giữa</td></tr>
+<tr><td>Rất nhỏ như đầu đinh ghim, còn phản xạ yếu</td><td>Xuất huyết cầu não; ngộ độc opioid, phospho hữu cơ</td></tr>
+<tr><td>Giãn hai bên, còn phản xạ</td><td>Kháng cholinergic, cường giao cảm (amphetamin), sau ngừng tim; giãn cố định hai bên: thiếu oxy nặng, chết não, atropin</td></tr>
+<tr><td rowspan="3"><strong>Vận nhãn</strong></td><td>Mắt búp bê (oculocephalic) còn: mắt quay ngược hướng xoay đầu</td><td>Thân não còn nguyên → nghĩ nguyên nhân hai bán cầu (chuyển hoá). Không làm khi nghi chấn thương cột sống cổ</td></tr>
+<tr><td>Lệch mắt liên hợp về một bên</td><td>Về phía tổn thương bán cầu (nhìn về ổ); về phía đối diện ổ nếu đang co giật hoặc tổn thương cầu não</td></tr>
+<tr><td>Nghiệm pháp nhiệt (bơm 50 ml nước lạnh vào tai)</td><td>Hôn mê thân não còn: hai mắt lệch chậm về phía tai bơm nước lạnh (không có giật nhanh); không đáp ứng → tổn thương thân não/thuốc an thần sâu. Còn giật nhanh về phía đối bên → BN không thực sự hôn mê (tâm căn)</td></tr>
+<tr><td><strong>Hô hấp</strong></td><td>Cheyne–Stokes · tăng thông khí trung ương · thở ngáp, thở thất điều</td><td>Hai bán cầu/gian não, suy tim · não giữa – cầu trên (loại toan chuyển hoá trước) · hành não (sắp ngừng thở)</td></tr>
+<tr><td><strong>Vận động</strong></td><td>Gấp tay – duỗi chân (mất vỏ) · duỗi cả tay chân, xoay trong (mất não) · run vẫy (asterixis), giật cơ đa ổ</td><td>Trên nhân đỏ · thân não (tiên lượng xấu hơn) · bệnh não chuyển hoá (gan, thận, tăng CO₂)</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-a">Plum & Posner</span>. Quy tắc thực hành: <strong>dấu không cân xứng → cấu trúc; cân xứng + đồng tử còn phản xạ → chuyển hoá/nhiễm độc</strong> (ngoại lệ: hạ đường huyết, bệnh não gan có thể gây dấu khu trú thoáng qua; ngộ độc thuốc nặng có thể mất phản xạ thân não).</p>
+
+<h3 id="h-gia">2.1. Tình trạng giống hôn mê</h3>
+<ul>
+<li><strong>Hội chứng khoá trong</strong> (nhồi máu cầu não bụng): tỉnh, liệt tứ chi, chỉ còn chớp mắt và nhìn dọc — luôn yêu cầu BN "nhìn lên, chớp mắt". <span class="src s-a">Plum & Posner</span></li>
+<li><strong>Trạng thái động kinh không co giật</strong>: lơ mơ dao động, giật nhẹ mi/mặt, rung giật nhãn cầu — EEG. <span class="src s-b">ENLS</span></li>
+<li><strong>Không đáp ứng do tâm lý</strong>: chống lại mở mắt, tay thả rơi tránh mặt, nghiệm pháp nhiệt có giật nhanh. Chẩn đoán loại trừ. <span class="src s-a">Plum & Posner</span></li>
+<li>Câm bất động, trạng thái căng trương lực (catatonia: đáp ứng lorazepam 1–2 mg TM), trạng thái thực vật, trạng thái ý thức tối thiểu.</li>
+</ul>
+
+<h2 id="h-nn">3. Nguyên nhân và cận lâm sàng</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 4. Nguyên nhân hôn mê ở bệnh phòng nội khoa</caption>
+<tr><th>Nhóm</th><th>Nguyên nhân</th><th>Xét nghiệm then chốt</th></tr>
+<tr><td>Chuyển hoá</td><td>Hạ/tăng đường huyết (DKA, HHS), hạ/tăng Na⁺, tăng Ca²⁺, bệnh não gan, hội chứng ure huyết cao, tăng CO₂, suy giáp nặng, suy thượng thận, Wernicke</td><td>Đường huyết, điện giải, Ca, gan, NH₃ (giá trị hạn chế), ure, khí máu, TSH/FT4, cortisol</td></tr>
+<tr><td>Thiếu oxy – tưới máu</td><td>Sau ngừng tim, sốc, suy hô hấp, ngộ độc CO</td><td>Khí máu, lactate, COHb</td></tr>
+<tr><td>Nhiễm độc</td><td>Opioid, BZD, rượu, thuốc chống trầm cảm 3 vòng, phospho hữu cơ, methanol, paraquat, thuốc an thần ở người già/suy thận</td><td>Độc chất, khoảng trống thẩm thấu, ECG (QRS, QT)</td></tr>
+<tr><td>Nhiễm trùng</td><td>Viêm màng não, viêm não, sepsis, sốt rét ác tính (vùng dịch tễ)</td><td>Cấy máu, chọc dò, lam máu</td></tr>
+<tr><td>Cấu trúc</td><td>Xuất huyết não, nhồi máu thân nền, xuất huyết dưới nhện, máu tụ dưới màng cứng (người già, nghiện rượu, dùng kháng đông), u, áp xe, huyết khối xoang TM</td><td>CT sọ, CTA; MRI</td></tr>
+<tr><td>Co giật</td><td>Sau cơn, trạng thái động kinh không co giật</td><td>EEG</td></tr>
+</table></div>
+
+<h2 id="h-dt">4. Xử trí hôn mê theo nguyên nhân</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 5. Điều trị đặc hiệu — dược lý</caption>
+<tr><th>Nguyên nhân</th><th>Y lệnh</th><th>Cơ chế – lưu ý</th></tr>
+<tr><td><strong>Hạ đường huyết</strong></td><td>Glucose 30% 50–100 ml (hoặc 50% 50 ml, hoặc 10% 150–250 ml) TM; không có ven: glucagon 1 mg TB. Sau đó glucose 10% duy trì, đo mỗi 15–30 phút; hạ đường huyết do sulfonylurea kéo dài → octreotid 50–100 µg TDD mỗi 6–8 giờ</td><td>Thiamin trước ở người nguy cơ Wernicke. Glucagon kém hiệu quả khi cạn glycogen (rượu, suy dinh dưỡng)</td></tr>
+<tr><td><strong>Wernicke</strong></td><td><strong>Thiamin 500 mg TM × 3 lần/ngày × 2–3 ngày</strong>, rồi 250 mg/ngày × 3–5 ngày, sau đó uống</td><td>Thiamin là đồng yếu tố của pyruvat dehydrogenase; glucose khi thiếu thiamin làm nặng tổn thương đồi thị – thể vú. Bù Mg (đồng yếu tố)</td></tr>
+<tr><td><strong>Ngộ độc opioid</strong></td><td>Naloxon 0,04–0,4 mg TM mỗi 2–3 phút đến khi thở ≥ 10–12 lần/phút (người nghiện: liều thấp để tránh cai cấp); truyền 2/3 liều hiệu quả mỗi giờ nếu opioid tác dụng dài</td><td>Đối kháng cạnh tranh μ; bán huỷ 30–90 phút</td></tr>
+<tr><td>Ngộ độc BZD</td><td>Hỗ trợ hô hấp; <strong>flumazenil không dùng thường quy</strong> (gây co giật ở người dùng BZD lâu dài, ngộ độc TCA)</td><td>—</td></tr>
+<tr><td><strong>Bệnh não gan</strong></td><td><strong>Lactulose</strong> 25 ml uống/qua sonde mỗi 1–2 giờ đến khi đi ngoài ≥ 2 lần phân mềm, rồi chỉnh 25 ml × 2–3 lần/ngày (2–3 lần phân mềm/ngày); hôn mê → thụt lactulose 300 ml/1 lít nước. Thêm <strong>rifaximin 550 mg × 2</strong>. Tìm yếu tố khởi phát: XHTH, nhiễm trùng (viêm phúc mạc tự phát), hạ K⁺, lợi tiểu, táo bón, BZD</td><td>Lactulose acid hoá đại tràng (NH₃ → NH₄⁺ không hấp thu), nhuận tràng; rifaximin giảm vi khuẩn sinh NH₃. Nồng độ NH₃ không dùng để theo dõi</td></tr>
+<tr><td><strong>Hạ Na⁺ nặng có triệu chứng</strong> (lơ mơ, co giật)</td><td>NaCl 3% 150 ml TM trong 20 phút, lặp 2–3 lần đến khi Na⁺ tăng 5 mmol/L hoặc hết triệu chứng; giới hạn tăng ≤ 10 mmol/L/24 giờ (≤ 8 ở nguy cơ hủy myelin)</td><td>Hội chứng hủy myelin thẩm thấu nếu điều chỉnh quá nhanh — có thể tái hạ bằng desmopressin + glucose 5%</td></tr>
+<tr><td>Tăng Ca²⁺ nặng</td><td>NaCl 0,9% 200–300 ml/giờ, calcitonin 4 UI/kg, zoledronic acid 4 mg</td><td>—</td></tr>
+<tr><td><strong>Tăng CO₂</strong> (COPD, giảm thông khí)</td><td>Thở máy không xâm lấn BiPAP nếu còn bảo vệ đường thở; hôn mê sâu → NKQ; oxy đích SpO₂ 88–92%</td><td>Oxy quá mức làm tăng CO₂ (mất kích thích thiếu oxy, hiệu ứng Haldane, tăng khoảng chết)</td></tr>
+<tr><td>Hôn mê phù niêm (suy giáp)</td><td>Levothyroxin 200–400 µg TM rồi 50–100 µg/ngày + hydrocortison 100 mg mỗi 8 giờ (trước levothyroxin)</td><td>Hạ thân nhiệt, hạ Na⁺, tăng CO₂</td></tr>
+<tr><td>Suy thượng thận cấp</td><td>Hydrocortison 100 mg TM rồi 50 mg mỗi 6 giờ, NaCl 0,9%</td><td>Tụt HA, hạ Na⁺, tăng K⁺</td></tr>
+<tr><td>Ngộ độc CO</td><td>Oxy 100% qua mặt nạ có túi; oxy cao áp khi hôn mê, thai, COHb &gt; 25%</td><td>SpO₂ bình thường giả</td></tr>
+<tr><td>Hội chứng ure huyết cao</td><td>Lọc máu cấp</td><td>—</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-b">ENLS</span> <span class="src s-e">AASLD/EASL</span>. Nguyên nhân cấu trúc, nhiễm trùng, co giật: xem các chuyên đề tương ứng. <strong>Chăm sóc chung</strong>: nằm nghiêng an toàn hoặc đầu cao 30°, chống loét, chống huyết khối, bảo vệ giác mạc, thông tiểu, dinh dưỡng qua sonde, kiểm soát thân nhiệt.</p>
+
+<h2 id="h-sang">5. Sảng (delirium)</h2>
+<h3 id="h-sang-dn">5.1. Định nghĩa và thể lâm sàng</h3>
+<p>DSM-5-TR: (A) rối loạn <strong>chú ý</strong> và nhận biết; (B) khởi phát <strong>cấp</strong> (giờ – ngày), <strong>dao động</strong> trong ngày; (C) thêm một rối loạn nhận thức (trí nhớ, định hướng, ngôn ngữ, thị giác không gian, tri giác); (D) không giải thích được bằng sa sút trí tuệ có sẵn hay hôn mê; (E) có bằng chứng do bệnh lý, thuốc, cai chất. Ba thể: <strong>tăng hoạt</strong> (kích động, ảo giác), <strong>giảm hoạt</strong> (lừ đừ, ít nói — <strong>hay gặp nhất và hay bị bỏ sót</strong>, tiên lượng xấu hơn), hỗn hợp. Gặp ở 20–30% người cao tuổi nằm bệnh phòng nội khoa, tới 50–80% ở ICU thở máy. <span class="src s-c">NICE CG103</span> <span class="src s-e">DSM-5-TR</span></p>
+
+<h3 id="h-sang-sl">5.2. Sàng lọc</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 6. Công cụ</caption>
+<tr><th>Công cụ</th><th>Nội dung</th><th>Kết luận</th></tr>
+<tr><td><strong>4AT</strong> (&lt; 2 phút, không cần huấn luyện)</td><td>(1) Tỉnh táo: bình thường 0, bất thường rõ 4 · (2) AMT4: tuổi, ngày sinh, nơi ở, năm hiện tại — sai 1: 1 điểm, sai ≥ 2: 2 điểm · (3) Chú ý: đọc ngược tháng trong năm từ tháng 12 — ≥ 7 tháng đúng: 0; &lt; 7: 1; không làm được: 2 · (4) Thay đổi cấp hoặc dao động: 4</td><td>≥ 4: có thể sảng; 1–3: có thể suy giảm nhận thức; 0: ít khả năng</td></tr>
+<tr><td><strong>CAM</strong></td><td>(1) Khởi phát cấp và dao động + (2) giảm chú ý + [(3) tư duy hỗn loạn hoặc (4) thay đổi mức ý thức]</td><td>Cần 1 + 2 + (3 hoặc 4)</td></tr>
+<tr><td><strong>CAM-ICU</strong> (BN thở máy)</td><td>Như CAM, chú ý kiểm tra bằng bóp tay khi nghe chữ "A" trong chuỗi chữ cái; cần RASS ≥ −3</td><td>—</td></tr>
+</table></div>
+
+<h3 id="h-sang-nn">5.3. Tìm nguyên nhân: yếu tố nền × yếu tố khởi phát</h3>
+<ul>
+<li><strong>Yếu tố nền</strong>: ≥ 65 tuổi, sa sút trí tuệ, suy yếu, giảm thị lực/thính lực, nghiện rượu, bệnh nặng, tiền sử sảng. <span class="src s-c">NICE CG103</span></li>
+<li><strong>Yếu tố khởi phát</strong> (thường nhiều cái cùng lúc): nhiễm trùng (phổi, tiết niệu), <strong>thuốc</strong> (kháng cholinergic — diphenhydramin, hyoscin, TCA, oxybutynin; BZD, Z-drug, opioid, corticoid, kháng histamin H2, fluoroquinolon, cefepim ở suy thận, đa thuốc), <strong>cai rượu/BZD</strong>, <strong>bí tiểu, táo bón</strong>, đau, thiếu oxy, rối loạn điện giải, hạ/tăng đường huyết, mất nước, thiếu máu, phẫu thuật, thiếu ngủ, cố định chân tay, thông tiểu, chuyển phòng nhiều lần. <span class="src s-c">NICE CG103</span></li>
+</ul>
+
+<h3 id="h-sang-dt">5.4. Điều trị</h3>
+<div class="order"><div class="ot">Y LỆNH KHÔNG DÙNG THUỐC (NỀN TẢNG — NICE CG103)</div>
+<ol>
+<li>Rà soát và <strong>ngưng thuốc gây sảng</strong> (kháng cholinergic, BZD, giảm liều opioid nếu được, chỉnh liều theo thận).</li>
+<li>Điều trị nguyên nhân: cấy, kháng sinh nếu nhiễm trùng; <strong>kiểm tra cầu bàng quang</strong>, chống táo bón; giảm đau đủ (đau chưa điều trị gây sảng); oxy; bù dịch, điện giải.</li>
+<li>Định hướng lại: đồng hồ, lịch, giải thích; người nhà ở cùng; nhân viên chăm sóc ổn định.</li>
+<li>Kính, máy trợ thính; ánh sáng ban ngày, tối yên tĩnh, tránh can thiệp ban đêm (đo sinh hiệu, thuốc lúc 2–5 giờ sáng).</li>
+<li>Vận động sớm; ăn uống đủ, răng giả; <strong>tránh cố định chân tay</strong>, rút thông tiểu/đường truyền không cần.</li>
+</ol></div>
+<ul>
+<li><strong>Thuốc chỉ khi</strong> BN kích động gây đau khổ hoặc nguy hiểm cho bản thân/người khác và biện pháp không dùng thuốc thất bại: <strong>haloperidol liều thấp</strong> 0,5–1 mg uống hoặc TB (người già 0,25–0,5 mg), lặp sau 30–60 phút nếu cần, thường tối đa ~5 mg/ngày ở người già, dùng ngắn (thường ≤ 1 tuần), đánh giá lại mỗi ngày. ECG đo QTc trước (tránh khi QTc &gt; 500 ms). <span class="src s-c">NICE CG103</span></li>
+<li><strong>Parkinson, sa sút trí tuệ thể Lewy</strong>: tránh haloperidol (nặng ngoại tháp, hội chứng ác tính) → quetiapin 12,5–25 mg. <span class="src s-c">NICE CG103</span></li>
+<li>Thuốc chống loạn thần <strong>không rút ngắn thời gian sảng</strong> và không giảm tử vong (MIND-USA, AID-ICU) — chỉ để kiểm soát triệu chứng nguy hiểm; không dùng dự phòng thường quy. <span class="src s-e">Khác</span></li>
+<li><strong>BZD làm sảng nặng hơn</strong> — chỉ dùng cho sảng do cai rượu/cai BZD, hoặc khi chống loạn thần chống chỉ định. <span class="src s-c">NICE CG103</span></li>
+<li><strong>ICU</strong>: an thần nhẹ (RASS −2 đến 0), ưu tiên dexmedetomidin/propofol hơn BZD, gói ABCDEF; dexmedetomidin ban đêm giảm sảng ở BN thở máy. <span class="src s-e">PADIS 2018</span></li>
+</ul>
+
+<h3 id="h-ruou">5.5. Sảng rượu (cai rượu nặng)</h3>
+<ul>
+<li>Xuất hiện 48–96 giờ sau ngưng rượu: lú lẫn, ảo thị, run, vã mồ hôi, sốt, nhịp nhanh, THA; tử vong tới 5–15% nếu không điều trị. <span class="src s-e">Khác</span></li>
+<li><strong>BZD theo triệu chứng (CIWA-Ar ≥ 8–10)</strong>: diazepam 10–20 mg uống/TM mỗi 1–2 giờ đến khi an dịu nhẹ; suy gan nặng, người già → lorazepam 1–4 mg. Kháng trị (cần lượng BZD rất lớn) → phenobarbital, propofol/dexmedetomidin trong ICU. <span class="src s-e">Khác</span></li>
+<li><strong>Thiamin</strong> 200–500 mg TM × 3 lần/ngày (nguy cơ Wernicke cao), Mg, K, phosphat, glucose sau thiamin; dịch. Không dùng haloperidol đơn độc (hạ ngưỡng co giật, không điều trị cai). <span class="src s-e">Khác</span></li>
+</ul>
+
+<h3 id="h-sang-dp">5.6. Dự phòng</h3>
+<p>Can thiệp đa thành phần (chương trình HELP: định hướng, vận động, giấc ngủ, dinh dưỡng – nước, kính – trợ thính, tránh thuốc gây sảng) giảm ~ 40% tỷ lệ sảng ở người cao tuổi nằm viện. Không khuyến cáo thuốc chống loạn thần hay cholinesterase inhibitor để dự phòng. <span class="src s-c">NICE CG103</span> Sảng làm tăng tử vong, nằm viện kéo dài, suy giảm nhận thức lâu dài và chuyển vào viện dưỡng lão — luôn nêu trong giấy ra viện và tư vấn gia đình.</p>
+
+<h2 id="h-yl">6. Y lệnh mẫu</h2>
+<div class="order"><div class="ot">CỤ ÔNG 82 TUỔI, SA SÚT TRÍ TUỆ NHẸ, NHẬP VIỆN VIÊM PHỔI NGÀY 2: ĐÊM LA HÉT, GIẬT DÂY TRUYỀN, BAN NGÀY LỪ ĐỪ; 4AT = 7</div>
+<ol>
+<li>Sảng thể hỗn hợp → tìm nguyên nhân: sinh hiệu, SpO₂, đường huyết, điện giải, Na⁺, Ca²⁺, ure, CTM, cấy nước tiểu; <strong>siêu âm bàng quang/khám cầu bàng quang</strong>, hỏi đại tiện; đánh giá đau.</li>
+<li>Rà thuốc: ngưng diphenhydramin (thuốc ngủ), không BZD; chỉnh liều kháng sinh theo CrCl (cefepim, quinolon gây sảng).</li>
+<li>Biện pháp không dùng thuốc như khung trên; người nhà ở cùng ban đêm; kính, máy nghe; không cố định tay.</li>
+<li>Nếu vẫn kích động nguy hiểm: ECG (QTc), <strong>haloperidol 0,5 mg uống hoặc TB</strong>, lặp sau 1 giờ nếu cần, tối đa 2–3 mg/ngày; đánh giá lại hằng ngày, ngưng sớm khi hết kích động.</li>
+<li>Ghi chẩn đoán sảng vào hồ sơ, tư vấn gia đình; khám nhận thức sau ra viện.</li>
+</ol></div>
+
+<h2 id="h-bay">7. Bẫy hay gặp</h2>
+<div class="trap"><div class="tt">8 SAI LẦM</div>
+<ol style="margin:0">
+<li>Không thử đường huyết ngay ở BN hôn mê.</li>
+<li>Truyền glucose trước thiamin ở người nghiện rượu/suy dinh dưỡng.</li>
+<li>Kết luận "hôn mê do chuyển hoá" khi có đồng tử không đều, dấu khu trú — bỏ sót máu tụ dưới màng cứng.</li>
+<li>Không nghĩ đến trạng thái động kinh không co giật ở BN không tỉnh sau co giật.</li>
+<li>Bỏ sót sảng giảm hoạt (nghĩ BN "mệt, ngủ nhiều").</li>
+<li>Cho BZD hoặc diphenhydramin để "cho ngủ" ở người già sảng.</li>
+<li>Dùng haloperidol cho BN Parkinson/Lewy; không đo QTc.</li>
+<li>Cố định chân tay thay vì tìm cầu bàng quang, táo bón, đau.</li>
+</ol></div>
+
+<h2 id="h-tl">8. Tài liệu chính</h2>
+<ul style="font-size:14px">
+<li>Posner JB, Saper CB, Schiff ND, Claassen J. Plum and Posner's Diagnosis and Treatment of Stupor and Coma. 5th ed. Oxford University Press; 2019.</li>
+<li>Neurocritical Care Society. Emergency Neurological Life Support (ENLS): Coma; Approach to the Patient with Coma (v5.0).</li>
+<li>NICE CG103. Delirium: prevention, diagnosis and management in hospital and long-term care (cập nhật 01/2023).</li>
+<li>American Psychiatric Association. DSM-5-TR. 2022.</li>
+<li>Bellelli G, et al. Validation of the 4AT. Age Ageing 2014;43:496–502. · Inouye SK, et al. Clarifying confusion: the CAM. Ann Intern Med 1990;113:941–8.</li>
+<li>Girard TD, et al. Haloperidol and ziprasidone for treatment of delirium in critical illness (MIND-USA). N Engl J Med 2018;379:2506–16. · Andersen-Ranberg NC, et al. Haloperidol for delirium in the ICU (AID-ICU). N Engl J Med 2022;387:2425–35.</li>
+<li>Devlin JW, et al. PADIS guidelines. Crit Care Med 2018;46:e825–73.</li>
+<li>Vilstrup H, et al. Hepatic encephalopathy in chronic liver disease: AASLD/EASL practice guideline. Hepatology 2014;60:715–35.</li>
+</ul>
+
+</main>
+</div>
+
+<div id="hlbtn">Đánh dấu</div>
+
+<script>
+(function(){
+  const content = document.getElementById('content');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const progress = document.getElementById('progress');
+  const readpct = document.getElementById('readpct');
+  const tocEl = document.getElementById('toc');
+  const hlbtn = document.getElementById('hlbtn');
+  const hlcount = document.getElementById('hlcount');
+  const clearHlBtn = document.getElementById('clearHl');
+  const STORAGE_KEY = 'hl-hon-me-sang-roi-loan-y-thuc';
+
+  menuBtn.addEventListener('click', ()=>{ sidebar.classList.add('open'); overlay.classList.add('show'); });
+  overlay.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+
+  const headings = Array.from(content.querySelectorAll('h2, h3, h4'));
+  const links = [];
+  headings.forEach(h=>{
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#'+h.id;
+    a.textContent = h.textContent;
+    a.className = h.tagName === 'H2' ? 'lvl2' : (h.tagName === 'H3' ? 'lvl3' : 'lvl4');
+    a.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+    li.appendChild(a);
+    tocEl.appendChild(li);
+    links.push({id:h.id, el:a});
+  });
+
+  function onScroll(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop/docHeight)*100)) : 0;
+    progress.style.width = pct + '%';
+    readpct.textContent = 'Đã đọc: ' + pct + '%';
+    let currentId = links[0] ? links[0].id : null;
+    for (const h of headings){
+      const rect = h.getBoundingClientRect();
+      if (rect.top - 90 <= 0) currentId = h.id;
+    }
+    links.forEach(l=> l.el.classList.toggle('active', l.id === currentId));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const blocks = Array.from(content.querySelectorAll('p, li, td'));
+  blocks.forEach((el, i)=>{ el.setAttribute('data-hid', 'b'+i); });
+
+  function getTextOffset(container, node, offset){
+    let total = 0; let found = false;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while(n = walker.nextNode()){
+      if (n === node){ total += offset; found = true; break; }
+      total += n.textContent.length;
+    }
+    return found ? total : null;
+  }
+
+  function wrapRange(container, start, end, hlid){
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let pos = 0; let n; const toWrap = [];
+    while(n = walker.nextNode()){
+      const len = n.textContent.length;
+      const nStart = pos, nEnd = pos+len;
+      if (nEnd > start && nStart < end){
+        const wStart = Math.max(0, start-nStart);
+        const wEnd = Math.min(len, end-nStart);
+        toWrap.push({node:n, wStart, wEnd});
+      }
+      pos += len;
+      if (pos >= end) break;
+    }
+    toWrap.reverse().forEach(({node, wStart, wEnd})=>{
+      const range = document.createRange();
+      range.setStart(node, wStart);
+      range.setEnd(node, wEnd);
+      const mark = document.createElement('mark');
+      mark.className = 'hl';
+      mark.setAttribute('data-hlid', hlid);
+      mark.title = 'Bấm để xoá highlight';
+      try{ range.surroundContents(mark); }catch(e){}
+    });
+  }
+
+  function loadHighlights(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list.forEach(item=>{
+      const container = content.querySelector('[data-hid="'+item.bid+'"]');
+      if (container) wrapRange(container, item.start, item.end, item.id);
+    });
+    updateHlCount();
+  }
+
+  function saveHighlight(bid, start, end, text){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    list.push({id, bid, start, end, text});
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateHlCount();
+  }
+
+  function removeHighlight(hlid){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list = list.filter(x=>x.id !== hlid);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    document.querySelectorAll('mark.hl[data-hlid="'+hlid+'"]').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  }
+
+  function updateHlCount(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    hlcount.textContent = list.length + ' đoạn đã highlight';
+  }
+
+  content.addEventListener('click', (e)=>{
+    if (e.target.tagName === 'MARK' && e.target.classList.contains('hl')){
+      const hlid = e.target.getAttribute('data-hlid');
+      if (confirm('Xoá highlight này?')) removeHighlight(hlid);
+    }
+  });
+
+  clearHlBtn.addEventListener('click', ()=>{
+    if (!confirm('Xoá toàn bộ highlight đã lưu?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('mark.hl').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  });
+
+  let pendingSelection = null;
+  document.addEventListener('mouseup', (e)=>{
+    if (e.target === hlbtn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0){ hlbtn.style.display='none'; return; }
+    const range = sel.getRangeAt(0);
+    const container = range.commonAncestorContainer;
+    const el = container.nodeType === 1 ? container : container.parentElement;
+    const block = el.closest ? el.closest('[data-hid]') : null;
+    if (!block || !content.contains(block)){ hlbtn.style.display='none'; return; }
+    const start = getTextOffset(block, range.startContainer, range.startOffset);
+    const end = getTextOffset(block, range.endContainer, range.endOffset);
+    if (start === null || end === null || end <= start){ hlbtn.style.display='none'; return; }
+    pendingSelection = { bid: block.getAttribute('data-hid'), start, end, text: sel.toString() };
+    const rect = range.getBoundingClientRect();
+    hlbtn.style.left = (window.scrollX + rect.left + rect.width/2 - 34) + 'px';
+    hlbtn.style.top = (window.scrollY + rect.top - 38) + 'px';
+    hlbtn.style.display = 'block';
+  });
+
+  hlbtn.addEventListener('mousedown', (e)=> e.preventDefault());
+  hlbtn.addEventListener('click', ()=>{
+    if (!pendingSelection) return;
+    const { bid, start, end } = pendingSelection;
+    const container = content.querySelector('[data-hid="'+bid+'"]');
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    if (container) wrapRange(container, start, end, id);
+    saveHighlight(bid, start, end, pendingSelection.text);
+    window.getSelection().removeAllRanges();
+    hlbtn.style.display = 'none';
+    pendingSelection = null;
+  });
+
+  document.addEventListener('mousedown', (e)=>{
+    if (e.target !== hlbtn) hlbtn.style.display = 'none';
+  });
+
+  loadHighlights();
+})();
+</script>
+</body>
+</html>

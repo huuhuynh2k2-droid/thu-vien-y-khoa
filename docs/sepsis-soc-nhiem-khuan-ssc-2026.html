@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sepsis và sốc nhiễm khuẩn — xử trí theo Surviving Sepsis Campaign 2026</title>
+<style>
+  :root{
+    --bg:#FAFAF7; --surface:#FFFFFF; --ink:#211F1B; --ink-2:#6B6862;
+    --border:#E4E1D8; --accent:#2F4B8A; --accent-ink:#172447; --accent-bg:#E8EDF7;
+    --warn-bg:#FBEFE0; --warn-ink:#6B3E06; --warn-border:#EBCE9C;
+    --hl:#FFE58A;
+    --serif:"Source Serif 4","Iowan Old Style",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --sidebar-w:290px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.7; font-size:16px;}
+  a{color:var(--accent-ink);}
+  #progress{position:fixed; top:0; left:0; height:3px; background:var(--accent); width:0%; z-index:100; transition:width .1s linear;}
+  #topbar{display:none; position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 14px; align-items:center; gap:10px;}
+  #topbar button{background:none; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:14px; color:var(--ink); cursor:pointer;}
+  #topbar .ttl{font-family:var(--serif); font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .layout{display:flex; max-width:1180px; margin:0 auto;}
+  #sidebar{width:var(--sidebar-w); flex-shrink:0; position:sticky; top:0; align-self:flex-start; height:100vh; overflow-y:auto; padding:28px 18px 40px 28px; border-right:1px solid var(--border);}
+  #sidebar .eyebrow{font-size:11px; letter-spacing:.03em; color:var(--accent-ink); font-weight:600; margin-bottom:6px;}
+  #sidebar .doc-title{font-family:var(--serif); font-size:16.5px; font-weight:600; line-height:1.35; margin-bottom:14px;}
+  #readpct{font-size:12px; color:var(--ink-2); margin-bottom:18px;}
+  #toc{list-style:none; margin:0; padding:0; font-size:13.5px;}
+  #toc li{margin:0;}
+  #toc a{display:block; padding:6px 8px; border-radius:6px; color:var(--ink-2); text-decoration:none; border-left:2px solid transparent;}
+  #toc a.lvl2{font-weight:600; color:var(--ink); margin-top:6px;}
+  #toc a.lvl3{padding-left:20px; font-size:13px;}
+  #toc a.lvl4{padding-left:34px; font-size:12.5px; padding-top:3px; padding-bottom:3px;}
+  h4{scroll-margin-top:20px;}
+  #toc a:hover{background:var(--accent-bg);}
+  #toc a.active{border-left:2px solid var(--accent); color:var(--accent-ink); background:var(--accent-bg); font-weight:600;}
+  #sidebar-foot{margin-top:22px; padding-top:14px; border-top:1px solid var(--border);}
+  #sidebar-foot button{width:100%; background:none; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:12.5px; color:var(--ink-2); cursor:pointer;}
+  #sidebar-foot button:hover{border-color:var(--accent); color:var(--accent-ink);}
+  #hlcount{font-size:12px; color:var(--ink-2); margin-bottom:8px;}
+  main{flex:1; min-width:0; padding:44px 48px 120px; max-width:780px;}
+  .kicker{display:inline-block; background:var(--accent); color:#fff; font-size:11.5px; letter-spacing:.06em; font-weight:600; padding:4px 10px; border-radius:4px; margin-bottom:16px;}
+  h1{font-family:var(--serif); font-size:32px; line-height:1.22; font-weight:600; margin:0 0 10px;}
+  .byline{color:var(--ink-2); font-size:14px; margin-bottom:4px;}
+  .cite{color:var(--ink-2); font-size:12.5px; margin-bottom:30px; border-bottom:1px solid var(--border); padding-bottom:26px;}
+  h2{font-family:var(--serif); font-size:23px; font-weight:600; margin:44px 0 14px; scroll-margin-top:20px;}
+  h3{font-family:var(--serif); font-size:18.5px; font-weight:600; margin:30px 0 10px; scroll-margin-top:20px;}
+  p{margin:0 0 16px;}
+  .sup{font-size:11px; vertical-align:super; color:var(--accent-ink);}
+  strong{font-weight:600;}
+  .box{background:var(--accent-bg); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:20px 0;}
+  .box .box-title{font-weight:600; color:var(--accent-ink); font-size:13px; letter-spacing:.02em; margin-bottom:8px;}
+  .box ul{margin:0; padding-left:20px;}
+  .box li{margin-bottom:6px;}
+  .rec{background:#F1EFE6; border-left:3px solid var(--accent); border-radius:6px; padding:12px 16px; margin:14px 0; font-size:14.5px;}
+  .rec .num{font-weight:700; color:var(--accent-ink);}
+  .grade{display:inline-block; font-weight:700; font-size:11.5px; background:var(--accent); color:#fff; border-radius:4px; padding:1px 6px; margin-left:4px;}
+  .warn{background:var(--warn-bg); border:1px solid var(--warn-border); border-radius:10px; padding:16px 20px; margin:20px 0; color:var(--warn-ink); font-size:14.5px;}
+  table{width:100%; border-collapse:collapse; margin:18px 0 26px; font-size:13.5px;}
+  caption{caption-side:top; text-align:left; font-weight:600; font-size:13.5px; margin-bottom:8px; color:var(--ink);}
+  th,td{border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#F1EFE6; font-weight:600;}
+  tr:nth-child(even) td{background:#FCFCFA;}
+  .tbl-wrap{overflow-x:auto;}
+  ul,ol{padding-left:22px;}
+  li{margin-bottom:6px;}
+  .fig-caption{font-size:13px; color:var(--ink-2); font-style:italic; margin-top:8px;}
+  hr.sect{border:none; border-top:1px solid var(--border); margin:36px 0;}
+  mark.hl{background:var(--hl); padding:0 1px; border-radius:2px; cursor:pointer;}
+  #hlbtn{position:absolute; display:none; z-index:80; background:var(--ink); color:#fff; font-size:12.5px; padding:7px 12px; border-radius:6px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); user-select:none;}
+  #hlbtn:hover{background:#000;}
+  @media (max-width:880px){
+    #topbar{display:flex;}
+    .layout{flex-direction:column;}
+    #sidebar{position:fixed; top:0; left:0; height:100%; z-index:70; background:var(--surface); width:82vw; max-width:320px; transform:translateX(-100%); transition:transform .22s ease; box-shadow:8px 0 30px rgba(0,0,0,.12);}
+    #sidebar.open{transform:translateX(0);}
+    #overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:65;}
+    #overlay.show{display:block;}
+    main{padding:28px 20px 100px; max-width:100%;}
+    h1{font-size:25px;}
+  }
+  main{overflow-wrap:break-word;}
+  @media(max-width:700px){.tbl-wrap table{min-width:620px}}
+  .src{display:inline-block;font:600 11px/1.5 Inter,Arial,sans-serif;padding:0 6px;border-radius:4px;vertical-align:1px;white-space:nowrap;letter-spacing:.01em}
+  .s-ilae{background:#E8EDF7;color:#2F4B8A}.s-utd{background:#E3F2EA;color:#14532D}.s-aes{background:#F4E8F6;color:#5B2163}.s-goc{background:#FBEFE0;color:#6B3E06}.s-khac{background:#EFEDE7;color:#4A4741}
+  [data-theme="dark"] .s-ilae,.dark .s-ilae{background:#22304f;color:#c9d6f5}
+
+  .s-a{background:#E8EDF7;color:#2F4B8A}.s-b{background:#E3F2EA;color:#14532D}.s-c{background:#F4E8F6;color:#5B2163}.s-d{background:#FBEFE0;color:#6B3E06}.s-e{background:#EFEDE7;color:#4A4741}.s-f{background:#FDE8E8;color:#8A1C1C}
+  .flow{margin:22px 0;display:flex;flex-direction:column;align-items:stretch}
+  .flow .st{background:var(--surface);border:1.5px solid var(--accent);border-radius:10px;padding:12px 16px;font-size:14.5px}
+  .flow .st b.h{display:block;color:var(--accent-ink);font-size:13px;letter-spacing:.03em;margin-bottom:4px}
+  .flow .st.red{border-color:#B42318;background:#FEF3F2}.flow .st.red b.h{color:#B42318}
+  .flow .st.grn{border-color:#15803D;background:#F0FDF4}.flow .st.grn b.h{color:#15803D}
+  .flow .ar{align-self:center;width:2px;height:26px;background:var(--accent);position:relative;margin:2px 0 8px}
+  .flow .ar:after{content:"";position:absolute;left:-6px;bottom:-8px;border:7px solid transparent;border-top:9px solid var(--accent)}
+  .flow .ar span{position:absolute;left:12px;top:2px;font-size:12px;color:var(--ink-2);white-space:nowrap}
+  .flow .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .order{background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #15803D;border-radius:8px;padding:12px 16px;margin:16px 0;font-size:14.5px}
+  .order .ot{font-weight:700;color:#14532D;font-size:13px;letter-spacing:.03em;margin-bottom:6px}
+  .order ol,.order ul{margin:0}
+  .trap{background:#FEF3F2;border:1px solid #FECDCA;border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14.5px}
+  .trap .tt{font-weight:700;color:#B42318;font-size:13px;margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="topbar"><button id="menuBtn" aria-label="Mục lục">☰ Mục lục</button><div class="ttl">Sepsis – sốc nhiễm khuẩn (SSC 2026)</div></div>
+<div id="overlay"></div>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="eyebrow">CHUYÊN ĐỀ CẤP CỨU NỘI KHOA · 2026</div>
+    <div class="doc-title">Sepsis – sốc nhiễm khuẩn (SSC 2026)</div>
+    <div id="readpct">Đã đọc: 0%</div>
+    <ul id="toc"></ul>
+    <div id="sidebar-foot">
+      <div id="hlcount">0 đoạn đã highlight</div>
+      <button id="clearHl">Xoá tất cả highlight</button>
+    </div>
+  </aside>
+
+  <main id="content">
+<span class="kicker">CHUYÊN ĐỀ CẤP CỨU NỘI KHOA · HỒI SỨC</span>
+<h1>Nhiễm khuẩn huyết (sepsis) và sốc nhiễm khuẩn ở người lớn — sinh lý bệnh, chẩn đoán, xử trí giờ đầu theo Surviving Sepsis Campaign 2026</h1>
+<div class="byline">Biên soạn: BS. Huỳnh Hữu Minh (với hỗ trợ của Claude) · Sepsis-3 (JAMA 2016) · Surviving Sepsis Campaign 2026 (Prescott, Antonelli và cs., Crit Care Med/Intensive Care Med 2026) · SSC 2021 cho các mục 2026 không thay đổi · Hour-1 bundle 2018 · thử nghiệm then chốt</div>
+<div class="cite">Bản tổng hợp tóm lược bằng lời của người biên soạn. SSC 2026 gồm 129 khuyến cáo (46 khuyến cáo mới); các mục người biên soạn chưa đối chiếu được toàn văn 2026 ghi rõ "SSC 2021". Liều cho người lớn, chức năng thận bình thường. Đối chiếu phác đồ kháng sinh và dữ liệu vi sinh tại bệnh viện.</div>
+
+<div class="box">
+<div class="box-title">ĐỌC NHÃN NGUỒN</div>
+<p style="margin:0"><span class="src s-a">SSC 2026</span> · <span class="src s-b">SSC 2021</span> · <span class="src s-c">Sepsis-3</span> · <span class="src s-d">Sinh lý</span> · <span class="src s-e">Khác</span> thử nghiệm, tài liệu ghi tên.</p>
+</div>
+
+<div class="box">
+<div class="box-title">MỘT MÀN HÌNH: SỐC NHIỄM KHUẨN — GIỜ ĐẦU</div>
+<ol style="margin:0;padding-left:20px">
+<li><strong>Nhận diện</strong>: sàng lọc bằng NEWS/NEWS2, MEWS hoặc SIRS — không dùng qSOFA đơn độc (kém nhạy). <span class="src s-a">SSC 2026</span></li>
+<li><strong>Cấy máu 2 bộ</strong> (+ bệnh phẩm tại ổ) trước kháng sinh nếu không làm chậm; <strong>lactate</strong>. <span class="src s-a">SSC 2026</span></li>
+<li><strong>Kháng sinh phổ rộng TM trong 1 giờ</strong> với sốc nhiễm khuẩn và sepsis nhiều khả năng/chắc chắn; <strong>truyền kéo dài β-lactam</strong> sau liều nạp. <span class="src s-a">SSC 2026</span></li>
+<li><strong>Dịch tinh thể cân bằng (Ringer lactat) ≥ 30 ml/kg trong 3 giờ</strong> khi tụt HA hoặc giảm tưới máu (lactate ≥ 4); BMI &gt; 30 dùng cân nặng lý tưởng/hiệu chỉnh; đánh giá đáp ứng dịch bằng thông số động. <span class="src s-a">SSC 2026</span></li>
+<li><strong>Noradrenalin</strong> nếu còn tụt HA, mục tiêu <strong>MAP ≥ 65 mmHg</strong> (≥ 65 tuổi: 60–65 mmHg là đủ); được khởi đầu qua ven ngoại biên. <span class="src s-a">SSC 2026</span> <span class="src s-b">SSC 2021</span></li>
+<li><strong>Kiểm soát ổ nhiễm</strong> (dẫn lưu, rút catheter, mổ) càng sớm càng tốt; noradrenalin tăng dần → thêm <strong>vasopressin</strong>, <strong>hydrocortison 200 mg/ngày</strong>. <span class="src s-a">SSC 2026</span> <span class="src s-b">SSC 2021</span></li>
+</ol>
+</div>
+
+<h2 id="h-dn">1. Định nghĩa</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 1. Định nghĩa Sepsis-3 và cách dùng ở bệnh phòng</caption>
+<tr><th>Khái niệm</th><th>Định nghĩa</th><th>Thực hành</th></tr>
+<tr><td><strong>Sepsis</strong></td><td>Rối loạn chức năng cơ quan đe doạ tính mạng do đáp ứng của cơ thể với nhiễm trùng bị mất điều hoà. Tiêu chuẩn: nhiễm trùng nghi ngờ/xác định + <strong>SOFA tăng ≥ 2 điểm</strong> so với nền (tử vong ~10%)</td><td>"Nhiễm trùng + tổn thương cơ quan mới" (lú lẫn, thở nhanh, thiểu niệu, tăng creatinin, bilirubin, tiểu cầu giảm, tụt HA)</td></tr>
+<tr><td><strong>Sốc nhiễm khuẩn</strong></td><td>Sepsis + cần vận mạch để giữ <strong>MAP ≥ 65 mmHg</strong> + <strong>lactate &gt; 2 mmol/L</strong> dù đã bù dịch đủ (tử vong &gt; 40%)</td><td>Rối loạn tuần hoàn – tế bào – chuyển hoá</td></tr>
+<tr><td><strong>qSOFA</strong></td><td>Thở ≥ 22 lần/phút, HA tâm thu ≤ 100 mmHg, thay đổi ý thức (≥ 2/3: tiên lượng xấu)</td><td>Công cụ tiên lượng, <strong>không dùng làm công cụ sàng lọc đơn độc</strong> <span class="src s-a">SSC 2026</span></td></tr>
+<tr><td>SIRS</td><td>≥ 2: nhiệt &gt; 38 hoặc &lt; 36 °C, mạch &gt; 90, thở &gt; 20 hoặc PaCO₂ &lt; 32, BC &gt; 12 hoặc &lt; 4 G/L hoặc &gt; 10% non</td><td>Nhạy, kém đặc hiệu; vẫn dùng để sàng lọc</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-c">Sepsis-3</span>. SSC 2026 đưa thêm thuật ngữ theo mức chắc chắn: sepsis/sốc nhiễm khuẩn <strong>có thể</strong> (possible), <strong>nhiều khả năng</strong> (probable), <strong>chắc chắn</strong> (definite) — dùng để quyết định thời điểm kháng sinh (mục 4.2). <span class="src s-a">SSC 2026</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 2. Thang SOFA (mỗi hệ 0–4 điểm) — các mốc cần nhớ</caption>
+<tr><th>Hệ</th><th>1 điểm</th><th>2 điểm</th><th>3 điểm</th><th>4 điểm</th></tr>
+<tr><td>Hô hấp PaO₂/FiO₂</td><td>&lt; 400</td><td>&lt; 300</td><td>&lt; 200 + hỗ trợ hô hấp</td><td>&lt; 100 + hỗ trợ hô hấp</td></tr>
+<tr><td>Đông máu – tiểu cầu (G/L)</td><td>&lt; 150</td><td>&lt; 100</td><td>&lt; 50</td><td>&lt; 20</td></tr>
+<tr><td>Gan – bilirubin (µmol/L)</td><td>20–32</td><td>33–101</td><td>102–204</td><td>&gt; 204</td></tr>
+<tr><td>Tim mạch</td><td>MAP &lt; 70</td><td>Dopamin ≤ 5 hoặc dobutamin</td><td>Dopamin &gt; 5 / NA hoặc A ≤ 0,1 µg/kg/phút</td><td>Dopamin &gt; 15 / NA hoặc A &gt; 0,1</td></tr>
+<tr><td>Thần kinh – GCS</td><td>13–14</td><td>10–12</td><td>6–9</td><td>&lt; 6</td></tr>
+<tr><td>Thận – creatinin (µmol/L) / nước tiểu</td><td>110–170</td><td>171–299</td><td>300–440 hoặc &lt; 500 ml/ngày</td><td>&gt; 440 hoặc &lt; 200 ml/ngày</td></tr>
+</table></div>
+
+<h2 id="h-sl">2. Sinh lý bệnh — giải thích từng can thiệp</h2>
+<div class="flow">
+<div class="st"><b class="h">① NHẬN DIỆN VI KHUẨN VÀ BÃO VIÊM</b>PAMP (LPS, peptidoglycan) và DAMP (mô hoại tử) gắn thụ thể nhận diện mẫu (TLR) trên đại thực bào → NF-κB → TNF-α, IL-1, IL-6. Đồng thời có <strong>ức chế miễn dịch</strong> (chết theo chương trình lympho, giảm HLA-DR) → dễ nhiễm trùng thứ phát.<br><em>Ý nghĩa:</em> kháng sinh sớm và kiểm soát ổ để cắt nguồn kích thích; các thuốc chặn cytokine đều thất bại.</div>
+<div class="ar"></div>
+<div class="st"><b class="h">② TỔN THƯƠNG NỘI MÔ VÀ RÒ MAO MẠCH</b>Bong lớp glycocalyx, hở khe nội mô → thoát dịch và albumin ra khoảng kẽ (phù, giảm thể tích hiệu dụng). Truyền dịch quá nhiều càng làm bong glycocalyx (tăng ANP).<br><em>Ý nghĩa:</em> bù dịch đủ sớm, rồi <strong>ngừng khi hết đáp ứng</strong> và chủ động rút dịch sau giai đoạn hồi sức (SSC 2026 khuyến cáo mới).</div>
+<div class="ar"></div>
+<div class="st"><b class="h">③ GIÃN MẠCH VÀ GIẢM ĐÁP ỨNG VẬN MẠCH</b>iNOS tăng tạo NO, mở kênh K-ATP cơ trơn mạch (ưu phân cực, kênh Ca²⁺ đóng), <strong>thiếu vasopressin tương đối</strong> (dự trữ cạn sau 24–48 giờ), <strong>suy thượng thận tương đối do bệnh nặng</strong>, giảm thụ thể α1.<br><em>Ý nghĩa:</em> noradrenalin (α1) là chính; thêm vasopressin (thụ thể V1, không phụ thuộc catecholamin) và hydrocortison (tăng biểu hiện thụ thể α1, giảm iNOS) khi cần liều noradrenalin cao.</div>
+<div class="ar"></div>
+<div class="st"><b class="h">④ RỐI LOẠN VI TUẦN HOÀN VÀ TẾ BÀO</b>Shunt vi mạch, vi huyết khối, <strong>rối loạn chức năng ty thể</strong> (thiếu oxy tế bào dù cung cấp oxy đủ). Bệnh cơ tim do nhiễm khuẩn (giảm co bóp có hồi phục, ~ 20–60%).<br><em>Ý nghĩa:</em> MAP bình thường chưa chắc tưới máu đủ → theo dõi lactate, thời gian đổ đầy mao mạch, nước tiểu, ý thức; dobutamin khi có suy tim kèm giảm tưới máu.</div>
+<div class="ar"></div>
+<div class="st"><b class="h">⑤ ĐÔNG MÁU VÀ SUY ĐA TẠNG</b>Yếu tố mô hoạt hoá đông máu, giảm protein C, antithrombin; ức chế tiêu sợi huyết → DIC, giảm tiểu cầu. Tổn thương phổi (ARDS), thận (AKI), gan, não (sảng), ruột.</div>
+</div>
+<p style="font-size:14px"><span class="src s-d">Sinh lý</span>. <strong>Lactate tăng không chỉ do thiếu oxy</strong>: kích thích β2 bởi catecholamin nội sinh/ngoại sinh làm tăng đường phân hiếu khí, và gan giảm thanh thải. Lactate vẫn là dấu chỉ điểm tiên lượng và mục tiêu theo dõi tốt, nhưng không nên bù dịch mù quáng chỉ để "hạ lactate".</p>
+
+<h2 id="h-cd">3. Chẩn đoán và đánh giá ban đầu</h2>
+<ul>
+<li><strong>Sàng lọc</strong> ở bệnh phòng: dùng NEWS/NEWS2, MEWS hoặc SIRS hơn qSOFA (khuyến cáo mạnh, chứng cứ trung bình); áp dụng quy trình "báo động sepsis" (sepsis huddle/code sepsis) để rút ngắn thời gian. <span class="src s-a">SSC 2026</span></li>
+<li><strong>Cấy máu</strong> càng sớm càng tốt, lý tưởng là trước kháng sinh: 2 bộ (hiếu khí + kỵ khí) từ 2 vị trí, mỗi chai 8–10 ml; kèm cấy từ catheter nếu nghi nhiễm trùng catheter. Không trì hoãn kháng sinh để chờ cấy (thực hành: không quá 45 phút). <span class="src s-a">SSC 2026</span> <span class="src s-b">SSC 2021</span></li>
+<li><strong>Bệnh phẩm tại ổ</strong>: đàm, nước tiểu, dịch màng phổi/bụng/não tuỷ, mủ. X-quang phổi, siêu âm tại giường (bụng, đường mật, thận ứ nước, tim, tĩnh mạch chủ dưới), CT khi cần tìm ổ. <span class="src s-e">Khác</span></li>
+<li><strong>Xét nghiệm</strong>: CTM, lactate (khí máu tĩnh mạch đủ), chức năng thận, gan, điện giải, đường huyết, đông máu (PT, APTT, fibrinogen), khí máu động mạch, CRP/PCT, troponin khi nghi tim. <strong>Procalcitonin không dùng để quyết định bắt đầu kháng sinh</strong>, dùng để hỗ trợ ngưng kháng sinh. <span class="src s-b">SSC 2021</span></li>
+<li><strong>Đo lại lactate</strong> sau 2–4 giờ nếu ban đầu &gt; 2 mmol/L. <span class="src s-b">SSC 2021</span></li>
+<li><strong>Chẩn đoán phân biệt</strong> sốc không do nhiễm khuẩn: sốc tim, thuyên tắc phổi, chèn ép tim, phản vệ, xuất huyết, suy thượng thận cấp, viêm tuỵ cấp nặng, ngộ độc. Siêu âm tại giường giúp phân loại (RUSH). <span class="src s-e">Khác</span></li>
+</ul>
+
+<h2 id="h-dt">4. Xử trí</h2>
+<h3 id="h-dt-gio">4.1. Gói 1 giờ (Hour-1 bundle)</h3>
+<div class="order"><div class="ot">Y LỆNH MẪU: SỐC NHIỄM KHUẨN NGHI DO VIÊM PHỔI CỘNG ĐỒNG, NAM 60 kg, HA 80/45, LACTATE 5,2</div>
+<ol>
+<li>Thở oxy giữ SpO₂ 92–96%; monitor; 2 đường truyền lớn; thông tiểu theo dõi nước tiểu mỗi giờ.</li>
+<li>Cấy máu 2 bộ, cấy đàm; lactate, khí máu, CTM, sinh hoá, đông máu.</li>
+<li><strong>Ringer lactat 1800 ml (30 ml/kg) truyền nhanh trong 3 giờ</strong> — bolus 500 ml mỗi 15–30 phút, đánh giá lại sau mỗi bolus (HA, nhịp tim, CRT, ran phổi, SpO₂, nâng chân thụ động).</li>
+<li><strong>Kháng sinh trong giờ đầu</strong>: ceftriaxon 2 g TM + azithromycin 500 mg TM (hoặc levofloxacin 750 mg). Có yếu tố nguy cơ Pseudomonas/MRSA → piperacillin–tazobactam 4,5 g nạp rồi truyền kéo dài ± vancomycin (bảng 4).</li>
+<li><strong>Noradrenalin</strong> nếu MAP &lt; 65 sau bolus đầu hoặc đang bù dịch mà HA rất thấp (HA tâm trương &lt; 40): pha 4 mg/50 ml (80 µg/ml), khởi đầu 0,05–0,1 µg/kg/phút qua ven ngoại biên lớn (gần khuỷu), chuẩn độ mỗi 5–10 phút đến MAP ≥ 65; đặt catheter TM trung tâm và động mạch khi liều tăng.</li>
+<li>Đo lại lactate sau 2 giờ; đánh giá CRT mỗi 30 phút.</li>
+</ol></div>
+<p style="font-size:14px"><span class="src s-a">SSC 2026</span> <span class="src s-b">SSC 2021</span>. Cách tính tốc độ: liều (µg/kg/phút) × cân nặng × 60 ÷ nồng độ (µg/ml) = ml/giờ. Ví dụ 0,1 × 60 × 60 ÷ 80 = 4,5 ml/giờ.</p>
+
+<h3 id="h-dt-ks">4.2. Kháng sinh</h3>
+<ul>
+<li><strong>Thời điểm</strong>: sốc nhiễm khuẩn (có thể/chắc chắn) và sepsis nhiều khả năng/chắc chắn → <strong>trong 1 giờ</strong>. Sepsis "có thể" chưa sốc → khảo sát có giới hạn thời gian, nếu vẫn nghĩ nhiễm trùng thì kháng sinh <strong>trong 3 giờ</strong>. Thời gian vận chuyển &gt; 60 phút và nghi sốc nhiễm khuẩn: có thể cho kháng sinh trước viện (khi có quy trình sàng lọc). <span class="src s-a">SSC 2026</span></li>
+<li><strong>Kỵ khí</strong>: không phủ thường quy; phủ khi có yếu tố nguy cơ — ổ trong ổ bụng, sản phụ khoa, nhiễm trùng hoại tử mô mềm, đầu mặt cổ, áp xe não/mủ màng phổi. <span class="src s-a">SSC 2026</span></li>
+<li><strong>Truyền kéo dài β-lactam</strong> (3–4 giờ hoặc liên tục) sau liều nạp: khuyến cáo <strong>mạnh</strong> (nâng từ gợi ý năm 2021; thử nghiệm BLING III). <span class="src s-a">SSC 2026</span></li>
+<li><strong>Xuống thang</strong> khi có kháng sinh đồ: khuyến cáo mạnh. <strong>Không dùng kháng nấm theo kinh nghiệm thường quy.</strong> <span class="src s-a">SSC 2026</span></li>
+<li><strong>MRSA</strong>: phủ khi nguy cơ cao (tiền sử nhiễm/mang MRSA, nhiễm trùng da mô mềm nặng, catheter, viêm phổi hoại tử sau cúm). <strong>Hai thuốc kháng Gram âm</strong> chỉ khi nguy cơ đa kháng cao. <span class="src s-b">SSC 2021</span></li>
+<li><strong>Thời gian</strong>: ngắn khi đã kiểm soát ổ (thường 5–7 ngày), dùng PCT + lâm sàng để ngưng. <span class="src s-b">SSC 2021</span></li>
+</ul>
+<div class="tbl-wrap"><table>
+<caption>Bảng 3. Gợi ý kháng sinh theo kinh nghiệm theo ổ (người lớn, cần chỉnh theo dịch tễ kháng thuốc tại chỗ)</caption>
+<tr><th>Ổ nhiễm</th><th>Cộng đồng, không yếu tố đa kháng</th><th>Nguy cơ đa kháng / bệnh viện</th></tr>
+<tr><td>Viêm phổi</td><td>Ceftriaxon 2 g/ngày + azithromycin 500 mg (hoặc levofloxacin 750 mg)</td><td>Piperacillin–tazobactam / cefepim / meropenem ± vancomycin hoặc linezolid ± kháng Gram âm thứ 2</td></tr>
+<tr><td>Ổ bụng, đường mật</td><td>Ceftriaxon 2 g + metronidazol 500 mg mỗi 8 giờ; hoặc amoxicillin–clavulanat</td><td>Piperacillin–tazobactam; ESBL → meropenem (± dẫn lưu/mổ cấp)</td></tr>
+<tr><td>Tiết niệu (viêm thận bể thận, tắc nghẽn)</td><td>Ceftriaxon 2 g/ngày</td><td>ESBL/từng dùng kháng sinh gần đây → ertapenem 1 g/ngày hoặc meropenem; tắc nghẽn → dẫn lưu</td></tr>
+<tr><td>Da – mô mềm</td><td>Cefazolin 2 g mỗi 8 giờ (hoặc oxacillin)</td><td>Hoại tử mô mềm → <strong>mổ cắt lọc khẩn</strong> + piperacillin–tazobactam/meropenem + vancomycin + <strong>clindamycin 900 mg mỗi 8 giờ</strong> (ức chế độc tố)</td></tr>
+<tr><td>Không rõ ổ, nặng</td><td>Ceftriaxon ± vancomycin</td><td>Meropenem + vancomycin</td></tr>
+<tr><td><strong>Đặc thù Việt Nam</strong></td><td colspan="2"><strong>Melioidosis</strong> (Burkholderia pseudomallei): ĐTĐ, nông dân, tiếp xúc đất – nước bùn, mùa mưa, áp xe nhiều nơi, viêm phổi → <strong>ceftazidim 2 g mỗi 6–8 giờ hoặc meropenem 1 g mỗi 8 giờ</strong> (ceftriaxon không hiệu quả). <strong>Streptococcus suis</strong>: ăn tiết canh, thịt heo sống, giết mổ heo → viêm màng não, sốc, ban xuất huyết, điếc → ceftriaxon 2 g mỗi 12 giờ</td></tr>
+</table></div>
+<div class="tbl-wrap"><table>
+<caption>Bảng 4. Liều kháng sinh giờ đầu và truyền kéo dài</caption>
+<tr><th>Thuốc</th><th>Liều nạp</th><th>Duy trì (CrCl bình thường)</th></tr>
+<tr><td>Piperacillin–tazobactam</td><td>4,5 g truyền 30 phút</td><td>4,5 g mỗi 6–8 giờ, mỗi liều truyền 3–4 giờ (bắt đầu 4 giờ sau liều nạp)</td></tr>
+<tr><td>Meropenem</td><td>1 g truyền 30 phút (2 g nếu viêm màng não)</td><td>1 g (2 g) mỗi 8 giờ, truyền 3 giờ</td></tr>
+<tr><td>Cefepim</td><td>2 g truyền 30 phút</td><td>2 g mỗi 8 giờ, truyền 3–4 giờ (độc thần kinh khi suy thận — chỉnh liều)</td></tr>
+<tr><td>Ceftazidim</td><td>2 g</td><td>2 g mỗi 8 giờ (melioidosis: mỗi 6 giờ)</td></tr>
+<tr><td>Vancomycin</td><td>25–30 mg/kg (tối đa 3 g), truyền ≥ 1–2 giờ</td><td>15–20 mg/kg mỗi 8–12 giờ, chỉnh theo AUC hoặc nồng độ đáy</td></tr>
+<tr><td>Amikacin (phối hợp khi đa kháng)</td><td>25–30 mg/kg 1 lần/ngày</td><td>Theo nồng độ; độc thận, tai</td></tr>
+</table></div>
+<p style="font-size:14px">Liều nạp <strong>không cần giảm khi suy thận</strong> (thể tích phân bố tăng trong sepsis); chỉ chỉnh liều duy trì. <span class="src s-e">Khác</span></p>
+
+<h3 id="h-dt-dich">4.3. Dịch truyền</h3>
+<ul>
+<li>Giảm tưới máu do sepsis hoặc sốc: <strong>≥ 30 ml/kg dịch tinh thể trong 3 giờ đầu</strong> (gợi ý, chứng cứ thấp); BMI &gt; 30 dùng cân nặng hiệu chỉnh hoặc lý tưởng. Tụt HA → bolus dịch trước, còn tụt thì vận mạch. <span class="src s-a">SSC 2026</span></li>
+<li><strong>Dịch tinh thể cân bằng</strong> (Ringer lactat, Plasma-Lyte) hơn NaCl 0,9% (gợi ý, chứng cứ trung bình — nâng mức). NaCl 0,9% lượng lớn gây toan chuyển hoá tăng clo, có liên quan AKI. <span class="src s-a">SSC 2026</span></li>
+<li><strong>Albumin</strong>: gợi ý dùng <strong>tinh thể đơn thuần hơn tinh thể + albumin</strong> (thay khuyến cáo 2021). Albumin có thể cân nhắc ở BN đã truyền rất nhiều dịch tinh thể hoặc xơ gan; tránh ở chấn thương sọ não. <strong>Không dùng</strong> HES (tăng AKI, tử vong), gelatin. <span class="src s-a">SSC 2026</span></li>
+<li><strong>Hướng dẫn bằng thông số động</strong> hơn khám/thông số tĩnh đơn thuần (gợi ý, nâng mức): <strong>nâng chân thụ động</strong> (tăng cung lượng tim/VTI ≥ 10%), biến thiên áp lực mạch (thở máy), thử thách dịch nhỏ. CVP đơn độc không dự báo đáp ứng dịch. <span class="src s-a">SSC 2026</span></li>
+<li><strong>Thời gian đổ đầy mao mạch</strong> (ấn móng tay 10 giây, bình thường ≤ 3 giây) là đích bổ sung cho lactate (ANDROMEDA-SHOCK). <span class="src s-b">SSC 2021</span></li>
+<li><strong>Sau giai đoạn hồi sức</strong>: chủ động rút dịch (lợi tiểu, siêu lọc) khi quá tải — khuyến cáo mới. <span class="src s-a">SSC 2026</span></li>
+<li>Dấu hiệu dừng bolus: không còn đáp ứng, ran ẩm, SpO₂ giảm, B-line lan toả, tĩnh mạch chủ dưới căng không xẹp, tăng nhu cầu oxy.</li>
+</ul>
+
+<h3 id="h-dt-vm">4.4. Vận mạch và mục tiêu huyết động</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 5. Vận mạch trong sốc nhiễm khuẩn</caption>
+<tr><th>Thuốc</th><th>Vị trí</th><th>Liều</th><th>Ghi chú</th></tr>
+<tr><td><strong>Noradrenalin</strong></td><td>Đầu tay (khuyến cáo mạnh) hơn dopamin, adrenalin</td><td>0,05–0,1 µg/kg/phút khởi đầu, chuẩn độ; "liều cao" &gt; 0,25–0,5 µg/kg/phút</td><td>α1 &gt;&gt; β1. Khởi đầu qua ven ngoại biên được (ven lớn, kiểm tra vị trí mỗi giờ, thường ≤ 24–48 giờ) thay vì chờ catheter trung tâm <span class="src s-b">SSC 2021</span>; thoát mạch → phentolamin tại chỗ</td></tr>
+<tr><td><strong>Vasopressin</strong></td><td>Thêm khi noradrenalin 0,25–0,5 µg/kg/phút mà MAP chưa đạt</td><td>0,03 U/phút cố định (không chuẩn độ lên &gt; 0,04)</td><td>V1, giảm liều noradrenalin; thiếu máu ngón, ruột <span class="src s-b">SSC 2021</span>. SSC 2026 hạ "noradrenalin trước vasopressin" xuống mức gợi ý</td></tr>
+<tr><td><strong>Adrenalin</strong></td><td>Thêm khi noradrenalin + vasopressin vẫn không đủ</td><td>0,05–0,5 µg/kg/phút</td><td>Tăng lactate (β2), nhịp nhanh <span class="src s-a">SSC 2026</span></td></tr>
+<tr><td><strong>Dobutamin</strong></td><td>Suy tim kèm giảm tưới máu dù đủ dịch và MAP (thêm vào noradrenalin), hoặc dùng adrenalin đơn độc</td><td>2,5–10 µg/kg/phút</td><td>Gây giãn mạch, nhịp nhanh <span class="src s-a">SSC 2026</span></td></tr>
+<tr><td>Dopamin</td><td>Không khuyến cáo (trừ nhịp chậm chọn lọc)</td><td>—</td><td>Nhiều loạn nhịp hơn (SOAP II)</td></tr>
+</table></div>
+<ul>
+<li><strong>MAP mục tiêu ban đầu 65 mmHg</strong> hơn mục tiêu cao hơn (khuyến cáo, chứng cứ trung bình); <strong>≥ 65 tuổi: 60–65 mmHg</strong> (thử nghiệm 65 TRIAL: mục tiêu cao hơn không lợi). <span class="src s-a">SSC 2026</span></li>
+<li><strong>Đo HA</strong>: xâm lấn hoặc không xâm lấn đều chấp nhận; nên đặt catheter động mạch khi vận mạch liều trung bình – cao, nhiều thuốc/tăng dần, cần khí máu thường xuyên hoặc HA không xâm lấn không tin cậy. <span class="src s-a">SSC 2026</span></li>
+</ul>
+
+<h3 id="h-dt-cort">4.5. Corticoid</h3>
+<p>Gợi ý dùng corticoid TM trong sốc nhiễm khuẩn (chứng cứ thấp — hạ từ trung bình năm 2021). <span class="src s-a">SSC 2026</span> Cách dùng theo SSC 2021: <strong>hydrocortison 200 mg/ngày</strong> (50 mg TM mỗi 6 giờ hoặc truyền liên tục) khi cần noradrenalin hoặc adrenalin <strong>≥ 0,25 µg/kg/phút ít nhất 4 giờ</strong>; ngưng khi đã ngưng vận mạch (có thể giảm dần). Có thể thêm <strong>fludrocortison 50 µg uống/ngày</strong> (APROCCHSS: giảm tử vong 90 ngày). Không cần định lượng cortisol hay test ACTH. Tác dụng phụ: tăng đường huyết, hạ K⁺, tăng Na⁺. <span class="src s-b">SSC 2021</span> <span class="src s-e">ADRENAL, APROCCHSS</span></p>
+
+<h3 id="h-dt-o">4.6. Kiểm soát ổ nhiễm</h3>
+<p>Xác định ổ cần can thiệp (áp xe, tắc mật, tắc niệu quản, thủng tạng, hoại tử mô mềm, mủ màng phổi, catheter nhiễm trùng) và can thiệp càng sớm càng tốt khi hồi sức cho phép — thực hành thường trong 6–12 giờ. Rút catheter mạch máu nghi nhiễm trùng ngay sau khi có đường truyền khác. Chọn biện pháp ít xâm lấn nhất hiệu quả (dẫn lưu qua da, nội soi mật ERCP, đặt JJ/mở thận ra da). <span class="src s-b">SSC 2021</span></p>
+
+<h3 id="h-dt-ht">4.7. Hỗ trợ khác</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 6. Điều trị hỗ trợ</caption>
+<tr><th>Vấn đề</th><th>Khuyến cáo</th></tr>
+<tr><td>Đường huyết</td><td>Bắt đầu insulin khi ≥ 180 mg/dL (10 mmol/L), mục tiêu 144–180 mg/dL (8–10 mmol/L) <span class="src s-b">SSC 2021</span></td></tr>
+<tr><td>Truyền máu</td><td>Hồng cầu khi Hb &lt; 7 g/dL (trừ thiếu máu cơ tim cấp, xuất huyết đang diễn tiến) <span class="src s-b">SSC 2021</span></td></tr>
+<tr><td>Bicarbonat</td><td>Không dùng để cải thiện huyết động khi pH ≥ 7,2; cân nhắc khi pH ≤ 7,2 kèm AKI (BICAR-ICU) <span class="src s-b">SSC 2021</span></td></tr>
+<tr><td>Vitamin C</td><td>Không khuyến cáo (LOVIT: có hại) <span class="src s-b">SSC 2021</span></td></tr>
+<tr><td>Thở máy (ARDS)</td><td>Thể tích khí lưu thông 6 ml/kg cân nặng lý tưởng, áp lực bình nguyên &lt; 30 cmH₂O, PEEP cao hơn khi ARDS vừa – nặng, nằm sấp &gt; 12 giờ/ngày khi PaO₂/FiO₂ &lt; 150 <span class="src s-b">SSC 2021</span></td></tr>
+<tr><td>Dự phòng</td><td>Huyết khối tĩnh mạch: heparin trọng lượng phân tử thấp (enoxaparin 40 mg TDD/ngày) nếu không CCĐ; loét do stress: PPI/kháng H2 khi có yếu tố nguy cơ chảy máu (rối loạn đông máu, thở máy kéo dài) <span class="src s-b">SSC 2021</span></td></tr>
+<tr><td>Dinh dưỡng</td><td>Nuôi ăn qua đường ruột sớm (trong 72 giờ) khi có thể <span class="src s-b">SSC 2021</span></td></tr>
+<tr><td>Lọc máu</td><td>Không lọc sớm khi chỉ có AKI mà chưa có chỉ định tuyệt đối (toan, tăng K⁺, quá tải, ure máu) <span class="src s-b">SSC 2021</span></td></tr>
+<tr><td>Khử nhiễm chọn lọc đường tiêu hoá</td><td>Gợi ý cho BN thở máy ở đơn vị có tỷ lệ kháng thuốc thấp (mới) <span class="src s-a">SSC 2026</span></td></tr>
+<tr><td>Sau xuất viện</td><td>Đánh giá di chứng thể chất, nhận thức, tâm lý; theo dõi tái nhập viện <span class="src s-a">SSC 2026</span></td></tr>
+</table></div>
+
+<h2 id="h-td">5. Theo dõi và đánh giá đáp ứng</h2>
+<ul>
+<li>Mỗi 15–30 phút trong giờ đầu: HA (MAP), nhịp tim, SpO₂, nhịp thở, ý thức, CRT. Nước tiểu mỗi giờ (mục tiêu ≥ 0,5 ml/kg/giờ).</li>
+<li>Lactate lặp lại sau 2–4 giờ: giảm ≥ 10–20% là dấu hiệu tốt; tăng/không giảm → tìm ổ chưa kiểm soát, sốc tim kèm, thiếu máu mạc treo, thuốc (adrenalin, metformin).</li>
+<li>Đánh giá lại kháng sinh mỗi ngày (kết quả cấy, ổ nhiễm, PCT); siêu âm tim khi sốc kéo dài.</li>
+<li>Đánh giá lại giới hạn điều trị và mục tiêu chăm sóc với gia đình trong 72 giờ (BN cao tuổi, bệnh nền nặng). <span class="src s-b">SSC 2021</span></li>
+</ul>
+
+<h2 id="h-bay">6. Bẫy hay gặp</h2>
+<div class="trap"><div class="tt">10 SAI LẦM TRONG SEPSIS</div>
+<ol style="margin:0">
+<li>Chờ kết quả xét nghiệm, chờ CT, chờ "có cấy" mới cho kháng sinh ở BN sốc.</li>
+<li>Dùng qSOFA âm tính để loại trừ sepsis.</li>
+<li>Truyền dịch theo công thức cố định mà không đánh giá lại; tiếp tục bolus khi đã hết đáp ứng, phù phổi.</li>
+<li>Dùng dopamin làm vận mạch đầu tay; chờ đặt catheter TM trung tâm mới chạy noradrenalin.</li>
+<li>Quên kiểm soát ổ (tắc mật, ứ mủ thận, catheter, áp xe) — kháng sinh mạnh cũng không cứu được.</li>
+<li>Giảm liều nạp kháng sinh vì suy thận.</li>
+<li>Truyền β-lactam ngắn 30 phút suốt liệu trình thay vì truyền kéo dài.</li>
+<li>Ceftriaxon cho BN ĐTĐ nông dân nghi melioidosis.</li>
+<li>Dùng HES/gelatin; albumin thường quy.</li>
+<li>Không xuống thang khi đã có kháng sinh đồ; kéo dài kháng sinh vô thời hạn.</li>
+</ol></div>
+
+<h2 id="h-tl">7. Tài liệu chính</h2>
+<ul style="font-size:14px">
+<li>Prescott HC, Antonelli M, Alhazzani W, et al. Surviving Sepsis Campaign: International guidelines for management of sepsis and septic shock 2026. Crit Care Med 2026; doi:10.1097/CCM.0000000000007075 (Executive Summary: doi:10.1097/CCM.0000000000007089).</li>
+<li>Evans L, et al. Surviving Sepsis Campaign 2021. Crit Care Med 2021;49:e1063–e1143.</li>
+<li>Singer M, et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA 2016;315:801–10.</li>
+<li>Levy MM, et al. The Surviving Sepsis Campaign Bundle: 2018 update. Crit Care Med 2018;46:997–1000.</li>
+<li>Dulhunty JM, et al. Continuous vs intermittent β-lactam infusion in critically ill patients with sepsis (BLING III). JAMA 2024;332:629–37.</li>
+<li>Annane D, et al. Hydrocortisone plus fludrocortisone for septic shock (APROCCHSS). N Engl J Med 2018;378:809–18. · Venkatesh B, et al. ADRENAL. N Engl J Med 2018;378:797–808.</li>
+<li>Hernández G, et al. ANDROMEDA-SHOCK. JAMA 2019;321:654–64. · Lamontagne F, et al. 65 TRIAL. JAMA 2020;323:938–49.</li>
+</ul>
+
+</main>
+</div>
+
+<div id="hlbtn">Đánh dấu</div>
+
+<script>
+(function(){
+  const content = document.getElementById('content');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const progress = document.getElementById('progress');
+  const readpct = document.getElementById('readpct');
+  const tocEl = document.getElementById('toc');
+  const hlbtn = document.getElementById('hlbtn');
+  const hlcount = document.getElementById('hlcount');
+  const clearHlBtn = document.getElementById('clearHl');
+  const STORAGE_KEY = 'hl-sepsis-soc-nhiem-khuan-ssc-2026';
+
+  menuBtn.addEventListener('click', ()=>{ sidebar.classList.add('open'); overlay.classList.add('show'); });
+  overlay.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+
+  const headings = Array.from(content.querySelectorAll('h2, h3, h4'));
+  const links = [];
+  headings.forEach(h=>{
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#'+h.id;
+    a.textContent = h.textContent;
+    a.className = h.tagName === 'H2' ? 'lvl2' : (h.tagName === 'H3' ? 'lvl3' : 'lvl4');
+    a.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+    li.appendChild(a);
+    tocEl.appendChild(li);
+    links.push({id:h.id, el:a});
+  });
+
+  function onScroll(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop/docHeight)*100)) : 0;
+    progress.style.width = pct + '%';
+    readpct.textContent = 'Đã đọc: ' + pct + '%';
+    let currentId = links[0] ? links[0].id : null;
+    for (const h of headings){
+      const rect = h.getBoundingClientRect();
+      if (rect.top - 90 <= 0) currentId = h.id;
+    }
+    links.forEach(l=> l.el.classList.toggle('active', l.id === currentId));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const blocks = Array.from(content.querySelectorAll('p, li, td'));
+  blocks.forEach((el, i)=>{ el.setAttribute('data-hid', 'b'+i); });
+
+  function getTextOffset(container, node, offset){
+    let total = 0; let found = false;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while(n = walker.nextNode()){
+      if (n === node){ total += offset; found = true; break; }
+      total += n.textContent.length;
+    }
+    return found ? total : null;
+  }
+
+  function wrapRange(container, start, end, hlid){
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let pos = 0; let n; const toWrap = [];
+    while(n = walker.nextNode()){
+      const len = n.textContent.length;
+      const nStart = pos, nEnd = pos+len;
+      if (nEnd > start && nStart < end){
+        const wStart = Math.max(0, start-nStart);
+        const wEnd = Math.min(len, end-nStart);
+        toWrap.push({node:n, wStart, wEnd});
+      }
+      pos += len;
+      if (pos >= end) break;
+    }
+    toWrap.reverse().forEach(({node, wStart, wEnd})=>{
+      const range = document.createRange();
+      range.setStart(node, wStart);
+      range.setEnd(node, wEnd);
+      const mark = document.createElement('mark');
+      mark.className = 'hl';
+      mark.setAttribute('data-hlid', hlid);
+      mark.title = 'Bấm để xoá highlight';
+      try{ range.surroundContents(mark); }catch(e){}
+    });
+  }
+
+  function loadHighlights(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list.forEach(item=>{
+      const container = content.querySelector('[data-hid="'+item.bid+'"]');
+      if (container) wrapRange(container, item.start, item.end, item.id);
+    });
+    updateHlCount();
+  }
+
+  function saveHighlight(bid, start, end, text){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    list.push({id, bid, start, end, text});
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateHlCount();
+  }
+
+  function removeHighlight(hlid){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list = list.filter(x=>x.id !== hlid);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    document.querySelectorAll('mark.hl[data-hlid="'+hlid+'"]').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  }
+
+  function updateHlCount(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    hlcount.textContent = list.length + ' đoạn đã highlight';
+  }
+
+  content.addEventListener('click', (e)=>{
+    if (e.target.tagName === 'MARK' && e.target.classList.contains('hl')){
+      const hlid = e.target.getAttribute('data-hlid');
+      if (confirm('Xoá highlight này?')) removeHighlight(hlid);
+    }
+  });
+
+  clearHlBtn.addEventListener('click', ()=>{
+    if (!confirm('Xoá toàn bộ highlight đã lưu?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('mark.hl').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  });
+
+  let pendingSelection = null;
+  document.addEventListener('mouseup', (e)=>{
+    if (e.target === hlbtn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0){ hlbtn.style.display='none'; return; }
+    const range = sel.getRangeAt(0);
+    const container = range.commonAncestorContainer;
+    const el = container.nodeType === 1 ? container : container.parentElement;
+    const block = el.closest ? el.closest('[data-hid]') : null;
+    if (!block || !content.contains(block)){ hlbtn.style.display='none'; return; }
+    const start = getTextOffset(block, range.startContainer, range.startOffset);
+    const end = getTextOffset(block, range.endContainer, range.endOffset);
+    if (start === null || end === null || end <= start){ hlbtn.style.display='none'; return; }
+    pendingSelection = { bid: block.getAttribute('data-hid'), start, end, text: sel.toString() };
+    const rect = range.getBoundingClientRect();
+    hlbtn.style.left = (window.scrollX + rect.left + rect.width/2 - 34) + 'px';
+    hlbtn.style.top = (window.scrollY + rect.top - 38) + 'px';
+    hlbtn.style.display = 'block';
+  });
+
+  hlbtn.addEventListener('mousedown', (e)=> e.preventDefault());
+  hlbtn.addEventListener('click', ()=>{
+    if (!pendingSelection) return;
+    const { bid, start, end } = pendingSelection;
+    const container = content.querySelector('[data-hid="'+bid+'"]');
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    if (container) wrapRange(container, start, end, id);
+    saveHighlight(bid, start, end, pendingSelection.text);
+    window.getSelection().removeAllRanges();
+    hlbtn.style.display = 'none';
+    pendingSelection = null;
+  });
+
+  document.addEventListener('mousedown', (e)=>{
+    if (e.target !== hlbtn) hlbtn.style.display = 'none';
+  });
+
+  loadHighlights();
+})();
+</script>
+</body>
+</html>

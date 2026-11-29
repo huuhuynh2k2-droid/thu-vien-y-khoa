@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phản vệ ở người lớn — xử trí theo TT 51/2017 đối chiếu WAO, EAACI, RCUK</title>
+<style>
+  :root{
+    --bg:#FAFAF7; --surface:#FFFFFF; --ink:#211F1B; --ink-2:#6B6862;
+    --border:#E4E1D8; --accent:#2F4B8A; --accent-ink:#172447; --accent-bg:#E8EDF7;
+    --warn-bg:#FBEFE0; --warn-ink:#6B3E06; --warn-border:#EBCE9C;
+    --hl:#FFE58A;
+    --serif:"Source Serif 4","Iowan Old Style",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --sidebar-w:290px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.7; font-size:16px;}
+  a{color:var(--accent-ink);}
+  #progress{position:fixed; top:0; left:0; height:3px; background:var(--accent); width:0%; z-index:100; transition:width .1s linear;}
+  #topbar{display:none; position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 14px; align-items:center; gap:10px;}
+  #topbar button{background:none; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:14px; color:var(--ink); cursor:pointer;}
+  #topbar .ttl{font-family:var(--serif); font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .layout{display:flex; max-width:1180px; margin:0 auto;}
+  #sidebar{width:var(--sidebar-w); flex-shrink:0; position:sticky; top:0; align-self:flex-start; height:100vh; overflow-y:auto; padding:28px 18px 40px 28px; border-right:1px solid var(--border);}
+  #sidebar .eyebrow{font-size:11px; letter-spacing:.03em; color:var(--accent-ink); font-weight:600; margin-bottom:6px;}
+  #sidebar .doc-title{font-family:var(--serif); font-size:16.5px; font-weight:600; line-height:1.35; margin-bottom:14px;}
+  #readpct{font-size:12px; color:var(--ink-2); margin-bottom:18px;}
+  #toc{list-style:none; margin:0; padding:0; font-size:13.5px;}
+  #toc li{margin:0;}
+  #toc a{display:block; padding:6px 8px; border-radius:6px; color:var(--ink-2); text-decoration:none; border-left:2px solid transparent;}
+  #toc a.lvl2{font-weight:600; color:var(--ink); margin-top:6px;}
+  #toc a.lvl3{padding-left:20px; font-size:13px;}
+  #toc a.lvl4{padding-left:34px; font-size:12.5px; padding-top:3px; padding-bottom:3px;}
+  h4{scroll-margin-top:20px;}
+  #toc a:hover{background:var(--accent-bg);}
+  #toc a.active{border-left:2px solid var(--accent); color:var(--accent-ink); background:var(--accent-bg); font-weight:600;}
+  #sidebar-foot{margin-top:22px; padding-top:14px; border-top:1px solid var(--border);}
+  #sidebar-foot button{width:100%; background:none; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:12.5px; color:var(--ink-2); cursor:pointer;}
+  #sidebar-foot button:hover{border-color:var(--accent); color:var(--accent-ink);}
+  #hlcount{font-size:12px; color:var(--ink-2); margin-bottom:8px;}
+  main{flex:1; min-width:0; padding:44px 48px 120px; max-width:780px;}
+  .kicker{display:inline-block; background:var(--accent); color:#fff; font-size:11.5px; letter-spacing:.06em; font-weight:600; padding:4px 10px; border-radius:4px; margin-bottom:16px;}
+  h1{font-family:var(--serif); font-size:32px; line-height:1.22; font-weight:600; margin:0 0 10px;}
+  .byline{color:var(--ink-2); font-size:14px; margin-bottom:4px;}
+  .cite{color:var(--ink-2); font-size:12.5px; margin-bottom:30px; border-bottom:1px solid var(--border); padding-bottom:26px;}
+  h2{font-family:var(--serif); font-size:23px; font-weight:600; margin:44px 0 14px; scroll-margin-top:20px;}
+  h3{font-family:var(--serif); font-size:18.5px; font-weight:600; margin:30px 0 10px; scroll-margin-top:20px;}
+  p{margin:0 0 16px;}
+  .sup{font-size:11px; vertical-align:super; color:var(--accent-ink);}
+  strong{font-weight:600;}
+  .box{background:var(--accent-bg); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:20px 0;}
+  .box .box-title{font-weight:600; color:var(--accent-ink); font-size:13px; letter-spacing:.02em; margin-bottom:8px;}
+  .box ul{margin:0; padding-left:20px;}
+  .box li{margin-bottom:6px;}
+  .rec{background:#F1EFE6; border-left:3px solid var(--accent); border-radius:6px; padding:12px 16px; margin:14px 0; font-size:14.5px;}
+  .rec .num{font-weight:700; color:var(--accent-ink);}
+  .grade{display:inline-block; font-weight:700; font-size:11.5px; background:var(--accent); color:#fff; border-radius:4px; padding:1px 6px; margin-left:4px;}
+  .warn{background:var(--warn-bg); border:1px solid var(--warn-border); border-radius:10px; padding:16px 20px; margin:20px 0; color:var(--warn-ink); font-size:14.5px;}
+  table{width:100%; border-collapse:collapse; margin:18px 0 26px; font-size:13.5px;}
+  caption{caption-side:top; text-align:left; font-weight:600; font-size:13.5px; margin-bottom:8px; color:var(--ink);}
+  th,td{border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#F1EFE6; font-weight:600;}
+  tr:nth-child(even) td{background:#FCFCFA;}
+  .tbl-wrap{overflow-x:auto;}
+  ul,ol{padding-left:22px;}
+  li{margin-bottom:6px;}
+  .fig-caption{font-size:13px; color:var(--ink-2); font-style:italic; margin-top:8px;}
+  hr.sect{border:none; border-top:1px solid var(--border); margin:36px 0;}
+  mark.hl{background:var(--hl); padding:0 1px; border-radius:2px; cursor:pointer;}
+  #hlbtn{position:absolute; display:none; z-index:80; background:var(--ink); color:#fff; font-size:12.5px; padding:7px 12px; border-radius:6px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); user-select:none;}
+  #hlbtn:hover{background:#000;}
+  @media (max-width:880px){
+    #topbar{display:flex;}
+    .layout{flex-direction:column;}
+    #sidebar{position:fixed; top:0; left:0; height:100%; z-index:70; background:var(--surface); width:82vw; max-width:320px; transform:translateX(-100%); transition:transform .22s ease; box-shadow:8px 0 30px rgba(0,0,0,.12);}
+    #sidebar.open{transform:translateX(0);}
+    #overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:65;}
+    #overlay.show{display:block;}
+    main{padding:28px 20px 100px; max-width:100%;}
+    h1{font-size:25px;}
+  }
+  main{overflow-wrap:break-word;}
+  @media(max-width:700px){.tbl-wrap table{min-width:620px}}
+  .src{display:inline-block;font:600 11px/1.5 Inter,Arial,sans-serif;padding:0 6px;border-radius:4px;vertical-align:1px;white-space:nowrap;letter-spacing:.01em}
+  .s-ilae{background:#E8EDF7;color:#2F4B8A}.s-utd{background:#E3F2EA;color:#14532D}.s-aes{background:#F4E8F6;color:#5B2163}.s-goc{background:#FBEFE0;color:#6B3E06}.s-khac{background:#EFEDE7;color:#4A4741}
+  [data-theme="dark"] .s-ilae,.dark .s-ilae{background:#22304f;color:#c9d6f5}
+
+  .s-a{background:#E8EDF7;color:#2F4B8A}.s-b{background:#E3F2EA;color:#14532D}.s-c{background:#F4E8F6;color:#5B2163}.s-d{background:#FBEFE0;color:#6B3E06}.s-e{background:#EFEDE7;color:#4A4741}.s-f{background:#FDE8E8;color:#8A1C1C}
+  .flow{margin:22px 0;display:flex;flex-direction:column;align-items:stretch}
+  .flow .st{background:var(--surface);border:1.5px solid var(--accent);border-radius:10px;padding:12px 16px;font-size:14.5px}
+  .flow .st b.h{display:block;color:var(--accent-ink);font-size:13px;letter-spacing:.03em;margin-bottom:4px}
+  .flow .st.red{border-color:#B42318;background:#FEF3F2}.flow .st.red b.h{color:#B42318}
+  .flow .st.grn{border-color:#15803D;background:#F0FDF4}.flow .st.grn b.h{color:#15803D}
+  .flow .ar{align-self:center;width:2px;height:26px;background:var(--accent);position:relative;margin:2px 0 8px}
+  .flow .ar:after{content:"";position:absolute;left:-6px;bottom:-8px;border:7px solid transparent;border-top:9px solid var(--accent)}
+  .flow .ar span{position:absolute;left:12px;top:2px;font-size:12px;color:var(--ink-2);white-space:nowrap}
+  .flow .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .order{background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #15803D;border-radius:8px;padding:12px 16px;margin:16px 0;font-size:14.5px}
+  .order .ot{font-weight:700;color:#14532D;font-size:13px;letter-spacing:.03em;margin-bottom:6px}
+  .order ol,.order ul{margin:0}
+  .trap{background:#FEF3F2;border:1px solid #FECDCA;border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14.5px}
+  .trap .tt{font-weight:700;color:#B42318;font-size:13px;margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="topbar"><button id="menuBtn" aria-label="Mục lục">☰ Mục lục</button><div class="ttl">Phản vệ (TT 51/2017)</div></div>
+<div id="overlay"></div>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="eyebrow">CHUYÊN ĐỀ CẤP CỨU NỘI KHOA · 2026</div>
+    <div class="doc-title">Phản vệ (TT 51/2017)</div>
+    <div id="readpct">Đã đọc: 0%</div>
+    <ul id="toc"></ul>
+    <div id="sidebar-foot">
+      <div id="hlcount">0 đoạn đã highlight</div>
+      <button id="clearHl">Xoá tất cả highlight</button>
+    </div>
+  </aside>
+
+  <main id="content">
+<span class="kicker">CHUYÊN ĐỀ CẤP CỨU NỘI KHOA · PHẢN VỆ</span>
+<h1>Phản vệ ở người lớn — sinh lý bệnh, chẩn đoán, phân độ, xử trí theo Thông tư 51/2017/TT-BYT đối chiếu WAO, EAACI, Resuscitation Council UK</h1>
+<div class="byline">Biên soạn: BS. Huỳnh Hữu Minh (với hỗ trợ của Claude) · Thông tư 51/2017/TT-BYT (Hướng dẫn phòng, chẩn đoán và xử trí phản vệ) · WAO Anaphylaxis Guidance 2020 · EAACI 2021 · Resuscitation Council UK 2021 · AAAAI/ACAAI Practice Parameter 2023 · GA²LEN 2024</div>
+<div class="cite">Bản tổng hợp tóm lược bằng lời của người biên soạn. Thông tư 51 là văn bản pháp quy bắt buộc tại cơ sở khám chữa bệnh Việt Nam; phần quốc tế để hiểu thêm và xử trí tình huống khó. Đối chiếu nguyên văn Thông tư và phác đồ bệnh viện.</div>
+
+<div class="box">
+<div class="box-title">ĐỌC NHÃN NGUỒN</div>
+<p style="margin:0"><span class="src s-a">TT 51</span> Thông tư 51/2017/TT-BYT · <span class="src s-b">WAO/EAACI</span> · <span class="src s-c">RCUK 2021</span> · <span class="src s-d">Sinh lý</span> · <span class="src s-e">Khác</span>.</p>
+</div>
+
+<div class="box">
+<div class="box-title">MỘT MÀN HÌNH: NGHI PHẢN VỆ</div>
+<ol style="margin:0;padding-left:20px">
+<li><strong>Ngừng ngay</strong> tiếp xúc dị nguyên (dừng truyền, giữ đường truyền bằng NaCl 0,9%); gọi hỗ trợ. <span class="src s-a">TT 51</span></li>
+<li><strong>ADRENALIN TIÊM BẮP mặt trước ngoài đùi ngay</strong> — người lớn 0,5 mg (½ ống 1 mg/ml; TT 51 cho phép ½–1 ống), trẻ em 0,01 mg/kg. Lặp lại mỗi 3–5 phút đến khi HA, mạch ổn định. <span class="src s-a">TT 51</span> <span class="src s-b">WAO/EAACI</span></li>
+<li><strong>Tư thế</strong>: nằm ngửa, kê cao chân (khó thở: nửa ngồi; có thai: nghiêng trái). <strong>Không cho BN đứng dậy/ngồi dậy đột ngột.</strong> <span class="src s-a">TT 51</span> <span class="src s-c">RCUK 2021</span></li>
+<li><strong>Oxy</strong> 6–10 lít/phút qua mặt nạ; chuẩn bị đặt NKQ/mở màng giáp nhẫn khi phù thanh quản. <span class="src s-a">TT 51</span></li>
+<li><strong>Dịch</strong>: NaCl 0,9% truyền nhanh 1–2 lít ở người lớn (trẻ em 10–20 ml/kg trong 10–20 phút đầu) khi tụt HA. <span class="src s-a">TT 51</span></li>
+<li><strong>Sau 2–3 liều tiêm bắp không đáp ứng</strong> → <strong>truyền TM adrenalin liên tục</strong> khởi đầu 0,1 µg/kg/phút, chuẩn độ. Corticoid và kháng histamin <strong>là thuốc hàng 2</strong>, không thay adrenalin. <span class="src s-a">TT 51</span> <span class="src s-c">RCUK 2021</span></li>
+</ol>
+</div>
+
+<h2 id="h-dn">1. Định nghĩa và nguyên nhân</h2>
+<p><strong>Phản vệ</strong> là phản ứng dị ứng toàn thân nặng, khởi phát nhanh (vài giây – vài giờ sau tiếp xúc), có thể gây tử vong do tắc đường thở, co thắt phế quản hoặc trụy tuần hoàn. Tử vong thường xảy ra rất nhanh: trung vị khoảng 5 phút với thuốc tiêm/cản quang, 15 phút với côn trùng đốt, 30 phút với thức ăn. <span class="src s-b">WAO/EAACI</span> <span class="src s-c">RCUK 2021</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 1. Nguyên nhân hay gặp trong bệnh viện</caption>
+<tr><th>Nhóm</th><th>Ví dụ</th><th>Cơ chế chính</th></tr>
+<tr><td>Kháng sinh</td><td>β-lactam (penicillin, cephalosporin), quinolon, vancomycin</td><td>IgE (β-lactam); MRGPRX2 (quinolon, vancomycin: "hội chứng người đỏ" là phản ứng giả dị ứng liên quan tốc độ truyền)</td></tr>
+<tr><td>Thuốc gây mê</td><td>Thuốc giãn cơ (rocuronium, succinylcholin), chlorhexidin, latex, kháng sinh dự phòng</td><td>IgE, MRGPRX2</td></tr>
+<tr><td>NSAID, aspirin</td><td>Diclofenac, ibuprofen, metamizol</td><td>Ức chế COX-1 (chuyển hướng sang leukotrien) hoặc IgE (metamizol, pyrazolon)</td></tr>
+<tr><td>Thuốc cản quang chứa iod, gadolinium</td><td>CT, chụp mạch</td><td>Không qua IgE là chủ yếu (hoạt hoá trực tiếp tế bào mast, bổ thể)</td></tr>
+<tr><td>Chế phẩm sinh học, truyền máu, vaccin</td><td>Kháng thể đơn dòng, sắt TM, vitamin K TM, huyết thanh</td><td>Bổ thể (CARPA với dạng liposom, sắt), IgE</td></tr>
+<tr><td>Thức ăn, côn trùng</td><td>Hải sản, đậu phộng, sữa, trứng; ong, kiến lửa</td><td>IgE</td></tr>
+</table></div>
+
+<h2 id="h-sl">2. Sinh lý bệnh</h2>
+<div class="flow">
+<div class="st"><b class="h">① HOẠT HOÁ TẾ BÀO MAST VÀ BẠCH CẦU ÁI KIỀM</b><strong>Qua IgE</strong> (kinh điển): đã mẫn cảm, dị nguyên bắc cầu IgE trên FcεRI. <strong>Không qua IgE</strong>: thụ thể MRGPRX2 (quinolon, opioid, giãn cơ, vancomycin), bổ thể C3a/C5a (cản quang, liposom), IgG (dextran), hoạt hoá trực tiếp. Lâm sàng và xử trí giống nhau.</div>
+<div class="ar"></div>
+<div class="st"><b class="h">② GIẢI PHÓNG CHẤT TRUNG GIAN</b>Có sẵn: <strong>histamin</strong>, tryptase, chymase, heparin. Mới tổng hợp: <strong>leukotrien</strong> (LTC4, LTD4), <strong>prostaglandin D2</strong>, <strong>PAF</strong> (yếu tố hoạt hoá tiểu cầu — tương quan mạnh nhất với độ nặng), cytokine.</div>
+<div class="ar"></div>
+<div class="st red"><b class="h">③ HẬU QUẢ TRÊN CƠ QUAN</b>• Giãn mạch toàn thân + <strong>tăng tính thấm thành mạch</strong>: tới 35% thể tích huyết tương thoát ra khoảng kẽ trong 10 phút → giảm tiền gánh, sốc phân bố + giảm thể tích.<br>• Co thắt cơ trơn phế quản, phù thanh môn, tăng tiết.<br>• Ức chế cơ tim, co thắt mạch vành (hội chứng Kounis), loạn nhịp.<br>• Ruột: đau quặn, nôn, tiêu chảy; da: mày đay, phù mạch, đỏ da.</div>
+<div class="ar"></div>
+<div class="st grn"><b class="h">④ VÌ SAO ADRENALIN LÀ THUỐC CỨU SỐNG</b><strong>α1</strong>: co mạch, tăng sức cản, giảm phù niêm mạc thanh quản. <strong>β1</strong>: tăng co bóp, tăng nhịp. <strong>β2</strong>: giãn phế quản và <strong>ổn định màng tế bào mast</strong> (giảm giải phóng tiếp chất trung gian). Kháng histamin chỉ chặn một chất trung gian (H1), khởi phát chậm, không nâng HA, không mở đường thở; corticoid khởi phát sau 4–6 giờ.</div>
+</div>
+<p style="font-size:14px"><span class="src s-d">Sinh lý</span>. <strong>Tiêm bắp mặt trước ngoài đùi</strong> (cơ rộng ngoài) đạt nồng độ đỉnh nhanh và cao hơn tiêm dưới da hoặc tiêm bắp cơ delta. <strong>Hội chứng "thất trống"</strong>: khi giảm tiền gánh nặng, đột ngột đứng/ngồi dậy làm tim không còn máu để bơm → ngừng tuần hoàn. BN dùng <strong>chẹn beta</strong> có phản vệ nặng hơn, kháng adrenalin; <strong>ức chế men chuyển</strong> làm giảm thoái giáng bradykinin. <span class="src s-d">Sinh lý</span></p>
+
+<h2 id="h-cd">3. Chẩn đoán</h2>
+<h3 id="h-cd-tc">3.1. Tiêu chuẩn lâm sàng</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 2. Tiêu chuẩn chẩn đoán (WAO 2020, tương đương TT 51)</caption>
+<tr><th>Tiêu chuẩn</th><th>Nội dung</th></tr>
+<tr><td><strong>1</strong></td><td>Khởi phát cấp (phút – vài giờ) với triệu chứng <strong>da, niêm mạc</strong> (mày đay toàn thân, ngứa, đỏ, phù môi – lưỡi – lưỡi gà) <strong>VÀ ít nhất 1</strong>: (a) hô hấp (khó thở, khò khè, co thắt phế quản, rít thanh quản, giảm PEF, giảm SpO₂); (b) tụt HA hoặc triệu chứng giảm tưới máu cơ quan (ngất, tiểu không tự chủ, giảm trương lực); (c) triệu chứng tiêu hoá nặng (đau quặn bụng dữ dội, nôn liên tục), nhất là sau dị nguyên không phải thức ăn</td></tr>
+<tr><td><strong>2</strong></td><td>Khởi phát cấp tụt HA, co thắt phế quản hoặc tổn thương thanh quản sau tiếp xúc dị nguyên đã biết hoặc rất có thể — <strong>kể cả khi không có triệu chứng da</strong> (gặp ở 10–20% ca, hay gặp với thuốc tiêm, gây mê)</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-b">WAO 2020</span> <span class="src s-a">TT 51</span>. Tụt HA ở người lớn: HA tâm thu &lt; 90 mmHg hoặc giảm &gt; 30% so với nền. Không có da/niêm mạc không loại trừ phản vệ.</p>
+
+<h3 id="h-cd-pd">3.2. Phân độ theo Thông tư 51</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 3. Phân độ phản vệ (TT 51/2017)</caption>
+<tr><th>Độ</th><th>Biểu hiện</th><th>Xử trí chính</th></tr>
+<tr><td><strong>Nhẹ (độ I)</strong></td><td>Chỉ có triệu chứng da, niêm mạc: mày đay, ngứa, phù mạch</td><td>Kháng histamin H1 ± corticoid; theo dõi sát vì có thể tiến triển nặng</td></tr>
+<tr><td><strong>Nặng (độ II)</strong></td><td>≥ 2 cơ quan: mày đay/phù mạch xuất hiện nhanh; khó thở, tức ngực, khàn tiếng; đau bụng, nôn, tiêu chảy; HA chưa tụt hoặc tăng, nhịp nhanh/loạn nhịp</td><td><strong>Adrenalin tiêm bắp ngay</strong></td></tr>
+<tr><td><strong>Nguy kịch (độ III)</strong></td><td>Đường thở: tiếng rít thanh quản, phù thanh quản; thở nhanh, khò khè, tím, rối loạn nhịp thở; rối loạn ý thức (vật vã, hôn mê, co giật); tụt HA, sốc, loạn nhịp</td><td>Adrenalin + hồi sức hô hấp – tuần hoàn</td></tr>
+<tr><td><strong>Ngừng tuần hoàn (độ IV)</strong></td><td>Ngừng hô hấp – tuần hoàn</td><td>Ép tim, adrenalin TM 1 mg mỗi 3–5 phút theo hồi sinh tim phổi</td></tr>
+</table></div>
+
+<h3 id="h-cd-pb">3.3. Chẩn đoán phân biệt</h3>
+<p>Ngất phế vị (mạch chậm, da tái lạnh, không mày đay), hen cấp, cơn hoảng sợ, nhồi máu cơ tim, sốc nhiễm khuẩn, phù mạch do bradykinin (ức chế men chuyển, di truyền — không mày đay, không ngứa, đáp ứng kém adrenalin), "hội chứng người đỏ" do vancomycin, ngộ độc histamin cá ngừ (scombroid), cường giáp cấp, u tuỷ thượng thận. <strong>Khi nghi ngờ, điều trị như phản vệ</strong>: adrenalin tiêm bắp liều chuẩn rất hiếm khi gây hại. <span class="src s-b">WAO/EAACI</span></p>
+
+<h3 id="h-cd-xn">3.4. Xét nghiệm</h3>
+<p><strong>Tryptase huyết thanh</strong>: lấy mẫu 1 trong 30 phút – 2 giờ sau khởi phát (không quá 4 giờ), mẫu 2 lúc nền sau ≥ 24 giờ. Gợi ý hoạt hoá tế bào mast nếu tryptase đỉnh &gt; 1,2 × nền + 2 ng/ml. Tryptase bình thường <strong>không loại trừ</strong> (hay bình thường trong phản vệ do thức ăn). Không trì hoãn điều trị để lấy mẫu. <span class="src s-b">WAO/EAACI</span> <span class="src s-c">RCUK 2021</span></p>
+
+<h2 id="h-dl">4. Dược lý thuốc chống phản vệ</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 4. Thuốc và liều</caption>
+<tr><th>Thuốc</th><th>Liều người lớn</th><th>Vị trí – ghi chú</th></tr>
+<tr><td><strong>Adrenalin tiêm bắp</strong> (ống 1 mg/ml)</td><td><strong>0,5 mg (0,5 ml)</strong>; TT 51: ½–1 ống. Trẻ em: 0,01 mg/kg — TT 51: &lt; 10 kg 0,2 ml; ~10 kg 0,25 ml; ~20 kg 0,3 ml; &gt; 30 kg 0,5 ml. Lặp mỗi 3–5 phút</td><td><strong>Hàng 1</strong>. Mặt trước ngoài 1/3 giữa đùi, qua quần áo nếu cần. Không có chống chỉ định tuyệt đối khi phản vệ</td></tr>
+<tr><td><strong>Adrenalin truyền TM</strong></td><td>Khởi đầu 0,1 µg/kg/phút, tăng 0,05–0,1 µg/kg/phút mỗi 3–5 phút theo HA, mạch (TT 51). Ví dụ pha 1 mg trong 100 ml (10 µg/ml): BN 60 kg ở 0,1 µg/kg/phút = 36 ml/giờ</td><td>Sau 2–3 liều tiêm bắp không đáp ứng, có monitor. Không tiêm TM nhanh liều 1 mg khi còn mạch (gây loạn nhịp, nhồi máu, phù phổi)</td></tr>
+<tr><td>Dịch tinh thể</td><td>NaCl 0,9% 1–2 lít trong 1–2 giờ đầu (truyền nhanh 500–1000 ml rồi đánh giá); trẻ em 10–20 ml/kg trong 10–20 phút, lặp lại</td><td>Bù lượng huyết tương thoát mạch</td></tr>
+<tr><td>Salbutamol khí dung</td><td>5 mg, lặp lại; ± ipratropium 0,5 mg</td><td>Co thắt phế quản còn tồn tại sau adrenalin</td></tr>
+<tr><td><strong>Glucagon</strong></td><td>1–5 mg TM trong 5 phút, sau đó truyền 5–15 µg/phút</td><td>BN dùng chẹn beta kháng adrenalin (tăng AMP vòng không qua thụ thể β). Nôn → nằm nghiêng</td></tr>
+<tr><td>Vận mạch khác</td><td>Noradrenalin 0,1–1 µg/kg/phút; vasopressin</td><td>Tụt HA kéo dài dù adrenalin + dịch đủ</td></tr>
+<tr><td>Kháng histamin H1 (hàng 2)</td><td>Diphenhydramin 25–50 mg TM/TB; chlorpheniramin 10 mg TM</td><td>Chỉ giảm ngứa, mày đay, phù da; <strong>không</strong> cứu đường thở/HA. Tiêm nhanh có thể tụt HA</td></tr>
+<tr><td>Kháng H2</td><td>Famotidin 20 mg TM</td><td>Bổ sung, bằng chứng yếu</td></tr>
+<tr><td>Corticoid (hàng 2)</td><td>Methylprednisolon 1–2 mg/kg/ngày (TT 51) hoặc hydrocortison 200 mg TM</td><td>Khởi phát chậm; không chứng minh phòng phản vệ hai pha; RCUK 2021 không khuyến cáo thường quy (trừ hen kèm, sốc kéo dài)</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-a">TT 51</span> <span class="src s-b">WAO/EAACI</span> <span class="src s-c">RCUK 2021</span>. Bút tiêm adrenalin tự động (0,3 mg người lớn, 0,15 mg trẻ em) và adrenalin xịt mũi (FDA 2024) dùng ngoài bệnh viện; hiện tại các hướng dẫn chưa xếp xịt mũi ngang tiêm bắp.</p>
+
+<h2 id="h-xt">5. Xử trí theo phác đồ</h2>
+<div class="flow">
+<div class="st red"><b class="h">NGHI PHẢN VỆ (độ II trở lên)</b>Ngừng dị nguyên · Gọi hỗ trợ · <strong>Adrenalin 0,5 mg tiêm bắp đùi NGAY</strong> · Nằm ngửa, kê cao chân · Oxy · Đánh giá ABC.</div>
+<div class="ar"><span>mỗi 3–5 phút đánh giá lại</span></div>
+<div class="st"><b class="h">CHƯA ỔN ĐỊNH</b>Lặp adrenalin tiêm bắp mỗi 3–5 phút · Thiết lập 2 đường truyền lớn · NaCl 0,9% 500–1000 ml nhanh (1–2 lít/giờ đầu) · Monitor ECG, SpO₂, HA mỗi 3–5 phút · Khí dung salbutamol nếu khò khè.</div>
+<div class="ar"><span>sau 2–3 liều tiêm bắp + dịch mà vẫn không đáp ứng</span></div>
+<div class="st red"><b class="h">PHẢN VỆ KHÁNG TRỊ</b>Truyền TM <strong>adrenalin 0,1 µg/kg/phút</strong>, chuẩn độ · Tiếp tục dịch · Đường thở: đặt NKQ sớm khi rít thanh quản, phù lưỡi (người có kinh nghiệm), mở màng giáp nhẫn nếu thất bại · Đang dùng chẹn beta → <strong>glucagon</strong> · Thêm noradrenalin/vasopressin · Hội chẩn hồi sức, cân nhắc ECMO.</div>
+<div class="ar"><span>ổn định</span></div>
+<div class="st grn"><b class="h">SAU KHI ỔN ĐỊNH</b>Kháng histamin ± corticoid (hàng 2) · Lấy tryptase · Theo dõi mạch, HA, SpO₂, ý thức mỗi 1–2 giờ trong ít nhất 24 giờ tiếp theo (TT 51) · Ghi chép, báo cáo, thẻ theo dõi dị ứng · Hẹn khám dị ứng.</div>
+</div>
+<p style="font-size:14px">Hình 1 (tự vẽ theo TT 51 và RCUK 2021). <span class="src s-a">TT 51</span> <span class="src s-c">RCUK 2021</span></p>
+
+<h3 id="h-xt-nhe">5.1. Phản vệ độ I (chỉ da – niêm mạc)</h3>
+<p>Kháng histamin H1 (diphenhydramin 10–50 mg uống/tiêm hoặc thuốc thế hệ 2), có thể kèm methylprednisolon; theo dõi sát mạch, HA, nhịp thở vì có thể chuyển độ II–III. <strong>Có triệu chứng hô hấp, tuần hoàn, tiêu hoá nặng hoặc phù môi lưỡi tiến triển → adrenalin ngay.</strong> <span class="src s-a">TT 51</span></p>
+
+<h3 id="h-xt-td">5.2. Phản vệ hai pha và thời gian theo dõi</h3>
+<ul>
+<li><strong>Phản vệ hai pha</strong>: triệu chứng tái phát sau khi đã hết, không tiếp xúc thêm dị nguyên, thường trong 1–72 giờ (trung vị ~ 8–12 giờ), gặp ~ 5% (dao động 1–20%). Yếu tố nguy cơ: phản vệ nặng ban đầu, cần &gt; 1 liều adrenalin, chậm dùng adrenalin, tiền sử hai pha. <span class="src s-b">WAO/EAACI</span> <span class="src s-e">AAAAI 2023</span></li>
+<li><strong>TT 51</strong>: theo dõi giai đoạn cấp mỗi 3–5 phút đến khi ổn định; sau đó mỗi 1–2 giờ trong ít nhất 24 giờ. <span class="src s-a">TT 51</span></li>
+<li><strong>RCUK 2021</strong> (tham khảo): ≥ 2 giờ nếu đáp ứng tốt với 1 liều adrenalin trong 30 phút; ≥ 6 giờ nếu cần 2 liều hoặc tiền sử hai pha; ≥ 12 giờ nếu phản vệ nặng, cần &gt; 2 liều, hen nặng, đến muộn, ở xa cơ sở y tế. <span class="src s-c">RCUK 2021</span></li>
+</ul>
+
+<h3 id="h-xt-dbiet">5.3. Tình huống đặc biệt</h3>
+<ul>
+<li><strong>Đang dùng chẹn beta</strong>: kháng adrenalin, nhịp chậm nghịch thường → glucagon 1–5 mg TM; có thể cần adrenalin liều cao hơn. <span class="src s-b">WAO/EAACI</span></li>
+<li><strong>Thai phụ</strong>: nằm nghiêng trái, adrenalin như người lớn, giữ HA tâm thu ≥ 90 (tưới máu rau thai), theo dõi tim thai. <span class="src s-b">WAO/EAACI</span></li>
+<li><strong>Phản vệ trong gây mê</strong>: biểu hiện sớm là tụt HA, tăng áp lực đường thở, giảm EtCO₂; thường không thấy da. Adrenalin TM bolus nhỏ 50 µg (người gây mê, có monitor). <span class="src s-c">RCUK 2021</span></li>
+<li><strong>Hội chứng Kounis</strong>: đau ngực, ST thay đổi trong phản vệ. Vẫn dùng adrenalin khi phản vệ nặng; nitrat thận trọng khi tụt HA; tránh morphin (giải phóng histamin). <span class="src s-e">Khác</span></li>
+<li><strong>Phù mạch do ức chế men chuyển/di truyền</strong> (bradykinin): đáp ứng kém adrenalin, kháng histamin, corticoid → bảo vệ đường thở; icatibant, C1-esterase inhibitor, huyết tương tươi đông lạnh; ngưng vĩnh viễn ức chế men chuyển. <span class="src s-e">Khác</span></li>
+</ul>
+
+<h2 id="h-dp">6. Dự phòng phản vệ trong bệnh viện (TT 51)</h2>
+<ul>
+<li><strong>Khai thác tiền sử dị ứng</strong> trước khi dùng thuốc; ghi rõ dị nguyên vào hồ sơ, thẻ theo dõi dị ứng. <span class="src s-a">TT 51</span></li>
+<li><strong>Không thử phản ứng (test da) thường quy</strong> cho mọi thuốc; chỉ làm khi BN có tiền sử dị ứng với thuốc đó và thuốc là bắt buộc, tại nơi có khả năng xử trí. Test âm tính không loại trừ phản vệ. <span class="src s-a">TT 51</span></li>
+<li><strong>Hộp chống phản vệ</strong> và phác đồ tại mọi nơi có tiêm thuốc (thành phần theo phụ lục TT 51: adrenalin 1 mg/ml, nước cất, bơm kim tiêm, methylprednisolon hoặc hydrocortison, diphenhydramin, phương tiện khử khuẩn, garo, phác đồ). <span class="src s-a">TT 51</span></li>
+<li>Theo dõi BN ít nhất 30 phút sau tiêm thuốc có nguy cơ (kháng sinh, cản quang, vaccin). <span class="src s-e">Khác</span></li>
+<li><strong>Tiền mê</strong> (corticoid + kháng histamin) trước cản quang ở BN có phản ứng nhẹ trước đó: lợi ích hạn chế, không thay thế cho chuẩn bị xử trí; với tiền sử phản vệ nặng → đổi thuốc/kỹ thuật, hội chẩn dị ứng. <span class="src s-e">Khác</span></li>
+</ul>
+
+<h2 id="h-rv">7. Trước khi ra viện</h2>
+<ol>
+<li>Giải thích dị nguyên nghi ngờ, cấp <strong>thẻ theo dõi dị ứng</strong>, ghi vào giấy ra viện.</li>
+<li>Kê <strong>bút tiêm adrenalin</strong> (nếu có) và hướng dẫn cách dùng khi dị nguyên khó tránh (thức ăn, côn trùng, phản vệ không rõ nguyên nhân).</li>
+<li>Xem lại thuốc chẹn beta, ức chế men chuyển.</li>
+<li>Hẹn khám chuyên khoa dị ứng – miễn dịch sau 4–6 tuần (test da, test kích thích, giải mẫn cảm khi cần).</li>
+</ol>
+<p style="font-size:14px"><span class="src s-a">TT 51</span> <span class="src s-b">WAO/EAACI</span></p>
+
+<h2 id="h-yl">8. Y lệnh mẫu</h2>
+<div class="order"><div class="ot">NỮ 45 TUỔI, 55 kg, 5 PHÚT SAU TIÊM CEFTRIAXON: MÀY ĐAY TOÀN THÂN, KHÓ THỞ, KHÒ KHÈ, HA 70/40, MẠCH 130</div>
+<ol>
+<li>Ngừng ceftriaxon, giữ đường truyền NaCl 0,9%; gọi hỗ trợ; nằm ngửa kê cao chân.</li>
+<li><strong>Adrenalin 1 mg/ml × 0,5 ml tiêm bắp mặt trước ngoài đùi</strong>; lặp lại mỗi 3–5 phút nếu HA chưa lên.</li>
+<li>Oxy mặt nạ 8–10 lít/phút; monitor ECG, SpO₂, HA mỗi 3–5 phút.</li>
+<li>NaCl 0,9% 1000 ml truyền nhanh (500 ml trong 10–15 phút đầu), đánh giá lại; mở thêm 1 đường truyền lớn.</li>
+<li>Salbutamol 5 mg khí dung nếu còn khò khè sau adrenalin.</li>
+<li>Sau 2–3 liều tiêm bắp HA vẫn &lt; 90: adrenalin 1 mg pha trong 100 ml NaCl 0,9% (10 µg/ml), truyền 0,1 µg/kg/phút = 33 ml/giờ, tăng 0,05–0,1 µg/kg/phút mỗi 3–5 phút.</li>
+<li>Khi ổn định: methylprednisolon 40–80 mg TM, diphenhydramin 25 mg TM (hàng 2); lấy tryptase.</li>
+<li>Theo dõi mạch, HA, SpO₂, ý thức mỗi 1–2 giờ trong ít nhất 24 giờ; ghi dị ứng ceftriaxon vào hồ sơ, thẻ dị ứng.</li>
+</ol></div>
+
+<h2 id="h-bay">9. Bẫy hay gặp</h2>
+<div class="trap"><div class="tt">8 SAI LẦM TRONG PHẢN VỆ</div>
+<ol style="margin:0">
+<li>Tiêm methylprednisolon, kháng histamin trước rồi "chờ xem" — chậm adrenalin là yếu tố nguy cơ tử vong hàng đầu.</li>
+<li>Tiêm adrenalin dưới da hoặc vào cơ delta thay vì tiêm bắp đùi.</li>
+<li>Tiêm TM nhanh 1 mg adrenalin ở BN còn mạch.</li>
+<li>Cho BN ngồi dậy, đứng dậy đi lại khi vừa đỡ (hội chứng thất trống).</li>
+<li>Loại trừ phản vệ vì không có mày đay.</li>
+<li>Không bù dịch đủ (thoát mạch tới 35% thể tích huyết tương).</li>
+<li>Không nghĩ đến glucagon ở BN dùng chẹn beta.</li>
+<li>Cho về sớm, không cảnh báo phản vệ hai pha, không cấp thẻ dị ứng.</li>
+</ol></div>
+
+<h2 id="h-tl">10. Tài liệu chính</h2>
+<ul style="font-size:14px">
+<li>Bộ Y tế. Thông tư 51/2017/TT-BYT ngày 29/12/2017 hướng dẫn phòng, chẩn đoán và xử trí phản vệ.</li>
+<li>Cardona V, et al. World Allergy Organization Anaphylaxis Guidance 2020. World Allergy Organ J 2020;13:100472.</li>
+<li>Muraro A, et al. EAACI guidelines: Anaphylaxis (2021 update). Allergy 2022;77:357–77.</li>
+<li>Resuscitation Council UK. Emergency treatment of anaphylaxis: Guidelines for healthcare providers. 2021.</li>
+<li>Golden DBK, et al. Anaphylaxis: A 2023 practice parameter update. Ann Allergy Asthma Immunol 2024;132:124–76.</li>
+<li>Dribin TE, et al. Anaphylaxis definition, overview, and clinical support tool: 2024 consensus report — a GA²LEN project. J Allergy Clin Immunol 2025;156:406–17.</li>
+</ul>
+
+</main>
+</div>
+
+<div id="hlbtn">Đánh dấu</div>
+
+<script>
+(function(){
+  const content = document.getElementById('content');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const progress = document.getElementById('progress');
+  const readpct = document.getElementById('readpct');
+  const tocEl = document.getElementById('toc');
+  const hlbtn = document.getElementById('hlbtn');
+  const hlcount = document.getElementById('hlcount');
+  const clearHlBtn = document.getElementById('clearHl');
+  const STORAGE_KEY = 'hl-phan-ve-tt51-2017';
+
+  menuBtn.addEventListener('click', ()=>{ sidebar.classList.add('open'); overlay.classList.add('show'); });
+  overlay.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+
+  const headings = Array.from(content.querySelectorAll('h2, h3, h4'));
+  const links = [];
+  headings.forEach(h=>{
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#'+h.id;
+    a.textContent = h.textContent;
+    a.className = h.tagName === 'H2' ? 'lvl2' : (h.tagName === 'H3' ? 'lvl3' : 'lvl4');
+    a.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+    li.appendChild(a);
+    tocEl.appendChild(li);
+    links.push({id:h.id, el:a});
+  });
+
+  function onScroll(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop/docHeight)*100)) : 0;
+    progress.style.width = pct + '%';
+    readpct.textContent = 'Đã đọc: ' + pct + '%';
+    let currentId = links[0] ? links[0].id : null;
+    for (const h of headings){
+      const rect = h.getBoundingClientRect();
+      if (rect.top - 90 <= 0) currentId = h.id;
+    }
+    links.forEach(l=> l.el.classList.toggle('active', l.id === currentId));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const blocks = Array.from(content.querySelectorAll('p, li, td'));
+  blocks.forEach((el, i)=>{ el.setAttribute('data-hid', 'b'+i); });
+
+  function getTextOffset(container, node, offset){
+    let total = 0; let found = false;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while(n = walker.nextNode()){
+      if (n === node){ total += offset; found = true; break; }
+      total += n.textContent.length;
+    }
+    return found ? total : null;
+  }
+
+  function wrapRange(container, start, end, hlid){
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let pos = 0; let n; const toWrap = [];
+    while(n = walker.nextNode()){
+      const len = n.textContent.length;
+      const nStart = pos, nEnd = pos+len;
+      if (nEnd > start && nStart < end){
+        const wStart = Math.max(0, start-nStart);
+        const wEnd = Math.min(len, end-nStart);
+        toWrap.push({node:n, wStart, wEnd});
+      }
+      pos += len;
+      if (pos >= end) break;
+    }
+    toWrap.reverse().forEach(({node, wStart, wEnd})=>{
+      const range = document.createRange();
+      range.setStart(node, wStart);
+      range.setEnd(node, wEnd);
+      const mark = document.createElement('mark');
+      mark.className = 'hl';
+      mark.setAttribute('data-hlid', hlid);
+      mark.title = 'Bấm để xoá highlight';
+      try{ range.surroundContents(mark); }catch(e){}
+    });
+  }
+
+  function loadHighlights(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list.forEach(item=>{
+      const container = content.querySelector('[data-hid="'+item.bid+'"]');
+      if (container) wrapRange(container, item.start, item.end, item.id);
+    });
+    updateHlCount();
+  }
+
+  function saveHighlight(bid, start, end, text){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    list.push({id, bid, start, end, text});
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateHlCount();
+  }
+
+  function removeHighlight(hlid){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list = list.filter(x=>x.id !== hlid);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    document.querySelectorAll('mark.hl[data-hlid="'+hlid+'"]').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  }
+
+  function updateHlCount(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    hlcount.textContent = list.length + ' đoạn đã highlight';
+  }
+
+  content.addEventListener('click', (e)=>{
+    if (e.target.tagName === 'MARK' && e.target.classList.contains('hl')){
+      const hlid = e.target.getAttribute('data-hlid');
+      if (confirm('Xoá highlight này?')) removeHighlight(hlid);
+    }
+  });
+
+  clearHlBtn.addEventListener('click', ()=>{
+    if (!confirm('Xoá toàn bộ highlight đã lưu?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('mark.hl').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  });
+
+  let pendingSelection = null;
+  document.addEventListener('mouseup', (e)=>{
+    if (e.target === hlbtn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0){ hlbtn.style.display='none'; return; }
+    const range = sel.getRangeAt(0);
+    const container = range.commonAncestorContainer;
+    const el = container.nodeType === 1 ? container : container.parentElement;
+    const block = el.closest ? el.closest('[data-hid]') : null;
+    if (!block || !content.contains(block)){ hlbtn.style.display='none'; return; }
+    const start = getTextOffset(block, range.startContainer, range.startOffset);
+    const end = getTextOffset(block, range.endContainer, range.endOffset);
+    if (start === null || end === null || end <= start){ hlbtn.style.display='none'; return; }
+    pendingSelection = { bid: block.getAttribute('data-hid'), start, end, text: sel.toString() };
+    const rect = range.getBoundingClientRect();
+    hlbtn.style.left = (window.scrollX + rect.left + rect.width/2 - 34) + 'px';
+    hlbtn.style.top = (window.scrollY + rect.top - 38) + 'px';
+    hlbtn.style.display = 'block';
+  });
+
+  hlbtn.addEventListener('mousedown', (e)=> e.preventDefault());
+  hlbtn.addEventListener('click', ()=>{
+    if (!pendingSelection) return;
+    const { bid, start, end } = pendingSelection;
+    const container = content.querySelector('[data-hid="'+bid+'"]');
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    if (container) wrapRange(container, start, end, id);
+    saveHighlight(bid, start, end, pendingSelection.text);
+    window.getSelection().removeAllRanges();
+    hlbtn.style.display = 'none';
+    pendingSelection = null;
+  });
+
+  document.addEventListener('mousedown', (e)=>{
+    if (e.target !== hlbtn) hlbtn.style.display = 'none';
+  });
+
+  loadHighlights();
+})();
+</script>
+</body>
+</html>

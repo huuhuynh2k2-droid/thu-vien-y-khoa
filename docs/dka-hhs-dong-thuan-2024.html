@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nhiễm toan ceton (DKA) và tăng áp lực thẩm thấu (HHS) — đồng thuận 2024</title>
+<style>
+  :root{
+    --bg:#FAFAF7; --surface:#FFFFFF; --ink:#211F1B; --ink-2:#6B6862;
+    --border:#E4E1D8; --accent:#2F4B8A; --accent-ink:#172447; --accent-bg:#E8EDF7;
+    --warn-bg:#FBEFE0; --warn-ink:#6B3E06; --warn-border:#EBCE9C;
+    --hl:#FFE58A;
+    --serif:"Source Serif 4","Iowan Old Style",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --sidebar-w:290px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.7; font-size:16px;}
+  a{color:var(--accent-ink);}
+  #progress{position:fixed; top:0; left:0; height:3px; background:var(--accent); width:0%; z-index:100; transition:width .1s linear;}
+  #topbar{display:none; position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 14px; align-items:center; gap:10px;}
+  #topbar button{background:none; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:14px; color:var(--ink); cursor:pointer;}
+  #topbar .ttl{font-family:var(--serif); font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .layout{display:flex; max-width:1180px; margin:0 auto;}
+  #sidebar{width:var(--sidebar-w); flex-shrink:0; position:sticky; top:0; align-self:flex-start; height:100vh; overflow-y:auto; padding:28px 18px 40px 28px; border-right:1px solid var(--border);}
+  #sidebar .eyebrow{font-size:11px; letter-spacing:.03em; color:var(--accent-ink); font-weight:600; margin-bottom:6px;}
+  #sidebar .doc-title{font-family:var(--serif); font-size:16.5px; font-weight:600; line-height:1.35; margin-bottom:14px;}
+  #readpct{font-size:12px; color:var(--ink-2); margin-bottom:18px;}
+  #toc{list-style:none; margin:0; padding:0; font-size:13.5px;}
+  #toc li{margin:0;}
+  #toc a{display:block; padding:6px 8px; border-radius:6px; color:var(--ink-2); text-decoration:none; border-left:2px solid transparent;}
+  #toc a.lvl2{font-weight:600; color:var(--ink); margin-top:6px;}
+  #toc a.lvl3{padding-left:20px; font-size:13px;}
+  #toc a.lvl4{padding-left:34px; font-size:12.5px; padding-top:3px; padding-bottom:3px;}
+  h4{scroll-margin-top:20px;}
+  #toc a:hover{background:var(--accent-bg);}
+  #toc a.active{border-left:2px solid var(--accent); color:var(--accent-ink); background:var(--accent-bg); font-weight:600;}
+  #sidebar-foot{margin-top:22px; padding-top:14px; border-top:1px solid var(--border);}
+  #sidebar-foot button{width:100%; background:none; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:12.5px; color:var(--ink-2); cursor:pointer;}
+  #sidebar-foot button:hover{border-color:var(--accent); color:var(--accent-ink);}
+  #hlcount{font-size:12px; color:var(--ink-2); margin-bottom:8px;}
+  main{flex:1; min-width:0; padding:44px 48px 120px; max-width:780px;}
+  .kicker{display:inline-block; background:var(--accent); color:#fff; font-size:11.5px; letter-spacing:.06em; font-weight:600; padding:4px 10px; border-radius:4px; margin-bottom:16px;}
+  h1{font-family:var(--serif); font-size:32px; line-height:1.22; font-weight:600; margin:0 0 10px;}
+  .byline{color:var(--ink-2); font-size:14px; margin-bottom:4px;}
+  .cite{color:var(--ink-2); font-size:12.5px; margin-bottom:30px; border-bottom:1px solid var(--border); padding-bottom:26px;}
+  h2{font-family:var(--serif); font-size:23px; font-weight:600; margin:44px 0 14px; scroll-margin-top:20px;}
+  h3{font-family:var(--serif); font-size:18.5px; font-weight:600; margin:30px 0 10px; scroll-margin-top:20px;}
+  p{margin:0 0 16px;}
+  .sup{font-size:11px; vertical-align:super; color:var(--accent-ink);}
+  strong{font-weight:600;}
+  .box{background:var(--accent-bg); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:20px 0;}
+  .box .box-title{font-weight:600; color:var(--accent-ink); font-size:13px; letter-spacing:.02em; margin-bottom:8px;}
+  .box ul{margin:0; padding-left:20px;}
+  .box li{margin-bottom:6px;}
+  .rec{background:#F1EFE6; border-left:3px solid var(--accent); border-radius:6px; padding:12px 16px; margin:14px 0; font-size:14.5px;}
+  .rec .num{font-weight:700; color:var(--accent-ink);}
+  .grade{display:inline-block; font-weight:700; font-size:11.5px; background:var(--accent); color:#fff; border-radius:4px; padding:1px 6px; margin-left:4px;}
+  .warn{background:var(--warn-bg); border:1px solid var(--warn-border); border-radius:10px; padding:16px 20px; margin:20px 0; color:var(--warn-ink); font-size:14.5px;}
+  table{width:100%; border-collapse:collapse; margin:18px 0 26px; font-size:13.5px;}
+  caption{caption-side:top; text-align:left; font-weight:600; font-size:13.5px; margin-bottom:8px; color:var(--ink);}
+  th,td{border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#F1EFE6; font-weight:600;}
+  tr:nth-child(even) td{background:#FCFCFA;}
+  .tbl-wrap{overflow-x:auto;}
+  ul,ol{padding-left:22px;}
+  li{margin-bottom:6px;}
+  .fig-caption{font-size:13px; color:var(--ink-2); font-style:italic; margin-top:8px;}
+  hr.sect{border:none; border-top:1px solid var(--border); margin:36px 0;}
+  mark.hl{background:var(--hl); padding:0 1px; border-radius:2px; cursor:pointer;}
+  #hlbtn{position:absolute; display:none; z-index:80; background:var(--ink); color:#fff; font-size:12.5px; padding:7px 12px; border-radius:6px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); user-select:none;}
+  #hlbtn:hover{background:#000;}
+  @media (max-width:880px){
+    #topbar{display:flex;}
+    .layout{flex-direction:column;}
+    #sidebar{position:fixed; top:0; left:0; height:100%; z-index:70; background:var(--surface); width:82vw; max-width:320px; transform:translateX(-100%); transition:transform .22s ease; box-shadow:8px 0 30px rgba(0,0,0,.12);}
+    #sidebar.open{transform:translateX(0);}
+    #overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:65;}
+    #overlay.show{display:block;}
+    main{padding:28px 20px 100px; max-width:100%;}
+    h1{font-size:25px;}
+  }
+  main{overflow-wrap:break-word;}
+  @media(max-width:700px){.tbl-wrap table{min-width:620px}}
+  .src{display:inline-block;font:600 11px/1.5 Inter,Arial,sans-serif;padding:0 6px;border-radius:4px;vertical-align:1px;white-space:nowrap;letter-spacing:.01em}
+  .s-ilae{background:#E8EDF7;color:#2F4B8A}.s-utd{background:#E3F2EA;color:#14532D}.s-aes{background:#F4E8F6;color:#5B2163}.s-goc{background:#FBEFE0;color:#6B3E06}.s-khac{background:#EFEDE7;color:#4A4741}
+  [data-theme="dark"] .s-ilae,.dark .s-ilae{background:#22304f;color:#c9d6f5}
+
+  .s-a{background:#E8EDF7;color:#2F4B8A}.s-b{background:#E3F2EA;color:#14532D}.s-c{background:#F4E8F6;color:#5B2163}.s-d{background:#FBEFE0;color:#6B3E06}.s-e{background:#EFEDE7;color:#4A4741}.s-f{background:#FDE8E8;color:#8A1C1C}
+  .flow{margin:22px 0;display:flex;flex-direction:column;align-items:stretch}
+  .flow .st{background:var(--surface);border:1.5px solid var(--accent);border-radius:10px;padding:12px 16px;font-size:14.5px}
+  .flow .st b.h{display:block;color:var(--accent-ink);font-size:13px;letter-spacing:.03em;margin-bottom:4px}
+  .flow .st.red{border-color:#B42318;background:#FEF3F2}.flow .st.red b.h{color:#B42318}
+  .flow .st.grn{border-color:#15803D;background:#F0FDF4}.flow .st.grn b.h{color:#15803D}
+  .flow .ar{align-self:center;width:2px;height:26px;background:var(--accent);position:relative;margin:2px 0 8px}
+  .flow .ar:after{content:"";position:absolute;left:-6px;bottom:-8px;border:7px solid transparent;border-top:9px solid var(--accent)}
+  .flow .ar span{position:absolute;left:12px;top:2px;font-size:12px;color:var(--ink-2);white-space:nowrap}
+  .flow .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .order{background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #15803D;border-radius:8px;padding:12px 16px;margin:16px 0;font-size:14.5px}
+  .order .ot{font-weight:700;color:#14532D;font-size:13px;letter-spacing:.03em;margin-bottom:6px}
+  .order ol,.order ul{margin:0}
+  .trap{background:#FEF3F2;border:1px solid #FECDCA;border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14.5px}
+  .trap .tt{font-weight:700;color:#B42318;font-size:13px;margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="topbar"><button id="menuBtn" aria-label="Mục lục">☰ Mục lục</button><div class="ttl">DKA – HHS (đồng thuận 2024)</div></div>
+<div id="overlay"></div>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="eyebrow">CHUYÊN ĐỀ CẤP CỨU NỘI KHOA · 2026</div>
+    <div class="doc-title">DKA – HHS (đồng thuận 2024)</div>
+    <div id="readpct">Đã đọc: 0%</div>
+    <ul id="toc"></ul>
+    <div id="sidebar-foot">
+      <div id="hlcount">0 đoạn đã highlight</div>
+      <button id="clearHl">Xoá tất cả highlight</button>
+    </div>
+  </aside>
+
+  <main id="content">
+<span class="kicker">CHUYÊN ĐỀ CẤP CỨU NỘI KHOA · NỘI TIẾT</span>
+<h1>Nhiễm toan ceton do đái tháo đường (DKA) và tăng áp lực thẩm thấu do tăng đường huyết (HHS) ở người lớn — sinh lý bệnh, chẩn đoán, phác đồ dịch – kali – insulin theo đồng thuận quốc tế 2024</h1>
+<div class="byline">Biên soạn: BS. Huỳnh Hữu Minh (với hỗ trợ của Claude) · Đồng thuận ADA/EASD/JBDS/AACE/DTS "Hyperglycemic crises in adults with diabetes" (Umpierrez và cs., Diabetes Care 2024) · JBDS-IP DKA 2023, HHS 2022 · ADA Standards of Care 2026</div>
+<div class="cite">Bản tổng hợp tóm lược bằng lời của người biên soạn. Đơn vị: glucose mmol/L (mg/dL ÷ 18). Liều cho người lớn. Đối chiếu phác đồ bệnh viện. Thư viện có bài liên quan: Kiểm soát đường huyết nội viện ADA 2026, Bù điện giải K – Mg – Ca – phosphat.</div>
+
+<div class="box">
+<div class="box-title">ĐỌC NHÃN NGUỒN</div>
+<p style="margin:0"><span class="src s-a">Đồng thuận 2024</span> ADA/EASD/JBDS/AACE/DTS · <span class="src s-b">JBDS</span> Anh · <span class="src s-c">ADA 2026</span> · <span class="src s-d">Sinh lý</span> · <span class="src s-e">Khác</span>.</p>
+</div>
+
+<div class="box">
+<div class="box-title">MỘT MÀN HÌNH: DKA — 4 VIỆC SONG SONG</div>
+<ol style="margin:0;padding-left:20px">
+<li><strong>Dịch</strong>: NaCl 0,9% hoặc dịch tinh thể cân bằng 1–1,5 lít giờ đầu, sau đó 250–500 ml/giờ theo huyết động và bilan. <span class="src s-a">Đồng thuận 2024</span></li>
+<li><strong>Kali trước insulin</strong>: K⁺ &lt; 3,5 → bù kali, <strong>hoãn insulin</strong> đến khi ≥ 3,5; K⁺ 3,5–5,0 → thêm 20–30 mmol KCl mỗi lít dịch; K⁺ &gt; 5,0 → chưa bù, kiểm tra mỗi 2 giờ. <span class="src s-a">Đồng thuận 2024</span></li>
+<li><strong>Insulin</strong> regular truyền TM <strong>0,1 U/kg/giờ</strong> (không cần bolus) hoặc 0,14 U/kg/giờ; glucose &lt; 13,9 mmol/L (250 mg/dL) → <strong>thêm dextrose 5–10%</strong>, giảm insulin còn 0,05 U/kg/giờ — <strong>không ngưng insulin</strong> đến khi hết toan. <span class="src s-a">Đồng thuận 2024</span></li>
+<li><strong>Tìm và điều trị yếu tố khởi phát</strong>: nhiễm trùng, bỏ insulin, ĐTĐ típ 1 mới, nhồi máu cơ tim, viêm tuỵ, thuốc ức chế SGLT2, corticoid. <span class="src s-a">Đồng thuận 2024</span></li>
+<li><strong>Hết DKA</strong> = pH tĩnh mạch ≥ 7,3 <em>và</em> HCO₃⁻ ≥ 18 <em>và</em> β-hydroxybutyrat &lt; 0,6 mmol/L → tiêm insulin nền dưới da <strong>1–2 giờ trước</strong> khi ngưng truyền. <span class="src s-a">Đồng thuận 2024</span></li>
+</ol>
+</div>
+
+<h2 id="h-sl">1. Sinh lý bệnh</h2>
+<div class="flow">
+<div class="st"><b class="h">① THIẾU INSULIN + TĂNG HORMON ĐỐI KHÁNG</b>Glucagon, catecholamin, cortisol, GH tăng (stress, nhiễm trùng) trong khi insulin thiếu tuyệt đối (típ 1) hoặc tương đối (típ 2).</div>
+<div class="ar"></div>
+<div class="row">
+<div class="st"><b class="h">② TĂNG ĐƯỜNG HUYẾT</b>Tăng tân tạo glucose, phân giải glycogen ở gan; giảm sử dụng glucose ngoại vi → <strong>lợi niệu thẩm thấu</strong>: mất nước (DKA ~ 100 ml/kg, HHS 100–200 ml/kg), Na⁺, K⁺, Mg²⁺, phosphat.</div>
+<div class="st red"><b class="h">③ SINH CETON (chỉ DKA)</b>Thiếu insulin → hoạt hoá lipase mô mỡ → acid béo tự do lên gan; glucagon cao → mở carnitin palmitoyltransferase-1 → β-oxy hoá → <strong>acetoacetat, β-hydroxybutyrat</strong> → toan chuyển hoá tăng khoảng trống anion.</div>
+</div>
+<div class="ar"></div>
+<div class="st"><b class="h">④ VÌ SAO HHS ÍT CETON</b>Còn đủ insulin trong máu cửa để ức chế phân giải mỡ và sinh ceton (cần nồng độ insulin thấp hơn nhiều so với để đưa glucose vào tế bào), nhưng không đủ kiểm soát đường huyết → tăng đường huyết rất cao, mất nước nặng kéo dài nhiều ngày, rối loạn ý thức do tăng áp lực thẩm thấu. Hay ở người già, uống ít, nhiễm trùng.</div>
+</div>
+<ul>
+<li><strong>Kali</strong>: tổng thiếu hụt 3–5 mmol/kg dù K⁺ máu bình thường hoặc cao (thiếu insulin, toan, tăng áp lực thẩm thấu đẩy K⁺ ra ngoài tế bào). Insulin và điều chỉnh toan kéo K⁺ vào tế bào → <strong>hạ kali nặng, loạn nhịp</strong> nếu không bù. Đây là lý do K⁺ &lt; 3,5 phải hoãn insulin. <span class="src s-d">Sinh lý</span></li>
+<li><strong>Natri</strong>: glucose kéo nước ra ngoài tế bào → Na⁺ đo được giảm (hạ Na⁺ do pha loãng). <strong>Na⁺ hiệu chỉnh = Na⁺ đo + 1,6 × (glucose mg/dL − 100)/100</strong> (một số dùng hệ số 2,4). Na⁺ hiệu chỉnh cao = mất nước tự do nặng. <span class="src s-d">Sinh lý</span></li>
+<li><strong>Vì sao insulin phải truyền liên tục đến khi hết ceton</strong>: glucose về bình thường nhanh hơn nhiều (vài giờ) so với ceton (12–24 giờ); ngưng insulin khi glucose bình thường → ceton tái tăng. Giữ insulin, thêm dextrose để tránh hạ đường huyết. <span class="src s-d">Sinh lý</span></li>
+<li><strong>Que thử ceton niệu</strong> (nitroprussid) chỉ phát hiện acetoacetat, không đo β-hydroxybutyrat (ceton chính); trong điều trị β-hydroxybutyrat chuyển thành acetoacetat → ceton niệu có thể tăng giả trong khi BN đang tốt lên. Ưu tiên đo β-hydroxybutyrat máu. <span class="src s-d">Sinh lý</span></li>
+</ul>
+
+<h2 id="h-cd">2. Chẩn đoán</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 1. Tiêu chuẩn chẩn đoán (Đồng thuận 2024)</caption>
+<tr><th></th><th>DKA</th><th>HHS</th></tr>
+<tr><td><strong>D</strong> – đường huyết</td><td>≥ 11,1 mmol/L (200 mg/dL) <strong>hoặc</strong> đã có tiền sử ĐTĐ (bất kể glucose — gồm DKA đường huyết bình thường)</td><td>≥ 33,3 mmol/L (600 mg/dL)</td></tr>
+<tr><td><strong>K</strong> – ceton</td><td>β-hydroxybutyrat ≥ 3,0 mmol/L <strong>hoặc</strong> ceton niệu ≥ 2+</td><td>β-hydroxybutyrat &lt; 3,0 mmol/L</td></tr>
+<tr><td><strong>A</strong> – toan</td><td>pH &lt; 7,3 <strong>và/hoặc</strong> HCO₃⁻ &lt; 18 mmol/L</td><td>pH ≥ 7,3 và HCO₃⁻ ≥ 15 mmol/L</td></tr>
+<tr><td>Áp lực thẩm thấu</td><td>Thay đổi</td><td><strong>Hiệu dụng &gt; 300 mOsm/kg</strong> (2 × Na⁺ + glucose mmol/L) hoặc toàn phần &gt; 320</td></tr>
+<tr><td>Ý thức</td><td>Thay đổi</td><td>Thường rối loạn, tương quan với áp lực thẩm thấu</td></tr>
+</table></div>
+<div class="tbl-wrap"><table>
+<caption>Bảng 2. Mức độ DKA</caption>
+<tr><th></th><th>Nhẹ</th><th>Vừa</th><th>Nặng</th></tr>
+<tr><td>pH</td><td>7,25–7,30</td><td>7,00–7,24</td><td>&lt; 7,00</td></tr>
+<tr><td>HCO₃⁻ (mmol/L)</td><td>15–18</td><td>10–&lt; 15</td><td>&lt; 10</td></tr>
+<tr><td>Ý thức</td><td>Tỉnh</td><td>Tỉnh/lơ mơ</td><td>Lơ mơ, hôn mê</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-a">Đồng thuận 2024</span>. Khoảng 1/3 BN có hỗn hợp DKA + HHS. Dấu hiệu nặng cần hồi sức: pH &lt; 7,0, HCO₃⁻ &lt; 5, β-hydroxybutyrat &gt; 6, K⁺ &lt; 3,5 khi nhập viện, GCS &lt; 12, HA tâm thu &lt; 90, SpO₂ &lt; 92%, áp lực thẩm thấu &gt; 320 (HHS), khoảng trống anion &gt; 16 (JBDS). <span class="src s-b">JBDS</span></p>
+<ul>
+<li><strong>DKA đường huyết bình thường/gần bình thường</strong> (glucose &lt; 13,9 mmol/L): thuốc ức chế SGLT2 (cả ĐTĐ típ 2, sau phẫu thuật, nhịn ăn), thai, nghiện rượu, đói, đã tiêm insulin trước khi đến. Dễ bỏ sót — đo ceton máu ở BN dùng SGLT2i có nôn, đau bụng, mệt. <span class="src s-a">Đồng thuận 2024</span></li>
+<li><strong>Xét nghiệm</strong>: đường huyết, khí máu tĩnh mạch (đủ cho pH, HCO₃⁻), β-hydroxybutyrat, điện giải, khoảng trống anion, ure, creatinin, áp lực thẩm thấu, Mg, phosphat, CTM (bạch cầu tăng do stress — không đồng nghĩa nhiễm trùng), lipase (tăng không đặc hiệu), cấy máu/nước tiểu, X-quang phổi, ECG, troponin, β-hCG. <span class="src s-a">Đồng thuận 2024</span></li>
+<li><strong>Phân biệt</strong>: nhiễm toan ceton do rượu, do đói (glucose thấp/bình thường, HCO₃⁻ thường &gt; 18), toan lactic, suy thận, ngộ độc methanol/ethylen glycol (khoảng trống thẩm thấu), salicylat. <span class="src s-e">Khác</span></li>
+</ul>
+
+<h2 id="h-dl">3. Dược lý insulin và các thuốc liên quan</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 3. Insulin dùng trong cơn tăng đường huyết</caption>
+<tr><th>Loại</th><th>Khởi phát – thời gian</th><th>Vai trò</th></tr>
+<tr><td><strong>Insulin regular (người) TM</strong></td><td>Tức thì; bán huỷ TM ~ 5–10 phút</td><td>Chuẩn cho DKA/HHS trung bình – nặng: dễ chuẩn độ, ngưng là hết tác dụng sau ~ 30–60 phút. Pha 50 U/50 ml NaCl 0,9% (1 U/ml)</td></tr>
+<tr><td><strong>Analog tác dụng nhanh dưới da</strong> (lispro, aspart)</td><td>10–15 phút, kéo dài 3–5 giờ</td><td>DKA nhẹ – vừa không biến chứng, tỉnh, huyết động ổn: 0,2 U/kg rồi 0,1 U/kg mỗi 1 giờ, hoặc 0,3 U/kg rồi 0,2 U/kg mỗi 2 giờ (cho phép điều trị ngoài ICU)</td></tr>
+<tr><td><strong>Insulin nền</strong> (glargine, detemir, degludec, NPH)</td><td>Glargine 1–2 giờ, kéo dài ~ 24 giờ</td><td>Tiêm sớm 0,15–0,3 U/kg cùng lúc truyền insulin TM để tránh tăng ceton dội lại khi chuyển; BN đang dùng insulin nền thì tiếp tục liều cũ</td></tr>
+</table></div>
+<ul>
+<li><strong>Kali clorid</strong>: tốc độ qua ven ngoại biên thường ≤ 10 mmol/giờ (tối đa ~ 20 mmol/giờ qua TM trung tâm có monitor); nồng độ ngoại biên ≤ 40 mmol/L. <span class="src s-e">Khác</span></li>
+<li><strong>Natri bicarbonat</strong>: chỉ khi pH &lt; 7,0 — 100 mmol pha trong 400 ml nước cất + 20 mmol KCl truyền trong 2 giờ, nhắc lại tới pH ≥ 7,0. Không dùng thường quy: không nhanh hết toan, tăng hạ kali, tăng nguy cơ phù não, toan dịch não tuỷ nghịch thường. <span class="src s-a">Đồng thuận 2024</span></li>
+<li><strong>Phosphat</strong>: chỉ bù khi &lt; 0,32 mmol/L (1 mg/dL) hoặc có suy tim, suy hô hấp, thiếu máu tan máu — kali phosphat 20–30 mmol. Bù quá mức gây hạ Ca²⁺. <span class="src s-a">Đồng thuận 2024</span></li>
+</ul>
+
+<h2 id="h-dt">4. Phác đồ điều trị</h2>
+<h3 id="h-dt-dich">4.1. Dịch truyền</h3>
+<ul>
+<li>Giờ đầu: <strong>1–1,5 lít</strong> dịch tinh thể đẳng trương (NaCl 0,9% hoặc dịch cân bằng — Ringer lactat/Plasma-Lyte có thể giúp hết DKA nhanh hơn, ít toan tăng clo). Sốc: bolus thêm. <span class="src s-a">Đồng thuận 2024</span></li>
+<li>Sau đó <strong>250–500 ml/giờ</strong> theo huyết động, nước tiểu, Na⁺ hiệu chỉnh; thận trọng ở suy tim, suy thận, người già (đánh giá lại mỗi giờ). <span class="src s-a">Đồng thuận 2024</span></li>
+<li>Glucose &lt; 13,9 mmol/L (250 mg/dL): <strong>thêm dextrose 5% (hoặc 10%) 150–250 ml/giờ</strong> song song với dịch muối, giữ glucose 8,3–11,1 mmol/L (150–200 mg/dL) đến khi hết toan. <span class="src s-a">Đồng thuận 2024</span></li>
+<li><strong>HHS</strong>: bù chậm hơn, mục tiêu bù khoảng 50% lượng thiếu trong 12 giờ đầu, phần còn lại trong 12–24 giờ tiếp; áp lực thẩm thấu giảm 3–8 mOsm/kg/giờ; glucose giảm ~ 3–5,5 mmol/L/giờ; Na⁺ không giảm &gt; 10 mmol/L/24 giờ. Glucose &lt; 16,7 mmol/L (300 mg/dL) → thêm dextrose, giữ 11,1–16,7 mmol/L (200–300 mg/dL) đến khi tỉnh và áp lực thẩm thấu &lt; 300. <span class="src s-a">Đồng thuận 2024</span> <span class="src s-b">JBDS</span></li>
+</ul>
+
+<h3 id="h-dt-k">4.2. Kali</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 4. Bù kali theo K⁺ máu</caption>
+<tr><th>K⁺ máu (mmol/L)</th><th>Xử trí</th></tr>
+<tr><td><strong>&lt; 3,5</strong></td><td><strong>Hoãn insulin</strong>; bù KCl 10–20 mmol/giờ (đường trung tâm, monitor) đến K⁺ ≥ 3,5</td></tr>
+<tr><td>3,5–5,0</td><td>Thêm 20–30 mmol KCl vào mỗi lít dịch, giữ K⁺ 4–5</td></tr>
+<tr><td>&gt; 5,0</td><td>Chưa bù; kiểm tra lại mỗi 2 giờ (sẽ giảm khi có insulin)</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-a">Đồng thuận 2024</span>. Cần có nước tiểu (≥ 0,5 ml/kg/giờ) trước khi bù kali mạnh. Bù Mg²⁺ nếu thấp (hạ kali khó điều chỉnh).</p>
+
+<h3 id="h-dt-ins">4.3. Insulin</h3>
+<ul>
+<li><strong>Truyền TM insulin regular 0,1 U/kg/giờ</strong> (không bolus), hoặc bolus 0,1 U/kg rồi 0,1 U/kg/giờ, hoặc 0,14 U/kg/giờ không bolus. <span class="src s-a">Đồng thuận 2024</span></li>
+<li><strong>Mục tiêu</strong>: glucose giảm 3–4 mmol/L/giờ (50–70 mg/dL/giờ); β-hydroxybutyrat giảm ≥ 0,5 mmol/L/giờ; HCO₃⁻ tăng ≥ 3 mmol/L/giờ. Không đạt sau 1 giờ (và đủ dịch) → tăng 1 U/giờ (JBDS) hoặc gấp đôi tốc độ. <span class="src s-a">Đồng thuận 2024</span> <span class="src s-b">JBDS</span></li>
+<li><strong>Glucose &lt; 13,9 mmol/L</strong> (DKA) / &lt; 16,7 mmol/L (HHS): giảm insulin còn <strong>0,05 U/kg/giờ</strong> + dextrose; <strong>không ngưng</strong>. <span class="src s-a">Đồng thuận 2024</span></li>
+<li><strong>HHS không toan ceton</strong>: có thể chưa truyền insulin ngay mà bù dịch trước 1–2 giờ (glucose giảm nhờ dịch); khi glucose không còn giảm với dịch → insulin 0,05 U/kg/giờ (liều thấp hơn DKA). <span class="src s-b">JBDS</span></li>
+<li><strong>Insulin nền sớm</strong>: tiêm glargine 0,15–0,3 U/kg dưới da trong vài giờ đầu cùng lúc truyền TM, giảm tăng đường huyết dội lại và rút ngắn thời gian nằm viện. <span class="src s-a">Đồng thuận 2024</span></li>
+</ul>
+
+<h3 id="h-dt-ket">4.4. Tiêu chuẩn hết cơn và chuyển sang insulin dưới da</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 5. Tiêu chuẩn hết DKA và HHS</caption>
+<tr><th>DKA</th><th>HHS</th></tr>
+<tr><td>pH tĩnh mạch ≥ 7,3 <strong>và</strong> HCO₃⁻ ≥ 18 mmol/L <strong>và</strong> β-hydroxybutyrat &lt; 0,6 mmol/L (khoảng trống anion không còn là tiêu chuẩn chính vì toan tăng clo sau truyền NaCl)</td><td>Áp lực thẩm thấu hiệu dụng &lt; 300 mOsm/kg, glucose &lt; 13,9 mmol/L, ý thức hồi phục, nước tiểu ≥ 0,5 ml/kg/giờ</td></tr>
+</table></div>
+<ul>
+<li>Tiêm insulin nền dưới da <strong>1–2 giờ trước</strong> khi ngưng truyền insulin (nếu chưa tiêm sớm). <span class="src s-a">Đồng thuận 2024</span></li>
+<li>BN chưa dùng insulin: tổng liều/ngày <strong>0,5–0,6 U/kg</strong> (0,3 U/kg ở người già, suy thận), chia 50% nền + 50% bữa ăn (phác đồ nền – bữa ăn – bổ sung). BN đã dùng insulin: dùng lại liều cũ nếu kiểm soát tốt. <span class="src s-a">Đồng thuận 2024</span> <span class="src s-c">ADA 2026</span></li>
+<li>Cho ăn khi hết nôn, tỉnh táo. <strong>Ngưng thuốc ức chế SGLT2</strong>; chỉ dùng lại khi ổn định, đã ăn uống bình thường và đã tìm nguyên nhân. <span class="src s-a">Đồng thuận 2024</span></li>
+</ul>
+
+<h3 id="h-dt-td">4.5. Theo dõi</h3>
+<p>Đường huyết mao mạch mỗi giờ; điện giải, khí máu tĩnh mạch, β-hydroxybutyrat mỗi 2–4 giờ; áp lực thẩm thấu mỗi 1–2 giờ (HHS); bilan dịch, ý thức mỗi giờ; ECG/monitor khi K⁺ bất thường. HHS: <strong>dự phòng huyết khối tĩnh mạch</strong> (enoxaparin liều dự phòng) trong suốt thời gian nằm viện vì tăng đông do mất nước. <span class="src s-a">Đồng thuận 2024</span> <span class="src s-b">JBDS</span></p>
+
+<h2 id="h-bc">5. Biến chứng điều trị</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 6. Biến chứng và phòng ngừa</caption>
+<tr><th>Biến chứng</th><th>Phòng – xử trí</th></tr>
+<tr><td><strong>Hạ đường huyết</strong> (hay gặp nhất cùng hạ kali)</td><td>Thêm dextrose khi glucose &lt; 13,9; giảm tốc độ insulin; đo mỗi giờ</td></tr>
+<tr><td><strong>Hạ kali</strong></td><td>Bảng 4; không bắt đầu insulin khi K⁺ &lt; 3,5</td></tr>
+<tr><td><strong>Phù não</strong> (trẻ em, người trẻ; hiếm ở người lớn)</td><td>Tránh giảm áp lực thẩm thấu &gt; 3–8 mOsm/kg/giờ, glucose quá nhanh, Na⁺ hiệu chỉnh giảm; đau đầu, lú lẫn, nhịp chậm, THA trong điều trị → mannitol 0,5–1 g/kg hoặc NaCl 3%</td></tr>
+<tr><td>Toan tăng clo</td><td>Do truyền nhiều NaCl 0,9% → ưu tiên dịch cân bằng; tự hết, không cần điều trị</td></tr>
+<tr><td>Quá tải dịch, phù phổi</td><td>Đánh giá lại mỗi giờ ở người già, suy tim, suy thận</td></tr>
+<tr><td>Huyết khối (HHS)</td><td>Heparin trọng lượng phân tử thấp liều dự phòng</td></tr>
+<tr><td>Tiêu cơ vân (HHS)</td><td>CK; bù dịch đủ</td></tr>
+<tr><td>Tăng ceton dội lại khi chuyển insulin</td><td>Insulin nền trước khi ngưng truyền 1–2 giờ</td></tr>
+</table></div>
+
+<h2 id="h-yl">6. Y lệnh mẫu</h2>
+<div class="order"><div class="ot">NỮ 24 TUỔI, ĐTĐ TÍP 1, BỎ INSULIN 2 NGÀY, 50 kg: GLUCOSE 28 mmol/L, pH 7,08, HCO₃⁻ 8, β-HB 5,8, K⁺ 4,2, Na⁺ 131, HA 95/60</div>
+<ol>
+<li>Monitor, 2 đường truyền; khí máu tĩnh mạch + điện giải + β-HB mỗi 2 giờ; đường huyết mao mạch mỗi giờ; bilan dịch.</li>
+<li><strong>NaCl 0,9% (hoặc Ringer lactat) 1000 ml trong giờ đầu</strong>, tiếp 500 ml/giờ × 2–4 giờ, rồi 250 ml/giờ theo đáp ứng.</li>
+<li>K⁺ 4,2 → <strong>thêm 20–30 mmol KCl vào mỗi lít dịch</strong> từ chai thứ nhất (khi có nước tiểu), giữ K⁺ 4–5.</li>
+<li><strong>Insulin regular 50 U/50 ml NaCl 0,9%, truyền 5 ml/giờ (0,1 U/kg/giờ)</strong>; glargine 10 U (0,2 U/kg) tiêm dưới da ngay.</li>
+<li>Glucose &lt; 13,9 mmol/L → giảm insulin còn 2,5 ml/giờ (0,05 U/kg/giờ) + <strong>glucose 10% 125 ml/giờ</strong> (hoặc glucose 5% 200 ml/giờ), giữ 8,3–11,1 mmol/L.</li>
+<li>pH 7,08 &gt; 7,0 → không bicarbonat. Phosphat chỉ bù nếu &lt; 0,32 mmol/L.</li>
+<li>Tìm yếu tố khởi phát: cấy máu/nước tiểu nếu sốt, β-hCG, ECG.</li>
+<li>Khi pH ≥ 7,3, HCO₃⁻ ≥ 18, β-HB &lt; 0,6 và ăn được: insulin nhanh trước bữa ăn, tiếp tục glargine, ngưng truyền insulin sau 1–2 giờ; giáo dục "ngày ốm" (không bao giờ bỏ insulin nền).</li>
+</ol></div>
+<div class="order"><div class="ot">NAM 78 TUỔI, ĐTĐ TÍP 2, VIÊM PHỔI, LƠ MƠ: GLUCOSE 45 mmol/L, Na⁺ 148, pH 7,36, HCO₃⁻ 22, β-HB 0,8, ÁP LỰC THẨM THẤU HIỆU DỤNG 341 (HHS)</div>
+<ol>
+<li>NaCl 0,9% 1000 ml giờ đầu, sau đó 250–500 ml/giờ (đánh giá tim phổi mỗi giờ); áp lực thẩm thấu, Na⁺, glucose mỗi 1–2 giờ.</li>
+<li>Insulin: khi glucose không còn giảm với dịch đơn thuần → <strong>0,05 U/kg/giờ</strong>; glucose &lt; 16,7 → thêm dextrose 5%, giữ 11,1–16,7 mmol/L.</li>
+<li>Mục tiêu: áp lực thẩm thấu giảm 3–8 mOsm/kg/giờ, Na⁺ giảm ≤ 10 mmol/L/24 giờ.</li>
+<li>Kali theo bảng 4; enoxaparin 40 mg/ngày dự phòng huyết khối; CK.</li>
+<li>Kháng sinh viêm phổi trong giờ đầu (ceftriaxon 2 g ± azithromycin).</li>
+</ol></div>
+
+<h2 id="h-bay">7. Bẫy hay gặp</h2>
+<div class="trap"><div class="tt">9 SAI LẦM</div>
+<ol style="margin:0">
+<li>Bắt đầu insulin khi K⁺ &lt; 3,5 → hạ kali, loạn nhịp, ngừng tim.</li>
+<li>Ngưng insulin khi glucose về bình thường trong khi còn toan → DKA tái phát.</li>
+<li>Ngưng truyền insulin mà chưa tiêm insulin nền trước 1–2 giờ.</li>
+<li>Dựa vào ceton niệu để theo dõi (đo acetoacetat, có thể tăng giả khi đang hồi phục).</li>
+<li>Bỏ sót DKA đường huyết bình thường ở BN dùng thuốc ức chế SGLT2.</li>
+<li>Bicarbonat thường quy khi pH 7,0–7,2.</li>
+<li>Không hiệu chỉnh Na⁺ theo glucose — đánh giá sai mức mất nước.</li>
+<li>HHS: hạ glucose và Na⁺ quá nhanh; quên dự phòng huyết khối.</li>
+<li>Coi bạch cầu tăng, lipase tăng là chắc chắn nhiễm trùng/viêm tuỵ.</li>
+</ol></div>
+
+<h2 id="h-tl">8. Tài liệu chính</h2>
+<ul style="font-size:14px">
+<li>Umpierrez GE, Davis GM, ElSayed NA, et al. Hyperglycemic crises in adults with diabetes: a consensus report. Diabetes Care 2024;47:1257–75 (đồng thời Diabetologia 2024).</li>
+<li>Joint British Diabetes Societies for Inpatient Care. The management of diabetic ketoacidosis in adults (2023); The management of the hyperosmolar hyperglycaemic state in adults (2022).</li>
+<li>American Diabetes Association. Standards of Care in Diabetes — 2026, Section 16: Diabetes Care in the Hospital.</li>
+<li>Self WH, et al. Clinical effects of balanced crystalloids vs saline in adults with diabetic ketoacidosis (SMART/SALT-ED subgroup). JAMA Netw Open 2020;3:e2024596.</li>
+</ul>
+
+</main>
+</div>
+
+<div id="hlbtn">Đánh dấu</div>
+
+<script>
+(function(){
+  const content = document.getElementById('content');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const progress = document.getElementById('progress');
+  const readpct = document.getElementById('readpct');
+  const tocEl = document.getElementById('toc');
+  const hlbtn = document.getElementById('hlbtn');
+  const hlcount = document.getElementById('hlcount');
+  const clearHlBtn = document.getElementById('clearHl');
+  const STORAGE_KEY = 'hl-dka-hhs-dong-thuan-2024';
+
+  menuBtn.addEventListener('click', ()=>{ sidebar.classList.add('open'); overlay.classList.add('show'); });
+  overlay.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+
+  const headings = Array.from(content.querySelectorAll('h2, h3, h4'));
+  const links = [];
+  headings.forEach(h=>{
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#'+h.id;
+    a.textContent = h.textContent;
+    a.className = h.tagName === 'H2' ? 'lvl2' : (h.tagName === 'H3' ? 'lvl3' : 'lvl4');
+    a.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+    li.appendChild(a);
+    tocEl.appendChild(li);
+    links.push({id:h.id, el:a});
+  });
+
+  function onScroll(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop/docHeight)*100)) : 0;
+    progress.style.width = pct + '%';
+    readpct.textContent = 'Đã đọc: ' + pct + '%';
+    let currentId = links[0] ? links[0].id : null;
+    for (const h of headings){
+      const rect = h.getBoundingClientRect();
+      if (rect.top - 90 <= 0) currentId = h.id;
+    }
+    links.forEach(l=> l.el.classList.toggle('active', l.id === currentId));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const blocks = Array.from(content.querySelectorAll('p, li, td'));
+  blocks.forEach((el, i)=>{ el.setAttribute('data-hid', 'b'+i); });
+
+  function getTextOffset(container, node, offset){
+    let total = 0; let found = false;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while(n = walker.nextNode()){
+      if (n === node){ total += offset; found = true; break; }
+      total += n.textContent.length;
+    }
+    return found ? total : null;
+  }
+
+  function wrapRange(container, start, end, hlid){
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let pos = 0; let n; const toWrap = [];
+    while(n = walker.nextNode()){
+      const len = n.textContent.length;
+      const nStart = pos, nEnd = pos+len;
+      if (nEnd > start && nStart < end){
+        const wStart = Math.max(0, start-nStart);
+        const wEnd = Math.min(len, end-nStart);
+        toWrap.push({node:n, wStart, wEnd});
+      }
+      pos += len;
+      if (pos >= end) break;
+    }
+    toWrap.reverse().forEach(({node, wStart, wEnd})=>{
+      const range = document.createRange();
+      range.setStart(node, wStart);
+      range.setEnd(node, wEnd);
+      const mark = document.createElement('mark');
+      mark.className = 'hl';
+      mark.setAttribute('data-hlid', hlid);
+      mark.title = 'Bấm để xoá highlight';
+      try{ range.surroundContents(mark); }catch(e){}
+    });
+  }
+
+  function loadHighlights(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list.forEach(item=>{
+      const container = content.querySelector('[data-hid="'+item.bid+'"]');
+      if (container) wrapRange(container, item.start, item.end, item.id);
+    });
+    updateHlCount();
+  }
+
+  function saveHighlight(bid, start, end, text){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    list.push({id, bid, start, end, text});
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateHlCount();
+  }
+
+  function removeHighlight(hlid){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list = list.filter(x=>x.id !== hlid);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    document.querySelectorAll('mark.hl[data-hlid="'+hlid+'"]').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  }
+
+  function updateHlCount(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    hlcount.textContent = list.length + ' đoạn đã highlight';
+  }
+
+  content.addEventListener('click', (e)=>{
+    if (e.target.tagName === 'MARK' && e.target.classList.contains('hl')){
+      const hlid = e.target.getAttribute('data-hlid');
+      if (confirm('Xoá highlight này?')) removeHighlight(hlid);
+    }
+  });
+
+  clearHlBtn.addEventListener('click', ()=>{
+    if (!confirm('Xoá toàn bộ highlight đã lưu?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('mark.hl').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  });
+
+  let pendingSelection = null;
+  document.addEventListener('mouseup', (e)=>{
+    if (e.target === hlbtn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0){ hlbtn.style.display='none'; return; }
+    const range = sel.getRangeAt(0);
+    const container = range.commonAncestorContainer;
+    const el = container.nodeType === 1 ? container : container.parentElement;
+    const block = el.closest ? el.closest('[data-hid]') : null;
+    if (!block || !content.contains(block)){ hlbtn.style.display='none'; return; }
+    const start = getTextOffset(block, range.startContainer, range.startOffset);
+    const end = getTextOffset(block, range.endContainer, range.endOffset);
+    if (start === null || end === null || end <= start){ hlbtn.style.display='none'; return; }
+    pendingSelection = { bid: block.getAttribute('data-hid'), start, end, text: sel.toString() };
+    const rect = range.getBoundingClientRect();
+    hlbtn.style.left = (window.scrollX + rect.left + rect.width/2 - 34) + 'px';
+    hlbtn.style.top = (window.scrollY + rect.top - 38) + 'px';
+    hlbtn.style.display = 'block';
+  });
+
+  hlbtn.addEventListener('mousedown', (e)=> e.preventDefault());
+  hlbtn.addEventListener('click', ()=>{
+    if (!pendingSelection) return;
+    const { bid, start, end } = pendingSelection;
+    const container = content.querySelector('[data-hid="'+bid+'"]');
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    if (container) wrapRange(container, start, end, id);
+    saveHighlight(bid, start, end, pendingSelection.text);
+    window.getSelection().removeAllRanges();
+    hlbtn.style.display = 'none';
+    pendingSelection = null;
+  });
+
+  document.addEventListener('mousedown', (e)=>{
+    if (e.target !== hlbtn) hlbtn.style.display = 'none';
+  });
+
+  loadHighlights();
+})();
+</script>
+</body>
+</html>

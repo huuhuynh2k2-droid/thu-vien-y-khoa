@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hội chứng vành cấp — ESC 2023, ACC/AHA 2025</title>
+<style>
+  :root{
+    --bg:#FAFAF7; --surface:#FFFFFF; --ink:#211F1B; --ink-2:#6B6862;
+    --border:#E4E1D8; --accent:#2F4B8A; --accent-ink:#172447; --accent-bg:#E8EDF7;
+    --warn-bg:#FBEFE0; --warn-ink:#6B3E06; --warn-border:#EBCE9C;
+    --hl:#FFE58A;
+    --serif:"Source Serif 4","Iowan Old Style",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --sidebar-w:290px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.7; font-size:16px;}
+  a{color:var(--accent-ink);}
+  #progress{position:fixed; top:0; left:0; height:3px; background:var(--accent); width:0%; z-index:100; transition:width .1s linear;}
+  #topbar{display:none; position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 14px; align-items:center; gap:10px;}
+  #topbar button{background:none; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:14px; color:var(--ink); cursor:pointer;}
+  #topbar .ttl{font-family:var(--serif); font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .layout{display:flex; max-width:1180px; margin:0 auto;}
+  #sidebar{width:var(--sidebar-w); flex-shrink:0; position:sticky; top:0; align-self:flex-start; height:100vh; overflow-y:auto; padding:28px 18px 40px 28px; border-right:1px solid var(--border);}
+  #sidebar .eyebrow{font-size:11px; letter-spacing:.03em; color:var(--accent-ink); font-weight:600; margin-bottom:6px;}
+  #sidebar .doc-title{font-family:var(--serif); font-size:16.5px; font-weight:600; line-height:1.35; margin-bottom:14px;}
+  #readpct{font-size:12px; color:var(--ink-2); margin-bottom:18px;}
+  #toc{list-style:none; margin:0; padding:0; font-size:13.5px;}
+  #toc li{margin:0;}
+  #toc a{display:block; padding:6px 8px; border-radius:6px; color:var(--ink-2); text-decoration:none; border-left:2px solid transparent;}
+  #toc a.lvl2{font-weight:600; color:var(--ink); margin-top:6px;}
+  #toc a.lvl3{padding-left:20px; font-size:13px;}
+  #toc a.lvl4{padding-left:34px; font-size:12.5px; padding-top:3px; padding-bottom:3px;}
+  h4{scroll-margin-top:20px;}
+  #toc a:hover{background:var(--accent-bg);}
+  #toc a.active{border-left:2px solid var(--accent); color:var(--accent-ink); background:var(--accent-bg); font-weight:600;}
+  #sidebar-foot{margin-top:22px; padding-top:14px; border-top:1px solid var(--border);}
+  #sidebar-foot button{width:100%; background:none; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:12.5px; color:var(--ink-2); cursor:pointer;}
+  #sidebar-foot button:hover{border-color:var(--accent); color:var(--accent-ink);}
+  #hlcount{font-size:12px; color:var(--ink-2); margin-bottom:8px;}
+  main{flex:1; min-width:0; padding:44px 48px 120px; max-width:780px;}
+  .kicker{display:inline-block; background:var(--accent); color:#fff; font-size:11.5px; letter-spacing:.06em; font-weight:600; padding:4px 10px; border-radius:4px; margin-bottom:16px;}
+  h1{font-family:var(--serif); font-size:32px; line-height:1.22; font-weight:600; margin:0 0 10px;}
+  .byline{color:var(--ink-2); font-size:14px; margin-bottom:4px;}
+  .cite{color:var(--ink-2); font-size:12.5px; margin-bottom:30px; border-bottom:1px solid var(--border); padding-bottom:26px;}
+  h2{font-family:var(--serif); font-size:23px; font-weight:600; margin:44px 0 14px; scroll-margin-top:20px;}
+  h3{font-family:var(--serif); font-size:18.5px; font-weight:600; margin:30px 0 10px; scroll-margin-top:20px;}
+  p{margin:0 0 16px;}
+  .sup{font-size:11px; vertical-align:super; color:var(--accent-ink);}
+  strong{font-weight:600;}
+  .box{background:var(--accent-bg); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:20px 0;}
+  .box .box-title{font-weight:600; color:var(--accent-ink); font-size:13px; letter-spacing:.02em; margin-bottom:8px;}
+  .box ul{margin:0; padding-left:20px;}
+  .box li{margin-bottom:6px;}
+  .rec{background:#F1EFE6; border-left:3px solid var(--accent); border-radius:6px; padding:12px 16px; margin:14px 0; font-size:14.5px;}
+  .rec .num{font-weight:700; color:var(--accent-ink);}
+  .grade{display:inline-block; font-weight:700; font-size:11.5px; background:var(--accent); color:#fff; border-radius:4px; padding:1px 6px; margin-left:4px;}
+  .warn{background:var(--warn-bg); border:1px solid var(--warn-border); border-radius:10px; padding:16px 20px; margin:20px 0; color:var(--warn-ink); font-size:14.5px;}
+  table{width:100%; border-collapse:collapse; margin:18px 0 26px; font-size:13.5px;}
+  caption{caption-side:top; text-align:left; font-weight:600; font-size:13.5px; margin-bottom:8px; color:var(--ink);}
+  th,td{border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#F1EFE6; font-weight:600;}
+  tr:nth-child(even) td{background:#FCFCFA;}
+  .tbl-wrap{overflow-x:auto;}
+  ul,ol{padding-left:22px;}
+  li{margin-bottom:6px;}
+  .fig-caption{font-size:13px; color:var(--ink-2); font-style:italic; margin-top:8px;}
+  hr.sect{border:none; border-top:1px solid var(--border); margin:36px 0;}
+  mark.hl{background:var(--hl); padding:0 1px; border-radius:2px; cursor:pointer;}
+  #hlbtn{position:absolute; display:none; z-index:80; background:var(--ink); color:#fff; font-size:12.5px; padding:7px 12px; border-radius:6px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); user-select:none;}
+  #hlbtn:hover{background:#000;}
+  @media (max-width:880px){
+    #topbar{display:flex;}
+    .layout{flex-direction:column;}
+    #sidebar{position:fixed; top:0; left:0; height:100%; z-index:70; background:var(--surface); width:82vw; max-width:320px; transform:translateX(-100%); transition:transform .22s ease; box-shadow:8px 0 30px rgba(0,0,0,.12);}
+    #sidebar.open{transform:translateX(0);}
+    #overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:65;}
+    #overlay.show{display:block;}
+    main{padding:28px 20px 100px; max-width:100%;}
+    h1{font-size:25px;}
+  }
+  main{overflow-wrap:break-word;}
+  @media(max-width:700px){.tbl-wrap table{min-width:620px}}
+  .src{display:inline-block;font:600 11px/1.5 Inter,Arial,sans-serif;padding:0 6px;border-radius:4px;vertical-align:1px;white-space:nowrap;letter-spacing:.01em}
+  .s-ilae{background:#E8EDF7;color:#2F4B8A}.s-utd{background:#E3F2EA;color:#14532D}.s-aes{background:#F4E8F6;color:#5B2163}.s-goc{background:#FBEFE0;color:#6B3E06}.s-khac{background:#EFEDE7;color:#4A4741}
+  [data-theme="dark"] .s-ilae,.dark .s-ilae{background:#22304f;color:#c9d6f5}
+
+  .s-a{background:#E8EDF7;color:#2F4B8A}.s-b{background:#E3F2EA;color:#14532D}.s-c{background:#F4E8F6;color:#5B2163}.s-d{background:#FBEFE0;color:#6B3E06}.s-e{background:#EFEDE7;color:#4A4741}.s-f{background:#FDE8E8;color:#8A1C1C}
+  .flow{margin:22px 0;display:flex;flex-direction:column;align-items:stretch}
+  .flow .st{background:var(--surface);border:1.5px solid var(--accent);border-radius:10px;padding:12px 16px;font-size:14.5px}
+  .flow .st b.h{display:block;color:var(--accent-ink);font-size:13px;letter-spacing:.03em;margin-bottom:4px}
+  .flow .st.red{border-color:#B42318;background:#FEF3F2}.flow .st.red b.h{color:#B42318}
+  .flow .st.grn{border-color:#15803D;background:#F0FDF4}.flow .st.grn b.h{color:#15803D}
+  .flow .ar{align-self:center;width:2px;height:26px;background:var(--accent);position:relative;margin:2px 0 8px}
+  .flow .ar:after{content:"";position:absolute;left:-6px;bottom:-8px;border:7px solid transparent;border-top:9px solid var(--accent)}
+  .flow .ar span{position:absolute;left:12px;top:2px;font-size:12px;color:var(--ink-2);white-space:nowrap}
+  .flow .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .order{background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #15803D;border-radius:8px;padding:12px 16px;margin:16px 0;font-size:14.5px}
+  .order .ot{font-weight:700;color:#14532D;font-size:13px;letter-spacing:.03em;margin-bottom:6px}
+  .order ol,.order ul{margin:0}
+  .trap{background:#FEF3F2;border:1px solid #FECDCA;border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14.5px}
+  .trap .tt{font-weight:700;color:#B42318;font-size:13px;margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="topbar"><button id="menuBtn" aria-label="Mục lục">☰ Mục lục</button><div class="ttl">Hội chứng vành cấp</div></div>
+<div id="overlay"></div>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="eyebrow">CHUYÊN ĐỀ CẤP CỨU NỘI KHOA · 2026</div>
+    <div class="doc-title">Hội chứng vành cấp</div>
+    <div id="readpct">Đã đọc: 0%</div>
+    <ul id="toc"></ul>
+    <div id="sidebar-foot">
+      <div id="hlcount">0 đoạn đã highlight</div>
+      <button id="clearHl">Xoá tất cả highlight</button>
+    </div>
+  </aside>
+
+  <main id="content">
+<span class="kicker">CHUYÊN ĐỀ CẤP CỨU NỘI KHOA · TIM MẠCH</span>
+<h1>Hội chứng vành cấp — sinh lý bệnh, chẩn đoán ECG và troponin độ nhạy cao, tái tưới máu STEMI, chiến lược xâm lấn NSTE-ACS, kháng huyết khối và điều trị sau nhồi máu</h1>
+<div class="byline">Biên soạn: BS. Huỳnh Hữu Minh (với hỗ trợ của Claude) · ESC 2023 Guidelines for the management of acute coronary syndromes · 2025 ACC/AHA/ACEP/NAEMSP/SCAI ACS Guideline · Định nghĩa toàn cầu lần 4 về nhồi máu cơ tim (2018) · ESC/EAS 2025 focused update rối loạn lipid máu</div>
+<div class="cite">Bản tổng hợp tóm lược bằng lời của người biên soạn. Liều cho người lớn. Tài liệu học tập — đối chiếu phác đồ và khả năng can thiệp mạch vành tại bệnh viện.</div>
+
+<div class="box">
+<div class="box-title">ĐỌC NHÃN NGUỒN</div>
+<p style="margin:0"><span class="src s-a">ESC 2023</span> · <span class="src s-b">ACC/AHA 2025</span> · <span class="src s-c">Thử nghiệm</span> · <span class="src s-d">Sinh lý</span> · <span class="src s-e">Khác</span>.</p>
+</div>
+
+<div class="box">
+<div class="box-title">MỘT MÀN HÌNH: ĐAU NGỰC NGHI HỘI CHỨNG VÀNH CẤP</div>
+<ol style="margin:0;padding-left:20px">
+<li><strong>ECG 12 chuyển đạo trong 10 phút</strong> (làm thêm V7–V9, V3R–V4R khi nghi); monitor, máy sốc điện sẵn sàng. <span class="src s-a">ESC 2023</span></li>
+<li><strong>STEMI</strong> → hệ thống báo động: <strong>PCI tiên phát</strong> nếu từ chẩn đoán tới thông dây dẫn ≤ 120 phút; nếu không → <strong>tiêu sợi huyết trong 10 phút</strong> (khởi phát &lt; 12 giờ, không CCĐ) rồi chuyển chụp mạch trong 2–24 giờ. <span class="src s-a">ESC 2023</span></li>
+<li><strong>Aspirin 150–300 mg nhai</strong> (ACC/AHA: 162–325 mg) + thuốc ức chế P2Y12 (ticagrelor 180 mg / prasugrel 60 mg; clopidogrel 600 mg khi không có hoặc khi tiêu sợi huyết 300 mg) + <strong>heparin</strong>. <span class="src s-a">ESC 2023</span> <span class="src s-b">ACC/AHA 2025</span></li>
+<li><strong>Không ST chênh lên</strong> → hs-troponin 0/1 giờ (hoặc 0/2 giờ). Nguy cơ <strong>rất cao</strong> (sốc, đau kháng trị, loạn nhịp nguy hiểm, suy tim cấp, biến chứng cơ học, ST chênh lên thoáng qua) → chụp mạch <strong>&lt; 2 giờ</strong>; nguy cơ <strong>cao</strong> (NSTEMI xác định, ST–T động học, GRACE &gt; 140) → <strong>&lt; 24 giờ</strong>. <span class="src s-a">ESC 2023</span></li>
+<li><strong>Oxy chỉ khi SpO₂ &lt; 90%</strong>; nitrat dưới lưỡi nếu HA tâm thu ≥ 90 và không nhồi máu thất phải/dùng thuốc ức chế PDE-5; morphin chỉ khi đau dữ dội. <span class="src s-a">ESC 2023</span></li>
+<li><strong>Statin liều cao ngay</strong> (atorvastatin 40–80 mg / rosuvastatin 20–40 mg), chẹn beta khi không suy tim/sốc, ức chế men chuyển; kháng tiểu cầu kép 12 tháng (mặc định). <span class="src s-a">ESC 2023</span></li>
+</ol>
+</div>
+
+<h2 id="h-sl">1. Sinh lý bệnh — đích của từng thuốc</h2>
+<div class="flow">
+<div class="st"><b class="h">① MẢNG XƠ VỮA KHÔNG ỔN ĐỊNH</b><strong>Vỡ mảng</strong> (vỏ xơ mỏng, lõi lipid lớn, nhiều đại thực bào — metalloproteinase phá collagen) hoặc <strong>trợt loét mặt mảng</strong> (hay ở nữ, người trẻ, hút thuốc) → lộ collagen, yếu tố mô.<br><em>Đích:</em> statin liều cao ổn định mảng, giảm viêm (lợi ích sớm, không chỉ do hạ LDL).</div>
+<div class="ar"></div>
+<div class="st"><b class="h">② TIỂU CẦU: BÁM DÍNH → HOẠT HOÁ → KẾT TẬP</b>Bám dính qua GP Ib – yếu tố von Willebrand; hoạt hoá giải phóng <strong>thromboxan A2</strong> (qua COX-1) và <strong>ADP</strong> (gắn thụ thể P2Y12) → khuếch đại; kết tập qua <strong>GP IIb/IIIa</strong> – fibrinogen.<br><em>Đích:</em> aspirin (ức chế COX-1 không hồi phục), thuốc ức chế P2Y12 (clopidogrel — tiền chất qua CYP2C19, không hồi phục; prasugrel — không hồi phục, mạnh hơn; ticagrelor — gắn trực tiếp, hồi phục), thuốc ức chế GP IIb/IIIa (tirofiban, eptifibatid — cứu vãn trong PCI).</div>
+<div class="ar"></div>
+<div class="st"><b class="h">③ ĐÔNG MÁU: THROMBIN VÀ FIBRIN</b>Yếu tố mô hoạt hoá dòng thác đông máu → thrombin biến fibrinogen thành fibrin, hoạt hoá thêm tiểu cầu.<br><em>Đích:</em> heparin không phân đoạn (tăng hoạt antithrombin → ức chế IIa và Xa), enoxaparin (ưu thế Xa), fondaparinux (Xa chọn lọc), bivalirudin (ức chế trực tiếp thrombin). Tiêu sợi huyết: hoạt hoá plasminogen → plasmin phân huỷ fibrin.</div>
+<div class="ar"></div>
+<div class="row">
+<div class="st red"><b class="h">④a HUYẾT KHỐI TẮC HOÀN TOÀN</b>Thiếu máu xuyên thành → ST chênh lên → <strong>STEMI</strong>. Hoại tử lan từ dưới nội tâm mạc ra thượng tâm mạc ("làn sóng hoại tử") chủ yếu trong 3–6 giờ đầu → <strong>tái tưới máu càng sớm càng cứu nhiều cơ tim</strong>.</div>
+<div class="st"><b class="h">④b HUYẾT KHỐI KHÔNG TẮC HOÀN TOÀN / THUYÊN TẮC VI MẠCH</b>Thiếu máu dưới nội tâm mạc → ST chênh xuống, T âm → <strong>NSTEMI</strong> (troponin tăng) hoặc <strong>đau thắt ngực không ổn định</strong> (troponin không tăng).</div>
+</div>
+<div class="ar"></div>
+<div class="st"><b class="h">⑤ THIẾU MÁU CƠ TIM VÀ HẬU QUẢ</b>Chuỗi thiếu máu: rối loạn thư giãn → giảm co bóp → thay đổi ECG → đau ngực. Tăng nhu cầu oxy (nhịp nhanh, THA) làm nặng thiếu máu.<br><em>Đích:</em> chẹn beta (giảm nhịp, co bóp — giảm nhu cầu oxy, chống loạn nhịp), nitrat (giãn tĩnh mạch giảm tiền gánh, giãn mạch vành), ức chế men chuyển/chẹn thụ thể, kháng aldosteron (chống tái cấu trúc thất).</div>
+</div>
+<p style="font-size:14px"><span class="src s-d">Sinh lý</span>. <strong>Nhồi máu type 2</strong>: mất cân bằng cung – cầu oxy không do huyết khối (thiếu máu nặng, nhịp nhanh, sốc, THA nặng, suy hô hấp) — điều trị nguyên nhân, <strong>không</strong> dùng kháng huyết khối mạnh hay chụp mạch thường quy. <strong>Tổn thương cơ tim</strong>: troponin tăng không có bằng chứng thiếu máu (viêm cơ tim, thuyên tắc phổi, sepsis, suy thận). <span class="src s-e">UDMI 4</span></p>
+
+<h2 id="h-cd">2. Chẩn đoán</h2>
+<h3 id="h-cd-ecg">2.1. ECG</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 1. Tiêu chuẩn ST chênh lên và các tương đương STEMI</caption>
+<tr><th>Bệnh cảnh</th><th>Tiêu chuẩn</th></tr>
+<tr><td><strong>STEMI</strong></td><td>ST chênh lên mới tại điểm J ở ≥ 2 chuyển đạo liên tiếp: <strong>≥ 1 mm</strong> mọi chuyển đạo trừ V2–V3; V2–V3: <strong>≥ 2 mm</strong> nam ≥ 40 tuổi, ≥ 2,5 mm nam &lt; 40 tuổi, <strong>≥ 1,5 mm nữ</strong></td></tr>
+<tr><td>Nhồi máu thành sau</td><td>ST chênh xuống V1–V3 (R cao, T dương) → làm V7–V9: ST chênh lên ≥ 0,5 mm</td></tr>
+<tr><td>Nhồi máu thất phải</td><td>Kèm nhồi máu thành dưới; ST chênh lên V3R–V4R ≥ 0,5 mm (≥ 1 mm nam &lt; 30 tuổi). Tránh nitrat, cần dịch</td></tr>
+<tr><td>Block nhánh trái / nhịp tạo nhịp thất</td><td>Tiêu chuẩn Sgarbossa (Smith cải biên: ST chênh lên/xuống đồng hướng, tỷ ST/S ≥ 25% ngược hướng) hoặc lâm sàng nghi thiếu máu đang diễn ra → xử trí như STEMI</td></tr>
+<tr><td>de Winter</td><td>ST chênh xuống dạng đi lên ở V1–V6 + T cao đối xứng → tắc LAD đoạn gần</td></tr>
+<tr><td>ST chênh lên aVR ± V1 + ST chênh xuống lan toả ≥ 6 chuyển đạo</td><td>Thiếu máu lan toả: tổn thương thân chung/3 nhánh (hay ở NSTE-ACS nguy cơ rất cao) hoặc thiếu máu do cung – cầu</td></tr>
+<tr><td>Wellens</td><td>T âm sâu hoặc hai pha V2–V3 ở BN hết đau → hẹp nặng LAD gần, nguy cơ nhồi máu trước rộng; không làm nghiệm pháp gắng sức</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-a">ESC 2023</span> <span class="src s-e">UDMI 4</span>. ECG đầu bình thường không loại trừ: làm lại mỗi 15–30 phút khi còn đau.</p>
+
+<h3 id="h-cd-tro">2.2. Troponin độ nhạy cao</h3>
+<ul>
+<li><strong>Nhồi máu cơ tim</strong> = troponin tăng &gt; bách phân vị 99 <strong>có động học tăng/giảm</strong> + bằng chứng thiếu máu (triệu chứng, ECG mới, hình ảnh mất vận động vùng mới, huyết khối trên chụp mạch). <span class="src s-e">UDMI 4</span></li>
+<li><strong>Thuật toán ESC 0/1 giờ</strong> (hoặc 0/2 giờ, theo ngưỡng riêng từng xét nghiệm): loại trừ khi troponin 0 giờ rất thấp (đau &gt; 3 giờ) hoặc thấp + thay đổi 0–1 giờ rất nhỏ; xác định khi 0 giờ cao hoặc thay đổi 0–1 giờ lớn; vùng quan sát → troponin giờ 3, siêu âm tim. <strong>Không dùng troponin để trì hoãn tái tưới máu STEMI.</strong> <span class="src s-a">ESC 2023</span></li>
+<li>Siêu âm tim tại giường: rối loạn vận động vùng, chức năng thất trái, biến chứng cơ học, loại trừ bóc tách động mạch chủ, tràn dịch màng ngoài tim, thuyên tắc phổi. <span class="src s-a">ESC 2023</span></li>
+</ul>
+<p style="font-size:14px"><strong>Chẩn đoán phân biệt nguy hiểm</strong>: bóc tách động mạch chủ (đau xé lan lưng, chênh HA hai tay — <strong>CCĐ tiêu sợi huyết và kháng đông</strong>), thuyên tắc phổi, tràn khí màng phổi áp lực, viêm màng ngoài tim (ST chênh lan toả lõm, PR chênh xuống), Takotsubo, vỡ thực quản. <span class="src s-e">Khác</span></p>
+
+<h2 id="h-dl">3. Dược lý — thuốc và liều</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 2. Kháng tiểu cầu</caption>
+<tr><th>Thuốc</th><th>Liều nạp</th><th>Duy trì</th><th>Lưu ý</th></tr>
+<tr><td><strong>Aspirin</strong></td><td>150–300 mg nhai (ESC) / 162–325 mg (ACC/AHA); TM 75–250 mg</td><td>75–100 mg/ngày</td><td>Mọi BN không CCĐ tuyệt đối</td></tr>
+<tr><td><strong>Ticagrelor</strong></td><td>180 mg</td><td>90 mg × 2 lần/ngày</td><td>Khó thở (không nguy hiểm), nhịp chậm; tương tác thuốc ức chế/cảm ứng mạnh CYP3A4; không dùng aspirin &gt; 100 mg kèm</td></tr>
+<tr><td><strong>Prasugrel</strong></td><td>60 mg</td><td>10 mg/ngày (5 mg nếu ≥ 75 tuổi hoặc &lt; 60 kg)</td><td><strong>CCĐ tiền sử đột quỵ/TIA</strong>; ở NSTE-ACS cho khi đã biết giải phẫu mạch vành; ESC 2023 ưu tiên prasugrel hơn ticagrelor ở BN được PCI (ISAR-REACT 5)</td></tr>
+<tr><td><strong>Clopidogrel</strong></td><td>600 mg (PCI) / 300 mg (kèm tiêu sợi huyết; ≥ 75 tuổi: 75 mg không nạp)</td><td>75 mg/ngày</td><td>Khi không có/CCĐ hai thuốc trên, nguy cơ chảy máu cao, đang dùng kháng đông uống</td></tr>
+<tr><td>Ức chế GP IIb/IIIa (tirofiban)</td><td colspan="2">Cứu vãn trong PCI (huyết khối nhiều, không dòng chảy)</td><td>Không dùng thường quy trước chụp</td></tr>
+</table></div>
+<div class="tbl-wrap"><table>
+<caption>Bảng 3. Kháng đông</caption>
+<tr><th>Bối cảnh</th><th>Thuốc và liều</th></tr>
+<tr><td>PCI tiên phát / PCI</td><td><strong>Heparin không phân đoạn</strong> 70–100 U/kg TM (50–70 U/kg nếu dùng GP IIb/IIIa), theo ACT; enoxaparin 0,5 mg/kg TM là thay thế; bivalirudin khi giảm tiểu cầu do heparin</td></tr>
+<tr><td>Kèm tiêu sợi huyết</td><td><strong>Enoxaparin</strong> 30 mg TM bolus, 15 phút sau 1 mg/kg TDD mỗi 12 giờ (2 liều đầu tối đa 100 mg); ≥ 75 tuổi: không bolus, 0,75 mg/kg mỗi 12 giờ (tối đa 75 mg); CrCl &lt; 30: 1 mg/kg mỗi 24 giờ. Đến khi tái tưới máu hoặc tối đa 8 ngày</td></tr>
+<tr><td>NSTE-ACS chụp mạch không sớm</td><td><strong>Fondaparinux 2,5 mg TDD/ngày</strong> (CCĐ CrCl &lt; 20; thêm UFH bolus khi PCI) hoặc enoxaparin 1 mg/kg mỗi 12 giờ</td></tr>
+</table></div>
+<div class="tbl-wrap"><table>
+<caption>Bảng 4. Tiêu sợi huyết trong STEMI</caption>
+<tr><th>Thuốc</th><th>Liều</th></tr>
+<tr><td><strong>Tenecteplase</strong> (bolus 5–10 giây)</td><td>Theo cân nặng: &lt; 60 kg 30 mg; 60–69 kg 35 mg; 70–79 kg 40 mg; 80–89 kg 45 mg; ≥ 90 kg 50 mg. <strong>≥ 75 tuổi: nửa liều</strong> (STREAM-2)</td></tr>
+<tr><td>Alteplase</td><td>15 mg TM bolus → 0,75 mg/kg trong 30 phút (tối đa 50 mg) → 0,5 mg/kg trong 60 phút (tối đa 35 mg)</td></tr>
+<tr><td>Streptokinase</td><td>1,5 triệu đơn vị truyền 30–60 phút (không dùng lại nếu đã dùng; kèm heparin/fondaparinux)</td></tr>
+<tr><td colspan="2"><strong>CCĐ tuyệt đối</strong>: tiền sử xuất huyết nội sọ hoặc đột quỵ không rõ nguyên nhân; nhồi máu não trong 6 tháng; tổn thương/u/dị dạng mạch thần kinh trung ương; chấn thương lớn, phẫu thuật, chấn thương đầu trong 1 tháng; xuất huyết tiêu hoá trong 1 tháng; rối loạn chảy máu đã biết; <strong>bóc tách động mạch chủ</strong>; chọc dò ở vị trí không ép được trong 24 giờ (sinh thiết gan, chọc dò tuỷ sống). <strong>Tương đối</strong>: TIA trong 6 tháng, kháng đông uống, thai/1 tuần hậu sản, THA kháng trị (&gt; 180/110), bệnh gan tiến triển, viêm nội tâm mạc, loét dạ dày tiến triển, ép tim kéo dài</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-a">ESC 2023</span> <span class="src s-b">ACC/AHA 2025</span>. <strong>Đánh giá sau tiêu sợi huyết 60–90 phút</strong>: ST giảm &lt; 50% ở chuyển đạo chênh nhiều nhất, còn đau, huyết động/điện học không ổn → <strong>PCI cứu vãn ngay</strong>; thành công → chụp mạch trong 2–24 giờ. <span class="src s-a">ESC 2023</span></p>
+
+<h2 id="h-dt">4. Điều trị</h2>
+<h3 id="h-dt-stemi">4.1. STEMI</h3>
+<div class="flow">
+<div class="st red"><b class="h">STEMI — KHỞI PHÁT &lt; 12 GIỜ</b>Aspirin + heparin ngay; báo động phòng can thiệp. Ước tính thời gian từ chẩn đoán đến thông dây dẫn.</div>
+<div class="ar"></div>
+<div class="row">
+<div class="st grn"><b class="h">≤ 120 PHÚT → PCI TIÊN PHÁT</b>Đích: chẩn đoán → thông dây dẫn ≤ 90 phút (≤ 60 phút nếu tại bệnh viện có PCI). Đường động mạch quay; stent thuốc. Ticagrelor/prasugrel (có thể cho trước tại thời điểm chẩn đoán).</div>
+<div class="st"><b class="h">&gt; 120 PHÚT → TIÊU SỢI HUYẾT ≤ 10 PHÚT</b>Tenecteplase + aspirin + clopidogrel 300 mg + enoxaparin → chuyển ngay tới trung tâm PCI; thất bại → PCI cứu vãn; thành công → chụp mạch 2–24 giờ.</div>
+</div>
+<div class="ar"></div>
+<div class="st"><b class="h">STEMI &gt; 12 GIỜ</b>Còn thiếu máu, suy tim, sốc, loạn nhịp nguy hiểm → PCI ngay. 12–48 giờ ổn định → PCI thường quy hợp lý. &gt; 48 giờ ổn định, động mạch thủ phạm tắc → không PCI thường quy (OAT).</div>
+</div>
+<ul>
+<li><strong>Bệnh nhiều nhánh</strong> (không sốc): tái tưới máu hoàn toàn (trong lần thủ thuật đầu hoặc trong 45 ngày) — COMPLETE, FIRE. <strong>Sốc tim</strong>: chỉ can thiệp nhánh thủ phạm lúc cấp (CULPRIT-SHOCK). <span class="src s-a">ESC 2023</span> <span class="src s-c">Thử nghiệm</span></li>
+<li><strong>Ngừng tim được cứu sống</strong> + ST chênh lên → PCI tiên phát; không ST chênh lên, huyết động ổn → không chụp mạch cấp thường quy (TOMAHAWK, COACT). <span class="src s-a">ESC 2023</span></li>
+</ul>
+
+<h3 id="h-dt-nste">4.2. NSTE-ACS</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 5. Phân tầng nguy cơ và thời điểm chụp mạch (ESC 2023)</caption>
+<tr><th>Nguy cơ</th><th>Tiêu chí</th><th>Chiến lược</th></tr>
+<tr><td><strong>Rất cao</strong></td><td>Huyết động không ổn/sốc tim · đau ngực tái diễn/kháng trị · ngừng tim, loạn nhịp đe doạ tính mạng · biến chứng cơ học · suy tim cấp do thiếu máu · ST chênh lên thoáng qua tái diễn</td><td>Chụp mạch <strong>ngay, &lt; 2 giờ</strong></td></tr>
+<tr><td><strong>Cao</strong></td><td>NSTEMI xác định (troponin) · ST–T thay đổi động học · ST chênh lên thoáng qua đã hết · GRACE &gt; 140</td><td>Xâm lấn sớm <strong>&lt; 24 giờ</strong> (nên cân nhắc)</td></tr>
+<tr><td>Không cao</td><td>Không tiêu chí trên</td><td>Xâm lấn chọn lọc: test không xâm lấn (CT mạch vành, nghiệm pháp gắng sức) hoặc chụp mạch theo lâm sàng</td></tr>
+</table></div>
+<ul>
+<li><strong>Không cho thuốc ức chế P2Y12 trước thường quy</strong> khi giải phẫu mạch vành chưa rõ và dự kiến chụp mạch sớm &lt; 24 giờ (có thể cân nhắc khi chụp sẽ chậm). <span class="src s-a">ESC 2023</span></li>
+<li>Đánh giá nguy cơ chảy máu (tiêu chuẩn ARC-HBR, PRECISE-DAPT) để chọn thời gian kháng tiểu cầu kép. <span class="src s-a">ESC 2023</span></li>
+</ul>
+
+<h3 id="h-dt-ht">4.3. Điều trị hỗ trợ cấp</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 6. Thuốc hỗ trợ</caption>
+<tr><th>Thuốc</th><th>Chỉ định – liều</th><th>Tránh khi</th></tr>
+<tr><td>Oxy</td><td>Chỉ khi SpO₂ &lt; 90% (DETO2X, AVOID: oxy thường quy không lợi)</td><td>—</td></tr>
+<tr><td>Nitroglycerin</td><td>0,4 mg ngậm dưới lưỡi mỗi 5 phút × 3; truyền TM 5–10 µg/phút tăng dần khi còn đau, THA, phù phổi</td><td>HA tâm thu &lt; 90, nhồi máu thất phải, dùng sildenafil/vardenafil trong 24 giờ (tadalafil 48 giờ), nhịp chậm/nhanh nhiều</td></tr>
+<tr><td>Morphin</td><td>2–4 mg TM khi đau dữ dội không đỡ nitrat</td><td>Làm chậm hấp thu và tác dụng của ticagrelor/prasugrel/clopidogrel uống</td></tr>
+<tr><td>Chẹn beta</td><td>Uống sớm trong 24 giờ (metoprolol 25–50 mg mỗi 6–12 giờ, bisoprolol 1,25–2,5 mg) khi không suy tim; TM (metoprolol 5 mg) ở STEMI đi PCI không suy tim, HA tâm thu &gt; 120 có thể cân nhắc</td><td>Suy tim cấp (Killip ≥ II), nguy cơ sốc (tuổi &gt; 70, nhịp &gt; 110, HA &lt; 120), block AV, co thắt mạch do cocain</td></tr>
+<tr><td><strong>Statin liều cao</strong></td><td>Atorvastatin 40–80 mg hoặc rosuvastatin 20–40 mg ngay khi nhập viện</td><td>—</td></tr>
+<tr><td>Ức chế men chuyển (chẹn thụ thể nếu không dung nạp)</td><td>Trong 24 giờ nếu suy tim, EF ≤ 40%, ĐTĐ, THA, bệnh thận mạn; khởi liều thấp (ramipril 1,25–2,5 mg, perindopril 2,5 mg)</td><td>Tụt HA, tăng K⁺, suy thận cấp</td></tr>
+<tr><td>Kháng aldosteron</td><td>EF ≤ 40% + suy tim hoặc ĐTĐ (eplerenon 25 → 50 mg, EPHESUS)</td><td>K⁺ &gt; 5,0, CrCl &lt; 30</td></tr>
+<tr><td>PPI</td><td>Khi dùng kháng tiểu cầu kép ở BN nguy cơ xuất huyết tiêu hoá</td><td>Omeprazol/esomeprazol giảm hoạt hoá clopidogrel (ưu tiên pantoprazol)</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-a">ESC 2023</span> <span class="src s-b">ACC/AHA 2025</span>. Thuốc ức chế SGLT2 thường quy sau nhồi máu không có suy tim: EMPACT-MI, DAPA-MI không giảm tử vong/nhập viện suy tim rõ — dùng khi có suy tim, ĐTĐ, bệnh thận mạn. Colchicin: CLEAR SYNERGY (2024) âm tính, không dùng thường quy. <span class="src s-c">Thử nghiệm</span></p>
+
+<h3 id="h-dt-dapt">4.4. Kháng tiểu cầu kép và dự phòng thứ phát</h3>
+<ul>
+<li><strong>Mặc định</strong>: aspirin + ticagrelor/prasugrel <strong>12 tháng</strong>. Nguy cơ chảy máu cao: rút ngắn (aspirin ngưng sau 1–3 tháng, đơn trị P2Y12) hoặc xuống thang (prasugrel/ticagrelor → clopidogrel). <span class="src s-a">ESC 2023</span> <span class="src s-b">ACC/AHA 2025</span></li>
+<li><strong>Kèm rung nhĩ cần kháng đông</strong>: sau PCI dùng ba thuốc (DOAC + aspirin + clopidogrel) tới 1 tuần → DOAC + clopidogrel tới 12 tháng (6 tháng nếu nguy cơ chảy máu cao) → DOAC đơn trị. <span class="src s-a">ESC 2023</span></li>
+<li><strong>LDL-C</strong>: đích &lt; 1,4 mmol/L (55 mg/dL) và giảm ≥ 50% (ESC); ACC/AHA 2025: đích &lt; 55 mg/dL ở nguy cơ rất cao. Kiểm tra sau 4–6 tuần, thêm ezetimib rồi ức chế PCSK9 nếu chưa đạt; ESC/EAS 2025 cho phép phối hợp statin + ezetimib sớm khi dự kiến khó đạt đích. <span class="src s-a">ESC 2023</span> <span class="src s-b">ACC/AHA 2025</span></li>
+<li>Bỏ thuốc lá, phục hồi chức năng tim, kiểm soát HA &lt; 130/80, ĐTĐ (ưu tiên SGLT2i/GLP-1 RA), tiêm vaccin cúm hằng năm (giảm biến cố). <span class="src s-a">ESC 2023</span></li>
+</ul>
+
+<h3 id="h-dt-bc">4.5. Biến chứng</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 7. Biến chứng và xử trí</caption>
+<tr><th>Biến chứng</th><th>Xử trí</th></tr>
+<tr><td><strong>Sốc tim</strong></td><td>Chụp mạch can thiệp nhánh thủ phạm cấp cứu; noradrenalin (± dobutamin); không đặt bóng đối xung thường quy (IABP-SHOCK II); bơm vi trục (Impella CP) ở sốc do STEMI chọn lọc (DanGer Shock 2024); ECMO không thường quy (ECLS-SHOCK)</td></tr>
+<tr><td>Nhồi máu thất phải (tụt HA, TM cổ nổi, phổi trong)</td><td>Bù dịch thận trọng, tránh nitrat/lợi tiểu, giữ nhịp xoang/đồng bộ nhĩ thất, tái tưới máu</td></tr>
+<tr><td>Rung thất/nhanh thất</td><td>Sốc điện; amiodaron 300 mg TM; tái tưới máu; bù K⁺ &gt; 4,0, Mg²⁺ &gt; 2,0 mg/dL; chẹn beta</td></tr>
+<tr><td>Block AV (nhồi máu dưới thường thoáng qua)</td><td>Atropin; tạo nhịp tạm thời khi block cao độ có triệu chứng</td></tr>
+<tr><td>Biến chứng cơ học (hở hai lá cấp do đứt cơ nhú, thủng vách liên thất, vỡ thành tự do)</td><td>Siêu âm tim khi có âm thổi mới/sốc đột ngột; hỗ trợ cơ học, phẫu thuật cấp</td></tr>
+<tr><td>Huyết khối thất trái</td><td>Kháng đông (warfarin hoặc DOAC) 3–6 tháng, siêu âm/MRI kiểm tra</td></tr>
+<tr><td>Viêm màng ngoài tim sau nhồi máu / hội chứng Dressler</td><td>Aspirin liều cao; tránh NSAID khác và corticoid giai đoạn sớm</td></tr>
+</table></div>
+
+<h2 id="h-yl">5. Y lệnh mẫu</h2>
+<div class="order"><div class="ot">NAM 62 TUỔI, 70 kg, ĐAU NGỰC 2 GIỜ, ST CHÊNH LÊN V1–V5 3 mm, HA 130/80, KILLIP I — BỆNH VIỆN CÓ PCI</div>
+<ol>
+<li>Báo động phòng can thiệp (đích chẩn đoán → thông dây dẫn ≤ 60 phút); monitor, đường truyền, máy sốc điện sẵn sàng; oxy chỉ khi SpO₂ &lt; 90%.</li>
+<li><strong>Aspirin 300 mg nhai</strong>.</li>
+<li><strong>Ticagrelor 180 mg uống</strong> (hoặc prasugrel 60 mg nếu không tiền sử đột quỵ).</li>
+<li><strong>Heparin 70–100 U/kg TM (5000–7000 U)</strong> tại phòng can thiệp theo ACT.</li>
+<li>Nitroglycerin 0,4 mg ngậm nếu còn đau (HA ổn, không dùng PDE-5); morphin 2 mg TM chỉ khi đau dữ dội.</li>
+<li><strong>Atorvastatin 80 mg</strong> uống.</li>
+<li>Sau PCI: metoprolol succinat 25 mg/ngày (không suy tim), ramipril 2,5 mg, aspirin 81–100 mg + ticagrelor 90 mg × 2 × 12 tháng, pantoprazol 40 mg nếu nguy cơ XHTH; siêu âm tim; LDL-C sau 4–6 tuần; phục hồi chức năng tim; bỏ thuốc lá.</li>
+</ol></div>
+<div class="order"><div class="ot">NỮ 70 TUỔI, 55 kg, STEMI THÀNH DƯỚI 3 GIỜ, BỆNH VIỆN TUYẾN HUYỆN, CHUYỂN PCI MẤT &gt; 3 GIỜ</div>
+<ol>
+<li>Kiểm tra CCĐ tiêu sợi huyết (đột quỵ, chảy máu, phẫu thuật, bóc tách động mạch chủ).</li>
+<li>Làm V3R–V4R (thất phải?) — nếu có: tránh nitrat, bù dịch thận trọng khi tụt HA.</li>
+<li><strong>Tenecteplase 30 mg TM bolus</strong> (&lt; 60 kg; nếu ≥ 75 tuổi dùng nửa liều) trong 10 phút từ chẩn đoán.</li>
+<li>Aspirin 300 mg nhai; <strong>clopidogrel 300 mg</strong>; <strong>enoxaparin 30 mg TM rồi 1 mg/kg (55 mg) TDD mỗi 12 giờ</strong> (≥ 75 tuổi: không bolus, 0,75 mg/kg).</li>
+<li>ECG sau 60–90 phút: ST giảm &lt; 50% hoặc còn đau → chuyển PCI cứu vãn ngay; thành công → chuyển chụp mạch trong 2–24 giờ.</li>
+<li>Theo dõi chảy máu, ý thức (xuất huyết nội sọ), loạn nhịp tái tưới máu.</li>
+</ol></div>
+
+<h2 id="h-bay">6. Bẫy hay gặp</h2>
+<div class="trap"><div class="tt">10 SAI LẦM</div>
+<ol style="margin:0">
+<li>Chờ kết quả troponin mới quyết định tái tưới máu STEMI.</li>
+<li>Bỏ sót nhồi máu thành sau (ST chênh xuống V1–V3), không làm V7–V9; bỏ sót de Winter, Wellens.</li>
+<li>Cho nitrat ở BN nhồi máu thất phải hoặc vừa dùng sildenafil → tụt HA nặng.</li>
+<li>Cho oxy thường quy khi SpO₂ bình thường.</li>
+<li>Tiêu sợi huyết/kháng đông khi chưa loại bóc tách động mạch chủ (đau xé lan lưng, chênh HA hai tay, trung thất rộng).</li>
+<li>Prasugrel ở BN có tiền sử đột quỵ; tenecteplase liều đủ ở người ≥ 75 tuổi.</li>
+<li>Chẹn beta TM ở BN Killip ≥ II hoặc nguy cơ sốc.</li>
+<li>Coi mọi troponin tăng là nhồi máu type 1 và cho kháng đông mạnh (sepsis, suy thận, thuyên tắc phổi, nhồi máu type 2).</li>
+<li>Ngưng kháng tiểu cầu kép sớm không có lý do (huyết khối stent).</li>
+<li>Không kiểm tra LDL-C sau 4–6 tuần, không tăng cường hạ lipid khi chưa đạt đích.</li>
+</ol></div>
+
+<h2 id="h-tl">7. Tài liệu chính</h2>
+<ul style="font-size:14px">
+<li>Byrne RA, et al. 2023 ESC Guidelines for the management of acute coronary syndromes. Eur Heart J 2023;44:3720–826.</li>
+<li>Rao SV, O'Donoghue ML, Ruel M, et al. 2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes. J Am Coll Cardiol 2025;85:2135–237; Circulation 2025;151:e771–e862.</li>
+<li>Thygesen K, et al. Fourth Universal Definition of Myocardial Infarction (2018). Eur Heart J 2019;40:237–69.</li>
+<li>Mach F, et al. 2025 Focused Update of the 2019 ESC/EAS Guidelines for the management of dyslipidaemias. Eur Heart J 2025.</li>
+<li>Schüpke S, et al. Ticagrelor or prasugrel in patients with acute coronary syndromes (ISAR-REACT 5). N Engl J Med 2019;381:1524–34.</li>
+<li>Møller JE, et al. Microaxial flow pump or standard care in infarct-related cardiogenic shock (DanGer Shock). N Engl J Med 2024;390:1382–93.</li>
+<li>Van de Werf F, et al. STREAM-2: half-dose tenecteplase in older STEMI patients. Eur Heart J 2023.</li>
+</ul>
+
+</main>
+</div>
+
+<div id="hlbtn">Đánh dấu</div>
+
+<script>
+(function(){
+  const content = document.getElementById('content');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const progress = document.getElementById('progress');
+  const readpct = document.getElementById('readpct');
+  const tocEl = document.getElementById('toc');
+  const hlbtn = document.getElementById('hlbtn');
+  const hlcount = document.getElementById('hlcount');
+  const clearHlBtn = document.getElementById('clearHl');
+  const STORAGE_KEY = 'hl-hoi-chung-vanh-cap';
+
+  menuBtn.addEventListener('click', ()=>{ sidebar.classList.add('open'); overlay.classList.add('show'); });
+  overlay.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+
+  const headings = Array.from(content.querySelectorAll('h2, h3, h4'));
+  const links = [];
+  headings.forEach(h=>{
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#'+h.id;
+    a.textContent = h.textContent;
+    a.className = h.tagName === 'H2' ? 'lvl2' : (h.tagName === 'H3' ? 'lvl3' : 'lvl4');
+    a.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+    li.appendChild(a);
+    tocEl.appendChild(li);
+    links.push({id:h.id, el:a});
+  });
+
+  function onScroll(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop/docHeight)*100)) : 0;
+    progress.style.width = pct + '%';
+    readpct.textContent = 'Đã đọc: ' + pct + '%';
+    let currentId = links[0] ? links[0].id : null;
+    for (const h of headings){
+      const rect = h.getBoundingClientRect();
+      if (rect.top - 90 <= 0) currentId = h.id;
+    }
+    links.forEach(l=> l.el.classList.toggle('active', l.id === currentId));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const blocks = Array.from(content.querySelectorAll('p, li, td'));
+  blocks.forEach((el, i)=>{ el.setAttribute('data-hid', 'b'+i); });
+
+  function getTextOffset(container, node, offset){
+    let total = 0; let found = false;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while(n = walker.nextNode()){
+      if (n === node){ total += offset; found = true; break; }
+      total += n.textContent.length;
+    }
+    return found ? total : null;
+  }
+
+  function wrapRange(container, start, end, hlid){
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let pos = 0; let n; const toWrap = [];
+    while(n = walker.nextNode()){
+      const len = n.textContent.length;
+      const nStart = pos, nEnd = pos+len;
+      if (nEnd > start && nStart < end){
+        const wStart = Math.max(0, start-nStart);
+        const wEnd = Math.min(len, end-nStart);
+        toWrap.push({node:n, wStart, wEnd});
+      }
+      pos += len;
+      if (pos >= end) break;
+    }
+    toWrap.reverse().forEach(({node, wStart, wEnd})=>{
+      const range = document.createRange();
+      range.setStart(node, wStart);
+      range.setEnd(node, wEnd);
+      const mark = document.createElement('mark');
+      mark.className = 'hl';
+      mark.setAttribute('data-hlid', hlid);
+      mark.title = 'Bấm để xoá highlight';
+      try{ range.surroundContents(mark); }catch(e){}
+    });
+  }
+
+  function loadHighlights(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list.forEach(item=>{
+      const container = content.querySelector('[data-hid="'+item.bid+'"]');
+      if (container) wrapRange(container, item.start, item.end, item.id);
+    });
+    updateHlCount();
+  }
+
+  function saveHighlight(bid, start, end, text){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    list.push({id, bid, start, end, text});
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateHlCount();
+  }
+
+  function removeHighlight(hlid){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list = list.filter(x=>x.id !== hlid);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    document.querySelectorAll('mark.hl[data-hlid="'+hlid+'"]').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  }
+
+  function updateHlCount(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    hlcount.textContent = list.length + ' đoạn đã highlight';
+  }
+
+  content.addEventListener('click', (e)=>{
+    if (e.target.tagName === 'MARK' && e.target.classList.contains('hl')){
+      const hlid = e.target.getAttribute('data-hlid');
+      if (confirm('Xoá highlight này?')) removeHighlight(hlid);
+    }
+  });
+
+  clearHlBtn.addEventListener('click', ()=>{
+    if (!confirm('Xoá toàn bộ highlight đã lưu?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('mark.hl').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  });
+
+  let pendingSelection = null;
+  document.addEventListener('mouseup', (e)=>{
+    if (e.target === hlbtn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0){ hlbtn.style.display='none'; return; }
+    const range = sel.getRangeAt(0);
+    const container = range.commonAncestorContainer;
+    const el = container.nodeType === 1 ? container : container.parentElement;
+    const block = el.closest ? el.closest('[data-hid]') : null;
+    if (!block || !content.contains(block)){ hlbtn.style.display='none'; return; }
+    const start = getTextOffset(block, range.startContainer, range.startOffset);
+    const end = getTextOffset(block, range.endContainer, range.endOffset);
+    if (start === null || end === null || end <= start){ hlbtn.style.display='none'; return; }
+    pendingSelection = { bid: block.getAttribute('data-hid'), start, end, text: sel.toString() };
+    const rect = range.getBoundingClientRect();
+    hlbtn.style.left = (window.scrollX + rect.left + rect.width/2 - 34) + 'px';
+    hlbtn.style.top = (window.scrollY + rect.top - 38) + 'px';
+    hlbtn.style.display = 'block';
+  });
+
+  hlbtn.addEventListener('mousedown', (e)=> e.preventDefault());
+  hlbtn.addEventListener('click', ()=>{
+    if (!pendingSelection) return;
+    const { bid, start, end } = pendingSelection;
+    const container = content.querySelector('[data-hid="'+bid+'"]');
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    if (container) wrapRange(container, start, end, id);
+    saveHighlight(bid, start, end, pendingSelection.text);
+    window.getSelection().removeAllRanges();
+    hlbtn.style.display = 'none';
+    pendingSelection = null;
+  });
+
+  document.addEventListener('mousedown', (e)=>{
+    if (e.target !== hlbtn) hlbtn.style.display = 'none';
+  });
+
+  loadHighlights();
+})();
+</script>
+</body>
+</html>

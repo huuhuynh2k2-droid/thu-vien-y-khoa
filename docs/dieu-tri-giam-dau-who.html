@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Điều trị giảm đau theo thang bậc WHO — sinh lý bệnh, dược lý, đau đầu</title>
+<style>
+  :root{
+    --bg:#FAFAF7; --surface:#FFFFFF; --ink:#211F1B; --ink-2:#6B6862;
+    --border:#E4E1D8; --accent:#2F4B8A; --accent-ink:#172447; --accent-bg:#E8EDF7;
+    --warn-bg:#FBEFE0; --warn-ink:#6B3E06; --warn-border:#EBCE9C;
+    --hl:#FFE58A;
+    --serif:"Source Serif 4","Iowan Old Style",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --sidebar-w:290px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.7; font-size:16px;}
+  a{color:var(--accent-ink);}
+  #progress{position:fixed; top:0; left:0; height:3px; background:var(--accent); width:0%; z-index:100; transition:width .1s linear;}
+  #topbar{display:none; position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 14px; align-items:center; gap:10px;}
+  #topbar button{background:none; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:14px; color:var(--ink); cursor:pointer;}
+  #topbar .ttl{font-family:var(--serif); font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .layout{display:flex; max-width:1180px; margin:0 auto;}
+  #sidebar{width:var(--sidebar-w); flex-shrink:0; position:sticky; top:0; align-self:flex-start; height:100vh; overflow-y:auto; padding:28px 18px 40px 28px; border-right:1px solid var(--border);}
+  #sidebar .eyebrow{font-size:11px; letter-spacing:.03em; color:var(--accent-ink); font-weight:600; margin-bottom:6px;}
+  #sidebar .doc-title{font-family:var(--serif); font-size:16.5px; font-weight:600; line-height:1.35; margin-bottom:14px;}
+  #readpct{font-size:12px; color:var(--ink-2); margin-bottom:18px;}
+  #toc{list-style:none; margin:0; padding:0; font-size:13.5px;}
+  #toc li{margin:0;}
+  #toc a{display:block; padding:6px 8px; border-radius:6px; color:var(--ink-2); text-decoration:none; border-left:2px solid transparent;}
+  #toc a.lvl2{font-weight:600; color:var(--ink); margin-top:6px;}
+  #toc a.lvl3{padding-left:20px; font-size:13px;}
+  #toc a.lvl4{padding-left:34px; font-size:12.5px; padding-top:3px; padding-bottom:3px;}
+  h4{scroll-margin-top:20px;}
+  #toc a:hover{background:var(--accent-bg);}
+  #toc a.active{border-left:2px solid var(--accent); color:var(--accent-ink); background:var(--accent-bg); font-weight:600;}
+  #sidebar-foot{margin-top:22px; padding-top:14px; border-top:1px solid var(--border);}
+  #sidebar-foot button{width:100%; background:none; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:12.5px; color:var(--ink-2); cursor:pointer;}
+  #sidebar-foot button:hover{border-color:var(--accent); color:var(--accent-ink);}
+  #hlcount{font-size:12px; color:var(--ink-2); margin-bottom:8px;}
+  main{flex:1; min-width:0; padding:44px 48px 120px; max-width:780px;}
+  .kicker{display:inline-block; background:var(--accent); color:#fff; font-size:11.5px; letter-spacing:.06em; font-weight:600; padding:4px 10px; border-radius:4px; margin-bottom:16px;}
+  h1{font-family:var(--serif); font-size:32px; line-height:1.22; font-weight:600; margin:0 0 10px;}
+  .byline{color:var(--ink-2); font-size:14px; margin-bottom:4px;}
+  .cite{color:var(--ink-2); font-size:12.5px; margin-bottom:30px; border-bottom:1px solid var(--border); padding-bottom:26px;}
+  h2{font-family:var(--serif); font-size:23px; font-weight:600; margin:44px 0 14px; scroll-margin-top:20px;}
+  h3{font-family:var(--serif); font-size:18.5px; font-weight:600; margin:30px 0 10px; scroll-margin-top:20px;}
+  p{margin:0 0 16px;}
+  .sup{font-size:11px; vertical-align:super; color:var(--accent-ink);}
+  strong{font-weight:600;}
+  .box{background:var(--accent-bg); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:20px 0;}
+  .box .box-title{font-weight:600; color:var(--accent-ink); font-size:13px; letter-spacing:.02em; margin-bottom:8px;}
+  .box ul{margin:0; padding-left:20px;}
+  .box li{margin-bottom:6px;}
+  .rec{background:#F1EFE6; border-left:3px solid var(--accent); border-radius:6px; padding:12px 16px; margin:14px 0; font-size:14.5px;}
+  .rec .num{font-weight:700; color:var(--accent-ink);}
+  .grade{display:inline-block; font-weight:700; font-size:11.5px; background:var(--accent); color:#fff; border-radius:4px; padding:1px 6px; margin-left:4px;}
+  .warn{background:var(--warn-bg); border:1px solid var(--warn-border); border-radius:10px; padding:16px 20px; margin:20px 0; color:var(--warn-ink); font-size:14.5px;}
+  table{width:100%; border-collapse:collapse; margin:18px 0 26px; font-size:13.5px;}
+  caption{caption-side:top; text-align:left; font-weight:600; font-size:13.5px; margin-bottom:8px; color:var(--ink);}
+  th,td{border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#F1EFE6; font-weight:600;}
+  tr:nth-child(even) td{background:#FCFCFA;}
+  .tbl-wrap{overflow-x:auto;}
+  ul,ol{padding-left:22px;}
+  li{margin-bottom:6px;}
+  .fig-caption{font-size:13px; color:var(--ink-2); font-style:italic; margin-top:8px;}
+  hr.sect{border:none; border-top:1px solid var(--border); margin:36px 0;}
+  mark.hl{background:var(--hl); padding:0 1px; border-radius:2px; cursor:pointer;}
+  #hlbtn{position:absolute; display:none; z-index:80; background:var(--ink); color:#fff; font-size:12.5px; padding:7px 12px; border-radius:6px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); user-select:none;}
+  #hlbtn:hover{background:#000;}
+  @media (max-width:880px){
+    #topbar{display:flex;}
+    .layout{flex-direction:column;}
+    #sidebar{position:fixed; top:0; left:0; height:100%; z-index:70; background:var(--surface); width:82vw; max-width:320px; transform:translateX(-100%); transition:transform .22s ease; box-shadow:8px 0 30px rgba(0,0,0,.12);}
+    #sidebar.open{transform:translateX(0);}
+    #overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:65;}
+    #overlay.show{display:block;}
+    main{padding:28px 20px 100px; max-width:100%;}
+    h1{font-size:25px;}
+  }
+  main{overflow-wrap:break-word;}
+  @media(max-width:700px){.tbl-wrap table{min-width:620px}}
+  .src{display:inline-block;font:600 11px/1.5 Inter,Arial,sans-serif;padding:0 6px;border-radius:4px;vertical-align:1px;white-space:nowrap;letter-spacing:.01em}
+  .s-ilae{background:#E8EDF7;color:#2F4B8A}.s-utd{background:#E3F2EA;color:#14532D}.s-aes{background:#F4E8F6;color:#5B2163}.s-goc{background:#FBEFE0;color:#6B3E06}.s-khac{background:#EFEDE7;color:#4A4741}
+  [data-theme="dark"] .s-ilae,.dark .s-ilae{background:#22304f;color:#c9d6f5}
+
+  .s-a{background:#E8EDF7;color:#2F4B8A}.s-b{background:#E3F2EA;color:#14532D}.s-c{background:#F4E8F6;color:#5B2163}.s-d{background:#FBEFE0;color:#6B3E06}.s-e{background:#EFEDE7;color:#4A4741}.s-f{background:#FDE8E8;color:#8A1C1C}
+  .flow{margin:22px 0;display:flex;flex-direction:column;align-items:stretch}
+  .flow .st{background:var(--surface);border:1.5px solid var(--accent);border-radius:10px;padding:12px 16px;font-size:14.5px}
+  .flow .st b.h{display:block;color:var(--accent-ink);font-size:13px;letter-spacing:.03em;margin-bottom:4px}
+  .flow .st.red{border-color:#B42318;background:#FEF3F2}.flow .st.red b.h{color:#B42318}
+  .flow .st.grn{border-color:#15803D;background:#F0FDF4}.flow .st.grn b.h{color:#15803D}
+  .flow .ar{align-self:center;width:2px;height:26px;background:var(--accent);position:relative;margin:2px 0 8px}
+  .flow .ar:after{content:"";position:absolute;left:-6px;bottom:-8px;border:7px solid transparent;border-top:9px solid var(--accent)}
+  .flow .ar span{position:absolute;left:12px;top:2px;font-size:12px;color:var(--ink-2);white-space:nowrap}
+  .flow .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .order{background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #15803D;border-radius:8px;padding:12px 16px;margin:16px 0;font-size:14.5px}
+  .order .ot{font-weight:700;color:#14532D;font-size:13px;letter-spacing:.03em;margin-bottom:6px}
+  .order ol,.order ul{margin:0}
+  .trap{background:#FEF3F2;border:1px solid #FECDCA;border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14.5px}
+  .trap .tt{font-weight:700;color:#B42318;font-size:13px;margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="topbar"><button id="menuBtn" aria-label="Mục lục">☰ Mục lục</button><div class="ttl">Điều trị giảm đau theo thang bậc WHO</div></div>
+<div id="overlay"></div>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="eyebrow">CHUYÊN ĐỀ NỘI KHOA · TỔNG HỢP 2026</div>
+    <div class="doc-title">Điều trị giảm đau theo thang bậc WHO</div>
+    <div id="readpct">Đã đọc: 0%</div>
+    <ul id="toc"></ul>
+    <div id="sidebar-foot">
+      <div id="hlcount">0 đoạn đã highlight</div>
+      <button id="clearHl">Xoá tất cả highlight</button>
+    </div>
+  </aside>
+
+  <main id="content">
+<span class="kicker">CHUYÊN ĐỀ NỘI KHOA · ĐIỀU TRỊ GIẢM ĐAU</span>
+<h1>Điều trị giảm đau theo thang bậc WHO — sinh lý bệnh đau, dược lý thuốc giảm đau, đau đầu và kê đơn thực hành</h1>
+<div class="byline">Biên soạn: BS. Huỳnh Hữu Minh (với hỗ trợ của Claude) · khung thang bậc WHO 1986/1996 và WHO 2018 (đau do ung thư) · IASP 2020 · NICE CG173 (đau thần kinh) · CDC 2022 (kê đơn opioid) · ICHD-3 · AHS 2021 · EHF · BNF/nhãn thuốc</div>
+<div class="cite">Bản tổng hợp tóm lược bằng lời của người biên soạn, không phải bản dịch nguyên văn. Liều cho người lớn, chức năng gan thận bình thường, trừ khi ghi khác. Tài liệu học tập — đối chiếu phác đồ và danh mục thuốc của bệnh viện.</div>
+
+<div class="box">
+<div class="box-title">ĐỌC NHÃN NGUỒN</div>
+<p style="margin:0"><span class="src s-a">WHO</span> thang bậc 1986/1996, hướng dẫn đau ung thư 2018 · <span class="src s-b">Sinh lý</span> IASP, giáo trình sinh lý – dược lý (Goodman & Gilman, Stahl) · <span class="src s-c">NICE/CDC</span> NICE CG173, CDC 2022 · <span class="src s-d">Đau đầu</span> ICHD-3, AHS 2021, AHS 2016 (cấp cứu), EHF · <span class="src s-e">Khác</span> BNF, nhãn thuốc, Beers 2023.</p>
+</div>
+
+<div class="box">
+<div class="box-title">MỘT MÀN HÌNH: BỆNH NHÂN ĐAU, LÀM GÌ?</div>
+<ol style="margin:0;padding-left:20px">
+<li><strong>Đau này có phải cấp cứu không?</strong> Đau ngực, đau bụng ngoại khoa, đau đầu sét đánh, đau lưng kèm yếu chân/rối loạn cơ vòng — tìm nguyên nhân trước, giảm đau song song (không trì hoãn giảm đau để "giữ triệu chứng"). <span class="src s-e">Khác</span></li>
+<li><strong>Đo mức độ</strong> bằng NRS 0–10 (hoặc PAINAD ở người sa sút trí tuệ, CPOT ở BN thở máy) và <strong>phân loại cơ chế</strong>: cảm thụ (mô), thần kinh (DN4 ≥ 4), hỗn hợp, đau hoá dẻo. <span class="src s-b">Sinh lý</span></li>
+<li><strong>Chọn bậc theo mức độ, không bắt buộc đi từ bậc 1:</strong> nhẹ 1–3 → bậc 1; vừa 4–6 → bậc 2 (opioid yếu hoặc morphin liều thấp) + bậc 1; nặng 7–10 → vào thẳng bậc 3. <span class="src s-a">WHO</span></li>
+<li><strong>Uống – theo giờ – theo bậc – theo từng người – chú ý chi tiết</strong>; luôn kê <strong>liều cứu</strong> cho đau đột xuất và <strong>thuốc nhuận tràng</strong> khi dùng opioid. <span class="src s-a">WHO</span></li>
+<li><strong>Thêm thuốc hỗ trợ theo cơ chế</strong>: đau thần kinh → gabapentinoid / amitriptyline / duloxetine; đau xương do di căn → NSAID + corticoid + xạ trị/bisphosphonate. <span class="src s-a">WHO</span> <span class="src s-c">NICE/CDC</span></li>
+<li><strong>Đánh giá lại</strong> sau 15–30 phút (thuốc TM) hoặc 60 phút (thuốc uống); chỉnh liều mỗi 24 giờ theo số liều cứu đã dùng. <span class="src s-e">Khác</span></li>
+</ol>
+</div>
+
+<h2 id="h-sl">1. Sinh lý bệnh sự đau — nền tảng để chọn thuốc</h2>
+<h3 id="h-sl-dn">1.1. Định nghĩa và phân loại</h3>
+<p><strong>Đau</strong> là "một trải nghiệm cảm giác và cảm xúc khó chịu gắn với, hoặc giống như gắn với, tổn thương mô thực sự hay tiềm tàng". Đau luôn mang tính chủ quan; lời kể của người bệnh là tiêu chuẩn đánh giá. <span class="src s-b">IASP 2020</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 1. Ba cơ chế đau và hệ quả điều trị</caption>
+<tr><th>Cơ chế</th><th>Bản chất</th><th>Gợi ý lâm sàng</th><th>Thuốc đáp ứng</th></tr>
+<tr><td><strong>Đau cảm thụ</strong> (nociceptive)</td><td>Thụ thể đau bình thường bị kích thích do tổn thương mô. Bản thể (cơ, xương, da) hoặc tạng</td><td>Bản thể: khu trú, nhói, tăng khi cử động. Tạng: mơ hồ, quặn, đau quy chiếu, kèm vã mồ hôi, buồn nôn</td><td>Paracetamol, NSAID, opioid — theo thang WHO</td></tr>
+<tr><td><strong>Đau thần kinh</strong> (neuropathic)</td><td>Tổn thương hay bệnh lý hệ cảm giác thân thể (ngoại biên hoặc trung ương)</td><td>Rát bỏng, điện giật, kim châm; tê bì; dị cảm đau (chạm nhẹ cũng đau); phân bố theo dây/rễ/khoanh. <strong>DN4 ≥ 4/10</strong></td><td>Amitriptyline, duloxetine, gabapentin, pregabalin (NICE CG173); carbamazepine cho đau dây V. Opioid đáp ứng kém</td></tr>
+<tr><td><strong>Đau hoá dẻo</strong> (nociplastic, IASP 2017)</td><td>Xử lý cảm giác đau bị biến đổi, không có tổn thương mô hay thần kinh tương xứng</td><td>Đau lan toả, mệt, rối loạn giấc ngủ, nhạy cảm nhiều giác quan: đau xơ cơ, ruột kích thích, đau đầu căng cơ mạn</td><td>Vận động, liệu pháp nhận thức – hành vi; amitriptyline, duloxetine, pregabalin. <strong>Tránh opioid</strong></td></tr>
+</table></div>
+<p style="font-size:14px">Theo thời gian: <strong>đau cấp</strong> (báo động, hết khi mô lành) và <strong>đau mạn</strong> — kéo dài hoặc tái diễn &gt; 3 tháng (ICD-11). Đau mạn là một bệnh, không chỉ là triệu chứng: có thay đổi cấu trúc và chức năng ở tuỷ sống và não. <span class="src s-b">IASP</span></p>
+
+<h3 id="h-sl-4">1.2. Bốn quá trình của cảm thụ đau và điểm tác động của thuốc</h3>
+<div class="flow">
+<div class="st"><b class="h">① CHUYỂN ĐỔI (transduction) — ngoại biên</b>Tổn thương mô giải phóng "súp viêm": prostaglandin E2 (qua COX), bradykinin, histamin, serotonin, H⁺, K⁺, ATP, NGF. Các chất này mở kênh trên đầu tận cùng sợi Aδ (đau nhói, nhanh, khu trú) và sợi C (đau âm ỉ, chậm, lan). Kênh chính: TRPV1 (nóng, capsaicin), kênh Na⁺ Nav1.7/1.8. <br><em>Thuốc:</em> NSAID (chặn COX → giảm PGE2), corticoid (giảm phospholipase A2), capsaicin, lidocain tại chỗ.</div>
+<div class="ar"></div>
+<div class="st"><b class="h">② DẪN TRUYỀN (transmission)</b>Điện thế hoạt động đi theo sợi thần kinh về sừng sau tuỷ sống. <br><em>Thuốc:</em> thuốc tê (chẹn kênh Na⁺), phong bế thần kinh, gây tê ngoài màng cứng.</div>
+<div class="ar"></div>
+<div class="st"><b class="h">③ ĐIỀU BIẾN (modulation) — sừng sau tuỷ và đường xuống</b>Synap 1: glutamat (AMPA, NMDA), chất P, CGRP. Kích thích sợi C lặp lại → <strong>"wind-up"</strong> qua NMDA → nhạy cảm hoá trung ương. Kênh Ca²⁺ có tiểu đơn vị α2δ điều khiển giải phóng chất dẫn truyền. Phanh: (a) <strong>cổng kiểm soát</strong> — sợi Aβ (xúc giác) kích hoạt neuron trung gian ức chế (GABA, glycin) → xoa, TENS giảm đau; (b) <strong>đường ức chế đi xuống</strong> chất xám quanh cống (PAG) → hành não bụng giữa (RVM) → sừng sau, dùng noradrenalin (α2) và serotonin; (c) <strong>opioid nội sinh</strong> (endorphin, enkephalin) gắn thụ thể μ trước và sau synap. <br><em>Thuốc:</em> opioid (μ ở tuỷ, PAG, RVM), gabapentin/pregabalin (α2δ), ketamin (đối kháng NMDA), TCA/SNRI (tăng NA và 5-HT đường xuống), tramadol (μ yếu + ức chế tái hấp thu NA/5-HT), clonidin (α2).</div>
+<div class="ar"></div>
+<div class="st"><b class="h">④ NHẬN THỨC (perception) — não</b>Bó gai – đồi thị → đồi thị → vỏ cảm giác S1/S2 (vị trí, cường độ) và vỏ hồi đai trước, thuỳ đảo, hạnh nhân (khía cạnh cảm xúc "khó chịu"). Lo âu, trầm cảm, mất ngủ, chú ý vào đau đều khuếch đại cảm nhận. <br><em>Thuốc/biện pháp:</em> opioid (giảm khía cạnh cảm xúc), giải thích – trấn an, điều trị lo âu – trầm cảm, liệu pháp nhận thức – hành vi.</div>
+</div>
+<p style="font-size:14px"><span class="src s-b">Sinh lý</span>. Hệ quả thực hành: <strong>đánh vào nhiều tầng cùng lúc</strong> (giảm đau đa mô thức) hiệu quả hơn và cho phép giảm liều opioid.</p>
+
+<h3 id="h-sl-nc">1.3. Nhạy cảm hoá và sự chuyển từ đau cấp sang đau mạn</h3>
+<ul>
+<li><strong>Nhạy cảm hoá ngoại biên</strong>: PGE2, NGF làm hạ ngưỡng thụ thể → <strong>tăng cảm đau nguyên phát</strong> tại vùng tổn thương. NSAID và corticoid hiệu quả ở giai đoạn này. <span class="src s-b">Sinh lý</span></li>
+<li><strong>Nhạy cảm hoá trung ương</strong>: wind-up qua NMDA, mất ức chế GABA/glycin, hoạt hoá vi bào đệm → <strong>tăng cảm đau thứ phát</strong> (vùng lành xung quanh) và <strong>dị cảm đau</strong> (allodynia). Đây là lý do: giảm đau sớm, đủ liều sau mổ/chấn thương giảm nguy cơ đau mạn; ketamin liều thấp có ích ở đau khó trị. <span class="src s-b">Sinh lý</span></li>
+<li><strong>Đau thần kinh</strong>: tích tụ kênh Na⁺ ở chỗ tổn thương → phóng điện lạc chỗ (đau kiểu điện giật); tăng biểu hiện α2δ-1 ở hạch rễ sau (đích của gabapentinoid); suy giảm đường ức chế đi xuống noradrenergic (đích của TCA/SNRI). Opioid tác dụng kém vì thụ thể μ ở trước synap giảm. <span class="src s-b">Sinh lý</span></li>
+<li><strong>Tăng cảm đau do opioid</strong> (OIH): dùng opioid liều cao kéo dài có thể làm đau tăng, lan toả, không theo phân bố tổn thương — tăng liều làm đau nặng hơn. Xử trí: giảm liều, xoay vòng opioid, thêm ketamin/thuốc không opioid. <span class="src s-b">Sinh lý</span></li>
+</ul>
+
+<h3 id="h-sl-dd">1.4. Sinh lý bệnh đau đầu</h3>
+<p>Nhu mô não không có thụ thể đau. Cấu trúc nhạy đau: <strong>màng cứng, xoang tĩnh mạch, động mạch lớn nền sọ và màng não</strong>, da đầu, cơ, màng xương, dây V, IX, X và rễ C1–C3. Cảm giác đau trên lều tiểu não đi theo dây V (quy chiếu ra trán, thái dương, sau mắt); dưới lều theo C1–C3 (quy chiếu ra chẩm, gáy) — <strong>phức hợp tam thoa – cổ</strong>. <span class="src s-b">Sinh lý</span></p>
+<ul>
+<li><strong>Migraine</strong>: thể tạng tăng kích thích vỏ não. Aura = <strong>sóng khử cực lan toả vỏ não</strong> (~3 mm/phút, giải thích ám điểm lấp lánh lan dần). Đau = hoạt hoá <strong>hệ tam thoa – mạch máu</strong>: đầu tận dây V quanh mạch màng não giải phóng <strong>CGRP</strong>, chất P → viêm thần kinh vô khuẩn, giãn mạch → nhạy cảm hoá ngoại biên (đau theo nhịp mạch, tăng khi cúi, vận động) rồi trung ương (dị cảm đau da đầu, chải tóc cũng đau). <em>Thuốc:</em> triptan (chủ vận 5-HT1B/1D: co mạch, ức chế giải phóng CGRP), gepant (chặn thụ thể CGRP), kháng thể đơn dòng kháng CGRP (dự phòng), lasmiditan (5-HT1F, không co mạch). Khi đã có dị cảm đau da đầu, triptan kém hiệu quả → <strong>uống triptan sớm khi đau còn nhẹ</strong>. <span class="src s-b">Sinh lý</span> <span class="src s-d">Đau đầu</span></li>
+<li><strong>Đau đầu chuỗi</strong>: hoạt hoá vùng hạ đồi sau (giải thích tính chu kỳ ngày – mùa) + phản xạ tam thoa – tự chủ (chảy nước mắt, nghẹt mũi, Horner cùng bên). <span class="src s-b">Sinh lý</span></li>
+<li><strong>Đau đầu do lạm dụng thuốc</strong>: dùng thuốc giảm đau cấp quá nhiều gây nhạy cảm hoá trung ương mạn tính, giảm ngưỡng đau. <span class="src s-d">Đau đầu</span></li>
+<li><strong>Đau đầu thứ phát</strong>: căng kéo/viêm màng não, tăng áp lực nội sọ (kéo căng xoang tĩnh mạch), giảm áp lực (kéo xuống khi đứng), viêm động mạch. <span class="src s-b">Sinh lý</span></li>
+</ul>
+
+<h2 id="h-dg">2. Đánh giá đau tại giường</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 2. Công cụ đánh giá theo đối tượng</caption>
+<tr><th>Đối tượng</th><th>Công cụ</th><th>Ngưỡng hành động</th></tr>
+<tr><td>Người lớn tỉnh, giao tiếp được</td><td><strong>NRS 0–10</strong> (thang số) hoặc VAS 100 mm; thang lời nói (không – nhẹ – vừa – nặng)</td><td>Nhẹ 1–3, vừa 4–6, nặng 7–10. Mục tiêu do BN chọn (thường ≤ 3 hoặc đủ để ngủ, ho, vận động)</td></tr>
+<tr><td>Người già, trình độ thấp, trẻ em ≥ 4 tuổi</td><td>Thang mặt (FPS-R, Wong–Baker)</td><td>Như NRS</td></tr>
+<tr><td>Sa sút trí tuệ nặng</td><td><strong>PAINAD</strong>: thở, âm thanh, nét mặt, ngôn ngữ cơ thể, khả năng dỗ dành (0–10)</td><td>≥ 4 → điều trị thử và đánh giá lại</td></tr>
+<tr><td>ICU, thở máy</td><td><strong>CPOT</strong> (0–8) hoặc BPS (3–12)</td><td>CPOT &gt; 2; BPS &gt; 5</td></tr>
+<tr><td>Nghi đau thần kinh</td><td><strong>DN4</strong> (10 câu: 7 hỏi + 3 khám); LANSS</td><td>DN4 ≥ 4/10 → đau thần kinh khả năng cao</td></tr>
+</table></div>
+<p style="font-size:14px">Hỏi theo <strong>OPQRST</strong>: khởi phát, yếu tố tăng/giảm, tính chất, vị trí – lan, cường độ, thời gian. Luôn hỏi ảnh hưởng chức năng (ngủ, đi lại, ho khạc), tiền sử dùng thuốc (opioid trước đó → BN dung nạp, cần liều cao hơn), bệnh thận, gan, loét dạ dày, tim mạch, hen, thai. <span class="src s-e">Khác</span></p>
+
+<h2 id="h-dl">3. Dược lý thuốc giảm đau</h2>
+<h3 id="h-dl-pa">3.1. Paracetamol</h3>
+<p><strong>Cơ chế</strong>: ức chế COX ở trung ương (yếu ở ngoại biên nên gần như không chống viêm), tăng hoạt động đường ức chế đi xuống serotonergic, chất chuyển hoá AM404 tác động hệ cannabinoid và TRPV1. Hạ sốt qua vùng hạ đồi. <span class="src s-b">Sinh lý</span></p>
+<ul>
+<li><strong>Liều</strong>: 500–1000 mg mỗi 4–6 giờ, <strong>tối đa 4 g/ngày</strong>. TM: 1 g truyền 15 phút mỗi 6 giờ; <strong>&lt; 50 kg: 15 mg/kg/lần</strong>, tối đa 60 mg/kg/ngày. <span class="src s-e">BNF</span></li>
+<li><strong>Giảm còn 2–3 g/ngày</strong>: suy gan, nghiện rượu, suy dinh dưỡng, nhịn đói kéo dài, cân nặng &lt; 50 kg, người già yếu (cạn glutathion → dễ tích tụ NAPQI độc gan). <span class="src s-e">BNF</span></li>
+<li><strong>Ưu điểm</strong>: không gây loét, không ảnh hưởng thận, tiểu cầu; an toàn trong thai kỳ. Lưu ý <strong>trùng lặp</strong> với các viên phối hợp (paracetamol + codein, + tramadol, thuốc cảm).</li>
+</ul>
+
+<h3 id="h-dl-ns">3.2. NSAID</h3>
+<p><strong>Cơ chế</strong>: ức chế COX-1 (bảo vệ niêm mạc dạ dày, tiểu cầu tạo thromboxan A2, tưới máu thận) và COX-2 (cảm ứng trong viêm, tạo PGE2 gây nhạy cảm hoá). Coxib chọn lọc COX-2: ít loét hơn nhưng không giảm nguy cơ tim mạch, thận. Hiệu ứng trần: tăng liều quá mức chuẩn không tăng giảm đau, chỉ tăng độc tính. <span class="src s-b">Sinh lý</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 3. NSAID hay dùng</caption>
+<tr><th>Thuốc</th><th>Liều người lớn</th><th>Ghi chú</th></tr>
+<tr><td>Ibuprofen</td><td>200–400 mg mỗi 6–8 giờ; tối đa 1200 mg/ngày (đau nhẹ), 2400 mg/ngày (kê đơn)</td><td>Nguy cơ dạ dày thấp ở liều thấp. Có thể làm giảm tác dụng chống tiểu cầu của aspirin liều thấp (uống aspirin trước 30 phút)</td></tr>
+<tr><td>Naproxen</td><td>250–500 mg × 2 lần/ngày</td><td>Nguy cơ tim mạch thấp nhất trong nhóm</td></tr>
+<tr><td>Diclofenac</td><td>50 mg × 2–3 lần/ngày, tối đa 150 mg/ngày</td><td>Nguy cơ tim mạch tương đương coxib; tránh ở bệnh tim thiếu máu, suy tim, bệnh mạch não</td></tr>
+<tr><td>Meloxicam</td><td>7,5–15 mg/ngày</td><td>Ưu tiên COX-2 một phần</td></tr>
+<tr><td>Celecoxib</td><td>100–200 mg × 2 lần/ngày (tối đa 400 mg/ngày)</td><td>Ít loét; dị ứng chéo sulfonamid (thận trọng)</td></tr>
+<tr><td>Etoricoxib</td><td>60–90 mg/ngày; 120 mg/ngày tối đa 8 ngày (gút cấp)</td><td>Có thể tăng huyết áp — kiểm soát HA trước</td></tr>
+<tr><td>Ketorolac</td><td>TM/TB 15–30 mg mỗi 6 giờ; ≥ 65 tuổi, &lt; 50 kg, suy thận nhẹ: 15 mg; tối đa 120 mg/ngày (60 mg ở người già), <strong>tối đa 5 ngày</strong></td><td>Mạnh tương đương opioid liều vừa trong cơn đau quặn thận, gãy xương; độc thận, chảy máu</td></tr>
+</table></div>
+<div class="warn"><strong>Chống chỉ định / tránh NSAID</strong>: loét dạ dày tá tràng đang tiến triển hoặc xuất huyết tiêu hoá; eGFR &lt; 30 ml/phút hoặc tổn thương thận cấp; suy tim nặng; xơ gan cổ trướng; sau bắc cầu chủ – vành; thai ≥ 20 tuần (FDA: thiểu ối, đóng ống động mạch sớm ở 3 tháng cuối); hen do aspirin (hội chứng Samter). <strong>"Bộ ba tử thần" cho thận</strong>: NSAID + ức chế men chuyển/chẹn thụ thể + lợi tiểu. <span class="src s-e">Khác</span></div>
+<div class="tbl-wrap"><table>
+<caption>Bảng 4. Chọn NSAID theo nguy cơ tiêu hoá và tim mạch</caption>
+<tr><th></th><th>Nguy cơ tim mạch thấp</th><th>Nguy cơ tim mạch cao</th></tr>
+<tr><td>Nguy cơ tiêu hoá thấp</td><td>NSAID không chọn lọc</td><td>Naproxen (± PPI nếu dùng kèm aspirin); cân nhắc tránh</td></tr>
+<tr><td>Nguy cơ tiêu hoá vừa (1–2 yếu tố)</td><td>NSAID + PPI, hoặc coxib</td><td>Naproxen + PPI</td></tr>
+<tr><td>Nguy cơ tiêu hoá cao (tiền sử loét biến chứng, ≥ 3 yếu tố)</td><td>Coxib + PPI</td><td><strong>Tránh NSAID</strong></td></tr>
+</table></div>
+<p style="font-size:14px">Yếu tố nguy cơ tiêu hoá: &gt; 65 tuổi, tiền sử loét, dùng kèm aspirin/kháng đông/corticoid/SSRI, liều NSAID cao, nhiễm H. pylori. Đồng thuận ACG 2009, vẫn dùng trong thực hành. <span class="src s-e">Khác</span></p>
+
+<h3 id="h-dl-khac">3.3. Thuốc không opioid khác hay gặp ở Việt Nam</h3>
+<ul>
+<li><strong>Metamizol</strong> (dipyron, Analgin): 500–1000 mg mỗi 6–8 giờ (tối đa 4 g/ngày). Giảm đau mạnh, chống co thắt (đau quặn). <strong>Nguy cơ mất bạch cầu hạt</strong> (bị cấm ở Mỹ, Anh): dặn BN ngưng và xét nghiệm công thức máu nếu sốt, đau họng, loét miệng; tụt HA khi tiêm nhanh. <span class="src s-e">Khác</span></li>
+<li><strong>Nefopam</strong> (Acupan): 20 mg TB/truyền TM chậm mỗi 4–6 giờ, tối đa 120 mg/ngày. Ức chế tái hấp thu monoamin, không ức chế hô hấp. CCĐ: tiền sử co giật, glaucom góc đóng, bí tiểu; tác dụng phụ vã mồ hôi, nhịp nhanh, buồn nôn. <span class="src s-e">Khác</span></li>
+<li><strong>Thuốc chống co thắt</strong> (drotaverin, hyoscin butylbromid 20 mg TM/TB): hỗ trợ đau quặn tạng, không thay thuốc giảm đau.</li>
+</ul>
+
+<h3 id="h-dl-op">3.4. Opioid — dược lý chung</h3>
+<p><strong>Cơ chế</strong>: chủ vận thụ thể <strong>μ</strong> (gắn protein Gi): đóng kênh Ca²⁺ trước synap (giảm giải phóng glutamat, chất P), mở kênh K⁺ sau synap (ưu phân cực neuron sừng sau), hoạt hoá đường ức chế đi xuống từ PAG. Cùng thụ thể μ gây <strong>ức chế hô hấp</strong> (thân não giảm đáp ứng với CO₂), <strong>táo bón</strong> (đám rối thần kinh ruột), co đồng tử, buồn nôn (vùng nhận cảm hoá học), ngứa, bí tiểu, an thần. <span class="src s-b">Sinh lý</span></p>
+<ul>
+<li><strong>Dung nạp</strong> xảy ra nhanh với ức chế hô hấp, buồn nôn, an thần (vài ngày) nhưng <strong>không bao giờ dung nạp với táo bón và co đồng tử</strong> → luôn kê nhuận tràng. <span class="src s-b">Sinh lý</span></li>
+<li><strong>Không có liều trần</strong> với opioid mạnh (giới hạn là tác dụng phụ); opioid yếu (codein, tramadol) có liều trần. <span class="src s-a">WHO</span></li>
+<li><strong>Dấu hiệu sớm quá liều là an thần</strong>, xuất hiện trước ức chế hô hấp → theo dõi mức an thần (thang POSS/RASS) quan trọng hơn chỉ đếm nhịp thở. <span class="src s-e">Khác</span></li>
+<li><strong>Phụ thuộc thể chất</strong> (hội chứng cai khi ngưng đột ngột: vã mồ hôi, ngáp, chảy nước mũi, giãn đồng tử, tiêu chảy, đau cơ) khác với <strong>rối loạn sử dụng opioid</strong>. Dùng &gt; 7–14 ngày → giảm liều dần 10–25% mỗi 2–3 ngày (nhanh hơn nếu dùng ngắn). <span class="src s-e">Khác</span></li>
+</ul>
+
+<div class="tbl-wrap"><table>
+<caption>Bảng 5. Opioid: liều khởi đầu ở người chưa dùng opioid và đặc điểm</caption>
+<tr><th>Thuốc</th><th>Liều khởi đầu</th><th>Đặc điểm cần nhớ</th></tr>
+<tr><td><strong>Tramadol</strong> (bậc 2)</td><td>50–100 mg uống mỗi 4–6 giờ; tối đa <strong>400 mg/ngày</strong> (&gt; 75 tuổi: 300 mg). CrCl &lt; 30: mỗi 12 giờ, tối đa 200 mg/ngày. Xơ gan: 50 mg mỗi 12 giờ</td><td>μ yếu + ức chế tái hấp thu NA/5-HT. Hạ ngưỡng co giật, <strong>hội chứng serotonin</strong> (với SSRI, SNRI, IMAO, linezolid), hạ đường huyết, hạ Na⁺; tiền chất chuyển hoá qua CYP2D6 (tác dụng thay đổi theo người)</td></tr>
+<tr><td><strong>Codein</strong> (bậc 2)</td><td>30–60 mg mỗi 4–6 giờ, tối đa 240 mg/ngày (thường phối hợp paracetamol)</td><td>Tiền chất, CYP2D6 chuyển thành morphin: 5–10% người chuyển hoá kém (không tác dụng), người chuyển hoá cực nhanh dễ ngộ độc. CCĐ trẻ &lt; 12 tuổi, phụ nữ cho con bú. Tránh khi suy thận</td></tr>
+<tr><td><strong>Morphin</strong> (bậc 3, chuẩn so sánh)</td><td>Uống dạng nhanh 5–10 mg mỗi 4 giờ (người già/suy yếu 2,5–5 mg). TM: 2–3 mg (0,05 mg/kg) mỗi 5–10 phút đến khi đỡ đau hoặc an thần. TDD: 2,5–5 mg mỗi 4 giờ</td><td>Chất chuyển hoá M3G, M6G thải qua thận, <strong>tích tụ khi eGFR &lt; 30</strong> (an thần kéo dài, giật cơ, co giật) → tránh. Giải phóng histamin (ngứa, tụt HA)</td></tr>
+<tr><td><strong>Oxycodon</strong></td><td>5 mg uống mỗi 4–6 giờ</td><td>1 mg oxycodon uống ≈ 1,5 mg morphin uống. Sinh khả dụng uống cao, ổn định</td></tr>
+<tr><td><strong>Hydromorphon</strong></td><td>1–2 mg uống mỗi 4 giờ; TM 0,2–0,5 mg</td><td>Mạnh gấp ~5 lần morphin đường uống. Dùng được (giảm liều) khi suy thận</td></tr>
+<tr><td><strong>Fentanyl</strong></td><td>TM 25–50 µg (0,5–1 µg/kg), lặp mỗi 5 phút. Miếng dán 12–25 µg/giờ <strong>chỉ cho BN đã dung nạp opioid, đau ổn định</strong></td><td>Khởi phát nhanh, ngắn; ít giải phóng histamin, ít ảnh hưởng HA → ưu tiên khi huyết động không ổn, <strong>suy thận</strong>. Miếng dán: đạt nồng độ sau 12–24 giờ, còn tác dụng 17–24 giờ sau khi gỡ; sốt, chườm nóng tăng hấp thu</td></tr>
+<tr><td><strong>Pethidin</strong></td><td>Không khuyến cáo</td><td>Chất chuyển hoá norpethidin gây co giật; tương tác IMAO. Chỉ còn vai trò cho run sau mổ</td></tr>
+<tr><td><strong>Buprenorphin</strong></td><td>Miếng dán 5–10 µg/giờ (đau mạn)</td><td>Chủ vận μ một phần, hiệu ứng trần trên ức chế hô hấp; an toàn khi suy thận. Đang điều trị nghiện bằng buprenorphin → tiếp tục, thêm giảm đau khác</td></tr>
+<tr><td><strong>Methadon</strong></td><td>Chuyên khoa</td><td>Bán huỷ dài, thay đổi (15–60 giờ), kéo dài QT, quy đổi không tuyến tính — không tự kê</td></tr>
+</table></div>
+
+<div class="tbl-wrap"><table>
+<caption>Bảng 6. Quy đổi tương đương giảm đau (ước tính, so với 10 mg morphin TM ≈ 30 mg morphin uống)</caption>
+<tr><th>Thuốc</th><th>Đường TM/TDD</th><th>Đường uống</th></tr>
+<tr><td>Morphin</td><td>10 mg</td><td>30 mg (tỷ lệ uống : tiêm ≈ 3 : 1, dao động 2–3 : 1)</td></tr>
+<tr><td>Oxycodon</td><td>—</td><td>20 mg</td></tr>
+<tr><td>Hydromorphon</td><td>1,5–2 mg</td><td>6–7,5 mg</td></tr>
+<tr><td>Fentanyl</td><td>100 µg (0,1 mg)</td><td>Miếng dán 25 µg/giờ ≈ 60–90 mg morphin uống/24 giờ</td></tr>
+<tr><td>Tramadol</td><td>100 mg</td><td>150 mg (tỷ lệ tramadol : morphin uống ≈ 5–10 : 1)</td></tr>
+<tr><td>Codein</td><td>—</td><td>200 mg</td></tr>
+</table></div>
+<div class="warn"><strong>Xoay vòng opioid</strong> (đổi thuốc vì tác dụng phụ hoặc kém hiệu quả): tính tổng liều 24 giờ → quy đổi → <strong>giảm 25–50%</strong> (dung nạp chéo không hoàn toàn) → chia liều, kê liều cứu, đánh giá lại sau 24 giờ. Không giảm khi đổi sang miếng dán fentanyl theo bảng nhà sản xuất (bảng đã tính sẵn), và không giảm khi lý do đổi là đau chưa kiểm soát (giảm ít hơn, 0–25%). <span class="src s-e">Khác</span></div>
+
+<h3 id="h-dl-tdp">3.5. Phòng và xử trí tác dụng phụ của opioid</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 7. Tác dụng phụ — y lệnh tương ứng</caption>
+<tr><th>Tác dụng phụ</th><th>Y lệnh</th></tr>
+<tr><td><strong>Táo bón</strong> (gần 100%, không dung nạp)</td><td>Kê từ ngày đầu: senna 7,5–15 mg tối ± macrogol 10–20 g/ngày hoặc lactulose 15–30 ml × 2. Tránh dùng đơn độc chất làm mềm phân. Kháng trị: methylnaltrexon 8–12 mg TDD cách ngày (loại tắc ruột trước)</td></tr>
+<tr><td>Buồn nôn (thường hết sau 3–7 ngày)</td><td>Metoclopramid 10 mg × 3 lần hoặc haloperidol 0,5–1 mg tối; ondansetron gây táo bón thêm</td></tr>
+<tr><td>An thần, lú lẫn, giật cơ</td><td>Loại nguyên nhân khác (Ca²⁺ ↑, nhiễm trùng, suy thận). Giảm liều 25%, đổi opioid (fentanyl nếu suy thận)</td></tr>
+<tr><td>Ngứa</td><td>Thường do histamin (morphin) → đổi sang fentanyl/oxycodon; kháng histamin; naloxon liều rất thấp truyền liên tục khi gây tê tuỷ sống</td></tr>
+<tr><td>Bí tiểu</td><td>Đặt thông tiểu, giảm liều; hay gặp ở nam lớn tuổi, đường tuỷ sống</td></tr>
+<tr><td><strong>Ức chế hô hấp</strong> (an thần sâu + thở &lt; 8 lần/phút hoặc SpO₂ giảm)</td><td>Ngưng opioid, kích thích, oxy, bóp bóng nếu cần. <strong>Naloxon</strong>: pha 0,4 mg trong 10 ml NaCl 0,9% → tiêm 0,04 mg (1 ml) mỗi 1–2 phút đến khi thở ≥ 10 lần/phút (không cần tỉnh hẳn). Ngưng thở/ngừng tim: 0,4–2 mg TM. Naloxon tác dụng 30–90 phút &lt; opioid → theo dõi tái ức chế, có thể truyền 2/3 liều hiệu quả mỗi giờ. Tiêm liều cao nhanh ở BN dùng opioid dài ngày → cai cấp, đau dữ dội, phù phổi, loạn nhịp</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-e">BNF</span> <span class="src s-a">WHO</span></p>
+
+<h3 id="h-dl-ht">3.6. Thuốc hỗ trợ giảm đau (adjuvant)</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 8. Thuốc hỗ trợ theo chỉ định</caption>
+<tr><th>Thuốc</th><th>Liều</th><th>Dùng khi</th></tr>
+<tr><td><strong>Amitriptyline</strong></td><td>10–25 mg tối → tăng mỗi tuần, thường 25–75 mg</td><td>Đau thần kinh, đau đầu căng cơ mạn, dự phòng migraine, mất ngủ kèm. Tránh: người già (kháng cholinergic, ngã), bệnh tim thiếu máu, loạn nhịp, glaucom, phì đại tiền liệt tuyến</td></tr>
+<tr><td><strong>Duloxetine</strong></td><td>30 mg/ngày × 1 tuần → 60 mg/ngày</td><td>Đau thần kinh do ĐTĐ, đau cơ xương mạn, kèm trầm cảm. Tránh CrCl &lt; 30, bệnh gan</td></tr>
+<tr><td><strong>Gabapentin</strong></td><td>300 mg tối ngày 1 → 300 mg × 2 ngày 2 → 300 mg × 3 ngày 3; tăng tới 1800–3600 mg/ngày</td><td>Đau thần kinh. <strong>Chỉnh theo CrCl</strong>: 30–59 → 400–1400 mg/ngày; 15–29 → 200–700 mg/ngày. Chóng mặt, buồn ngủ; ức chế hô hấp khi phối hợp opioid</td></tr>
+<tr><td><strong>Pregabalin</strong></td><td>75 mg × 2 lần/ngày → 150 mg × 2 sau 3–7 ngày; tối đa 600 mg/ngày</td><td>Như gabapentin, hấp thu tuyến tính. CrCl 30–60: giảm 50%; 15–30: giảm 75%</td></tr>
+<tr><td><strong>Carbamazepine</strong></td><td>100 mg × 2 → tăng 100–200 mg mỗi 3 ngày, thường 400–800 mg/ngày</td><td><strong>Đau dây thần kinh V</strong> (lựa chọn đầu). Người châu Á: xét nghiệm HLA-B*1502 trước (hội chứng Stevens–Johnson). Hạ Na⁺, giảm bạch cầu, cảm ứng men</td></tr>
+<tr><td><strong>Dexamethason</strong></td><td>4–8 mg/ngày (sáng); chèn ép tuỷ: 16 mg/ngày</td><td>Đau xương di căn, chèn ép thần kinh/tuỷ, căng bao gan, tăng áp lực nội sọ, tắc ruột ác tính. Dùng thời gian ngắn, giảm liều sớm. Kèm PPI nếu có NSAID</td></tr>
+<tr><td><strong>Ketamin</strong></td><td>0,1–0,3 mg/kg TM chậm, hoặc truyền 0,1–0,2 mg/kg/giờ</td><td>Đau cấp nặng khó trị, đau ở người dung nạp opioid, tăng cảm đau do opioid. Ảo giác, tăng HA, tăng tiết</td></tr>
+<tr><td><strong>Lidocain 5% miếng dán</strong></td><td>Tối đa 3 miếng, 12 giờ dán/12 giờ nghỉ</td><td>Đau sau zona khu trú, người già không dung nạp thuốc uống</td></tr>
+<tr><td><strong>Bisphosphonat</strong> (zoledronic acid 4 mg TM mỗi 3–4 tuần) / denosumab</td><td>Chỉnh theo thận</td><td>Đau xương do di căn (WHO 2018 khuyến cáo); kèm xạ trị liều đơn 8 Gy cho di căn xương đau</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-c">NICE CG173</span>: đau thần kinh (trừ đau dây V) khởi trị bằng <strong>một trong bốn thuốc</strong> amitriptyline, duloxetine, gabapentin, pregabalin; không đáp ứng hoặc không dung nạp → đổi sang thuốc khác trong nhóm (có thể đổi nhiều lần); tramadol chỉ dùng cứu cấp ngắn hạn; capsaicin tại chỗ cho đau khu trú. <span class="src s-a">WHO 2018</span>: chưa đủ bằng chứng để khuyến cáo thuốc chống trầm cảm hay chống co giật cho đau thần kinh do ung thư (thực hành vẫn dùng theo kinh nghiệm).</p>
+
+<h2 id="h-who">4. Thang bậc giảm đau WHO — áp dụng thực tế</h2>
+<h3 id="h-who-ls">4.1. Lịch sử và vị trí hiện nay</h3>
+<p>Thang 3 bậc được WHO công bố năm 1986 (bản 2 năm 1996) cho đau do ung thư, giúp nâng tỷ lệ kiểm soát đau ung thư lên 70–90% ở nhiều nghiên cứu theo dõi. Hướng dẫn WHO 2018 (đau ung thư ở người lớn và vị thành niên) xây dựng theo GRADE, <strong>chuyển thang bậc thành công cụ giáo dục</strong> (đặt ở phụ lục), nhấn mạnh: có thể khởi trị bằng paracetamol, NSAID hoặc opioid riêng lẻ hay phối hợp tuỳ mức độ đau; <strong>bỏ qua bậc 2</strong> (dùng morphin liều thấp thay opioid yếu) là an toàn và khả thi. <span class="src s-a">WHO</span></p>
+<div class="flow">
+<div class="st red"><b class="h">BẬC 4 (bổ sung trong thực hành, không có trong bản WHO gốc)</b>Can thiệp: phong bế thần kinh, gây tê ngoài màng cứng hoặc bơm opioid nội tuỷ, huỷ đám rối tạng (ung thư tuỵ), xạ trị giảm đau, phẫu thuật cố định xương bệnh lý.</div>
+<div class="ar"><span>đau vẫn không kiểm soát hoặc tác dụng phụ không chấp nhận</span></div>
+<div class="st red"><b class="h">BẬC 3 — ĐAU NẶNG (NRS 7–10)</b>Opioid mạnh: <strong>morphin</strong>, oxycodon, hydromorphon, fentanyl ± thuốc không opioid ± hỗ trợ. Không trần liều; chỉnh theo đáp ứng.</div>
+<div class="ar"><span>đau tăng hoặc không đỡ</span></div>
+<div class="st"><b class="h">BẬC 2 — ĐAU VỪA (NRS 4–6)</b>Opioid yếu (<strong>tramadol, codein</strong>) <em>hoặc morphin liều thấp</em> (≤ 30 mg uống/ngày) ± paracetamol/NSAID ± hỗ trợ.</div>
+<div class="ar"><span>đau tăng hoặc không đỡ</span></div>
+<div class="st grn"><b class="h">BẬC 1 — ĐAU NHẸ (NRS 1–3)</b>Thuốc không opioid: <strong>paracetamol</strong>, NSAID (± metamizol, nefopam) ± thuốc hỗ trợ.</div>
+</div>
+<p style="font-size:14px">Hình 1 (tự vẽ). Thang đi <strong>lên</strong> với đau mạn/ung thư tăng dần; với <strong>đau cấp</strong> (sau mổ, chấn thương) dùng theo chiều <strong>đi xuống</strong> ("thang máy"): vào thẳng bậc tương ứng mức đau, rồi giảm bậc khi mô lành. Thuốc không opioid giữ ở mọi bậc (hiệu ứng tiết kiệm opioid). <span class="src s-a">WHO</span> <span class="src s-e">Khác</span></p>
+
+<h3 id="h-who-nt">4.2. Năm nguyên tắc dùng thuốc của WHO</h3>
+<ol>
+<li><strong>Bằng đường uống</strong> (by mouth) khi có thể. Tiêm dưới da/TM khi nôn, không nuốt được, đau cấp cần chỉnh liều nhanh. Tránh tiêm bắp (đau, hấp thu thất thường).</li>
+<li><strong>Theo giờ</strong> (by the clock): đau liên tục thì cho thuốc đều đặn theo thời gian bán huỷ, liều sau trước khi liều trước hết tác dụng — không "đau mới uống".</li>
+<li><strong>Theo bậc thang</strong> (by the ladder): chọn bậc theo mức độ đau.</li>
+<li><strong>Theo từng người</strong> (for the individual): liều đúng là liều làm hết đau với tác dụng phụ chấp nhận được.</li>
+<li><strong>Chú ý chi tiết</strong> (attention to detail): viết rõ lịch uống, giải thích, dự phòng tác dụng phụ, đánh giá lại.</li>
+</ol>
+<p style="font-size:14px"><span class="src s-a">WHO</span></p>
+
+<h3 id="h-who-cd">4.3. Chuẩn độ morphin — kỹ thuật cụ thể</h3>
+<div class="order"><div class="ot">Y LỆNH MẪU: CHUẨN ĐỘ MORPHIN UỐNG (BN chưa dùng opioid, đau ung thư NRS 7)</div>
+<ol>
+<li>Morphin dạng tác dụng nhanh 5 mg uống mỗi 4 giờ đều đặn (6, 10, 14, 18, 22, 2 giờ); có thể gấp đôi liều lúc 22 giờ để bỏ liều 2 giờ sáng.</li>
+<li>Liều cứu: morphin 5 mg uống mỗi 1 giờ khi đau (≈ 1/6 hay 10–15% tổng liều 24 giờ).</li>
+<li>Paracetamol 1 g uống mỗi 6 giờ.</li>
+<li>Senna 15 mg uống tối + macrogol 10 g/ngày; metoclopramid 10 mg khi buồn nôn.</li>
+<li>Theo dõi: NRS, mức an thần, nhịp thở mỗi 4 giờ trong 24–48 giờ đầu.</li>
+<li>Sau 24 giờ: liều nền mới = tổng liều 24 giờ (đều đặn + cứu). Ví dụ 30 mg + 4 × 5 mg = 50 mg → 10 mg mỗi 4 giờ (hoặc dạng phóng thích chậm 25 mg mỗi 12 giờ), liều cứu mới 5–10 mg.</li>
+</ol></div>
+<ul>
+<li><strong>Người già, suy kiệt</strong>: bắt đầu 2,5 mg mỗi 4 giờ. <strong>eGFR &lt; 30</strong>: không dùng morphin → oxycodon liều thấp giãn khoảng cách, hydromorphon, hoặc fentanyl/buprenorphin. <span class="src s-e">Khác</span></li>
+<li><strong>Tăng liều</strong>: nếu cần ≥ 3 liều cứu/ngày hoặc đau chưa đạt mục tiêu → tăng liều nền 25–50% (đau nặng có thể 50–100%). Không tăng liều nhanh hơn mỗi 24 giờ với dạng uống. <span class="src s-a">WHO</span></li>
+<li><strong>Chuẩn độ TM khi đau nặng cấp</strong>: morphin 2–3 mg (người già 1–2 mg) mỗi 5–10 phút, đánh giá NRS và an thần sau mỗi liều; dừng khi NRS ≤ 3 hoặc BN buồn ngủ. <span class="src s-e">Khác</span></li>
+<li><strong>Đổi uống ↔ TDD</strong>: morphin TDD/TM = morphin uống ÷ 2–3. Bơm tiêm điện TDD liên tục 24 giờ khi không uống được (thường gặp ở giai đoạn cuối).</li>
+</ul>
+
+<h3 id="h-who-dot">4.4. Đau đột xuất (breakthrough pain)</h3>
+<p>Cơn đau tăng thoáng qua trên nền đau đã kiểm soát. Ba kiểu: <strong>đau sự cố</strong> (do vận động, thay băng, đi ngoài — cho liều cứu trước 30–60 phút), <strong>đau tự phát</strong>, và <strong>đau cuối liều</strong> (xuất hiện trước giờ uống liều kế — tăng liều nền hoặc rút ngắn khoảng cách, không chỉ tăng liều cứu). Liều cứu = opioid tác dụng nhanh 10–15% tổng liều 24 giờ. <span class="src s-a">WHO</span></p>
+
+<h3 id="h-who-cap">4.5. Giảm đau cấp ở bệnh phòng nội khoa (không ung thư)</h3>
+<ul>
+<li><strong>Ưu tiên không opioid</strong> và biện pháp không dùng thuốc; nếu cần opioid: dạng tác dụng nhanh, liều thấp nhất hiệu quả, thời gian ngắn — thường ≤ 3 ngày là đủ, hiếm khi cần &gt; 7 ngày. Không khởi trị bằng dạng phóng thích kéo dài hay miếng dán cho đau cấp. Tránh phối hợp với BZD. <span class="src s-c">CDC 2022</span></li>
+<li><strong>Giảm đau đa mô thức</strong>: paracetamol đều + NSAID (nếu không CCĐ) + opioid cứu ± gây tê vùng. <span class="src s-e">Khác</span></li>
+<li><strong>Cơn đau quặn thận</strong>: NSAID (ketorolac 15–30 mg TM hoặc diclofenac 75 mg TB) là lựa chọn đầu, hiệu quả hơn opioid và ít nôn hơn; opioid bổ sung khi CCĐ/không đỡ. <span class="src s-e">Khác</span></li>
+<li><strong>Gút cấp</strong>: NSAID liều cao hoặc colchicin (1 mg rồi 0,5 mg sau 1 giờ, rồi 0,5 mg × 2/ngày) hoặc prednisolon 30–35 mg/ngày × 5 ngày khi CCĐ NSAID. <span class="src s-e">Khác</span></li>
+<li><strong>Đau ngực nghi hội chứng vành cấp</strong>: nitrat; morphin chỉ khi đau dữ dội không đáp ứng (morphin làm chậm hấp thu thuốc ức chế P2Y12 đường uống). <span class="src s-e">Khác</span></li>
+<li><strong>Đau bụng cấp chưa chẩn đoán</strong>: được dùng opioid — không làm che lấp chẩn đoán (nhiều thử nghiệm ngẫu nhiên). <span class="src s-e">Khác</span></li>
+</ul>
+
+<h3 id="h-who-db">4.6. Đối tượng đặc biệt</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 9. Chọn thuốc theo bệnh nền</caption>
+<tr><th>Đối tượng</th><th>Nên</th><th>Tránh / thận trọng</th></tr>
+<tr><td><strong>Suy thận</strong> (eGFR &lt; 30, lọc máu)</td><td>Paracetamol; fentanyl, buprenorphin; hydromorphon giảm liều; oxycodon thận trọng</td><td>NSAID; morphin, codein, pethidin; tramadol giảm liều; gabapentin/pregabalin phải chỉnh liều</td></tr>
+<tr><td><strong>Suy gan</strong> (xơ gan)</td><td>Paracetamol 2–3 g/ngày (an toàn hơn NSAID); fentanyl; opioid liều thấp, giãn khoảng cách</td><td>NSAID (xuất huyết, hội chứng gan – thận, kháng lợi tiểu); opioid gây bệnh não gan; tramadol giảm liều</td></tr>
+<tr><td><strong>Người già</strong> (Beers 2023)</td><td>Paracetamol đều; NSAID bôi tại chỗ; opioid giảm 25–50% liều</td><td>NSAID uống kéo dài; pethidin; TCA bậc ba (amitriptyline) liều cao; phối hợp opioid + BZD/gabapentinoid</td></tr>
+<tr><td><strong>Thai kỳ</strong></td><td>Paracetamol liều thấp nhất, ngắn nhất; opioid ngắn ngày nếu cần</td><td>NSAID từ tuần 20; codein khi cho con bú</td></tr>
+<tr><td><strong>Đang điều trị nghiện</strong> (methadon, buprenorphin)</td><td>Tiếp tục liều duy trì; thêm thuốc không opioid, gây tê vùng; nếu cần opioid đủ mạnh với liều cao hơn bình thường</td><td>Ngưng thuốc duy trì (gây cai, đau tăng)</td></tr>
+<tr><td><strong>Hen nhạy aspirin</strong></td><td>Paracetamol (≤ 1 g/lần), coxib thường dung nạp</td><td>NSAID không chọn lọc</td></tr>
+</table></div>
+
+<h2 id="h-dd">5. Đau đầu — tiếp cận và điều trị</h2>
+<h3 id="h-dd-co">5.1. Bước 1: loại trừ đau đầu thứ phát nguy hiểm (SNNOOP10)</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 10. Dấu hiệu cờ đỏ và cận lâm sàng cần làm</caption>
+<tr><th>Cờ đỏ</th><th>Nghĩ đến</th><th>Làm gì</th></tr>
+<tr><td><strong>Sét đánh</strong>: đạt đỉnh &lt; 1 phút, "đau nhất đời"</td><td>Xuất huyết dưới nhện, hội chứng co mạch não có hồi phục, bóc tách động mạch, huyết khối xoang tĩnh mạch, ngập máu tuyến yên</td><td><strong>CT không cản quang ngay</strong>: trong 6 giờ đầu độ nhạy gần 100% (máy thế hệ mới, đọc bởi chuyên gia). &gt; 6 giờ hoặc CT âm tính mà vẫn nghi → chọc dò dịch não tuỷ (sau ≥ 12 giờ tìm sắc tố vàng) hoặc CTA</td></tr>
+<tr><td><strong>Sốt</strong>, cứng gáy, phát ban, suy giảm miễn dịch</td><td>Viêm màng não, viêm não, áp xe</td><td>Cấy máu → kháng sinh ± dexamethason ngay, rồi CT/chọc dò (xem chuyên đề Viêm màng não)</td></tr>
+<tr><td><strong>Dấu thần kinh khu trú</strong>, lú lẫn, co giật, phù gai</td><td>U, xuất huyết, áp xe, huyết khối tĩnh mạch</td><td>CT/MRI</td></tr>
+<tr><td><strong>Khởi phát &gt; 50 tuổi</strong>, đau thái dương, đau hàm khi nhai, mờ mắt</td><td><strong>Viêm động mạch tế bào khổng lồ</strong></td><td>VS, CRP; <strong>prednisolon 40–60 mg/ngày ngay</strong> trước sinh thiết; mất thị lực → methylprednisolon 500–1000 mg TM × 3 ngày</td></tr>
+<tr><td><strong>Thay đổi theo tư thế</strong>: tăng khi đứng (giảm áp) / tăng khi nằm, Valsalva, ho (tăng áp)</td><td>Rò dịch não tuỷ; khối choán chỗ, tăng áp lực nội sọ vô căn</td><td>MRI có thuốc</td></tr>
+<tr><td><strong>Ung thư</strong>, HIV, thai/hậu sản, đang dùng kháng đông</td><td>Di căn, nhiễm trùng cơ hội, huyết khối xoang tĩnh mạch, tiền sản giật, xuất huyết</td><td>Hình ảnh; đo HA, đạm niệu ở thai &gt; 20 tuần</td></tr>
+<tr><td><strong>Mới xuất hiện, tiến triển</strong>, thay đổi kiểu đau cũ; đau đánh thức khi ngủ</td><td>Thứ phát</td><td>Hình ảnh</td></tr>
+<tr><td>Mắt đỏ, đau, nhìn quầng, đồng tử giãn vừa</td><td>Glaucom góc đóng cấp</td><td>Đo nhãn áp, khám mắt cấp</td></tr>
+<tr><td>Nhiều người cùng nhà đau đầu, lò than/máy phát</td><td>Ngộ độc CO</td><td>COHb, oxy 100%</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-d">SNNOOP10 (Do và cs. 2019)</span>. Không có cờ đỏ + khám thần kinh bình thường → đau đầu nguyên phát, không cần chụp.</p>
+
+<h3 id="h-dd-pl">5.2. Nhận diện ba đau đầu nguyên phát</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 11. Migraine, căng cơ, chuỗi (ICHD-3)</caption>
+<tr><th></th><th>Migraine không aura</th><th>Đau đầu căng cơ</th><th>Đau đầu chuỗi</th></tr>
+<tr><td>Thời gian cơn</td><td>4–72 giờ</td><td>30 phút – 7 ngày</td><td>15–180 phút, 1 cơn cách ngày đến 8 cơn/ngày, hay về đêm, theo đợt vài tuần</td></tr>
+<tr><td>Vị trí, tính chất</td><td>≥ 2/4: một bên, theo nhịp mạch, vừa – nặng, tăng khi vận động thường ngày</td><td>≥ 2/4: hai bên, ép/siết như đai, nhẹ – vừa, không tăng khi vận động</td><td>Một bên quanh/trên hốc mắt, thái dương, rất dữ dội</td></tr>
+<tr><td>Kèm theo</td><td>≥ 1: buồn nôn/nôn, hoặc sợ ánh sáng + sợ tiếng động</td><td>Không buồn nôn; tối đa một trong sợ ánh sáng/sợ tiếng động</td><td>Cùng bên: chảy nước mắt, đỏ mắt, nghẹt/chảy mũi, sụp mi, co đồng tử, vã mồ hôi trán; <strong>bồn chồn, đi lại</strong> (khác migraine nằm yên)</td></tr>
+<tr><td>Số cơn tối thiểu</td><td>≥ 5 cơn</td><td>≥ 10 cơn</td><td>≥ 5 cơn</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-d">ICHD-3</span>. Migraine có aura: triệu chứng thần kinh hồi phục hoàn toàn (thị giác, cảm giác, ngôn ngữ), mỗi triệu chứng lan dần ≥ 5 phút và kéo dài 5–60 phút. Aura vận động (liệt nửa người), aura thân não, aura đầu tiên sau 50 tuổi → loại trừ đột quỵ/TIA trước khi kết luận.</p>
+
+<h3 id="h-dd-mc">5.3. Điều trị cắt cơn migraine (theo bậc, áp dụng tư duy thang bậc)</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 12. Thuốc cắt cơn migraine ở người lớn</caption>
+<tr><th>Mức</th><th>Thuốc và liều</th><th>Ghi chú</th></tr>
+<tr><td><strong>Cơn nhẹ – vừa</strong></td><td>Aspirin 900–1000 mg · ibuprofen 400–800 mg · naproxen 500–825 mg · diclofenac kali 50 mg · paracetamol 1000 mg (kém hơn NSAID) — kèm <strong>metoclopramid 10 mg</strong> (chống nôn, tăng hấp thu)</td><td>Uống sớm, đủ liều; dạng sủi/hoà tan nhanh hơn</td></tr>
+<tr><td><strong>Cơn vừa – nặng hoặc NSAID thất bại</strong></td><td><strong>Triptan</strong>: sumatriptan 50–100 mg uống (lặp sau ≥ 2 giờ, tối đa 200 mg/ngày); TDD 6 mg (tối đa 12 mg/ngày); xịt mũi 20 mg. Phối hợp triptan + naproxen hiệu quả hơn từng thuốc</td><td><strong>CCĐ triptan</strong>: bệnh mạch vành, đột quỵ/TIA, bệnh mạch ngoại biên, THA không kiểm soát, migraine liệt nửa người/aura thân não; thận trọng với SSRI/SNRI. Không dùng trong pha aura (dùng khi bắt đầu đau)</td></tr>
+<tr><td><strong>Có bệnh tim mạch, CCĐ triptan</strong></td><td>Gepant (rimegepant 75 mg, ubrogepant 50–100 mg) hoặc lasmiditan 50–200 mg (không lái xe 8 giờ)</td><td>Không co mạch; giá cao, chưa phổ biến tại Việt Nam</td></tr>
+</table></div>
+<div class="order"><div class="ot">Y LỆNH MẪU: MIGRAINE NẶNG TẠI CẤP CỨU (AHS 2016)</div>
+<ol>
+<li>Phòng tối, yên tĩnh; dịch truyền NaCl 0,9% 500–1000 ml nếu nôn nhiều, mất nước.</li>
+<li><strong>Metoclopramid 10 mg TM chậm</strong> (hoặc prochlorperazin 10 mg TM) ± diphenhydramin 25 mg TM phòng bồn chồn bất an (akathisia). <em>Hoặc</em> sumatriptan 6 mg TDD (nếu không CCĐ, chưa dùng triptan trong 24 giờ).</li>
+<li>Ketorolac 30 mg TM (thêm vào nếu chưa đỡ, không CCĐ).</li>
+<li><strong>Dexamethason 10 mg TM</strong> trước khi về — giảm tái phát trong 72 giờ.</li>
+<li><strong>Tránh</strong> morphin, hydromorphon, pethidin (hiệu quả kém hơn, tăng quay lại cấp cứu và nguy cơ lạm dụng).</li>
+<li>Không đáp ứng: valproat 500–1000 mg TM, magnesi sulfat 1–2 g TM (có lợi cho migraine có aura), phong bế thần kinh chẩm lớn.</li>
+</ol></div>
+<p style="font-size:14px"><span class="src s-d">AHS 2016</span>. <strong>Trạng thái migraine</strong>: cơn &gt; 72 giờ → nhập viện, bù dịch, phác đồ trên lặp lại, có thể dùng corticoid ngắn ngày.</p>
+
+<h3 id="h-dd-dp">5.4. Dự phòng migraine</h3>
+<p><strong>Chỉ định</strong>: ≥ 4 ngày đau đầu/tháng hoặc cơn gây tàn phế dù đã cắt cơn tối ưu, dùng thuốc cắt cơn quá thường xuyên, aura kéo dài/thể đặc biệt, hoặc BN mong muốn. Đánh giá hiệu quả sau <strong>2–3 tháng</strong> (mục tiêu giảm ≥ 50% số ngày đau), duy trì 6–12 tháng rồi giảm dần. <span class="src s-d">AHS 2021</span> <span class="src s-d">EHF</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 13. Chọn thuốc dự phòng theo bệnh kèm</caption>
+<tr><th>Thuốc</th><th>Liều</th><th>Hợp khi</th><th>Tránh khi</th></tr>
+<tr><td>Propranolol</td><td>20–40 mg × 2 → 80–160 mg/ngày</td><td>THA, hồi hộp, lo âu, run</td><td>Hen, block AV, nhịp chậm, trầm cảm, vận động viên</td></tr>
+<tr><td>Amitriptyline</td><td>10 mg tối → 25–75 mg</td><td>Mất ngủ, trầm cảm, đau căng cơ kèm</td><td>Béo phì, glaucom, người già, loạn nhịp</td></tr>
+<tr><td>Topiramate</td><td>25 mg tối, tăng 25 mg/tuần → 50 mg × 2</td><td>Béo phì</td><td>Thai/muốn có thai (dị tật, giảm hiệu quả thuốc tránh thai), sỏi thận, glaucom</td></tr>
+<tr><td>Flunarizine</td><td>5–10 mg tối</td><td>Hay dùng tại Việt Nam, giá rẻ</td><td>Trầm cảm, Parkinson (gây hội chứng ngoại tháp), tăng cân; tránh dùng dài ở người già</td></tr>
+<tr><td>Candesartan</td><td>8 → 16 mg/ngày</td><td>THA, không dung nạp chẹn beta</td><td>Thai</td></tr>
+<tr><td>Valproat</td><td>500–1000 mg/ngày</td><td>Động kinh kèm</td><td><strong>Nữ có khả năng mang thai</strong>, bệnh gan</td></tr>
+<tr><td>Kháng thể kháng CGRP (erenumab, fremanezumab, galcanezumab) / độc tố botulinum A (migraine mạn)</td><td>Tiêm hàng tháng/quý</td><td>Thất bại ≥ 2–3 thuốc uống</td><td>Thai; giá cao</td></tr>
+</table></div>
+
+<h3 id="h-dd-lm">5.5. Đau đầu do lạm dụng thuốc (MOH)</h3>
+<p>Đau đầu ≥ 15 ngày/tháng ở người có đau đầu nguyên phát, kèm dùng thuốc cắt cơn quá mức &gt; 3 tháng: thuốc giảm đau đơn thuần <strong>≥ 15 ngày/tháng</strong>; triptan, opioid, ergot, thuốc phối hợp <strong>≥ 10 ngày/tháng</strong>. Xử trí: giáo dục, <strong>ngưng/giảm thuốc lạm dụng</strong> (ngưng đột ngột với thuốc giảm đau đơn thuần, triptan; giảm dần với opioid, barbiturat, BZD), <strong>khởi trị dự phòng cùng lúc</strong> (topiramate, amitriptyline, kháng CGRP), có thể dùng prednisolon ngắn ngày hoặc naproxen đều đặn ngắn hạn để vượt giai đoạn cai. Dặn BN: thuốc cắt cơn tối đa 2–3 ngày/tuần. <span class="src s-d">ICHD-3</span> <span class="src s-d">EHF</span></p>
+
+<h3 id="h-dd-khac">5.6. Căng cơ, chuỗi, đau dây V</h3>
+<ul>
+<li><strong>Đau đầu căng cơ</strong>: cắt cơn ibuprofen 400 mg, aspirin 500–1000 mg, paracetamol 1000 mg (± caffein). Mạn tính (≥ 15 ngày/tháng): amitriptyline 10–75 mg tối, vận động, xử trí stress. Tránh opioid và thuốc phối hợp. <span class="src s-d">EHF</span></li>
+<li><strong>Đau đầu chuỗi — cắt cơn</strong>: <strong>oxy 100% 12–15 lít/phút qua mặt nạ có túi, 15–20 phút</strong> (an toàn, dùng được nhiều lần/ngày); <strong>sumatriptan 6 mg TDD</strong> (hoặc zolmitriptan xịt mũi 5–10 mg). Triptan uống quá chậm. <strong>Bắc cầu</strong>: prednisolon 60–100 mg/ngày × 5 ngày rồi giảm 10 mg mỗi 2–3 ngày, hoặc phong bế thần kinh chẩm lớn. <strong>Dự phòng</strong>: verapamil 80 mg × 3 lần/ngày, tăng dần (có thể tới 480–960 mg/ngày), <strong>ECG trước và mỗi lần tăng liều</strong> (block AV); lithium thay thế. Chụp MRI tuyến yên/vùng hố yên ở lần đầu. <span class="src s-d">EHF</span> <span class="src s-d">AHS</span></li>
+<li><strong>Đau dây thần kinh V</strong>: cơn đau như điện giật vài giây theo nhánh V2/V3, có điểm kích hoạt (rửa mặt, nhai, gió). <strong>Carbamazepine</strong> 100 mg × 2, tăng tới 200–400 mg × 2–3 lần/ngày (sau xét nghiệm HLA-B*1502 ở người Việt) hoặc oxcarbazepine 300 mg × 2 → 600 mg × 2. MRI loại xơ cứng rải rác, u góc cầu – tiểu não (nhất là &lt; 40 tuổi, hai bên, mất cảm giác). Kháng trị → giải ép vi mạch. Opioid không hiệu quả. <span class="src s-e">Khác</span></li>
+<li><strong>Đau đầu ở thai phụ</strong>: paracetamol, metoclopramid; sumatriptan có dữ liệu tương đối an toàn khi cần; tránh NSAID 3 tháng cuối, ergot, valproat, topiramate. Thai &gt; 20 tuần đau đầu mới + THA → nghĩ tiền sản giật. <span class="src s-e">Khác</span></li>
+</ul>
+
+<h2 id="h-th">6. Các tình huống kê đơn hay gặp — y lệnh mẫu</h2>
+<div class="order"><div class="ot">A. ĐAU VỪA SAU THỦ THUẬT, CHỨC NĂNG THẬN BÌNH THƯỜNG, KHÔNG LOÉT</div>
+Paracetamol 1 g truyền TM mỗi 6 giờ (hoặc uống) · Ibuprofen 400 mg uống mỗi 8 giờ sau ăn × 3 ngày (± omeprazol 20 mg nếu &gt; 65 tuổi) · Tramadol 50 mg uống khi NRS ≥ 4, cách ≥ 6 giờ, tối đa 200 mg/ngày · Đánh giá NRS mỗi ca.</div>
+<div class="order"><div class="ot">B. ĐAU NẶNG CẤP (gãy xương, đau ung thư bùng phát) Ở BN eGFR &lt; 30</div>
+Fentanyl 25 µg TM mỗi 5 phút đến NRS ≤ 3 (tối đa 100–150 µg/giờ đầu, theo dõi an thần) → duy trì hydromorphon liều thấp hoặc oxycodon 2,5–5 mg uống mỗi 6 giờ · Paracetamol 1 g mỗi 6 giờ · Không NSAID, không morphin · Nhuận tràng.</div>
+<div class="order"><div class="ot">C. ĐAU THẦN KINH DO ĐÁI THÁO ĐƯỜNG (NRS 6, DN4 = 6), CrCl 45</div>
+Pregabalin 75 mg tối × 3 ngày → 75 mg × 2 lần/ngày (tối đa 300 mg/ngày theo CrCl 30–60) <em>hoặc</em> duloxetine 30 mg sáng × 1 tuần → 60 mg · Đánh giá sau 2–4 tuần ở liều đích; không đỡ → đổi sang thuốc khác trong 4 thuốc NICE · Tối ưu đường huyết, chăm sóc bàn chân.</div>
+<div class="order"><div class="ot">D. ĐAU DO DI CĂN XƯƠNG, ĐANG DÙNG MORPHIN PHÓNG THÍCH CHẬM 30 mg × 2</div>
+Liều cứu morphin nhanh 10 mg uống mỗi 1 giờ khi đau (≈ 1/6 của 60 mg) · Thêm NSAID (naproxen 500 mg × 2 + PPI) nếu không CCĐ · Dexamethason 8 mg sáng × 5–7 ngày rồi giảm · Hội chẩn xạ trị (8 Gy liều đơn), zoledronic acid · Loại trừ chèn ép tuỷ (đau lưng tăng khi nằm, yếu chân, rối loạn cơ vòng → MRI cột sống cấp, dexamethason 16 mg/ngày).</div>
+
+<h2 id="h-bay">7. Bẫy hay gặp</h2>
+<div class="trap"><div class="tt">10 SAI LẦM KÊ ĐƠN GIẢM ĐAU</div>
+<ol style="margin:0">
+<li>Kê "đau thì uống" cho đau liên tục → luôn đau. Đau liên tục = theo giờ + liều cứu.</li>
+<li>Bắt BN đau nặng phải "đi từ bậc 1" — đau nặng vào thẳng bậc 3.</li>
+<li>Phối hợp hai opioid yếu, hoặc opioid yếu + opioid mạnh đều đặn — không có lợi, tăng độc tính.</li>
+<li>Quên nhuận tràng khi kê opioid.</li>
+<li>Morphin/codein ở BN suy thận nặng → lơ mơ, giật cơ vài ngày sau.</li>
+<li>Tổng paracetamol vượt 4 g do không tính viên phối hợp; không giảm liều ở người &lt; 50 kg, nghiện rượu.</li>
+<li>NSAID ở BN suy tim, suy thận, xơ gan cổ trướng, đang dùng ức chế men chuyển + lợi tiểu.</li>
+<li>Tramadol + SSRI/SNRI/linezolid → hội chứng serotonin; tramadol ở BN động kinh.</li>
+<li>Miếng dán fentanyl cho BN chưa từng dùng opioid hoặc đau cấp.</li>
+<li>Đau đầu dùng thuốc giảm đau hằng ngày nhiều tháng → đau đầu do lạm dụng thuốc; cho opioid trong migraine cấp.</li>
+</ol></div>
+
+<h2 id="h-tl">8. Tài liệu chính</h2>
+<ul style="font-size:14px">
+<li>WHO. Cancer pain relief (1986; 2nd ed. 1996). WHO guidelines for the pharmacological and radiotherapeutic management of cancer pain in adults and adolescents. Geneva; 2018.</li>
+<li>Raja SN, et al. The revised IASP definition of pain. Pain 2020;161:1976–82.</li>
+<li>NICE CG173. Neuropathic pain in adults: pharmacological management (cập nhật 2020).</li>
+<li>Dowell D, et al. CDC Clinical Practice Guideline for Prescribing Opioids for Pain — United States, 2022. MMWR 2022;71(3).</li>
+<li>Headache Classification Committee of the IHS. ICHD-3. Cephalalgia 2018;38:1–211.</li>
+<li>Do TP, et al. Red and orange flags for secondary headaches (SNNOOP10). Neurology 2019;92:134–44.</li>
+<li>Orr SL, et al. Management of adults with acute migraine in the emergency department: AHS evidence assessment. Headache 2016;56:911–40.</li>
+<li>Ailani J, et al. The American Headache Society Consensus Statement: Update on integrating new migraine treatments into clinical practice. Headache 2021;61:1021–39.</li>
+<li>American Geriatrics Society 2023 Updated Beers Criteria. J Am Geriatr Soc 2023.</li>
+</ul>
+
+</main>
+</div>
+
+<div id="hlbtn">Đánh dấu</div>
+
+<script>
+(function(){
+  const content = document.getElementById('content');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const progress = document.getElementById('progress');
+  const readpct = document.getElementById('readpct');
+  const tocEl = document.getElementById('toc');
+  const hlbtn = document.getElementById('hlbtn');
+  const hlcount = document.getElementById('hlcount');
+  const clearHlBtn = document.getElementById('clearHl');
+  const STORAGE_KEY = 'hl-dieu-tri-giam-dau-who';
+
+  menuBtn.addEventListener('click', ()=>{ sidebar.classList.add('open'); overlay.classList.add('show'); });
+  overlay.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+
+  const headings = Array.from(content.querySelectorAll('h2, h3, h4'));
+  const links = [];
+  headings.forEach(h=>{
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#'+h.id;
+    a.textContent = h.textContent;
+    a.className = h.tagName === 'H2' ? 'lvl2' : (h.tagName === 'H3' ? 'lvl3' : 'lvl4');
+    a.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+    li.appendChild(a);
+    tocEl.appendChild(li);
+    links.push({id:h.id, el:a});
+  });
+
+  function onScroll(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop/docHeight)*100)) : 0;
+    progress.style.width = pct + '%';
+    readpct.textContent = 'Đã đọc: ' + pct + '%';
+    let currentId = links[0] ? links[0].id : null;
+    for (const h of headings){
+      const rect = h.getBoundingClientRect();
+      if (rect.top - 90 <= 0) currentId = h.id;
+    }
+    links.forEach(l=> l.el.classList.toggle('active', l.id === currentId));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const blocks = Array.from(content.querySelectorAll('p, li, td'));
+  blocks.forEach((el, i)=>{ el.setAttribute('data-hid', 'b'+i); });
+
+  function getTextOffset(container, node, offset){
+    let total = 0; let found = false;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while(n = walker.nextNode()){
+      if (n === node){ total += offset; found = true; break; }
+      total += n.textContent.length;
+    }
+    return found ? total : null;
+  }
+
+  function wrapRange(container, start, end, hlid){
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let pos = 0; let n; const toWrap = [];
+    while(n = walker.nextNode()){
+      const len = n.textContent.length;
+      const nStart = pos, nEnd = pos+len;
+      if (nEnd > start && nStart < end){
+        const wStart = Math.max(0, start-nStart);
+        const wEnd = Math.min(len, end-nStart);
+        toWrap.push({node:n, wStart, wEnd});
+      }
+      pos += len;
+      if (pos >= end) break;
+    }
+    toWrap.reverse().forEach(({node, wStart, wEnd})=>{
+      const range = document.createRange();
+      range.setStart(node, wStart);
+      range.setEnd(node, wEnd);
+      const mark = document.createElement('mark');
+      mark.className = 'hl';
+      mark.setAttribute('data-hlid', hlid);
+      mark.title = 'Bấm để xoá highlight';
+      try{ range.surroundContents(mark); }catch(e){}
+    });
+  }
+
+  function loadHighlights(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list.forEach(item=>{
+      const container = content.querySelector('[data-hid="'+item.bid+'"]');
+      if (container) wrapRange(container, item.start, item.end, item.id);
+    });
+    updateHlCount();
+  }
+
+  function saveHighlight(bid, start, end, text){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    list.push({id, bid, start, end, text});
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateHlCount();
+  }
+
+  function removeHighlight(hlid){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list = list.filter(x=>x.id !== hlid);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    document.querySelectorAll('mark.hl[data-hlid="'+hlid+'"]').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  }
+
+  function updateHlCount(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    hlcount.textContent = list.length + ' đoạn đã highlight';
+  }
+
+  content.addEventListener('click', (e)=>{
+    if (e.target.tagName === 'MARK' && e.target.classList.contains('hl')){
+      const hlid = e.target.getAttribute('data-hlid');
+      if (confirm('Xoá highlight này?')) removeHighlight(hlid);
+    }
+  });
+
+  clearHlBtn.addEventListener('click', ()=>{
+    if (!confirm('Xoá toàn bộ highlight đã lưu?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('mark.hl').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  });
+
+  let pendingSelection = null;
+  document.addEventListener('mouseup', (e)=>{
+    if (e.target === hlbtn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0){ hlbtn.style.display='none'; return; }
+    const range = sel.getRangeAt(0);
+    const container = range.commonAncestorContainer;
+    const el = container.nodeType === 1 ? container : container.parentElement;
+    const block = el.closest ? el.closest('[data-hid]') : null;
+    if (!block || !content.contains(block)){ hlbtn.style.display='none'; return; }
+    const start = getTextOffset(block, range.startContainer, range.startOffset);
+    const end = getTextOffset(block, range.endContainer, range.endOffset);
+    if (start === null || end === null || end <= start){ hlbtn.style.display='none'; return; }
+    pendingSelection = { bid: block.getAttribute('data-hid'), start, end, text: sel.toString() };
+    const rect = range.getBoundingClientRect();
+    hlbtn.style.left = (window.scrollX + rect.left + rect.width/2 - 34) + 'px';
+    hlbtn.style.top = (window.scrollY + rect.top - 38) + 'px';
+    hlbtn.style.display = 'block';
+  });
+
+  hlbtn.addEventListener('mousedown', (e)=> e.preventDefault());
+  hlbtn.addEventListener('click', ()=>{
+    if (!pendingSelection) return;
+    const { bid, start, end } = pendingSelection;
+    const container = content.querySelector('[data-hid="'+bid+'"]');
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    if (container) wrapRange(container, start, end, id);
+    saveHighlight(bid, start, end, pendingSelection.text);
+    window.getSelection().removeAllRanges();
+    hlbtn.style.display = 'none';
+    pendingSelection = null;
+  });
+
+  document.addEventListener('mousedown', (e)=>{
+    if (e.target !== hlbtn) hlbtn.style.display = 'none';
+  });
+
+  loadHighlights();
+})();
+</script>
+</body>
+</html>

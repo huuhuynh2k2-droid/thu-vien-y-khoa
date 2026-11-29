@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xuất huyết não tự phát — sinh lý bệnh, chẩn đoán, xử trí cấp (AHA 2022, INTERACT3)</title>
+<style>
+  :root{
+    --bg:#FAFAF7; --surface:#FFFFFF; --ink:#211F1B; --ink-2:#6B6862;
+    --border:#E4E1D8; --accent:#2F4B8A; --accent-ink:#172447; --accent-bg:#E8EDF7;
+    --warn-bg:#FBEFE0; --warn-ink:#6B3E06; --warn-border:#EBCE9C;
+    --hl:#FFE58A;
+    --serif:"Source Serif 4","Iowan Old Style",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --sidebar-w:290px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.7; font-size:16px;}
+  a{color:var(--accent-ink);}
+  #progress{position:fixed; top:0; left:0; height:3px; background:var(--accent); width:0%; z-index:100; transition:width .1s linear;}
+  #topbar{display:none; position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 14px; align-items:center; gap:10px;}
+  #topbar button{background:none; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:14px; color:var(--ink); cursor:pointer;}
+  #topbar .ttl{font-family:var(--serif); font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .layout{display:flex; max-width:1180px; margin:0 auto;}
+  #sidebar{width:var(--sidebar-w); flex-shrink:0; position:sticky; top:0; align-self:flex-start; height:100vh; overflow-y:auto; padding:28px 18px 40px 28px; border-right:1px solid var(--border);}
+  #sidebar .eyebrow{font-size:11px; letter-spacing:.03em; color:var(--accent-ink); font-weight:600; margin-bottom:6px;}
+  #sidebar .doc-title{font-family:var(--serif); font-size:16.5px; font-weight:600; line-height:1.35; margin-bottom:14px;}
+  #readpct{font-size:12px; color:var(--ink-2); margin-bottom:18px;}
+  #toc{list-style:none; margin:0; padding:0; font-size:13.5px;}
+  #toc li{margin:0;}
+  #toc a{display:block; padding:6px 8px; border-radius:6px; color:var(--ink-2); text-decoration:none; border-left:2px solid transparent;}
+  #toc a.lvl2{font-weight:600; color:var(--ink); margin-top:6px;}
+  #toc a.lvl3{padding-left:20px; font-size:13px;}
+  #toc a.lvl4{padding-left:34px; font-size:12.5px; padding-top:3px; padding-bottom:3px;}
+  h4{scroll-margin-top:20px;}
+  #toc a:hover{background:var(--accent-bg);}
+  #toc a.active{border-left:2px solid var(--accent); color:var(--accent-ink); background:var(--accent-bg); font-weight:600;}
+  #sidebar-foot{margin-top:22px; padding-top:14px; border-top:1px solid var(--border);}
+  #sidebar-foot button{width:100%; background:none; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:12.5px; color:var(--ink-2); cursor:pointer;}
+  #sidebar-foot button:hover{border-color:var(--accent); color:var(--accent-ink);}
+  #hlcount{font-size:12px; color:var(--ink-2); margin-bottom:8px;}
+  main{flex:1; min-width:0; padding:44px 48px 120px; max-width:780px;}
+  .kicker{display:inline-block; background:var(--accent); color:#fff; font-size:11.5px; letter-spacing:.06em; font-weight:600; padding:4px 10px; border-radius:4px; margin-bottom:16px;}
+  h1{font-family:var(--serif); font-size:32px; line-height:1.22; font-weight:600; margin:0 0 10px;}
+  .byline{color:var(--ink-2); font-size:14px; margin-bottom:4px;}
+  .cite{color:var(--ink-2); font-size:12.5px; margin-bottom:30px; border-bottom:1px solid var(--border); padding-bottom:26px;}
+  h2{font-family:var(--serif); font-size:23px; font-weight:600; margin:44px 0 14px; scroll-margin-top:20px;}
+  h3{font-family:var(--serif); font-size:18.5px; font-weight:600; margin:30px 0 10px; scroll-margin-top:20px;}
+  p{margin:0 0 16px;}
+  .sup{font-size:11px; vertical-align:super; color:var(--accent-ink);}
+  strong{font-weight:600;}
+  .box{background:var(--accent-bg); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:20px 0;}
+  .box .box-title{font-weight:600; color:var(--accent-ink); font-size:13px; letter-spacing:.02em; margin-bottom:8px;}
+  .box ul{margin:0; padding-left:20px;}
+  .box li{margin-bottom:6px;}
+  .rec{background:#F1EFE6; border-left:3px solid var(--accent); border-radius:6px; padding:12px 16px; margin:14px 0; font-size:14.5px;}
+  .rec .num{font-weight:700; color:var(--accent-ink);}
+  .grade{display:inline-block; font-weight:700; font-size:11.5px; background:var(--accent); color:#fff; border-radius:4px; padding:1px 6px; margin-left:4px;}
+  .warn{background:var(--warn-bg); border:1px solid var(--warn-border); border-radius:10px; padding:16px 20px; margin:20px 0; color:var(--warn-ink); font-size:14.5px;}
+  table{width:100%; border-collapse:collapse; margin:18px 0 26px; font-size:13.5px;}
+  caption{caption-side:top; text-align:left; font-weight:600; font-size:13.5px; margin-bottom:8px; color:var(--ink);}
+  th,td{border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#F1EFE6; font-weight:600;}
+  tr:nth-child(even) td{background:#FCFCFA;}
+  .tbl-wrap{overflow-x:auto;}
+  ul,ol{padding-left:22px;}
+  li{margin-bottom:6px;}
+  .fig-caption{font-size:13px; color:var(--ink-2); font-style:italic; margin-top:8px;}
+  hr.sect{border:none; border-top:1px solid var(--border); margin:36px 0;}
+  mark.hl{background:var(--hl); padding:0 1px; border-radius:2px; cursor:pointer;}
+  #hlbtn{position:absolute; display:none; z-index:80; background:var(--ink); color:#fff; font-size:12.5px; padding:7px 12px; border-radius:6px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); user-select:none;}
+  #hlbtn:hover{background:#000;}
+  @media (max-width:880px){
+    #topbar{display:flex;}
+    .layout{flex-direction:column;}
+    #sidebar{position:fixed; top:0; left:0; height:100%; z-index:70; background:var(--surface); width:82vw; max-width:320px; transform:translateX(-100%); transition:transform .22s ease; box-shadow:8px 0 30px rgba(0,0,0,.12);}
+    #sidebar.open{transform:translateX(0);}
+    #overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:65;}
+    #overlay.show{display:block;}
+    main{padding:28px 20px 100px; max-width:100%;}
+    h1{font-size:25px;}
+  }
+  main{overflow-wrap:break-word;}
+  @media(max-width:700px){.tbl-wrap table{min-width:620px}}
+  .src{display:inline-block;font:600 11px/1.5 Inter,Arial,sans-serif;padding:0 6px;border-radius:4px;vertical-align:1px;white-space:nowrap;letter-spacing:.01em}
+  .s-ilae{background:#E8EDF7;color:#2F4B8A}.s-utd{background:#E3F2EA;color:#14532D}.s-aes{background:#F4E8F6;color:#5B2163}.s-goc{background:#FBEFE0;color:#6B3E06}.s-khac{background:#EFEDE7;color:#4A4741}
+  [data-theme="dark"] .s-ilae,.dark .s-ilae{background:#22304f;color:#c9d6f5}
+
+  .s-a{background:#E8EDF7;color:#2F4B8A}.s-b{background:#E3F2EA;color:#14532D}.s-c{background:#F4E8F6;color:#5B2163}.s-d{background:#FBEFE0;color:#6B3E06}.s-e{background:#EFEDE7;color:#4A4741}.s-f{background:#FDE8E8;color:#8A1C1C}
+  .flow{margin:22px 0;display:flex;flex-direction:column;align-items:stretch}
+  .flow .st{background:var(--surface);border:1.5px solid var(--accent);border-radius:10px;padding:12px 16px;font-size:14.5px}
+  .flow .st b.h{display:block;color:var(--accent-ink);font-size:13px;letter-spacing:.03em;margin-bottom:4px}
+  .flow .st.red{border-color:#B42318;background:#FEF3F2}.flow .st.red b.h{color:#B42318}
+  .flow .st.grn{border-color:#15803D;background:#F0FDF4}.flow .st.grn b.h{color:#15803D}
+  .flow .ar{align-self:center;width:2px;height:26px;background:var(--accent);position:relative;margin:2px 0 8px}
+  .flow .ar:after{content:"";position:absolute;left:-6px;bottom:-8px;border:7px solid transparent;border-top:9px solid var(--accent)}
+  .flow .ar span{position:absolute;left:12px;top:2px;font-size:12px;color:var(--ink-2);white-space:nowrap}
+  .flow .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .order{background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #15803D;border-radius:8px;padding:12px 16px;margin:16px 0;font-size:14.5px}
+  .order .ot{font-weight:700;color:#14532D;font-size:13px;letter-spacing:.03em;margin-bottom:6px}
+  .order ol,.order ul{margin:0}
+  .trap{background:#FEF3F2;border:1px solid #FECDCA;border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14.5px}
+  .trap .tt{font-weight:700;color:#B42318;font-size:13px;margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="topbar"><button id="menuBtn" aria-label="Mục lục">☰ Mục lục</button><div class="ttl">Xuất huyết não tự phát</div></div>
+<div id="overlay"></div>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="eyebrow">CHUYÊN ĐỀ THẦN KINH · ĐỘT QUỴ 2026</div>
+    <div class="doc-title">Xuất huyết não tự phát</div>
+    <div id="readpct">Đã đọc: 0%</div>
+    <ul id="toc"></ul>
+    <div id="sidebar-foot">
+      <div id="hlcount">0 đoạn đã highlight</div>
+      <button id="clearHl">Xoá tất cả highlight</button>
+    </div>
+  </aside>
+
+  <main id="content">
+<span class="kicker">CHUYÊN ĐỀ THẦN KINH · ĐỘT QUỴ XUẤT HUYẾT</span>
+<h1>Xuất huyết não tự phát (chảy máu trong nhu mô não) — sinh lý bệnh, chẩn đoán, xử trí cấp: huyết áp, đảo ngược kháng đông, tăng áp lực nội sọ, phẫu thuật</h1>
+<div class="byline">Biên soạn: BS. Huỳnh Hữu Minh (với hỗ trợ của Claude) · AHA/ASA 2022 Guideline for Spontaneous ICH (Greenberg và cs.) · AHA/ACC 2025 Hypertension Guideline (mục ICH) · ESO 2025 · INTERACT3 (2023) · ENRICH (2024) · ANNEXA-I (2024) · QĐ 3312/QĐ-BYT 2024</div>
+<div class="cite">Bản tổng hợp tóm lược bằng lời của người biên soạn. Liều cho người lớn. Tài liệu học tập — đối chiếu phác đồ đột quỵ của bệnh viện. Thư viện có sẵn bộ QĐ 3312 (BYT 2024) với sơ đồ liều thuốc.</div>
+
+<div class="box">
+<div class="box-title">ĐỌC NHÃN NGUỒN</div>
+<p style="margin:0"><span class="src s-a">AHA 2022</span> hướng dẫn ICH · <span class="src s-b">AHA/ACC 2025</span> THA · <span class="src s-c">Thử nghiệm</span> INTERACT, ENRICH, ANNEXA-I, PATCH… · <span class="src s-d">Sinh lý</span> · <span class="src s-e">BYT</span> QĐ 3312/2024.</p>
+</div>
+
+<div class="box">
+<div class="box-title">MỘT MÀN HÌNH: XUẤT HUYẾT NÃO GIỜ ĐẦU (GÓI INTERACT3)</div>
+<ol style="margin:0;padding-left:20px">
+<li><strong>ABC</strong>: GCS ≤ 8, không bảo vệ được đường thở, suy hô hấp → đặt NKQ. Đầu cao 30°. <span class="src s-a">AHA 2022</span></li>
+<li><strong>Huyết áp</strong>: HA tâm thu 150–220 → hạ <strong>về 130–&lt;140 mmHg trong 1 giờ</strong>, êm, ổn định, duy trì ≥ 7 ngày; <strong>không hạ &lt; 130</strong>. <span class="src s-b">AHA/ACC 2025</span> <span class="src s-c">INTERACT3</span></li>
+<li><strong>Đảo ngược kháng đông ngay</strong>: warfarin → PCC 4 yếu tố + vitamin K 10 mg TM (INR &lt; 1,5 trong 1 giờ); dabigatran → idarucizumab 5 g; kháng Xa → andexanet hoặc PCC 50 U/kg. <span class="src s-a">AHA 2022</span></li>
+<li><strong>Đường huyết</strong> 6,1–7,8 mmol/L (không ĐTĐ) hoặc 7,8–10 mmol/L (ĐTĐ); <strong>nhiệt độ ≤ 37,5 °C</strong>. <span class="src s-c">INTERACT3</span></li>
+<li><strong>Không</strong> truyền tiểu cầu cho BN dùng kháng tiểu cầu (trừ khi mổ), <strong>không</strong> dự phòng co giật, <strong>không</strong> corticoid. <span class="src s-a">AHA 2022</span></li>
+<li><strong>Hội chẩn ngoại thần kinh</strong>: xuất huyết tiểu não ≥ 15 ml hoặc chèn thân não/não úng thuỷ, tràn máu não thất có giảm ý thức, thuỳ não 20–80 ml. <span class="src s-a">AHA 2022</span> <span class="src s-c">ENRICH</span></li>
+</ol>
+</div>
+
+<h2 id="h-dc">1. Đại cương và nguyên nhân</h2>
+<p>Xuất huyết não chiếm 10–20% đột quỵ (cao hơn ở châu Á), là thể đột quỵ tử vong cao nhất: 30–40% trong tháng đầu. <span class="src s-a">AHA 2022</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 1. Nguyên nhân theo vị trí</caption>
+<tr><th>Nguyên nhân</th><th>Vị trí – đặc điểm</th><th>Gợi ý</th></tr>
+<tr><td><strong>Bệnh mạch máu nhỏ do tăng huyết áp</strong> (thoái hoá mỡ – kính, vi phình Charcot–Bouchard)</td><td><strong>Sâu</strong>: nhân bèo – bao trong (hay nhất), đồi thị, cầu não, tiểu não</td><td>THA lâu năm, dày thất trái, bệnh chất trắng, vi chảy máu sâu trên SWI</td></tr>
+<tr><td><strong>Bệnh mạch máu dạng bột</strong> (CAA)</td><td><strong>Thuỳ não</strong>, vỏ – dưới vỏ, người &gt; 55 tuổi</td><td>Vi chảy máu thuỳ, nhiễm hemosiderin bề mặt vỏ não (tiêu chuẩn Boston 2.0), tái phát cao</td></tr>
+<tr><td>Thuốc chống đông / kháng tiểu cầu, tiêu huyết khối</td><td>Bất kỳ, khối máu lớn, lan rộng nhanh</td><td>INR, thời gian dùng DOAC cuối</td></tr>
+<tr><td>Dị dạng mạch (AVM, dò màng cứng, u mạch thể hang), phình mạch</td><td>Thuỳ, trẻ tuổi, kèm xuất huyết dưới nhện</td><td>CTA/MRA/DSA</td></tr>
+<tr><td>Huyết khối tĩnh mạch não</td><td>Cạnh dọc giữa, hai bên, kèm phù</td><td>Đau đầu tăng dần, co giật, hậu sản, thuốc tránh thai</td></tr>
+<tr><td>U (di căn: melanoma, thận, giáp, phổi; glioblastoma)</td><td>Phù quá mức so với khối máu</td><td>MRI có thuốc</td></tr>
+<tr><td>Ma tuý (amphetamin, cocain), co mạch não có hồi phục, viêm mạch, rối loạn đông máu (xơ gan, giảm tiểu cầu)</td><td>Đa dạng</td><td>Độc chất, đông máu</td></tr>
+</table></div>
+
+<h2 id="h-sl">2. Sinh lý bệnh — đích điều trị</h2>
+<div class="flow">
+<div class="st red"><b class="h">TỔN THƯƠNG NGUYÊN PHÁT (0–6 giờ)</b>Khối máu xé và chèn ép mô não. <strong>Khối máu lan rộng</strong> (tăng &gt; 33% hoặc &gt; 6 ml) gặp ở ~20–30% BN, phần lớn trong 3–6 giờ đầu; mỗi 10% tăng thể tích làm tăng ~5% nguy cơ tử vong/tàn phế. Yếu tố nguy cơ: đến sớm, khối lớn, dùng kháng đông, <strong>"spot sign"</strong> trên CTA, HA cao, dao động.<br><em>Đích:</em> hạ HA sớm – êm – ổn định, đảo ngược kháng đông nhanh.</div>
+<div class="ar"></div>
+<div class="st"><b class="h">TỔN THƯƠNG THỨ PHÁT (giờ – ngày)</b>Thrombin, sản phẩm thoái giáng hemoglobin (sắt, heme) và viêm → <strong>phù quanh khối máu</strong>, tăng dần đỉnh ngày 3–7 (kéo dài tới 2 tuần), phá vỡ hàng rào máu não. Máu vào não thất → <strong>não úng thuỷ</strong> tắc nghẽn. Hậu quả: tăng áp lực nội sọ, giảm áp lực tưới máu não (CPP = MAP − ICP), tụt kẹt.<br><em>Đích:</em> theo dõi 3–7 ngày đầu, chống tăng áp lực nội sọ, dẫn lưu não thất, phẫu thuật giải ép.</div>
+</div>
+<p style="font-size:14px"><span class="src s-d">Sinh lý</span>. Vùng quanh khối máu <strong>không phải "vùng tranh tối tranh sáng" thiếu máu</strong> như nhồi máu (các nghiên cứu tưới máu không thấy thiếu máu đáng kể) — vì vậy hạ HA về 140 không làm thiếu máu não, và là cơ sở để hạ HA tích cực hơn nhồi máu não.</p>
+
+<h2 id="h-cd">3. Chẩn đoán</h2>
+<h3 id="h-cd-ls">3.1. Lâm sàng</h3>
+<p>Khởi phát đột ngột, thiếu sót thần kinh tiến triển trong vài phút – giờ, <strong>đau đầu, nôn, giảm ý thức, HA rất cao</strong> gợi ý xuất huyết hơn nhồi máu, nhưng <strong>không thể phân biệt bằng lâm sàng</strong> — bắt buộc chụp hình ảnh. Định khu: nhân bèo (liệt nửa người, lệch mắt về bên tổn thương), đồi thị (rối loạn cảm giác, mắt nhìn xuống – vào trong), cầu não (hôn mê, đồng tử co nhỏ như đầu đinh ghim, liệt tứ chi), tiểu não (chóng mặt, nôn, thất điều, không đi được — nguy cơ chèn thân não). <span class="src s-d">Sinh lý</span></p>
+<h3 id="h-cd-ha">3.2. Hình ảnh</h3>
+<ul>
+<li><strong>CT sọ không cản quang</strong>: tăng tỷ trọng cấp. Thể tích theo công thức <strong>ABC/2</strong> (A, B: hai đường kính vuông góc lớn nhất trên lát cắt rộng nhất, cm; C: số lát có máu × độ dày lát, cm). <span class="src s-a">AHA 2022</span></li>
+<li><strong>CTA (± tĩnh mạch)</strong> trong vài giờ đầu: tìm "spot sign" (tiên lượng lan rộng) và nguyên nhân mạch máu — đặc biệt hợp lý khi xuất huyết thuỳ, tuổi &lt; 70, tràn máu não thất ưu thế, không có tiền sử THA. <span class="src s-a">AHA 2022</span></li>
+<li><strong>MRI</strong> (T2*, SWI, có thuốc): vi chảy máu (sâu → THA, thuỳ → CAA), u, huyết khối tĩnh mạch, u mạch thể hang. <strong>DSA</strong> khi nghi AVM, dò, phình mạch mà CTA âm tính. <span class="src s-a">AHA 2022</span></li>
+<li><strong>Chụp lại CT</strong> khi ý thức xấu đi, hoặc sau 6–24 giờ để đánh giá lan rộng. <span class="src s-e">BYT</span></li>
+</ul>
+<h3 id="h-cd-xn">3.3. Xét nghiệm và tiên lượng</h3>
+<p>CTM, PT/INR, APTT, fibrinogen, đường huyết, điện giải, chức năng thận – gan, troponin, ECG, độc chất (người trẻ), β-hCG; hỏi giờ và liều kháng đông cuối; anti-Xa hoặc dTT nếu có. <span class="src s-a">AHA 2022</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 2. Thang điểm ICH (Hemphill)</caption>
+<tr><th>Yếu tố</th><th>Điểm</th></tr>
+<tr><td>GCS 3–4 / 5–12 / 13–15</td><td>2 / 1 / 0</td></tr>
+<tr><td>Thể tích ≥ 30 ml</td><td>1</td></tr>
+<tr><td>Tràn máu não thất</td><td>1</td></tr>
+<tr><td>Dưới lều</td><td>1</td></tr>
+<tr><td>Tuổi ≥ 80</td><td>1</td></tr>
+<tr><td colspan="2">Tử vong 30 ngày: 0 điểm 0% · 1: 13% · 2: 26% · 3: 72% · 4: 97% · 5–6: ~100%</td></tr>
+</table></div>
+<div class="warn">AHA 2022: thang điểm giúp truyền đạt tiên lượng nhưng <strong>không dùng đơn độc để giới hạn điều trị</strong>; tránh quyết định "không hồi sức" mới trong 24–48 giờ đầu (lời tiên tri tự ứng nghiệm). Điều trị tích cực tối đa trong giai đoạn đầu trừ khi đã có chỉ thị trước của BN. <span class="src s-a">AHA 2022</span></div>
+
+<h2 id="h-dl">4. Dược lý thuốc dùng trong xuất huyết não</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 3. Thuốc hạ áp truyền TM</caption>
+<tr><th>Thuốc</th><th>Cơ chế</th><th>Liều</th><th>Lưu ý</th></tr>
+<tr><td><strong>Nicardipin</strong></td><td>Chẹn kênh Ca²⁺ dihydropyridin, giãn tiểu động mạch</td><td>Truyền 5 mg/giờ, tăng 2,5 mg/giờ mỗi 5–15 phút, tối đa 15 mg/giờ; đạt đích giảm về 3 mg/giờ</td><td>Dễ chuẩn độ, ổn định; nhịp nhanh phản xạ, viêm tĩnh mạch (đổi vị trí mỗi 12 giờ ở ven ngoại biên)</td></tr>
+<tr><td><strong>Labetalol</strong></td><td>Chẹn α1 + β không chọn lọc</td><td>10–20 mg TM trong 1–2 phút, lặp mỗi 10 phút (tổng ≤ 300 mg); truyền 0,5–2 mg/phút</td><td>CCĐ: hen, nhịp chậm, block AV, suy tim mất bù</td></tr>
+<tr><td><strong>Urapidil</strong> (hay dùng ở Việt Nam)</td><td>Chẹn α1 ngoại biên + chủ vận 5-HT1A trung ương (không nhịp nhanh phản xạ)</td><td>12,5–25 mg TM chậm, lặp sau 5 phút; duy trì 5–40 mg/giờ (thường 9–30 mg/giờ)</td><td>Không làm tăng áp lực nội sọ đáng kể</td></tr>
+<tr><td>Clevidipin</td><td>Dihydropyridin cực ngắn</td><td>1–2 mg/giờ, gấp đôi mỗi 90 giây, tối đa 32 mg/giờ</td><td>Nhũ tương lipid; CCĐ dị ứng đậu nành/trứng</td></tr>
+<tr><td>Nitroprussid, nitroglycerin</td><td>Giãn tĩnh mạch – động mạch qua NO</td><td>Tránh</td><td>Giãn mạch não → tăng áp lực nội sọ; HA dao động</td></tr>
+</table></div>
+<div class="tbl-wrap"><table>
+<caption>Bảng 4. Thuốc đảo ngược chống đông</caption>
+<tr><th>Thuốc đang dùng</th><th>Đảo ngược</th><th>Liều</th></tr>
+<tr><td><strong>Warfarin</strong> (INR ≥ 2)</td><td><strong>PCC 4 yếu tố</strong> (II, VII, IX, X) hơn huyết tương tươi đông lạnh (FFP) + <strong>vitamin K</strong></td><td>PCC theo INR: 2–&lt;4: 25 U/kg; 4–6: 35 U/kg; &gt; 6: 50 U/kg (tối đa ~5000 U), hoặc liều cố định 1500–2000 U · Vitamin K1 10 mg TM chậm (≥ 20 phút) · Kiểm tra INR sau 15–60 phút. Không có PCC: FFP 10–15 ml/kg (chậm, quá tải dịch). INR 1,3–1,9: PCC 10–20 U/kg hợp lý</td></tr>
+<tr><td><strong>Dabigatran</strong></td><td><strong>Idarucizumab</strong> (kháng thể gắn dabigatran)</td><td>5 g TM (2 lọ 2,5 g). Không có: PCC 50 U/kg; lọc máu loại được dabigatran; than hoạt nếu uống &lt; 2 giờ</td></tr>
+<tr><td><strong>Rivaroxaban, apixaban, edoxaban</strong></td><td><strong>Andexanet alfa</strong> (protein mồi gắn thuốc kháng Xa) hoặc <strong>PCC 4 yếu tố</strong></td><td>Andexanet liều theo thuốc và thời gian liều cuối (ANNEXA-I 2024: cầm máu tốt hơn điều trị thường quy nhưng tăng biến cố huyết khối, kể cả nhồi máu não). PCC 50 U/kg (thực tế 2000 U). Than hoạt nếu uống &lt; 2–4 giờ</td></tr>
+<tr><td><strong>Heparin không phân đoạn</strong></td><td>Protamin</td><td>1 mg cho mỗi 100 U heparin đã truyền trong 2–3 giờ trước (tối đa 50 mg), TM chậm ≤ 5 mg/phút; theo dõi APTT</td></tr>
+<tr><td><strong>Enoxaparin</strong></td><td>Protamin (đảo ngược một phần ~60%)</td><td>Trong 8 giờ: 1 mg/1 mg enoxaparin (tối đa 50 mg); 8–12 giờ: 0,5 mg/1 mg</td></tr>
+<tr><td><strong>Alteplase/tenecteplase</strong> (xuất huyết sau tiêu huyết khối)</td><td>Tủa lạnh, thuốc chống tiêu sợi huyết</td><td>Tủa lạnh 10 đơn vị (mục tiêu fibrinogen ≥ 150–200 mg/dL) + acid tranexamic 1 g TM trong 10 phút (hoặc aminocaproic acid)</td></tr>
+<tr><td><strong>Kháng tiểu cầu</strong></td><td>Không truyền tiểu cầu thường quy</td><td>PATCH: truyền tiểu cầu <strong>tăng tử vong/tàn phế</strong>; chỉ cân nhắc khi sắp mổ. Desmopressin 0,4 µg/kg chưa rõ lợi ích</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-a">AHA 2022</span> <span class="src s-c">ANNEXA-I, PATCH</span>. Acid tranexamic cho xuất huyết não tự phát không do thuốc: TICH-2 không cải thiện chức năng → không dùng thường quy; yếu tố VIIa tái tổ hợp: không khuyến cáo (FAST). <span class="src s-c">Thử nghiệm</span></p>
+<p style="font-size:14px"><strong>Thuốc thẩm thấu</strong>: mannitol 20% 0,5–1 g/kg truyền 15–20 phút (lợi niệu thẩm thấu, theo dõi áp lực thẩm thấu &lt; 320 và khoảng trống thẩm thấu, Na⁺, thận); NaCl ưu trương 3% 250 ml (hoặc 23,4% 30 ml qua TM trung tâm) — tăng thể tích tuần hoàn, Na⁺ đích 145–155. Cơ chế: tạo chênh áp thẩm thấu kéo nước từ mô não lành ra lòng mạch; tác dụng tạm thời, dùng như cầu nối tới phẫu thuật. <span class="src s-a">AHA 2022</span></p>
+
+<h2 id="h-dt">5. Xử trí cấp</h2>
+<h3 id="h-dt-ha">5.1. Huyết áp</h3>
+<ul>
+<li><strong>HA tâm thu 150–220 mmHg</strong>, xuất huyết nhẹ – vừa: hạ <strong>về đích 140 mmHg</strong> (duy trì 130–150) là an toàn và có thể cải thiện chức năng; <strong>hạ &lt; 130 có thể có hại</strong>. Bắt đầu trong 2 giờ, đạt đích trong 1 giờ; ưu tiên phác đồ êm, ít dao động (dao động HA liên quan lan rộng khối máu và tiên lượng xấu). <span class="src s-a">AHA 2022</span></li>
+<li>Hướng dẫn THA AHA/ACC 2025: hạ ngay về <strong>130–&lt;140 mmHg</strong> và duy trì ít nhất 7 ngày; giảm/ngưng hạ áp nếu HA tâm thu &lt; 130. <span class="src s-b">AHA/ACC 2025</span></li>
+<li><strong>HA tâm thu &gt; 220</strong>: chưa đủ bằng chứng; hạ thận trọng, tránh hạ quá ~70 mmHg trong 1 giờ đầu (phân tích gộp INTERACT2/ATACH-2: hạ HA tâm thu quá mạnh liên quan kết cục xấu; ATACH-2: đích tích cực 110–139 tăng biến cố thận mà không cải thiện kết cục). <span class="src s-c">Thử nghiệm</span></li>
+<li>Xuất huyết lớn, có tăng áp lực nội sọ: giữ <strong>CPP ≥ 60 mmHg</strong> — không hạ HA mạnh khi ICP cao. <span class="src s-a">AHA 2022</span></li>
+<li>Chuyển sang thuốc uống khi BN nuốt được (thường sau 24–72 giờ), đích lâu dài <strong>&lt; 130/80 mmHg</strong> (giảm tái phát). <span class="src s-a">AHA 2022</span></li>
+</ul>
+<h3 id="h-dt-gb">5.2. Gói chăm sóc INTERACT3</h3>
+<p>Áp dụng đồng thời trong vài giờ đầu: HA tâm thu &lt; 140 mmHg trong 1 giờ; đường huyết 6,1–7,8 mmol/L (110–140 mg/dL) ở người không ĐTĐ và 7,8–10 mmol/L (140–180 mg/dL) ở người ĐTĐ; hạ sốt ≤ 37,5 °C; đảo ngược warfarin INR &lt; 1,5 trong 1 giờ. Kết quả: giảm odds kết cục chức năng xấu (OR ~0,86) và giảm tử vong. <span class="src s-c">INTERACT3 (Lancet 2023)</span></p>
+
+<h3 id="h-dt-icp">5.3. Tăng áp lực nội sọ, não úng thuỷ, co giật</h3>
+<ul>
+<li><strong>Biện pháp chung</strong>: đầu cao 30°, đầu thẳng (không chèn tĩnh mạch cảnh), giảm đau – an thần, tránh sốt, tránh hạ Na⁺, tránh dịch nhược trương (glucose 5%), PaCO₂ 35–40. <span class="src s-a">AHA 2022</span></li>
+<li><strong>Dấu tụt kẹt</strong> (đồng tử giãn một bên, GCS giảm ≥ 2, tư thế duỗi): mannitol 1 g/kg hoặc NaCl ưu trương, tăng thông khí ngắn (PaCO₂ 30–35) làm cầu nối, hội chẩn mổ khẩn. <strong>Không dùng corticoid</strong>. <span class="src s-a">AHA 2022</span></li>
+<li><strong>Tràn máu não thất + não úng thuỷ + giảm ý thức</strong> → <strong>dẫn lưu não thất ra ngoài</strong>. Tiêm alteplase vào não thất qua dẫn lưu (CLEAR III) giảm tử vong nhưng không cải thiện chức năng. <span class="src s-a">AHA 2022</span></li>
+<li><strong>Co giật</strong>: điều trị cơn lâm sàng và cơn điện (levetiracetam ưu tiên); <strong>không dự phòng thường quy</strong> (không lợi, phenytoin liên quan kết cục xấu). EEG liên tục khi ý thức giảm không tương xứng khối máu. <span class="src s-a">AHA 2022</span></li>
+</ul>
+
+<h3 id="h-dt-mo">5.4. Phẫu thuật</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 5. Chỉ định ngoại khoa</caption>
+<tr><th>Tình huống</th><th>Khuyến cáo</th></tr>
+<tr><td><strong>Xuất huyết tiểu não</strong> có xấu đi về thần kinh, chèn ép thân não và/hoặc não úng thuỷ, hoặc thể tích ≥ 15 ml</td><td>Mổ lấy máu tụ hố sau ngay (giảm tử vong); chỉ dẫn lưu não thất đơn thuần không đủ <span class="src s-a">AHA 2022</span></td></tr>
+<tr><td>Trên lều, thể tích <strong>20–80 ml</strong>, GCS 5–12</td><td><strong>Phẫu thuật xâm lấn tối thiểu</strong> (nội soi, hút qua ống) có thể giảm tử vong; ENRICH 2024: lấy máu tụ xâm lấn tối thiểu trong 24 giờ cải thiện chức năng 180 ngày, lợi ích ở <strong>xuất huyết thuỳ</strong> <span class="src s-a">AHA 2022</span> <span class="src s-c">ENRICH</span></td></tr>
+<tr><td>Trên lều đang xấu đi nhanh</td><td>Mở sọ lấy máu tụ ± mở sọ giải ép như biện pháp cứu sống <span class="src s-a">AHA 2022</span></td></tr>
+<tr><td>Xuất huyết sâu nhỏ, GCS cao, ổn định</td><td>Điều trị nội khoa</td></tr>
+<tr><td>Nguyên nhân mạch máu (AVM, phình)</td><td>Can thiệp nội mạch/phẫu thuật theo nguyên nhân</td></tr>
+</table></div>
+
+<h3 id="h-dt-cs">5.5. Chăm sóc chung tại đơn vị đột quỵ</h3>
+<ul>
+<li>Điều trị tại đơn vị đột quỵ/hồi sức thần kinh; sàng lọc nuốt trước khi cho ăn uống; vận động sớm có kiểm soát (tránh vận động mạnh trong 24–48 giờ đầu). <span class="src s-a">AHA 2022</span></li>
+<li><strong>Dự phòng huyết khối tĩnh mạch</strong>: ép hơi ngắt quãng từ ngày nhập viện (CLOTS 3); heparin liều thấp (enoxaparin 40 mg/ngày hoặc UFH 5000 U × 2–3) sau <strong>24–48 giờ</strong> khi khối máu ổn định trên CT. Không dùng tất áp lực đàn hồi đơn thuần. <span class="src s-a">AHA 2022</span></li>
+<li>Đường huyết tránh cả tăng và hạ; điều trị sốt; theo dõi Na⁺ (SIADH, hội chứng mất muối não). <span class="src s-a">AHA 2022</span></li>
+<li>Sàng lọc trầm cảm, phục hồi chức năng sớm. <span class="src s-a">AHA 2022</span></li>
+</ul>
+
+<h2 id="h-dp">6. Dự phòng thứ phát và dùng lại thuốc chống huyết khối</h2>
+<ul>
+<li><strong>HA &lt; 130/80 mmHg</strong> lâu dài — biện pháp quan trọng nhất (xuất huyết sâu và thuỳ). Bỏ rượu nặng, ma tuý. <span class="src s-a">AHA 2022</span></li>
+<li><strong>Kháng tiểu cầu</strong> khi có chỉ định (bệnh mạch vành, nhồi máu não trước đó): dùng lại hợp lý (RESTART không tăng tái phát xuất huyết). <span class="src s-a">AHA 2022</span> <span class="src s-c">RESTART</span></li>
+<li><strong>Kháng đông ở BN rung nhĩ</strong>: quyết định cá thể hoá theo nguy cơ huyết khối và tái xuất huyết (CAA, vi chảy máu thuỳ nhiều → nguy cơ tái phát cao). Thời điểm thường được cân nhắc khoảng <strong>7–8 tuần</strong> (AHA 2022), sớm hơn ở nguy cơ huyết khối rất cao; ưu tiên DOAC hơn warfarin; <strong>bít tiểu nhĩ trái</strong> khi chống chỉ định kháng đông lâu dài. <span class="src s-a">AHA 2022</span></li>
+<li>Statin: không ngưng chỉ vì có xuất huyết não nếu có chỉ định tim mạch rõ (dữ liệu quan sát không thấy tăng tái phát rõ). <span class="src s-a">AHA 2022</span></li>
+</ul>
+
+<h2 id="h-yl">7. Y lệnh mẫu</h2>
+<div class="order"><div class="ot">NAM 68 TUỔI, THA, XUẤT HUYẾT NHÂN BÈO TRÁI 18 ml, GCS 13, HA 196/108, KHÔNG DÙNG KHÁNG ĐÔNG, ĐẾN SAU 2 GIỜ</div>
+<ol>
+<li>Nằm đầu cao 30°, thở oxy giữ SpO₂ ≥ 94%, monitor, theo dõi GCS – đồng tử mỗi giờ × 24 giờ.</li>
+<li>Nicardipin truyền 5 mg/giờ, tăng 2,5 mg/giờ mỗi 5–15 phút (tối đa 15 mg/giờ) — đích HA tâm thu 130–&lt;140 trong 1 giờ, ngưng/giảm nếu &lt; 130 (hoặc labetalol 20 mg TM rồi truyền / urapidil 25 mg TM rồi truyền). Đo HA mỗi 5–15 phút đến khi ổn định.</li>
+<li>Đường huyết mao mạch mỗi 6 giờ, đích 6,1–7,8 mmol/L; paracetamol 1 g khi nhiệt độ &gt; 37,5 °C.</li>
+<li>Nhịn ăn uống đến khi sàng lọc nuốt đạt; NaCl 0,9% duy trì (tránh glucose 5%).</li>
+<li>Ép hơi ngắt quãng hai chân; enoxaparin 40 mg TDD từ 24–48 giờ nếu CT kiểm tra ổn định.</li>
+<li>CT sọ kiểm tra sau 24 giờ hoặc ngay khi GCS giảm ≥ 2; không dự phòng co giật; không corticoid.</li>
+<li>Chuyển hạ áp đường uống (amlodipin, ức chế men chuyển/chẹn thụ thể) khi nuốt được; đích lâu dài &lt; 130/80.</li>
+</ol></div>
+<div class="order"><div class="ot">NỮ 75 TUỔI ĐANG DÙNG RIVAROXABAN (LIỀU CUỐI 3 GIỜ TRƯỚC), XUẤT HUYẾT THUỲ 35 ml</div>
+<ol>
+<li>Ngưng rivaroxaban; than hoạt 50 g nếu bảo vệ được đường thở (uống &lt; 2–4 giờ).</li>
+<li>Andexanet alfa theo phác đồ liều cao/thấp (nếu có) <em>hoặc</em> PCC 4 yếu tố 50 U/kg (thực hành ~2000 U) TM.</li>
+<li>Hạ HA như trên; hội chẩn ngoại thần kinh (thuỳ 20–80 ml → cân nhắc lấy máu tụ xâm lấn tối thiểu sớm).</li>
+<li>CTA tìm nguyên nhân; MRI sau (CAA?).</li>
+<li>Sau 7–8 tuần: hội chẩn dùng lại kháng đông hay bít tiểu nhĩ trái.</li>
+</ol></div>
+
+<h2 id="h-bay">8. Bẫy hay gặp</h2>
+<div class="trap"><div class="tt">8 SAI LẦM TRONG XUẤT HUYẾT NÃO</div>
+<ol style="margin:0">
+<li>Hạ HA quá thấp (&lt; 130) hoặc hạ quá nhanh từ &gt; 220; dùng nifedipin ngậm dưới lưỡi (không kiểm soát được).</li>
+<li>Để HA dao động lên xuống do tiêm từng liều ngắt quãng thay vì truyền chuẩn độ.</li>
+<li>Dùng FFP thay PCC cho xuất huyết do warfarin; quên vitamin K (INR bật lại sau 6–8 giờ).</li>
+<li>Truyền tiểu cầu cho BN uống aspirin/clopidogrel không mổ.</li>
+<li>Dự phòng co giật bằng phenytoin thường quy; dùng corticoid chống phù.</li>
+<li>Theo dõi xuất huyết tiểu não như xuất huyết trên lều — chậm mổ khi đã chèn thân não.</li>
+<li>Bắt đầu heparin dự phòng trong 24 giờ đầu khi chưa CT kiểm tra.</li>
+<li>Kết luận "không hồi sức" ngay ngày đầu dựa trên điểm ICH.</li>
+</ol></div>
+
+<h2 id="h-tl">9. Tài liệu chính</h2>
+<ul style="font-size:14px">
+<li>Greenberg SM, et al. 2022 Guideline for the Management of Patients With Spontaneous Intracerebral Hemorrhage. Stroke 2022;53:e282–e361.</li>
+<li>2025 AHA/ACC/Multisociety Guideline for the Prevention, Detection, Evaluation and Management of High Blood Pressure in Adults (mục xuất huyết não cấp).</li>
+<li>Ma L, et al. Intensive care bundle with blood pressure reduction in acute cerebral haemorrhage (INTERACT3). Lancet 2023;402:27–40.</li>
+<li>Pradilla G, et al. Trial of early minimally invasive removal of intracerebral hemorrhage (ENRICH). N Engl J Med 2024;390:1277–89.</li>
+<li>Connolly SJ, et al. Andexanet for factor Xa inhibitor–associated acute intracerebral hemorrhage (ANNEXA-I). N Engl J Med 2024;390:1745–55.</li>
+<li>Baharoglu MI, et al. Platelet transfusion versus standard care after acute stroke due to spontaneous cerebral haemorrhage associated with antiplatelet therapy (PATCH). Lancet 2016;387:2605–13.</li>
+<li>Hemphill JC, et al. The ICH score. Stroke 2001;32:891–7.</li>
+<li>Bộ Y tế. Hướng dẫn chẩn đoán và điều trị đột quỵ não (QĐ 3312/QĐ-BYT, 2024).</li>
+</ul>
+
+</main>
+</div>
+
+<div id="hlbtn">Đánh dấu</div>
+
+<script>
+(function(){
+  const content = document.getElementById('content');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const progress = document.getElementById('progress');
+  const readpct = document.getElementById('readpct');
+  const tocEl = document.getElementById('toc');
+  const hlbtn = document.getElementById('hlbtn');
+  const hlcount = document.getElementById('hlcount');
+  const clearHlBtn = document.getElementById('clearHl');
+  const STORAGE_KEY = 'hl-xuat-huyet-nao-tu-phat';
+
+  menuBtn.addEventListener('click', ()=>{ sidebar.classList.add('open'); overlay.classList.add('show'); });
+  overlay.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+
+  const headings = Array.from(content.querySelectorAll('h2, h3, h4'));
+  const links = [];
+  headings.forEach(h=>{
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#'+h.id;
+    a.textContent = h.textContent;
+    a.className = h.tagName === 'H2' ? 'lvl2' : (h.tagName === 'H3' ? 'lvl3' : 'lvl4');
+    a.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+    li.appendChild(a);
+    tocEl.appendChild(li);
+    links.push({id:h.id, el:a});
+  });
+
+  function onScroll(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop/docHeight)*100)) : 0;
+    progress.style.width = pct + '%';
+    readpct.textContent = 'Đã đọc: ' + pct + '%';
+    let currentId = links[0] ? links[0].id : null;
+    for (const h of headings){
+      const rect = h.getBoundingClientRect();
+      if (rect.top - 90 <= 0) currentId = h.id;
+    }
+    links.forEach(l=> l.el.classList.toggle('active', l.id === currentId));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const blocks = Array.from(content.querySelectorAll('p, li, td'));
+  blocks.forEach((el, i)=>{ el.setAttribute('data-hid', 'b'+i); });
+
+  function getTextOffset(container, node, offset){
+    let total = 0; let found = false;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while(n = walker.nextNode()){
+      if (n === node){ total += offset; found = true; break; }
+      total += n.textContent.length;
+    }
+    return found ? total : null;
+  }
+
+  function wrapRange(container, start, end, hlid){
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let pos = 0; let n; const toWrap = [];
+    while(n = walker.nextNode()){
+      const len = n.textContent.length;
+      const nStart = pos, nEnd = pos+len;
+      if (nEnd > start && nStart < end){
+        const wStart = Math.max(0, start-nStart);
+        const wEnd = Math.min(len, end-nStart);
+        toWrap.push({node:n, wStart, wEnd});
+      }
+      pos += len;
+      if (pos >= end) break;
+    }
+    toWrap.reverse().forEach(({node, wStart, wEnd})=>{
+      const range = document.createRange();
+      range.setStart(node, wStart);
+      range.setEnd(node, wEnd);
+      const mark = document.createElement('mark');
+      mark.className = 'hl';
+      mark.setAttribute('data-hlid', hlid);
+      mark.title = 'Bấm để xoá highlight';
+      try{ range.surroundContents(mark); }catch(e){}
+    });
+  }
+
+  function loadHighlights(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list.forEach(item=>{
+      const container = content.querySelector('[data-hid="'+item.bid+'"]');
+      if (container) wrapRange(container, item.start, item.end, item.id);
+    });
+    updateHlCount();
+  }
+
+  function saveHighlight(bid, start, end, text){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    list.push({id, bid, start, end, text});
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateHlCount();
+  }
+
+  function removeHighlight(hlid){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list = list.filter(x=>x.id !== hlid);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    document.querySelectorAll('mark.hl[data-hlid="'+hlid+'"]').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  }
+
+  function updateHlCount(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    hlcount.textContent = list.length + ' đoạn đã highlight';
+  }
+
+  content.addEventListener('click', (e)=>{
+    if (e.target.tagName === 'MARK' && e.target.classList.contains('hl')){
+      const hlid = e.target.getAttribute('data-hlid');
+      if (confirm('Xoá highlight này?')) removeHighlight(hlid);
+    }
+  });
+
+  clearHlBtn.addEventListener('click', ()=>{
+    if (!confirm('Xoá toàn bộ highlight đã lưu?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('mark.hl').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  });
+
+  let pendingSelection = null;
+  document.addEventListener('mouseup', (e)=>{
+    if (e.target === hlbtn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0){ hlbtn.style.display='none'; return; }
+    const range = sel.getRangeAt(0);
+    const container = range.commonAncestorContainer;
+    const el = container.nodeType === 1 ? container : container.parentElement;
+    const block = el.closest ? el.closest('[data-hid]') : null;
+    if (!block || !content.contains(block)){ hlbtn.style.display='none'; return; }
+    const start = getTextOffset(block, range.startContainer, range.startOffset);
+    const end = getTextOffset(block, range.endContainer, range.endOffset);
+    if (start === null || end === null || end <= start){ hlbtn.style.display='none'; return; }
+    pendingSelection = { bid: block.getAttribute('data-hid'), start, end, text: sel.toString() };
+    const rect = range.getBoundingClientRect();
+    hlbtn.style.left = (window.scrollX + rect.left + rect.width/2 - 34) + 'px';
+    hlbtn.style.top = (window.scrollY + rect.top - 38) + 'px';
+    hlbtn.style.display = 'block';
+  });
+
+  hlbtn.addEventListener('mousedown', (e)=> e.preventDefault());
+  hlbtn.addEventListener('click', ()=>{
+    if (!pendingSelection) return;
+    const { bid, start, end } = pendingSelection;
+    const container = content.querySelector('[data-hid="'+bid+'"]');
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    if (container) wrapRange(container, start, end, id);
+    saveHighlight(bid, start, end, pendingSelection.text);
+    window.getSelection().removeAllRanges();
+    hlbtn.style.display = 'none';
+    pendingSelection = null;
+  });
+
+  document.addEventListener('mousedown', (e)=>{
+    if (e.target !== hlbtn) hlbtn.style.display = 'none';
+  });
+
+  loadHighlights();
+})();
+</script>
+</body>
+</html>

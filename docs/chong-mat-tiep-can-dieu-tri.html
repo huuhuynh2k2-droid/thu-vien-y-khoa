@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chóng mặt ở người lớn — TiTrATE, HINTS, điều trị theo nguyên nhân</title>
+<style>
+  :root{
+    --bg:#FAFAF7; --surface:#FFFFFF; --ink:#211F1B; --ink-2:#6B6862;
+    --border:#E4E1D8; --accent:#2F4B8A; --accent-ink:#172447; --accent-bg:#E8EDF7;
+    --warn-bg:#FBEFE0; --warn-ink:#6B3E06; --warn-border:#EBCE9C;
+    --hl:#FFE58A;
+    --serif:"Source Serif 4","Iowan Old Style",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --sidebar-w:290px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.7; font-size:16px;}
+  a{color:var(--accent-ink);}
+  #progress{position:fixed; top:0; left:0; height:3px; background:var(--accent); width:0%; z-index:100; transition:width .1s linear;}
+  #topbar{display:none; position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 14px; align-items:center; gap:10px;}
+  #topbar button{background:none; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:14px; color:var(--ink); cursor:pointer;}
+  #topbar .ttl{font-family:var(--serif); font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .layout{display:flex; max-width:1180px; margin:0 auto;}
+  #sidebar{width:var(--sidebar-w); flex-shrink:0; position:sticky; top:0; align-self:flex-start; height:100vh; overflow-y:auto; padding:28px 18px 40px 28px; border-right:1px solid var(--border);}
+  #sidebar .eyebrow{font-size:11px; letter-spacing:.03em; color:var(--accent-ink); font-weight:600; margin-bottom:6px;}
+  #sidebar .doc-title{font-family:var(--serif); font-size:16.5px; font-weight:600; line-height:1.35; margin-bottom:14px;}
+  #readpct{font-size:12px; color:var(--ink-2); margin-bottom:18px;}
+  #toc{list-style:none; margin:0; padding:0; font-size:13.5px;}
+  #toc li{margin:0;}
+  #toc a{display:block; padding:6px 8px; border-radius:6px; color:var(--ink-2); text-decoration:none; border-left:2px solid transparent;}
+  #toc a.lvl2{font-weight:600; color:var(--ink); margin-top:6px;}
+  #toc a.lvl3{padding-left:20px; font-size:13px;}
+  #toc a.lvl4{padding-left:34px; font-size:12.5px; padding-top:3px; padding-bottom:3px;}
+  h4{scroll-margin-top:20px;}
+  #toc a:hover{background:var(--accent-bg);}
+  #toc a.active{border-left:2px solid var(--accent); color:var(--accent-ink); background:var(--accent-bg); font-weight:600;}
+  #sidebar-foot{margin-top:22px; padding-top:14px; border-top:1px solid var(--border);}
+  #sidebar-foot button{width:100%; background:none; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:12.5px; color:var(--ink-2); cursor:pointer;}
+  #sidebar-foot button:hover{border-color:var(--accent); color:var(--accent-ink);}
+  #hlcount{font-size:12px; color:var(--ink-2); margin-bottom:8px;}
+  main{flex:1; min-width:0; padding:44px 48px 120px; max-width:780px;}
+  .kicker{display:inline-block; background:var(--accent); color:#fff; font-size:11.5px; letter-spacing:.06em; font-weight:600; padding:4px 10px; border-radius:4px; margin-bottom:16px;}
+  h1{font-family:var(--serif); font-size:32px; line-height:1.22; font-weight:600; margin:0 0 10px;}
+  .byline{color:var(--ink-2); font-size:14px; margin-bottom:4px;}
+  .cite{color:var(--ink-2); font-size:12.5px; margin-bottom:30px; border-bottom:1px solid var(--border); padding-bottom:26px;}
+  h2{font-family:var(--serif); font-size:23px; font-weight:600; margin:44px 0 14px; scroll-margin-top:20px;}
+  h3{font-family:var(--serif); font-size:18.5px; font-weight:600; margin:30px 0 10px; scroll-margin-top:20px;}
+  p{margin:0 0 16px;}
+  .sup{font-size:11px; vertical-align:super; color:var(--accent-ink);}
+  strong{font-weight:600;}
+  .box{background:var(--accent-bg); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:20px 0;}
+  .box .box-title{font-weight:600; color:var(--accent-ink); font-size:13px; letter-spacing:.02em; margin-bottom:8px;}
+  .box ul{margin:0; padding-left:20px;}
+  .box li{margin-bottom:6px;}
+  .rec{background:#F1EFE6; border-left:3px solid var(--accent); border-radius:6px; padding:12px 16px; margin:14px 0; font-size:14.5px;}
+  .rec .num{font-weight:700; color:var(--accent-ink);}
+  .grade{display:inline-block; font-weight:700; font-size:11.5px; background:var(--accent); color:#fff; border-radius:4px; padding:1px 6px; margin-left:4px;}
+  .warn{background:var(--warn-bg); border:1px solid var(--warn-border); border-radius:10px; padding:16px 20px; margin:20px 0; color:var(--warn-ink); font-size:14.5px;}
+  table{width:100%; border-collapse:collapse; margin:18px 0 26px; font-size:13.5px;}
+  caption{caption-side:top; text-align:left; font-weight:600; font-size:13.5px; margin-bottom:8px; color:var(--ink);}
+  th,td{border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#F1EFE6; font-weight:600;}
+  tr:nth-child(even) td{background:#FCFCFA;}
+  .tbl-wrap{overflow-x:auto;}
+  ul,ol{padding-left:22px;}
+  li{margin-bottom:6px;}
+  .fig-caption{font-size:13px; color:var(--ink-2); font-style:italic; margin-top:8px;}
+  hr.sect{border:none; border-top:1px solid var(--border); margin:36px 0;}
+  mark.hl{background:var(--hl); padding:0 1px; border-radius:2px; cursor:pointer;}
+  #hlbtn{position:absolute; display:none; z-index:80; background:var(--ink); color:#fff; font-size:12.5px; padding:7px 12px; border-radius:6px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); user-select:none;}
+  #hlbtn:hover{background:#000;}
+  @media (max-width:880px){
+    #topbar{display:flex;}
+    .layout{flex-direction:column;}
+    #sidebar{position:fixed; top:0; left:0; height:100%; z-index:70; background:var(--surface); width:82vw; max-width:320px; transform:translateX(-100%); transition:transform .22s ease; box-shadow:8px 0 30px rgba(0,0,0,.12);}
+    #sidebar.open{transform:translateX(0);}
+    #overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:65;}
+    #overlay.show{display:block;}
+    main{padding:28px 20px 100px; max-width:100%;}
+    h1{font-size:25px;}
+  }
+  main{overflow-wrap:break-word;}
+  @media(max-width:700px){.tbl-wrap table{min-width:620px}}
+  .src{display:inline-block;font:600 11px/1.5 Inter,Arial,sans-serif;padding:0 6px;border-radius:4px;vertical-align:1px;white-space:nowrap;letter-spacing:.01em}
+  .s-ilae{background:#E8EDF7;color:#2F4B8A}.s-utd{background:#E3F2EA;color:#14532D}.s-aes{background:#F4E8F6;color:#5B2163}.s-goc{background:#FBEFE0;color:#6B3E06}.s-khac{background:#EFEDE7;color:#4A4741}
+  [data-theme="dark"] .s-ilae,.dark .s-ilae{background:#22304f;color:#c9d6f5}
+
+  .s-a{background:#E8EDF7;color:#2F4B8A}.s-b{background:#E3F2EA;color:#14532D}.s-c{background:#F4E8F6;color:#5B2163}.s-d{background:#FBEFE0;color:#6B3E06}.s-e{background:#EFEDE7;color:#4A4741}.s-f{background:#FDE8E8;color:#8A1C1C}
+  .flow{margin:22px 0;display:flex;flex-direction:column;align-items:stretch}
+  .flow .st{background:var(--surface);border:1.5px solid var(--accent);border-radius:10px;padding:12px 16px;font-size:14.5px}
+  .flow .st b.h{display:block;color:var(--accent-ink);font-size:13px;letter-spacing:.03em;margin-bottom:4px}
+  .flow .st.red{border-color:#B42318;background:#FEF3F2}.flow .st.red b.h{color:#B42318}
+  .flow .st.grn{border-color:#15803D;background:#F0FDF4}.flow .st.grn b.h{color:#15803D}
+  .flow .ar{align-self:center;width:2px;height:26px;background:var(--accent);position:relative;margin:2px 0 8px}
+  .flow .ar:after{content:"";position:absolute;left:-6px;bottom:-8px;border:7px solid transparent;border-top:9px solid var(--accent)}
+  .flow .ar span{position:absolute;left:12px;top:2px;font-size:12px;color:var(--ink-2);white-space:nowrap}
+  .flow .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .order{background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #15803D;border-radius:8px;padding:12px 16px;margin:16px 0;font-size:14.5px}
+  .order .ot{font-weight:700;color:#14532D;font-size:13px;letter-spacing:.03em;margin-bottom:6px}
+  .order ol,.order ul{margin:0}
+  .trap{background:#FEF3F2;border:1px solid #FECDCA;border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14.5px}
+  .trap .tt{font-weight:700;color:#B42318;font-size:13px;margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="topbar"><button id="menuBtn" aria-label="Mục lục">☰ Mục lục</button><div class="ttl">Chóng mặt: tiếp cận và điều trị</div></div>
+<div id="overlay"></div>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="eyebrow">CHUYÊN ĐỀ THẦN KINH · TỔNG HỢP 2026</div>
+    <div class="doc-title">Chóng mặt: tiếp cận và điều trị</div>
+    <div id="readpct">Đã đọc: 0%</div>
+    <ul id="toc"></ul>
+    <div id="sidebar-foot">
+      <div id="hlcount">0 đoạn đã highlight</div>
+      <button id="clearHl">Xoá tất cả highlight</button>
+    </div>
+  </aside>
+
+  <main id="content">
+<span class="kicker">CHUYÊN ĐỀ THẦN KINH · TIẾP CẬN VÀ ĐIỀU TRỊ</span>
+<h1>Chóng mặt ở người lớn — sinh lý bệnh tiền đình, tiếp cận TiTrATE – HINTS, phân biệt ngoại biên với đột quỵ, điều trị từng nguyên nhân</h1>
+<div class="byline">Biên soạn: BS. Huỳnh Hữu Minh (với hỗ trợ của Claude) · khung TiTrATE (Newman-Toker, Edlow) · HINTS/HINTS plus · tiêu chuẩn Bárány Society · AAO-HNS BPPV 2017 · AAO-HNS Ménière 2020 · ICHD-3 (migraine tiền đình) · AHA/ASA 2026 (đột quỵ)</div>
+<div class="cite">Bản tổng hợp tóm lược bằng lời của người biên soạn. Liều cho người lớn. Tài liệu học tập — đối chiếu phác đồ bệnh viện.</div>
+
+<div class="box">
+<div class="box-title">ĐỌC NHÃN NGUỒN</div>
+<p style="margin:0"><span class="src s-a">TiTrATE/HINTS</span> Newman-Toker, Kattah, Edlow · <span class="src s-b">Bárány</span> tiêu chuẩn Hội Bárány · <span class="src s-c">AAO-HNS</span> hướng dẫn BPPV 2017, Ménière 2020 · <span class="src s-d">Sinh lý</span> giáo trình sinh lý tiền đình · <span class="src s-e">Khác</span> thử nghiệm, tổng quan ghi tên.</p>
+</div>
+
+<div class="box">
+<div class="box-title">MỘT MÀN HÌNH: BỆNH NHÂN CHÓNG MẶT</div>
+<ol style="margin:0;padding-left:20px">
+<li><strong>Đừng hỏi "xoay hay choáng?"</strong> — tính chất triệu chứng không đáng tin. Hỏi <strong>thời gian</strong> (liên tục hay từng cơn, bao lâu) và <strong>yếu tố khởi phát</strong> (tư thế, đứng dậy, tự phát). <span class="src s-a">TiTrATE</span></li>
+<li><strong>Loại trừ nguyên nhân toàn thân</strong>: sinh hiệu, HA tư thế, đường huyết, ECG (loạn nhịp, nhồi máu cơ tim thể không điển hình), thiếu máu, xuất huyết tiêu hoá, thuốc. <span class="src s-e">Khác</span></li>
+<li><strong>Chóng mặt liên tục cấp + rung giật nhãn cầu</strong> (hội chứng tiền đình cấp) → làm <strong>HINTS plus</strong>: chỉ một dấu "trung ương" là nghĩ đột quỵ. <span class="src s-a">HINTS</span></li>
+<li><strong>Chóng mặt từng cơn vài giây khi đổi tư thế</strong> → Dix–Hallpike, nghiệm pháp lăn ngửa → BPPV → <strong>nghiệm pháp Epley tại giường</strong>, không cần thuốc. <span class="src s-c">AAO-HNS</span></li>
+<li><strong>Không đứng/đi được</strong>, đau đầu/đau cổ mới, dấu "5D" (nhìn đôi, nói khó, nuốt khó, rối tầm, tê/yếu) → xử trí như đột quỵ tuần hoàn sau. <span class="src s-e">Khác</span></li>
+<li><strong>Thuốc ức chế tiền đình chỉ dùng ≤ 3 ngày</strong>; tập phục hồi chức năng tiền đình sớm. <span class="src s-e">Khác</span></li>
+</ol>
+</div>
+
+<h2 id="h-sl">1. Sinh lý và sinh lý bệnh hệ tiền đình</h2>
+<h3 id="h-sl-gp">1.1. Cấu trúc và chức năng</h3>
+<ul>
+<li><strong>Ba ống bán khuyên</strong> (trước, sau, ngang) cảm nhận gia tốc góc khi xoay đầu; <strong>soan nang và cầu nang</strong> (sỏi tai – otoconia) cảm nhận gia tốc thẳng và trọng lực. Thông tin đi theo dây VIII (nhánh tiền đình trên chi phối ống trước, ngang, soan nang; nhánh dưới chi phối ống sau, cầu nang) về <strong>nhân tiền đình ở hành – cầu não</strong>, liên hệ với tiểu não (thuỳ nhung – nhân), nhân vận nhãn (III, IV, VI qua bó dọc giữa), tuỷ sống, vỏ não. <span class="src s-d">Sinh lý</span></li>
+<li><strong>Phản xạ tiền đình – mắt (VOR)</strong>: xoay đầu sang phải → mắt quay sang trái với cùng tốc độ để giữ ảnh ổn định trên võng mạc. Đây là cơ sở của <strong>nghiệm pháp lắc đầu nhanh (head impulse)</strong>. <span class="src s-d">Sinh lý</span></li>
+<li>Hai bên tiền đình <strong>phóng điện trương lực cân bằng</strong> lúc nghỉ. Não hiểu "đang xoay" khi có chênh lệch hai bên. <span class="src s-d">Sinh lý</span></li>
+</ul>
+<h3 id="h-sl-bl">1.2. Vì sao có chóng mặt và rung giật nhãn cầu</h3>
+<ul>
+<li><strong>Tổn thương ngoại biên một bên</strong> (viêm thần kinh tiền đình) → bên bệnh giảm phóng điện → chênh lệch giống như đầu đang xoay về bên lành → mắt trôi chậm <strong>về phía bên bệnh</strong> (pha chậm), giật nhanh sửa lại <strong>về phía bên lành</strong> (pha nhanh, gọi tên theo pha nhanh). Rung giật ngang – xoắn, <strong>một hướng</strong>, tăng khi nhìn về phía pha nhanh (định luật Alexander), <strong>giảm khi nhìn cố định</strong> (tiểu não còn ức chế được). Ngã về bên bệnh. <span class="src s-d">Sinh lý</span></li>
+<li><strong>Tổn thương trung ương</strong> (tiểu não, thân não): rung giật có thể <strong>đổi hướng theo hướng nhìn</strong> (nhìn phải giật phải, nhìn trái giật trái — do mất cơ chế giữ nhìn), dọc thuần (đập lên/xuống), xoắn thuần, không giảm khi nhìn cố định. Lệch trục dọc hai mắt (skew deviation) do tổn thương đường otolith – mắt. <span class="src s-d">Sinh lý</span></li>
+<li><strong>BPPV</strong>: mảnh sỏi tai bong khỏi soan nang trôi vào ống bán khuyên (thường là <strong>ống sau</strong>, 80–90%, vì ở vị trí thấp nhất khi nằm). Khi đổi tư thế, mảnh sỏi di chuyển theo trọng lực kéo dòng nội dịch → kích thích ống đó: cơn chóng mặt có <strong>tiềm thời vài giây, kéo dài &lt; 1 phút</strong>, mỏi dần khi lặp lại. <span class="src s-d">Sinh lý</span></li>
+<li><strong>Ménière</strong>: ứ nội dịch mê nhĩ (hydrops) → cơn chóng mặt 20 phút – 12 giờ kèm ù tai, nghe kém dao động, đầy tai. <span class="src s-d">Sinh lý</span></li>
+<li><strong>Bù trừ trung ương</strong>: sau tổn thương ngoại biên, tiểu não và nhân tiền đình "cân chỉnh lại" trong vài ngày – vài tuần. <strong>Thuốc ức chế tiền đình (kháng histamin, BZD) làm chậm bù trừ</strong> → chỉ dùng ngắn; vận động sớm và tập tiền đình thúc đẩy bù trừ. <span class="src s-d">Sinh lý</span></li>
+<li><strong>Mạch máu</strong>: tai trong được nuôi bởi động mạch mê nhĩ — nhánh của <strong>động mạch tiểu não trước dưới (AICA)</strong>. Nhồi máu AICA có thể gây chóng mặt + điếc đột ngột một bên, rất giống bệnh tai trong nhưng là đột quỵ. Nhồi máu tiểu não vùng PICA có thể chỉ biểu hiện chóng mặt đơn độc. <span class="src s-d">Sinh lý</span></li>
+</ul>
+
+<h2 id="h-tc">2. Tiếp cận: TiTrATE thay cho "tính chất triệu chứng"</h2>
+<p>Bệnh nhân mô tả "xoay" hay "choáng" không ổn định và không giúp phân biệt nguyên nhân nguy hiểm: BN nhồi máu tiểu não cũng hay nói "choáng váng"; BN loạn nhịp có thể kể "quay cuồng". TiTrATE = <strong>Ti</strong>ming (thời gian) + <strong>Tr</strong>iggers (yếu tố khởi phát) + <strong>A</strong>nd <strong>T</strong>argeted <strong>E</strong>xam (khám định hướng). <span class="src s-a">TiTrATE</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 1. Ba hội chứng tiền đình cấp và nguyên nhân</caption>
+<tr><th>Hội chứng</th><th>Đặc điểm</th><th>Lành tính hay gặp</th><th>Nguy hiểm cần loại</th><th>Khám then chốt</th></tr>
+<tr><td><strong>Tiền đình cấp</strong> (AVS) — liên tục</td><td>Chóng mặt liên tục nhiều ngày, buồn nôn, không vững, rung giật nhãn cầu tự phát; nặng hơn khi cử động đầu (không có nghĩa là "tư thế")</td><td>Viêm thần kinh tiền đình, viêm mê nhĩ</td><td><strong>Nhồi máu tiểu não/thân não</strong> (~10–25% ở cấp cứu), xơ cứng rải rác, ngộ độc thuốc (chống động kinh), Wernicke</td><td><strong>HINTS plus</strong>, dáng đi</td></tr>
+<tr><td><strong>Từng cơn, có khởi phát</strong> (t-EVS)</td><td>Cơn vài giây – &lt; 1 phút khi nằm xuống, trở mình, ngửa cổ; hoặc khi đứng dậy</td><td><strong>BPPV</strong>, hạ HA tư thế</td><td>Chóng mặt tư thế trung ương (u, nhồi máu hố sau), hạ HA tư thế do xuất huyết, sepsis</td><td>Dix–Hallpike, lăn ngửa, HA tư thế</td></tr>
+<tr><td><strong>Từng cơn, tự phát</strong> (s-EVS)</td><td>Cơn phút – giờ, không yếu tố khởi phát; hết hẳn giữa cơn</td><td><strong>Migraine tiền đình</strong>, Ménière, cơn hoảng sợ</td><td><strong>TIA tuần hoàn sau</strong> (chóng mặt có thể là triệu chứng báo trước đơn độc trong nhiều tuần), loạn nhịp, hạ đường huyết</td><td>Khai thác yếu tố nguy cơ mạch máu, ECG, Holter</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-a">TiTrATE</span>. Chóng mặt <strong>mạn tính</strong> (&gt; 3 tháng): chóng mặt tư thế – tri giác dai dẳng (PPPD), mất bù tiền đình hai bên (aminoglycosid), thuốc, bệnh thần kinh ngoại biên, Parkinson, lo âu.</p>
+
+<h3 id="h-tc-ty">2.1. Nguyên nhân toàn thân không được bỏ sót</h3>
+<p>Nhồi máu cơ tim, loạn nhịp, hẹp chủ, xuất huyết tiêu hoá ẩn, thiếu máu nặng, sepsis, hạ đường huyết, hạ Na⁺, ngộ độc CO, thuốc (hạ áp, lợi tiểu, chống động kinh, an thần, aminoglycosid), thai ngoài tử cung vỡ. Tối thiểu: <strong>sinh hiệu, HA nằm – đứng (giảm ≥ 20/10 mmHg trong 3 phút), đường huyết mao mạch, ECG</strong>, CTM khi nghi mất máu. <span class="src s-e">Khác</span></p>
+
+<h2 id="h-kham">3. Khám định hướng</h2>
+<h3 id="h-hints">3.1. HINTS plus — chỉ áp dụng cho hội chứng tiền đình cấp đang có rung giật nhãn cầu</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 2. HINTS plus: ngoại biên (lành) so với trung ương (đột quỵ)</caption>
+<tr><th>Thành phần</th><th>Cách làm</th><th>Gợi ý NGOẠI BIÊN</th><th>Gợi ý TRUNG ƯƠNG ("INFARCT")</th></tr>
+<tr><td><strong>H</strong>ead Impulse (lắc đầu nhanh)</td><td>BN nhìn mũi người khám, xoay đầu BN nhanh, biên độ nhỏ (10–20°) sang từng bên</td><td><strong>Bất thường</strong>: mắt trôi theo đầu rồi giật trở lại (saccade sửa) khi xoay về bên bệnh</td><td><strong>Bình thường</strong> (Impulse Normal) — nguy hiểm, vì VOR còn nguyên mà vẫn chóng mặt</td></tr>
+<tr><td><strong>N</strong>ystagmus (rung giật nhãn cầu)</td><td>Quan sát khi nhìn thẳng, nhìn phải, nhìn trái</td><td>Ngang (± xoắn), <strong>một hướng</strong>, pha nhanh về bên lành, mạnh lên khi nhìn về phía đó</td><td><strong>Đổi hướng theo hướng nhìn</strong> (Fast-phase Alternating), dọc thuần hoặc xoắn thuần</td></tr>
+<tr><td><strong>T</strong>est of Skew (che mắt luân phiên)</td><td>Che – bỏ che từng mắt, quan sát mắt được bỏ che</td><td>Không di chuyển dọc</td><td><strong>Mắt điều chỉnh theo chiều dọc</strong> (Refixation on Cover Test) = lệch trục dọc</td></tr>
+<tr><td><strong>plus</strong>: thính lực</td><td>Xoa ngón tay cạnh tai, Weber, Rinne</td><td>Không nghe kém mới (trừ viêm mê nhĩ)</td><td><strong>Điếc đột ngột một bên mới</strong> → nghĩ nhồi máu AICA</td></tr>
+</table></div>
+<ul>
+<li><strong>Kết luận</strong>: cả 3 dấu cùng "ngoại biên" (head impulse bất thường + rung giật một hướng + không lệch trục) và không nghe kém mới → viêm thần kinh tiền đình. <strong>Chỉ một dấu trung ương</strong> → đột quỵ cho đến khi chứng minh ngược lại. <span class="src s-a">HINTS</span></li>
+<li><strong>Độ chính xác</strong>: trong tay người được huấn luyện, HINTS có độ nhạy với đột quỵ ~97–100%, cao hơn MRI khuếch tán trong 24–48 giờ đầu (DWI sớm bỏ sót ~10–20% nhồi máu tuần hoàn sau, nhất là ổ nhỏ). Người khám ít kinh nghiệm thì độ tin cậy giảm nhiều. <span class="src s-a">Kattah 2009</span> <span class="src s-e">Khác</span></li>
+<li><strong>Bẫy</strong>: làm head impulse ở BN <em>không có</em> chóng mặt liên tục, hoặc ở BPPV, sẽ cho kết quả "bình thường" sai thành "trung ương" — HINTS chỉ dành cho hội chứng tiền đình cấp. <span class="src s-a">HINTS</span></li>
+<li><strong>Dáng đi/thân trục</strong>: không ngồi dậy hoặc không đứng được nếu không có hỗ trợ (thất điều thân độ 2–3) → nghĩ trung ương, kể cả khi HINTS mơ hồ. Viêm thần kinh tiền đình thường vẫn đi được, nghiêng về một bên. <span class="src s-e">Khác</span></li>
+</ul>
+
+<h3 id="h-tuthe">3.2. Nghiệm pháp tư thế</h3>
+<ul>
+<li><strong>Dix–Hallpike</strong> (ống sau): ngồi, quay đầu 45° về một bên → đặt nằm ngửa nhanh, đầu ngửa 20° ra mép giường, giữ 30–60 giây. Dương tính: sau tiềm thời 1–5 giây, <strong>rung giật xoắn hướng về tai phía dưới + đập lên trên</strong>, kéo dài &lt; 60 giây, kèm chóng mặt; ngồi dậy có thể đảo chiều. Bên dương tính = tai ở dưới. <span class="src s-c">AAO-HNS</span></li>
+<li><strong>Nghiệm pháp lăn ngửa</strong> (ống ngang, khi Dix–Hallpike âm hoặc rung giật ngang): nằm ngửa, đầu gập 30°, quay đầu nhanh 90° sang mỗi bên. Rung giật ngang <strong>hướng đất</strong> (geotropic: bên mạnh hơn là bên bệnh) hoặc <strong>ngược đất</strong> (apogeotropic: bên yếu hơn là bên bệnh). <span class="src s-c">AAO-HNS</span></li>
+<li><strong>Cờ đỏ chóng mặt tư thế trung ương</strong>: không có tiềm thời, không mỏi khi lặp lại, rung giật đập xuống thuần hoặc không phù hợp ống nào, nôn nhiều mà chóng mặt ít, kèm dấu thần kinh, không đáp ứng sau 2–3 lần nghiệm pháp tái định vị → MRI. <span class="src s-e">Khác</span></li>
+</ul>
+
+<h2 id="h-cls">4. Cận lâm sàng — làm gì, không làm gì</h2>
+<ul>
+<li><strong>CT sọ không cản quang không loại trừ nhồi máu hố sau</strong> (độ nhạy chỉ ~20–40% trong vài giờ đầu, nhiễu xương). CT chỉ có ích để loại xuất huyết tiểu não, trước tiêu huyết khối. <span class="src s-e">Khác</span></li>
+<li><strong>MRI (DWI + FLAIR) ± MRA/CTA mạch cổ – sọ</strong> khi HINTS gợi trung ương, có dấu thần kinh, không đi được, đau đầu/cổ mới (bóc tách động mạch đốt sống), nhiều yếu tố nguy cơ mạch máu mà HINTS không làm được. DWI âm tính trong 48 giờ đầu không loại trừ hoàn toàn → lặp lại sau 3–7 ngày nếu lâm sàng còn nghi. <span class="src s-e">Khác</span></li>
+<li><strong>Không cần chụp</strong> khi BPPV điển hình đáp ứng nghiệm pháp, hoặc AVS có HINTS ngoại biên rõ ở người khám có kinh nghiệm. <span class="src s-c">AAO-HNS</span></li>
+<li>Thính lực đồ (Ménière, điếc đột ngột), nghiệm pháp nhiệt (caloric), vHIT, VEMP: ngoại trú tại chuyên khoa Tai Mũi Họng/Thần kinh.</li>
+</ul>
+
+<h2 id="h-dl">5. Dược lý thuốc điều trị chóng mặt</h2>
+<p>Thuốc chỉ <strong>giảm triệu chứng</strong> (không chữa nguyên nhân), cơ chế chung là ức chế dẫn truyền tại nhân tiền đình và trung tâm nôn: thụ thể <strong>H1, muscarinic M</strong>, GABA-A, D2, 5-HT3. Vì làm chậm bù trừ trung ương, chỉ dùng <strong>ngắn ngày (≤ 3 ngày)</strong> trong giai đoạn cấp nôn nhiều; <strong>không dùng</strong> cho BPPV (vô ích, che triệu chứng khi làm nghiệm pháp). <span class="src s-c">AAO-HNS</span> <span class="src s-d">Sinh lý</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 3. Thuốc giảm triệu chứng chóng mặt cấp</caption>
+<tr><th>Nhóm</th><th>Thuốc và liều</th><th>Lưu ý</th></tr>
+<tr><td>Kháng histamin H1 (kháng cholinergic)</td><td><strong>Dimenhydrinat</strong> 50 mg TB/TM chậm hoặc uống mỗi 4–6 giờ (tối đa 400 mg/ngày) · Promethazin 12,5–25 mg TB/uống mỗi 6 giờ · Meclizin 25 mg mỗi 6–8 giờ</td><td>Buồn ngủ, khô miệng, bí tiểu, lú lẫn ở người già, glaucom góc đóng</td></tr>
+<tr><td>Benzodiazepin</td><td>Diazepam 2–5 mg uống/TM mỗi 8 giờ; lorazepam 0,5–1 mg</td><td>Ức chế bù trừ mạnh nhất; nguy cơ ngã, phụ thuộc; tránh người già</td></tr>
+<tr><td>Chống nôn</td><td><strong>Metoclopramid</strong> 10 mg TM/uống mỗi 8 giờ · <strong>Ondansetron</strong> 4–8 mg TM mỗi 8–12 giờ</td><td>Metoclopramid: ngoại tháp; ondansetron: QT dài</td></tr>
+<tr><td>Chẹn kênh Ca²⁺/kháng H1</td><td>Cinnarizin 25 mg × 3; flunarizin 5–10 mg tối</td><td>Hội chứng ngoại tháp, trầm cảm, tăng cân ở người già khi dùng kéo dài</td></tr>
+<tr><td>Betahistin</td><td>16–24 mg × 2–3 lần/ngày</td><td>Chất tương tự histamin (chủ vận H1 yếu, đối kháng H3). Dùng rộng rãi cho Ménière nhưng thử nghiệm BEMED (2016) không thấy giảm số cơn so với giả dược; không có vai trò trong chóng mặt cấp</td></tr>
+<tr><td>Acetyl-leucin</td><td>500 mg TM hoặc uống × 2–3</td><td>Dùng nhiều tại Việt Nam; bằng chứng hạn chế, thử nghiệm ngẫu nhiên ở chóng mặt cấp không chứng minh lợi ích rõ</td></tr>
+</table></div>
+
+<h2 id="h-dt">6. Điều trị theo nguyên nhân</h2>
+<h3 id="h-bppv">6.1. Chóng mặt tư thế kịch phát lành tính (BPPV)</h3>
+<div class="order"><div class="ot">Y LỆNH: BPPV ỐNG SAU BÊN PHẢI (Dix–Hallpike phải dương tính)</div>
+<ol>
+<li><strong>Nghiệm pháp Epley</strong> tại giường: (1) ngồi, quay đầu phải 45°; (2) nằm ngửa nhanh, đầu ngửa 20° ra mép giường, giữ 30–60 giây (đến khi hết rung giật); (3) quay đầu sang trái 90° (đầu nghiêng trái 45°), giữ 30–60 giây; (4) xoay cả người nằm nghiêng trái, mặt nhìn xuống đất, giữ 30–60 giây; (5) ngồi dậy từ từ, cằm hơi cúi.</li>
+<li>Lặp lại 1–3 lần trong cùng buổi nếu còn dương tính. Tỷ lệ khỏi sau 1 lần ~80%, sau nhiều lần &gt; 90%. Thay thế: nghiệm pháp Semont.</li>
+<li><strong>Không cần</strong> hạn chế tư thế sau nghiệm pháp, không cần thuốc ức chế tiền đình (có thể 1 liều chống nôn trước nghiệm pháp nếu BN rất dễ nôn).</li>
+<li>Dặn tự tập Epley/Brandt–Daroff tại nhà, tái khám 1 tháng; tái phát ~15–50% trong vài năm.</li>
+<li>Đánh giá nguy cơ ngã, loãng xương; người già BPPV hay kèm ngã.</li>
+</ol></div>
+<p style="font-size:14px"><span class="src s-c">AAO-HNS 2017</span>. BPPV ống ngang: hướng đất → nghiệm pháp lăn (Lempert/BBQ 360°) về phía tai lành, hoặc Gufoni; ngược đất → Gufoni về phía bên bệnh hoặc chuyển thành hướng đất trước. Kháng trị sau 3 lần, có dấu bất thường → MRI.</p>
+
+<h3 id="h-vn">6.2. Viêm thần kinh tiền đình</h3>
+<ul>
+<li><strong>Lâm sàng</strong>: chóng mặt liên tục khởi phát trong vài giờ, nôn, đi nghiêng về bên bệnh nhưng vẫn đi được, <strong>HINTS ngoại biên</strong>, không nghe kém (có nghe kém = viêm mê nhĩ). Hay sau nhiễm virus hô hấp. <span class="src s-e">Khác</span></li>
+<li><strong>Điều trị triệu chứng</strong> 1–3 ngày: dimenhydrinat hoặc promethazin + metoclopramid/ondansetron; bù dịch. Khuyến khích ngồi dậy, đi lại ngay khi có thể. <span class="src s-e">Khác</span></li>
+<li><strong>Corticoid</strong>: thử nghiệm Strupp (NEJM 2004): methylprednisolon 100 mg/ngày giảm 20 mg mỗi 4 ngày (22 ngày) trong 3 ngày đầu cải thiện phục hồi chức năng tiền đình trên nghiệm pháp nhiệt; tổng quan Cochrane không chứng minh lợi ích triệu chứng lâu dài. Thực hành: có thể cân nhắc prednisolon ~1 mg/kg (tối đa 60 mg) × 5 ngày rồi giảm dần nếu khởi phát &lt; 72 giờ và không CCĐ (ĐTĐ khó kiểm soát, nhiễm trùng). <span class="src s-e">Khác</span></li>
+<li><strong>Phục hồi chức năng tiền đình</strong> (bài tập ổn định ánh nhìn, thăng bằng) sớm là biện pháp hiệu quả nhất cho triệu chứng kéo dài. <span class="src s-e">Khác</span></li>
+<li>Không cải thiện sau 48–72 giờ, hoặc xuất hiện dấu thần kinh → xem lại chẩn đoán, MRI.</li>
+</ul>
+
+<h3 id="h-dq">6.3. Chóng mặt do đột quỵ tuần hoàn sau</h3>
+<ul>
+<li>HINTS trung ương / dấu 5D / thất điều thân → <strong>quy trình báo động đột quỵ</strong>: đường huyết, CT/CTA ± MRI; xem xét tiêu huyết khối (tenecteplase 0,25 mg/kg hoặc alteplase 0,9 mg/kg trong cửa sổ, NIHSS có thể thấp mà vẫn tàn phế do chóng mặt, thất điều) và lấy huyết khối nếu tắc động mạch thân nền. Chi tiết: bộ AHA/ASA 2026 trong thư viện. <span class="src s-e">AHA/ASA 2026</span></li>
+<li><strong>Nhồi máu tiểu não lớn</strong>: theo dõi sát 3–5 ngày đầu (phù não, chèn ép não thất IV → não úng thuỷ, tụt kẹt hạnh nhân): giảm ý thức → CT lại, hội chẩn ngoại thần kinh dẫn lưu não thất/mở sọ giải ép hố sau. <span class="src s-e">AHA/ASA 2026</span></li>
+<li><strong>Bóc tách động mạch đốt sống</strong>: đau cổ/chẩm mới sau xoay cổ, xoa bóp, chấn thương nhẹ + chóng mặt → CTA/MRA; kháng tiểu cầu hoặc kháng đông. <span class="src s-e">Khác</span></li>
+<li><strong>TIA tuần hoàn sau</strong>: cơn chóng mặt tự phát vài phút ở người có yếu tố nguy cơ mạch máu, nhất là cơn lặp lại trong vài tuần → đánh giá như TIA (hình ảnh mạch, kháng tiểu cầu kép ngắn hạn nếu phù hợp). <span class="src s-e">Khác</span></li>
+</ul>
+
+<h3 id="h-men">6.4. Bệnh Ménière</h3>
+<p><strong>Chẩn đoán xác định</strong> (Bárány/AAO-HNS): ≥ 2 cơn chóng mặt tự phát 20 phút – 12 giờ; nghe kém thần kinh giác quan tần số thấp – trung bình được ghi nhận trên thính lực đồ ở tai bệnh trước/trong/sau cơn; triệu chứng tai dao động (nghe kém, ù tai, đầy tai). <span class="src s-b">Bárány</span></p>
+<ul>
+<li><strong>Cắt cơn</strong>: thuốc ức chế tiền đình + chống nôn ngắn ngày. <span class="src s-c">AAO-HNS 2020</span></li>
+<li><strong>Dự phòng</strong>: giảm muối (thường khuyên Na &lt; 1,5–2 g/ngày), hạn chế caffein, rượu; lợi tiểu (hydrochlorothiazid ± triamteren) hoặc betahistin là lựa chọn (bằng chứng hạn chế); tiêm corticoid xuyên màng nhĩ; kháng trị → gentamicin xuyên màng nhĩ, phẫu thuật. Tư vấn lái xe, làm việc trên cao. <span class="src s-c">AAO-HNS 2020</span></li>
+</ul>
+
+<h3 id="h-mig">6.5. Migraine tiền đình</h3>
+<p>Nguyên nhân hay gặp nhất của chóng mặt tự phát tái diễn. Tiêu chuẩn: ≥ 5 cơn triệu chứng tiền đình mức vừa – nặng kéo dài 5 phút – 72 giờ; tiền sử migraine; ≥ 50% cơn kèm ≥ 1 đặc điểm migraine (đau đầu kiểu migraine, sợ ánh sáng + sợ tiếng động, aura thị giác). Điều trị như migraine: cắt cơn (NSAID, triptan, chống nôn), tránh yếu tố khởi phát, dự phòng (propranolol, amitriptyline, topiramate, flunarizin, venlafaxin) — xem chuyên đề Giảm đau, mục đau đầu. <span class="src s-b">Bárány/ICHD-3</span></p>
+
+<h3 id="h-khac">6.6. Các nguyên nhân khác</h3>
+<ul>
+<li><strong>Điếc đột ngột kèm chóng mặt</strong>: prednisolon 1 mg/kg/ngày (tối đa 60 mg) 7–14 ngày rồi giảm, hoặc corticoid xuyên màng nhĩ; luôn nghĩ nhồi máu AICA nếu có yếu tố nguy cơ → MRI. <span class="src s-e">Khác</span></li>
+<li><strong>Hạ HA tư thế</strong>: tìm mất dịch, mất máu, thuốc (chẹn alpha, lợi tiểu, nitrat, thuốc chống trầm cảm 3 vòng), bệnh thần kinh tự chủ (ĐTĐ, Parkinson). Bù dịch, ngưng/giảm thuốc, đứng dậy từ từ, tất áp lực; kháng trị: fludrocortison, midodrin. <span class="src s-e">Khác</span></li>
+<li><strong>Chóng mặt tư thế – tri giác dai dẳng (PPPD)</strong>: choáng, chao đảo không xoay ≥ 3 tháng, tăng khi đứng, khi nhìn chuyển động/nơi đông người, thường sau một đợt chóng mặt cấp. Điều trị: giải thích, tập tiền đình, liệu pháp nhận thức – hành vi, SSRI/SNRI. Tránh thuốc ức chế tiền đình kéo dài. <span class="src s-b">Bárány 2017</span></li>
+<li><strong>Thuốc</strong>: chống động kinh (phenytoin, carbamazepine — rung giật nhãn cầu khi nhìn ngang, thất điều), aminoglycosid (mất tiền đình hai bên, dao động ảnh), lithium, rượu. <span class="src s-e">Khác</span></li>
+<li><strong>Wernicke</strong>: rung giật nhãn cầu + thất điều + lú lẫn ở người nghiện rượu, suy dinh dưỡng, nôn kéo dài → thiamin 200–500 mg TM × 3 lần/ngày trước glucose. <span class="src s-e">Khác</span></li>
+</ul>
+
+<h2 id="h-sodo">7. Sơ đồ tóm tắt</h2>
+<div class="flow">
+<div class="st"><b class="h">BỆNH NHÂN CHÓNG MẶT</b>Sinh hiệu, HA tư thế, đường huyết, ECG · Có dấu thần kinh khu trú, đau đầu/cổ mới, không đi được? → <strong>báo động đột quỵ</strong>.</div>
+<div class="ar"><span>phân loại theo thời gian và yếu tố khởi phát</span></div>
+<div class="row">
+<div class="st"><b class="h">LIÊN TỤC NHIỀU GIỜ – NGÀY</b>Có rung giật nhãn cầu → <strong>HINTS plus</strong> + dáng đi.<br>• Cả 3 ngoại biên, đi được → viêm thần kinh tiền đình: thuốc triệu chứng ≤ 3 ngày ± corticoid, tập tiền đình.<br>• Bất kỳ dấu trung ương/không đi được → MRI, CTA, xử trí đột quỵ.</div>
+<div class="st"><b class="h">TỪNG CƠN VÀI GIÂY KHI ĐỔI TƯ THẾ</b>Dix–Hallpike / lăn ngửa.<br>• Điển hình → <strong>Epley</strong> (ống sau) hoặc Lempert/Gufoni (ống ngang), không thuốc.<br>• Không điển hình, không đáp ứng → MRI.<br>• Chỉ khi đứng dậy → hạ HA tư thế.</div>
+<div class="st"><b class="h">TỪNG CƠN PHÚT – GIỜ, TỰ PHÁT</b>• Có đau đầu/sợ ánh sáng, tiền sử migraine → migraine tiền đình.<br>• Nghe kém dao động, ù tai → Ménière (thính lực đồ).<br>• Yếu tố nguy cơ mạch máu, cơn mới, dày lên → TIA tuần hoàn sau.<br>• Hồi hộp, ngất → loạn nhịp (Holter).</div>
+</div>
+</div>
+
+<h2 id="h-bay">8. Bẫy hay gặp</h2>
+<div class="trap"><div class="tt">8 SAI LẦM VỚI BỆNH NHÂN CHÓNG MẶT</div>
+<ol style="margin:0">
+<li>Kết luận "rối loạn tiền đình" cho mọi chóng mặt và truyền thuốc mà không khám rung giật nhãn cầu, dáng đi.</li>
+<li>Dựa vào CT sọ bình thường để loại trừ nhồi máu tiểu não.</li>
+<li>Làm HINTS cho BN không có chóng mặt liên tục/không có rung giật nhãn cầu (BPPV) → kết luận sai.</li>
+<li>Coi "chóng mặt tăng khi cử động đầu" là BPPV — BN viêm thần kinh tiền đình và đột quỵ cũng vậy; BPPV là cơn ngắn khi đổi tư thế, hết giữa các lần.</li>
+<li>Cho betahistin, kháng histamin kéo dài cho BPPV thay vì làm Epley.</li>
+<li>Dùng thuốc ức chế tiền đình, BZD nhiều tuần → chậm bù trừ, ngã, lệ thuộc.</li>
+<li>Bỏ qua điếc đột ngột kèm chóng mặt (nhồi máu AICA, điếc đột ngột cần corticoid sớm).</li>
+<li>Không kiểm tra HA tư thế, ECG, CTM ở người già "choáng váng" (xuất huyết tiêu hoá, loạn nhịp).</li>
+</ol></div>
+
+<h2 id="h-tl">9. Tài liệu chính</h2>
+<ul style="font-size:14px">
+<li>Edlow JA, Carpenter C, Akhter M, et al. Guidelines for reasonable and appropriate care in the emergency department 3 (GRACE-3): Acute dizziness and vertigo. Acad Emerg Med 2023;30:442–86.</li>
+<li>Kattah JC, et al. HINTS to diagnose stroke in the acute vestibular syndrome. Stroke 2009;40:3504–10.</li>
+<li>Newman-Toker DE, Edlow JA. TiTrATE: a novel approach to diagnosing acute dizziness and vertigo. Neurol Clin 2015;33:577–99.</li>
+<li>Bhattacharyya N, et al. Clinical Practice Guideline: Benign Paroxysmal Positional Vertigo (Update). Otolaryngol Head Neck Surg 2017;156(3S):S1–S47.</li>
+<li>Basura GJ, et al. Clinical Practice Guideline: Ménière's Disease. Otolaryngol Head Neck Surg 2020;162(2S):S1–S55.</li>
+<li>Strupp M, et al. Methylprednisolone, valacyclovir, or the combination for vestibular neuritis. N Engl J Med 2004;351:354–61.</li>
+<li>Adrion C, et al. Efficacy and safety of betahistine in Ménière's disease (BEMED). BMJ 2016;352:h6816.</li>
+<li>Lempert T, et al. Vestibular migraine: diagnostic criteria (Bárány Society/IHS). J Vestib Res 2022.</li>
+</ul>
+
+</main>
+</div>
+
+<div id="hlbtn">Đánh dấu</div>
+
+<script>
+(function(){
+  const content = document.getElementById('content');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const progress = document.getElementById('progress');
+  const readpct = document.getElementById('readpct');
+  const tocEl = document.getElementById('toc');
+  const hlbtn = document.getElementById('hlbtn');
+  const hlcount = document.getElementById('hlcount');
+  const clearHlBtn = document.getElementById('clearHl');
+  const STORAGE_KEY = 'hl-chong-mat-tiep-can-dieu-tri';
+
+  menuBtn.addEventListener('click', ()=>{ sidebar.classList.add('open'); overlay.classList.add('show'); });
+  overlay.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+
+  const headings = Array.from(content.querySelectorAll('h2, h3, h4'));
+  const links = [];
+  headings.forEach(h=>{
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#'+h.id;
+    a.textContent = h.textContent;
+    a.className = h.tagName === 'H2' ? 'lvl2' : (h.tagName === 'H3' ? 'lvl3' : 'lvl4');
+    a.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+    li.appendChild(a);
+    tocEl.appendChild(li);
+    links.push({id:h.id, el:a});
+  });
+
+  function onScroll(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop/docHeight)*100)) : 0;
+    progress.style.width = pct + '%';
+    readpct.textContent = 'Đã đọc: ' + pct + '%';
+    let currentId = links[0] ? links[0].id : null;
+    for (const h of headings){
+      const rect = h.getBoundingClientRect();
+      if (rect.top - 90 <= 0) currentId = h.id;
+    }
+    links.forEach(l=> l.el.classList.toggle('active', l.id === currentId));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const blocks = Array.from(content.querySelectorAll('p, li, td'));
+  blocks.forEach((el, i)=>{ el.setAttribute('data-hid', 'b'+i); });
+
+  function getTextOffset(container, node, offset){
+    let total = 0; let found = false;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while(n = walker.nextNode()){
+      if (n === node){ total += offset; found = true; break; }
+      total += n.textContent.length;
+    }
+    return found ? total : null;
+  }
+
+  function wrapRange(container, start, end, hlid){
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let pos = 0; let n; const toWrap = [];
+    while(n = walker.nextNode()){
+      const len = n.textContent.length;
+      const nStart = pos, nEnd = pos+len;
+      if (nEnd > start && nStart < end){
+        const wStart = Math.max(0, start-nStart);
+        const wEnd = Math.min(len, end-nStart);
+        toWrap.push({node:n, wStart, wEnd});
+      }
+      pos += len;
+      if (pos >= end) break;
+    }
+    toWrap.reverse().forEach(({node, wStart, wEnd})=>{
+      const range = document.createRange();
+      range.setStart(node, wStart);
+      range.setEnd(node, wEnd);
+      const mark = document.createElement('mark');
+      mark.className = 'hl';
+      mark.setAttribute('data-hlid', hlid);
+      mark.title = 'Bấm để xoá highlight';
+      try{ range.surroundContents(mark); }catch(e){}
+    });
+  }
+
+  function loadHighlights(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list.forEach(item=>{
+      const container = content.querySelector('[data-hid="'+item.bid+'"]');
+      if (container) wrapRange(container, item.start, item.end, item.id);
+    });
+    updateHlCount();
+  }
+
+  function saveHighlight(bid, start, end, text){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    list.push({id, bid, start, end, text});
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateHlCount();
+  }
+
+  function removeHighlight(hlid){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list = list.filter(x=>x.id !== hlid);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    document.querySelectorAll('mark.hl[data-hlid="'+hlid+'"]').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  }
+
+  function updateHlCount(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    hlcount.textContent = list.length + ' đoạn đã highlight';
+  }
+
+  content.addEventListener('click', (e)=>{
+    if (e.target.tagName === 'MARK' && e.target.classList.contains('hl')){
+      const hlid = e.target.getAttribute('data-hlid');
+      if (confirm('Xoá highlight này?')) removeHighlight(hlid);
+    }
+  });
+
+  clearHlBtn.addEventListener('click', ()=>{
+    if (!confirm('Xoá toàn bộ highlight đã lưu?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('mark.hl').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  });
+
+  let pendingSelection = null;
+  document.addEventListener('mouseup', (e)=>{
+    if (e.target === hlbtn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0){ hlbtn.style.display='none'; return; }
+    const range = sel.getRangeAt(0);
+    const container = range.commonAncestorContainer;
+    const el = container.nodeType === 1 ? container : container.parentElement;
+    const block = el.closest ? el.closest('[data-hid]') : null;
+    if (!block || !content.contains(block)){ hlbtn.style.display='none'; return; }
+    const start = getTextOffset(block, range.startContainer, range.startOffset);
+    const end = getTextOffset(block, range.endContainer, range.endOffset);
+    if (start === null || end === null || end <= start){ hlbtn.style.display='none'; return; }
+    pendingSelection = { bid: block.getAttribute('data-hid'), start, end, text: sel.toString() };
+    const rect = range.getBoundingClientRect();
+    hlbtn.style.left = (window.scrollX + rect.left + rect.width/2 - 34) + 'px';
+    hlbtn.style.top = (window.scrollY + rect.top - 38) + 'px';
+    hlbtn.style.display = 'block';
+  });
+
+  hlbtn.addEventListener('mousedown', (e)=> e.preventDefault());
+  hlbtn.addEventListener('click', ()=>{
+    if (!pendingSelection) return;
+    const { bid, start, end } = pendingSelection;
+    const container = content.querySelector('[data-hid="'+bid+'"]');
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    if (container) wrapRange(container, start, end, id);
+    saveHighlight(bid, start, end, pendingSelection.text);
+    window.getSelection().removeAllRanges();
+    hlbtn.style.display = 'none';
+    pendingSelection = null;
+  });
+
+  document.addEventListener('mousedown', (e)=>{
+    if (e.target !== hlbtn) hlbtn.style.display = 'none';
+  });
+
+  loadHighlights();
+})();
+</script>
+</body>
+</html>
