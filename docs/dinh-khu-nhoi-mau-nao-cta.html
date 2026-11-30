@@ -100,6 +100,13 @@
   .order{background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #15803D;border-radius:8px;padding:12px 16px;margin:16px 0;font-size:14.5px}
   .order .ot{font-weight:700;color:#14532D;font-size:13px;letter-spacing:.03em;margin-bottom:6px}
   .order ol,.order ul{margin:0}
+.chn{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr;gap:4px;align-items:stretch;margin:8px 0}
+  .chn .c{border-radius:8px;padding:8px 10px;font-size:14px;line-height:1.45}.chn .c1{background:#FEF3C7}.chn .c2{background:#E0F2FE}.chn .c3{background:#FCE7F3;font-weight:600}
+  .chn .a{display:flex;align-items:center;justify-content:center;color:#64748B;font-weight:700}
+  .chn-h{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr;gap:4px;font-size:11.5px;font-weight:700;color:#64748B;letter-spacing:.04em;margin-top:14px}
+  .chn-h span:nth-child(2n){visibility:hidden}
+  @media(max-width:560px){.chn,.chn-h{grid-template-columns:1fr}.chn .a{transform:rotate(90deg);height:14px}.chn-h{display:none}.chn .c1:before{content:"TRIỆU CHỨNG · ";font-size:11px;color:#92400E;font-weight:700}.chn .c2:before{content:"VÙNG NÃO · ";font-size:11px;color:#075985;font-weight:700}.chn .c3:before{content:"ĐỘNG MẠCH · ";font-size:11px;color:#9D174D;font-weight:700}}
+  .why{border-left:3px solid var(--accent);padding:4px 0 4px 14px;margin:10px 0;font-size:15px}
   .trap{background:#FEF3F2;border:1px solid #FECDCA;border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14.5px}
   .trap .tt{font-weight:700;color:#B42318;font-size:13px;margin-bottom:6px}
   .easy{background:#FFFBEB;border:1px solid #FDE68A;border-left:4px solid #D97706;border-radius:8px;padding:14px 18px;margin:18px 0;font-size:15px}
@@ -153,11 +160,11 @@
 </ol>
 </div>
 
-<h2 id="h-gp">1. Giải phẫu chức năng mạch máu não</h2>
-<div class="easy"><div class="et">NGUYÊN TẮC ĐỂ NHỚ</div>
-Não được nuôi bởi <strong>hai hệ</strong>: <strong>tuần hoàn trước</strong> (hai động mạch cảnh trong → động mạch não trước và não giữa, nuôi khoảng 2/3 trước bán cầu) và <strong>tuần hoàn sau</strong> (hai động mạch đốt sống → thân nền → động mạch não sau, nuôi thân não, tiểu não, đồi thị, thuỳ chẩm, mặt dưới thuỳ thái dương). Hai hệ nối với nhau qua <strong>đa giác Willis</strong>. Mỗi động mạch có hai loại nhánh: <strong>nhánh vỏ (nông)</strong> — có tuần hoàn bàng hệ màng mềm nên tắc thường gây ổ nhồi máu thay đổi tuỳ bàng hệ; và <strong>nhánh xuyên (sâu)</strong> — là động mạch tận, không có bàng hệ, tắc là nhồi máu (ổ khuyết, hạch nền, đồi thị, thân não).
-</div>
-
+<h2 id="h-gp">1. Giải phẫu chức năng mạch máu não (bản gọn)</h2>
+<div class="easy"><div class="et">CHỈ CẦN NHỚ 3 Ý</div>
+1) <strong>Hai hệ:</strong> tuần hoàn trước (2 ICA → ACA + MCA, nuôi 2/3 trước bán cầu) và tuần hoàn sau (2 đốt sống → thân nền → PCA, nuôi thân não, tiểu não, đồi thị, thuỳ chẩm, mặt dưới thái dương). Nối nhau qua đa giác Willis.<br>
+2) <strong>Hai loại nhánh:</strong> nhánh <strong>vỏ</strong> chạy trên bề mặt, có bàng hệ → tắc gây nhồi máu vỏ rộng, có dấu vỏ. Nhánh <strong>xuyên</strong> đâm thẳng vào sâu, là nhánh tận, không có bàng hệ → tắc gây ổ nhỏ (ổ khuyết) với hội chứng "đơn thuần".<br>
+3) <strong>Ba động mạch lớn chia bán cầu theo vùng:</strong> ACA = mặt TRONG (chân), MCA = mặt NGOÀI (mặt, tay, ngôn ngữ, chú ý), PCA = phía SAU – DƯỚI (thị giác, trí nhớ, đồi thị).</div>
 <figure class="fig"><div class="zh">Chạm vào hình để phóng to / thu nhỏ</div>
 <svg viewBox="0 0 600 600" role="img" aria-label="Sơ đồ đa giác Willis và các đoạn động mạch não">
 <defs><marker id="w1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
@@ -245,41 +252,78 @@ Não được nuôi bởi <strong>hai hệ</strong>: <strong>tuần hoàn trư�
 </svg>
 <figcaption>Hình 1 (tự vẽ, sơ đồ hoá). Đa giác Willis và tên các đoạn. M1 cho các nhánh bèo vân (nhánh xuyên) nuôi hạch nền – bao trong; A1 và đoạn đầu A2 cho động mạch quặt ngược Heubner; P1 cho các nhánh xuyên đồi thị – não giữa; động mạch mạch mạc trước tách từ ICA ngay sau động mạch thông sau.</figcaption>
 </figure>
-
-<h3 id="h-gp-tr">1.1. Tuần hoàn trước</h3>
+<h3 id="h-gp-tr">1.1. Mỗi động mạch nuôi gì — một bảng</h3>
 <div class="tbl-wrap"><table>
-<caption>Bảng 1. Các đoạn, nhánh và vùng cấp máu — tuần hoàn trước</caption>
-<tr><th>Động mạch / đoạn</th><th>Mốc giải phẫu</th><th>Nhánh quan trọng → vùng nuôi</th><th>Ý nghĩa lâm sàng</th></tr>
-<tr><td><strong>ICA</strong> (cảnh trong) — đoạn cổ, đá, xoang hang, mỏm yên (theo Bouthillier C1–C7)</td><td>Từ chỗ chia đôi cảnh chung (ngang C3–C4) → chia thành ACA và MCA ở đoạn tận</td><td>Động mạch mắt (võng mạc) · động mạch thông sau · <strong>động mạch mạch mạc trước</strong> (cánh tay sau bao trong, dải thị, thể gối ngoài, móc hồi hải mã)</td><td>Mù một mắt thoáng qua (amaurosis fugax) = tắc mạch động mạch mắt → báo động hẹp ICA. Tắc ICA có thể không triệu chứng nếu đa giác Willis tốt, hoặc gây nhồi máu cả vùng MCA + ACA</td></tr>
-<tr><td><strong>ACA — A1</strong></td><td>Từ ICA đến động mạch thông trước</td><td>Nhánh xuyên đậu vân trong → đầu nhân đuôi, cánh tay trước bao trong</td><td>Tắc A1 thường <strong>im lặng</strong> nếu thông trước tốt (A2 nhận máu từ bên kia)</td></tr>
-<tr><td><strong>ACA — A2 → A5</strong></td><td>A2 từ thông trước đến gối thể chai; A3 quanh gối; A4–A5 trên thể chai</td><td><strong>Quặt ngược Heubner</strong> (đầu nhân đuôi, bèo, cánh tay trước bao trong) · ổ mắt – trán · cực trán · <strong>viền thể chai, quanh thể chai</strong> → mặt trong thuỳ trán – đỉnh (vùng vận động – cảm giác của <strong>chân</strong>, vùng vận động phụ), thể chai</td><td>Liệt <strong>chân &gt; tay</strong>, mất động lực (abulia), tiểu không tự chủ, phản xạ nắm</td></tr>
-<tr><td><strong>MCA — M1</strong> (đoạn ngang)</td><td>Từ chỗ chia ICA đến ngưỡng thuỳ đảo (gối)</td><td><strong>Các nhánh bèo vân</strong> (10–15 nhánh) → nhân bèo, phần trên bao trong, thân nhân đuôi; nhánh thái dương trước</td><td>Tắc <strong>M1 gần</strong> → nhồi máu cả sâu (hạch nền) lẫn vỏ. Tắc <strong>M1 xa</strong> (sau chỗ tách nhánh bèo vân) → hạch nền được tha, chỉ nhồi máu vỏ</td></tr>
-<tr><td><strong>MCA — M2</strong> (đoạn thuỳ đảo)</td><td>Chạy trên thuỳ đảo, thường chia <strong>thân trên</strong> và <strong>thân dưới</strong> (có thể chia ba)</td><td>Thân trên → thuỳ trán ngoài (vận động mặt – tay, vùng Broca, vùng mắt trán) · thân dưới → thuỳ thái dương, đỉnh dưới (vùng Wernicke, tia thị, hồi góc)</td><td>Thân trên: liệt mặt – tay + mất ngôn ngữ vận động. Thân dưới: mất ngôn ngữ cảm nhận/lú lẫn, bán manh góc trên, ít liệt</td></tr>
-<tr><td><strong>M3</strong> (nắp) → <strong>M4</strong> (vỏ)</td><td>Ra khỏi rãnh Sylvius, toả trên mặt ngoài bán cầu</td><td>Các nhánh vỏ tận</td><td>Tắc nhánh nhỏ → hội chứng vỏ khu trú (mất ngôn ngữ đơn thuần, yếu tay đơn thuần)</td></tr>
+<caption>Bảng 1. Động mạch → vùng nuôi → tắc thì mất gì</caption>
+<tr><th>Động mạch (đoạn)</th><th>Nuôi</th><th>Tắc → mất gì</th></tr>
+<tr><td><strong>ICA</strong></td><td>Động mạch mắt (võng mạc); rồi cho thông sau, mạch mạc trước; tận cùng chia ACA + MCA</td><td>Mù một mắt thoáng qua (động mạch mắt); tắc đoạn tận = vùng MCA ± ACA. Đoạn xoang hang nằm sát dây VI</td></tr>
+<tr><td><strong>Mạch mạc trước</strong> (từ ICA)</td><td>Cánh tay sau bao trong, dải thị – thể gối ngoài, hồi hải mã</td><td>Liệt + mất cảm giác + bán manh nửa người đối bên</td></tr>
+<tr><td><strong>ACA – A1</strong></td><td>Nhánh bèo vân trong (± Heubner): đầu nhân đuôi, cánh tay trước bao trong</td><td>Thường im lặng (thông trước bù); nếu có: mất động lực, yếu mặt – tay nhẹ</td></tr>
+<tr><td><strong>ACA – A2, A3</strong></td><td>Mặt trong thuỳ trán – đỉnh (vùng chân, vận động phụ, hồi đai), 4/5 trước thể chai</td><td>Chân &gt; tay, mất động lực, phản xạ nắm, tiểu không tự chủ</td></tr>
+<tr><td><strong>MCA – M1</strong></td><td>Nhánh bèo vân ngoài: nhân bèo, bao trong phần trên, thân nhân đuôi</td><td>M1 gần: nhồi máu sâu + vỏ (liệt cả chân). M1 xa: tha hạch nền</td></tr>
+<tr><td><strong>MCA – M2 thân trên</strong></td><td>Trán ngoài: vận động mặt – tay, Broca, vùng mắt trán</td><td>Liệt mặt – tay, mất ngôn ngữ Broca, lệch mắt</td></tr>
+<tr><td><strong>MCA – M2 thân dưới</strong></td><td>Thái dương – đỉnh dưới: Wernicke, hồi góc, tia thị</td><td>Wernicke (trái) hoặc lãng quên (phải), bán manh góc trên, ít liệt</td></tr>
+<tr><td><strong>Thông sau</strong></td><td>Đồi thị trước. PCA "bào thai" (20–30%): PCA lấy máu từ ICA</td><td>Thờ ơ, trí nhớ; tắc ICA kéo theo cả vùng PCA</td></tr>
+<tr><td><strong>PCA – P1</strong></td><td>Nhánh xuyên đồi thị cạnh giữa, não giữa (± Percheron)</td><td>Giảm ý thức, liệt nhìn dọc; Weber</td></tr>
+<tr><td><strong>PCA – P2 → P4</strong></td><td>Đồi thị bụng sau, hồi hải mã, vỏ chẩm (rãnh cựa), lồi thể chai</td><td>Bán manh, mất cảm giác kiểu đồi thị, trí nhớ, mất đọc không mất viết</td></tr>
+<tr><td><strong>Đốt sống (V4)</strong></td><td>PICA: hành não bên + tiểu não dưới. Gai trước: hành não giữa</td><td>Wallenberg, Déjérine, nhồi máu tiểu não dưới</td></tr>
+<tr><td><strong>Thân nền</strong></td><td>Nhánh xuyên: cầu não giữa. AICA: cầu não bên dưới, tiểu não trước, tai trong. SCA: tiểu não trên, não giữa bên</td><td>Khoá trong, liệt tứ chi; AICA: điếc + liệt mặt ngoại biên; SCA: thất điều chi</td></tr>
 </table></div>
-<p style="font-size:14px"><span class="src s-b">Giải phẫu</span>. Biến thể hay gặp: <strong>A1 thiểu sản</strong> (một A1 nuôi cả hai A2 — tắc A1 bên trội có thể gây nhồi máu ACA hai bên), <strong>ACA đơn (azygos)</strong>, M1 chia sớm.</p>
-
-<h3 id="h-gp-sau">1.2. Tuần hoàn sau</h3>
-<div class="tbl-wrap"><table>
-<caption>Bảng 2. Các đoạn, nhánh và vùng cấp máu — tuần hoàn sau</caption>
-<tr><th>Động mạch</th><th>Nhánh → vùng nuôi</th><th>Ý nghĩa lâm sàng</th></tr>
-<tr><td><strong>Đốt sống</strong> V1 (gốc → lỗ ngang C6), V2 (trong lỗ ngang), V3 (vòng quanh đốt đội), <strong>V4</strong> (trong sọ)</td><td>V4 cho <strong>PICA</strong> (hành não bên, mặt dưới tiểu não) và động mạch gai trước (hành não giữa); hai đốt sống hợp thành thân nền ở bờ dưới cầu não</td><td>Tắc V4/PICA → <strong>Wallenberg</strong>, nhồi máu tiểu não dưới. Một đốt sống thiểu sản thường gặp (bình thường)</td></tr>
-<tr><td><strong>Thân nền</strong></td><td>Nhánh xuyên cạnh giữa và mũ ngắn → cầu não · <strong>AICA</strong> → cầu não bên dưới, tiểu não trước dưới, <strong>tai trong</strong> (động mạch mê nhĩ) · <strong>SCA</strong> → mặt trên tiểu não, não giữa bên</td><td>Tắc thân nền: hôn mê, liệt tứ chi, hội chứng khoá trong, thường có tiền triệu dao động. AICA: chóng mặt + điếc đột ngột</td></tr>
-<tr><td><strong>PCA — P1</strong> (từ đỉnh thân nền đến thông sau)</td><td><strong>Nhánh xuyên đồi thị (cạnh giữa)</strong> → đồi thị giữa, não giữa; biến thể <strong>động mạch Percheron</strong> (một thân nuôi đồi thị giữa hai bên)</td><td>Tắc → nhồi máu đồi thị cạnh giữa ± não giữa: ngủ gà, liệt nhìn dọc, rối loạn trí nhớ; Weber</td></tr>
-<tr><td><strong>PCA — P2 → P4</strong></td><td>Nhánh đồi thị – gối (đồi thị bụng sau → cảm giác) · mạch mạc sau (gối thể, đồi thị sau) · nhánh thái dương dưới (hồi hải mã) · <strong>cựa – chẩm đỉnh</strong> (vỏ thị giác)</td><td>Bán manh đồng danh, mất cảm giác nửa người kiểu đồi thị, rối loạn trí nhớ, mất đọc không mất viết</td></tr>
-<tr><td><strong>Động mạch thông sau</strong></td><td>Nhánh củ – đồi thị (đồi thị trước)</td><td>PCA "bào thai" (PCA nhận máu chủ yếu từ ICA qua thông sau, P1 nhỏ) — gặp ~ 20–30%: tắc ICA có thể gây nhồi máu cả vùng PCA</td></tr>
-</table></div>
-
-<h3 id="h-gp-vung">1.3. Vùng cấp máu trên lát cắt ngang và đứng ngang</h3>
+<h3 id="h-gp-vung">1.2. Bản đồ vùng cấp máu (slide bài giảng)</h3>
+<p style="font-size:14.5px">Mã màu chung: <strong style="color:#B91C1C">ACA đỏ</strong> · <strong style="color:#A16207">MCA vàng</strong> · <strong style="color:#15803D">PCA xanh lá</strong> · bèo vân ngoài cam · mạch mạc trước xanh lơ · PICA xanh dương · AICA hồng · SCA tím nhạt. Xem theo thứ tự từ dưới lên; riêng Hình 2F (tiểu não) dùng màu khác, có ghi chú.</p>
+<figure class="fig"><div class="zh">Chạm vào hình để phóng to / thu nhỏ</div>
+<img src="img/dinh-khu/muc-hanh-cau-nao.jpg" alt="Vùng cấp máu ở mức hành não và cầu não" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block;margin:6px 0">
+<figcaption><strong>Hình 2A.</strong> Mức thấp. <strong>Trái — mức hành não:</strong> <span style="color:#1D4ED8;font-weight:bold">xanh dương đậm = PICA</span> (phần lớn mặt dưới tiểu não), <span style="color:#DB2777;font-weight:bold">hồng = AICA</span> (dải trước ngoài), <span style="color:#0284C7;font-weight:bold">xanh nhạt = nhánh động mạch đốt sống</span> nuôi hành não. Thuỳ trán dưới: ACA đỏ và MCA vàng; thuỳ thái dương dưới trong: PCA xanh lá. <strong>Phải — mức cầu não:</strong> <span style="color:#7C3AED;font-weight:bold">tím nhạt = SCA</span> (phần trên tiểu não), PICA còn một viền sau dưới, AICA hai bên, <span style="color:#15803D;font-weight:bold">xanh lá = nhánh thân nền</span> nuôi cầu não, <span style="color:#0891B2;font-weight:bold">xanh lơ = AChA</span> (thái dương trong, hồi hải mã). <span class="src s-e">Bài giảng RadiologyShare – DrThuan</span></figcaption>
+</figure>
+<figure class="fig"><div class="zh">Chạm vào hình để phóng to / thu nhỏ</div>
+<img src="img/dinh-khu/muc-nao-giua-hach-nen.jpg" alt="Vùng cấp máu ở mức não giữa và hạch nền" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block;margin:6px 0">
+<figcaption><strong>Hình 2B.</strong> Mức giữa. <strong>Trái — mức não giữa:</strong> SCA (tím nhạt) chiếm thuỳ nhộng và tiểu não trên; não giữa và đồi thị dưới do nhánh xuyên PCA (xanh lá); đầu nhân đuôi do bèo vân trong (đỏ đậm); nhân bèo do LSA (cam); AChA (xanh lơ) nằm giữa nhân bèo và đồi thị. <strong>Phải — mức hạch nền:</strong> từ trước ra sau là ACA (đỏ), LSA (cam), AChA (xanh lơ, cánh tay sau bao trong), đồi thị (xanh lá, thông sau/P1/P2), rồi PCA ở thuỳ chẩm. Hai mức cao hơn xem Hình 2C. <span class="src s-e">Bài giảng RadiologyShare – DrThuan</span></figcaption>
+</figure>
 <figure class="fig"><div class="zh">Chạm vào hình để phóng to / thu nhỏ</div>
 <img src="img/dinh-khu/muc-than-nao-that-ban-bau-duc.jpg" alt="Vùng cấp máu ACA, MCA, PCA ở mức thân não thất bên và trung tâm bán bầu dục" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block;margin:6px 0">
-<figcaption><strong>Hình 2A.</strong> Vùng cấp máu vỏ não ở hai mức cao: bên trái là mức thân não thất bên, bên phải là trung tâm bán bầu dục. <strong style="color:#B91C1C">Đỏ = ACA</strong>: một dải cạnh đường giữa ở 2/3 trước, chính là vùng vận động – cảm giác của chân. <strong style="color:#A16207">Vàng = MCA</strong>: toàn bộ mặt ngoài. <strong style="color:#15803D">Xanh lá = PCA</strong>: 1/3 sau cạnh đường giữa. Ở mức thân não thất còn thấy <strong>LSA</strong> (cam, nhánh bèo vân ngoài) và <strong>AChA</strong> (xanh lơ, mạch mạc trước) cạnh não thất. Ranh giới giữa các màu là vùng giáp ranh (xem Hình 2c). <span class="src s-e">Bài giảng RadiologyShare – DrThuan</span></figcaption>
+<figcaption><strong>Hình 2C.</strong> Vùng cấp máu vỏ não ở hai mức cao: bên trái là mức thân não thất bên, bên phải là trung tâm bán bầu dục. <strong style="color:#B91C1C">Đỏ = ACA</strong>: một dải cạnh đường giữa ở 2/3 trước, chính là vùng vận động – cảm giác của chân. <strong style="color:#A16207">Vàng = MCA</strong>: toàn bộ mặt ngoài. <strong style="color:#15803D">Xanh lá = PCA</strong>: 1/3 sau cạnh đường giữa. Ở mức thân não thất còn thấy <strong>LSA</strong> (cam, nhánh bèo vân ngoài) và <strong>AChA</strong> (xanh lơ, mạch mạc trước) cạnh não thất. Ranh giới giữa các màu là vùng giáp ranh (xem Hình 5e, mục 5.6). <span class="src s-e">Bài giảng RadiologyShare – DrThuan</span></figcaption>
 </figure>
 <figure class="fig"><div class="zh">Chạm vào hình để phóng to / thu nhỏ</div>
 <img src="img/dinh-khu/nhan-xam-sau.jpg" alt="Cấp máu nhân xám sâu: bèo vân trong, bèo vân ngoài, mạch mạc trước, thông sau và P1, P2" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block;margin:6px 0">
-<figcaption><strong>Hình 2B.</strong> Cấp máu nhân xám sâu ở mức hạch nền – đồi thị. <strong style="color:#DC2626">Đỏ = nhánh bèo vân trong</strong> (từ A1, gồm cả Heubner): đầu nhân đuôi, cánh tay trước bao trong. <strong style="color:#C2410C">Cam/vàng cam = nhánh bèo vân ngoài</strong> (từ M1): nhân bèo, thân nhân đuôi. <strong style="color:#0891B2">Xanh lơ = động mạch mạch mạc trước</strong>: cánh tay sau bao trong. <strong style="color:#15803D">Xanh lá = thông sau, P1, P2 (PCA)</strong>: đồi thị. <span class="src s-e">Bài giảng RadiologyShare – DrThuan</span></figcaption>
+<figcaption><strong>Hình 2D.</strong> Cấp máu nhân xám sâu ở mức hạch nền – đồi thị. <strong style="color:#DC2626">Đỏ = nhánh bèo vân trong</strong> (từ A1, gồm cả Heubner): đầu nhân đuôi, cánh tay trước bao trong. <strong style="color:#C2410C">Cam/vàng cam = nhánh bèo vân ngoài</strong> (từ M1): nhân bèo, thân nhân đuôi. <strong style="color:#0891B2">Xanh lơ = động mạch mạch mạc trước</strong>: cánh tay sau bao trong. <strong style="color:#15803D">Xanh lá = thông sau, P1, P2 (PCA)</strong>: đồi thị. <span class="src s-e">Bài giảng RadiologyShare – DrThuan</span></figcaption>
 </figure>
+<figure class="fig"><div class="zh">Chạm vào hình để phóng to / thu nhỏ</div>
+<img src="img/dinh-khu/pca-vung.jpg" alt="Vùng cấp máu PCA nhìn từ mặt ngoài, mặt trong, mặt trên và mặt dưới bán cầu" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block;margin:6px 0">
+<figcaption><strong>Hình 2E.</strong> Vùng PCA (tô tím) nhìn từ bốn mặt của bán cầu:
+<br>• <strong>Mặt ngoài</strong> (trên trái): chỉ phần dưới thái dương và cực chẩm.
+<br>• <strong>Mặt trong</strong> (trên phải): toàn bộ thuỳ chẩm quanh rãnh cựa, lồi thể chai, thái dương trong.
+<br>• <strong>Mặt trên</strong> (dưới trái): một mảng nhỏ ở cực sau.
+<br>• <strong>Mặt dưới</strong> (dưới phải): gần hết mặt dưới thái dương – chẩm.
+<br>Vì vậy tắc PCA biểu hiện chủ yếu là bán manh và rối loạn trí nhớ, ít khi yếu chi. <span class="src s-e">Bài giảng RadiologyShare – DrThuan</span></figcaption>
+</figure>
+<figure class="fig"><div class="zh">Chạm vào hình để phóng to / thu nhỏ</div>
+<img src="img/dinh-khu/tieu-nao-3-muc.jpg" alt="Vùng cấp máu tiểu não ở 3 mức cắt: PICA, AICA, nhánh xuyên thân nền, SCA" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block;margin:6px 0">
+<figcaption><strong>Hình 2F.</strong> Tiểu não ở 3 mức cắt; hình nhỏ bên trái cho biết vị trí các mức 1–2–3. <strong>Chú ý: slide này dùng bộ màu KHÁC các hình trên</strong>: <span style="color:#E11D48;font-weight:bold">hồng = PICA</span>, <span style="color:#CA8A04;font-weight:bold">vàng = AICA</span>, <span style="color:#0284C7;font-weight:bold">xanh nhạt = nhánh xuyên thân nền</span>, <span style="color:#15803D;font-weight:bold">xanh lá = SCA</span>.
+<br>• <strong>Mức 1</strong> (hành não): PICA chiếm gần hết bán cầu tiểu não và cả phần hành não bên (mũi tên trắng: vùng Wallenberg); AICA chỉ là một dải ngoài.
+<br>• <strong>Mức 2</strong> (cầu não dưới): PICA vẫn ở mặt dưới (mũi tên trắng), AICA ở dải trước ngoài, thân nền nuôi cầu não.
+<br>• <strong>Mức 3</strong> (cầu não trên – não giữa): SCA chiếm phần lớn, AICA thu nhỏ thành dải bên (mũi tên xanh), PICA chỉ còn ở hai góc sau dưới.
+<br>Quy luật: <strong>đi lên thì PICA nhường chỗ cho SCA</strong>. <span class="src s-e">Bài giảng RadiologyShare – DrThuan</span></figcaption>
+</figure>
+<h3 id="h-gp-bt">1.3. Biến thể làm "lệch" lâm sàng</h3>
+<ul>
+<li><strong>Đa giác Willis đủ và cân đối ở &lt; 1/2 số người</strong> → cùng chỗ tắc nhưng triệu chứng khác nhau giữa các bệnh nhân.</li>
+<li><strong>A1 thiểu sản / ACA đơn</strong> → một cục tắc gây nhồi máu ACA hai bên (liệt hai chân, câm bất động).</li>
+<li><strong>PCA bào thai</strong> → tắc ICA gây nhồi máu cả thuỳ chẩm.</li>
+<li><strong>Động mạch Percheron</strong> → một nhánh nuôi đồi thị cạnh giữa hai bên.</li>
+<li><strong>Đốt sống thiểu sản</strong> (thường bên phải) → biến thể bình thường, đừng đọc là tắc.</li>
+</ul>
+<h2 id="h-nt">2. Định khu tại giường: hiểu cơ chế từng triệu chứng</h2>
+<div class="easy"><div class="et">CÁCH NGHĨ — 3 BƯỚC</div>
+Đừng học thuộc "triệu chứng X = động mạch Y". Hãy đi theo chuỗi:<br>
+<strong>① Mất chức năng gì?</strong> → <strong>② Cấu trúc nào làm chức năng đó</strong> (vùng vỏ, bó sợi trắng, nhân, dây sọ — và nó nằm ở đâu)? → <strong>③ Động mạch nào nuôi cấu trúc đó?</strong><br>
+Một triệu chứng thường có vài khả năng. Lấy <strong>giao điểm</strong> của 2–3 triệu chứng đi kèm là ra một chỗ duy nhất. Ví dụ: liệt nửa người (vỏ, bao trong hoặc thân não) + mất ngôn ngữ (vỏ bán cầu trái) → chỉ còn vỏ bán cầu trái → MCA trái.</div>
+<p style="font-size:14px">Mỗi mục dưới đây có ba phần: <strong>vì sao</strong> (đường dẫn truyền/vùng chức năng), các <strong>chuỗi suy luận</strong> (triệu chứng → vùng não → động mạch), và <strong>mẹo phân biệt</strong>. Trên điện thoại mỗi chuỗi xếp dọc, có nhãn từng ô.</p>
 
+<h3 id="h-nt-vd">2.1. Yếu, liệt — đi theo bó vỏ – gai</h3>
+<div class="why"><strong>Vì sao:</strong> bó vận động bắt đầu ở hồi trước trung tâm, nơi cơ thể được "vẽ" ngược (Hình 3): <strong>chân ở mặt trong</strong> bán cầu, <strong>tay và mặt ở mặt ngoài</strong>. Từ vỏ, bó sợi chạy xuống, <strong>dồn chặt dần</strong> qua vành tia → cánh tay sau bao trong → cuống não → cầu não → tháp hành → <strong>bắt chéo ở hành não dưới</strong>. Vì vậy:<br>
+• Ở <strong>vỏ</strong>, các vùng nằm xa nhau, nên một nhánh vỏ chỉ làm liệt một phần (mặt – tay HOẶC chân) và luôn kèm chức năng vỏ lân cận (ngôn ngữ, cảm giác vỏ, lệch mắt).<br>
+• Ở <strong>bao trong/cầu não</strong>, sợi dồn chặt, nên một ổ nhỏ cũng liệt ĐỀU mặt – tay – chân, mà không có dấu vỏ.<br>
+• Ở <strong>thân não</strong>, bó tháp đi cạnh nhân dây sọ (chưa bắt chéo), nên liệt dây sọ cùng bên + liệt chi đối bên = <strong>bắt chéo</strong>.</div>
 <figure class="fig"><div class="zh">Chạm vào hình để phóng to / thu nhỏ</div>
 <svg viewBox="0 0 600 400" role="img" aria-label="Lát cắt đứng ngang: vùng vận động chân do ACA, tay mặt do MCA, bao trong do nhánh xuyên">
 <style>.dhl{font-size:13px;font-family:sans-serif;fill:#111827}.dhb{font-size:14px;font-weight:bold;font-family:sans-serif}</style>
@@ -314,153 +358,139 @@ Não được nuôi bởi <strong>hai hệ</strong>: <strong>tuần hoàn trư�
 </svg>
 <figcaption>Hình 3 (tự vẽ). Lát cắt đứng ngang qua vùng vận động (một bán cầu) — bản đồ "người tí hon" vận động giải thích vì sao ACA gây liệt chân, MCA gây liệt mặt – tay, còn ổ khuyết bao trong gây liệt đều ba vùng.</figcaption>
 </figure>
+<div class="chn-h"><span>TRIỆU CHỨNG</span><span></span><span>VÙNG NÃO (VÌ SAO)</span><span></span><span>ĐỘNG MẠCH</span></div>
+<div class="chn"><div class="c c1">Liệt mặt – tay &gt; chân + mất ngôn ngữ/lãng quên/lệch mắt</div><div class="a">→</div><div class="c c2">Vỏ vận động mặt ngoài + vùng vỏ lân cận</div><div class="a">→</div><div class="c c3">MCA (M1/M2 thân trên) đối bên</div></div>
+<div class="chn"><div class="c c1">Liệt chân &gt; tay, mặt bình thường + mất động lực, tiểu không tự chủ</div><div class="a">→</div><div class="c c2">Mặt trong thuỳ trán (vùng chân, vận động phụ, trung khu bàng quang)</div><div class="a">→</div><div class="c c3">ACA đối bên</div></div>
+<div class="chn"><div class="c c1">Liệt ĐỀU mặt – tay – chân, không dấu vỏ</div><div class="a">→</div><div class="c c2">Cánh tay sau bao trong hoặc chân cầu não (sợi dồn chặt)</div><div class="a">→</div><div class="c c3">Nhánh xuyên: bèo vân ngoài (M1), mạch mạc trước, xuyên thân nền</div></div>
+<div class="chn"><div class="c c1">Liệt dây sọ cùng bên + liệt chi đối bên</div><div class="a">→</div><div class="c c2">Thân não; dây sọ nào bị cho biết tầng (mục 2.9)</div><div class="a">→</div><div class="c c3">Nhánh xuyên P1/thân nền/đốt sống</div></div>
+<div class="chn"><div class="c c1">Yếu đơn độc bàn tay, giống liệt dây thần kinh quay/trụ</div><div class="a">→</div><div class="c c2">'Núm tay' trên hồi trước trung tâm</div><div class="a">→</div><div class="c c3">Nhánh vỏ nhỏ MCA (thường do tắc mạch)</div></div>
+<div class="chn"><div class="c c1">Liệt tứ chi + câm, nhưng tỉnh, còn nhìn dọc</div><div class="a">→</div><div class="c c2">Bó tháp và vỏ – hành ở phần bụng cầu não HAI bên</div><div class="a">→</div><div class="c c3">Thân nền</div></div>
+<p style="font-size:14.5px"><strong>Liệt mặt kiểu gì?</strong> Nhân VII nửa trên mặt nhận sợi từ cả hai bán cầu, nửa dưới chỉ từ bán cầu đối bên. Vì vậy tổn thương <strong>trên nhân</strong> (vỏ, bao trong) chỉ liệt nửa dưới mặt, tha trán, cùng bên liệt chi. Tổn thương <strong>nhân/dây VII ở cầu não</strong> làm liệt cả trán (ngoại biên), cùng bên tổn thương, đối bên liệt chi.</p>
 
-<h3 id="h-gp-mau">1.4. Nhận dạng mạch máu theo mã màu — đối chiếu bài giảng giải phẫu</h3>
-<div class="easy"><div class="et">CÁCH DÙNG PHẦN NÀY</div>
-Phần này đối chiếu với bài giảng giải phẫu mạch máu não (RadiologyShare – DrThuan) mà bạn học trên YouTube. Bài giảng nhận dạng mạch và vùng cấp máu bằng <strong>màu</strong>; mình giữ đúng bộ màu đó để bạn nhìn hình là nhớ lại được. Học theo thứ tự: <strong>10 thành phần đa giác Willis → các đoạn và nhánh của từng động mạch → nhánh xuyên nuôi cấu trúc sâu → bản đồ màu vùng cấp máu trên lát cắt ngang</strong>.<br>Quy ước màu vùng cấp máu dùng chung cho Hình 2A, 2B, 2b và 3 (riêng hình tiểu não 2e dùng màu khác, có ghi chú): <strong style="color:#B91C1C">ACA đỏ</strong> · <strong style="color:#A16207">MCA vàng</strong> · <strong style="color:#15803D">PCA xanh lá</strong> · AChA xanh lơ · bèo vân ngoài cam · đồi thị xanh lá đậm. Riêng Hình 1 tô màu theo từng hệ động mạch để dễ phân biệt các đoạn.</div>
+<h3 id="h-nt-cg">2.2. Rối loạn cảm giác — hai đường bắt chéo ở hai chỗ khác nhau</h3>
+<div class="why"><strong>Vì sao:</strong><br>
+• <strong>Đau – nhiệt thân, chi</strong> (bó gai – đồi thị) bắt chéo ngay ở <strong>tuỷ</strong>, nên trong thân não nó đã ở phía đối diện và chạy ở <strong>phía ngoài</strong>.<br>
+• <strong>Sờ tinh, rung, vị thế</strong> (cột sau → liềm giữa) bắt chéo ở <strong>hành não</strong>, rồi chạy ở <strong>phía trong</strong>.<br>
+• <strong>Đau – nhiệt mặt</strong> đi xuống trong bó tuỷ sống V <strong>cùng bên</strong> ở hành não, chưa bắt chéo.<br>
+• Tất cả hội tụ ở <strong>đồi thị bụng sau</strong>, rồi lên vỏ đỉnh, nơi cảm giác được "phân tích" (nhận đồ vật trong tay, phân biệt hai điểm).</div>
+<div class="chn-h"><span>TRIỆU CHỨNG</span><span></span><span>VÙNG NÃO (VÌ SAO)</span><span></span><span>ĐỘNG MẠCH</span></div>
+<div class="chn"><div class="c c1">Đau – nhiệt mặt CÙNG bên + thân chi ĐỐI bên (bắt chéo cảm giác)</div><div class="a">→</div><div class="c c2">Hành não bên: bó tuỷ sống V (chưa bắt chéo) nằm cạnh bó gai – đồi thị (đã bắt chéo)</div><div class="a">→</div><div class="c c3">PICA / V4 → Wallenberg</div></div>
+<div class="chn"><div class="c c1">Mất mọi loại cảm giác nửa người, cả mặt (kiểu tay – miệng), không yếu</div><div class="a">→</div><div class="c c2">Đồi thị bụng sau — nơi mọi đường cảm giác hội tụ</div><div class="a">→</div><div class="c c3">Nhánh đồi thị – gối của P2 (PCA)</div></div>
+<div class="chn"><div class="c c1">Cảm giác thô còn, nhưng không nhận ra đồ vật trong tay, không phân biệt hai điểm, không nhận số vẽ trên da</div><div class="a">→</div><div class="c c2">Vỏ đỉnh (cảm giác 'phân tích')</div><div class="a">→</div><div class="c c3">MCA (thân trên/dưới)</div></div>
+<div class="chn"><div class="c c1">Mất cảm giác sâu nửa người đối bên + liệt đối bên tha mặt + lưỡi lệch</div><div class="a">→</div><div class="c c2">Hành não TRONG: liềm giữa + tháp + dây XII</div><div class="a">→</div><div class="c c3">Nhánh cạnh giữa đốt sống/gai trước → Déjérine</div></div>
+<p style="font-size:14.5px"><strong>Mẹo:</strong> rối loạn cảm giác "đều nửa người" mà không yếu là đồi thị. Kèm liệt đều là đồi thị + bao trong (ổ khuyết cảm giác – vận động). Kèm dấu vỏ là vỏ đỉnh (MCA).</p>
 
+<h3 id="h-nt-nn">2.3. Mất ngôn ngữ — vùng quanh rãnh Sylvius bán cầu trái</h3>
+<div class="why"><strong>Vì sao:</strong> ngôn ngữ nằm ở bán cầu <strong>ưu thế</strong> (trái ở &gt; 95% người thuận tay phải), quanh rãnh Sylvius, toàn bộ trong vùng MCA.<br>
+• <strong>Broca</strong> (trán dưới) <strong>lập trình lời nói</strong>, nằm ngay trước vùng vận động mặt – tay → mất ngôn ngữ Broca hầu như luôn kèm liệt mặt – tay.<br>
+• <strong>Wernicke</strong> (thái dương trên, phía sau) <strong>giải mã âm thanh thành nghĩa</strong>, nằm xa vùng vận động nhưng sát tia thị đi qua thuỳ thái dương → kèm bán manh góc trên, ít liệt.</div>
+<div class="chn-h"><span>TRIỆU CHỨNG</span><span></span><span>VÙNG NÃO (VÌ SAO)</span><span></span><span>ĐỘNG MẠCH</span></div>
+<div class="chn"><div class="c c1">Nói ngắt quãng, khó tìm từ, hiểu tốt, lặp lại kém + liệt mặt – tay phải</div><div class="a">→</div><div class="c c2">Vùng Broca + vỏ vận động kề bên (trán ngoài)</div><div class="a">→</div><div class="c c3">M2 thân trên MCA trái</div></div>
+<div class="chn"><div class="c c1">Nói trôi chảy nhưng vô nghĩa, không hiểu, không biết mình sai + bán manh góc trên phải, ít liệt</div><div class="a">→</div><div class="c c2">Vùng Wernicke (thái dương trên sau) + quai Meyer</div><div class="a">→</div><div class="c c3">M2 thân dưới MCA trái</div></div>
+<div class="chn"><div class="c c1">Mất ngôn ngữ toàn bộ + liệt nửa người phải + lệch mắt trái</div><div class="a">→</div><div class="c c2">Cả vùng quanh Sylvius + vỏ vận động</div><div class="a">→</div><div class="c c3">M1/ICA trái (toàn bộ MCA)</div></div>
+<div class="chn"><div class="c c1">Nói rất ít, tự phát kém nhưng LẶP LẠI tốt</div><div class="a">→</div><div class="c c2">Vùng trán ngoài vùng Broca (mặt trong/giáp ranh) — đường lặp lại còn nguyên</div><div class="a">→</div><div class="c c3">ACA trái hoặc giáp ranh ACA–MCA</div></div>
+<div class="chn"><div class="c c1">Mất viết, mất tính, nhầm ngón tay, nhầm phải – trái</div><div class="a">→</div><div class="c c2">Hồi góc (đỉnh dưới) trái</div><div class="a">→</div><div class="c c3">Nhánh góc — M2 thân dưới MCA trái</div></div>
+
+<h3 id="h-nt-lq">2.4. Lãng quên nửa người — bán cầu phải "canh" cả hai bên</h3>
+<div class="why"><strong>Vì sao:</strong> chú ý không gian không chia đều cho hai bán cầu. <strong>Bán cầu phải chú ý cả hai nửa</strong> không gian, còn bán cầu trái chủ yếu chú ý nửa phải.<br>
+• Tổn thương <strong>trái</strong>: bán cầu phải vẫn "canh" được bên phải → lãng quên ít.<br>
+• Tổn thương <strong>phải</strong>: không còn ai canh bên trái → <strong>lãng quên nửa trái</strong>, kèm <strong>phủ định bệnh</strong> (không biết mình liệt).<br>
+• Mạng chú ý gồm <strong>đỉnh dưới (chỗ nối thái dương – đỉnh)</strong> và vùng mắt trán, nối với nhau qua chất trắng. Mạng này nằm chủ yếu trong vùng MCA phải.</div>
+<div class="chn-h"><span>TRIỆU CHỨNG</span><span></span><span>VÙNG NÃO (VÌ SAO)</span><span></span><span>ĐỘNG MẠCH</span></div>
+<div class="chn"><div class="c c1">Không để ý người, vật, nửa người bên trái; phủ định liệt; vẽ đồng hồ thiếu nửa trái</div><div class="a">→</div><div class="c c2">Đỉnh dưới phải (± trán phải)</div><div class="a">→</div><div class="c c3">M2 thân dưới (hoặc toàn bộ) MCA PHẢI</div></div>
+<div class="chn"><div class="c c1">Lãng quên trái + lệch mắt phải + liệt nửa trái nặng</div><div class="a">→</div><div class="c c2">Đỉnh + trán + bao trong phải</div><div class="a">→</div><div class="c c3">M1/ICA phải</div></div>
+<div class="trap"><div class="tt">BẪY</div>NIHSS cho lãng quên tối đa 2 điểm (ngôn ngữ được tới 7), nên nhồi máu bán cầu phải bị chấm thấp hơn thực tế. Lãng quên nặng là thiếu sót gây tàn phế → vẫn tiêu huyết khối.</div>
+
+<h3 id="h-nt-mat">2.5. Lệch mắt và rối loạn vận nhãn — mỗi bên "đẩy" mắt sang bên kia</h3>
+<div class="why"><strong>Vì sao:</strong> nhìn ngang được điều khiển ở hai tầng.<br>
+• <strong>Vùng mắt trán</strong> (bán cầu) đẩy mắt sang bên ĐỐI DIỆN. Hỏng một bên thì bên lành đẩy mắt về phía tổn thương: <strong>mắt nhìn về phía tổn thương</strong>, tức xa phía liệt.<br>
+• <strong>PPRF/nhân VI ở cầu não</strong> kéo mắt về CÙNG bên. Hỏng thì mắt lệch sang bên kia: <strong>mắt nhìn về phía liệt</strong>.<br>
+• <strong>Nhìn dọc</strong> do não giữa – vùng đồi thị trên điều khiển.</div>
+<div class="chn-h"><span>TRIỆU CHỨNG</span><span></span><span>VÙNG NÃO (VÌ SAO)</span><span></span><span>ĐỘNG MẠCH</span></div>
+<div class="chn"><div class="c c1">Mắt lệch về phía tổn thương, liệt nửa người đối bên</div><div class="a">→</div><div class="c c2">Vùng mắt trán (trán giữa – ngoài)</div><div class="a">→</div><div class="c c3">MCA (M2 thân trên/M1) — gợi ý TẮC MẠCH LỚN</div></div>
+<div class="chn"><div class="c c1">Mắt lệch về phía liệt, không qua được đường giữa</div><div class="a">→</div><div class="c c2">PPRF/nhân VI cầu não</div><div class="a">→</div><div class="c c3">Nhánh xuyên thân nền</div></div>
+<div class="chn"><div class="c c1">Không nhìn lên – xuống được + ngủ gà</div><div class="a">→</div><div class="c c2">Não giữa – đồi thị cạnh giữa</div><div class="a">→</div><div class="c c3">P1 / Percheron / đỉnh thân nền</div></div>
+<div class="chn"><div class="c c1">Sụp mi, giãn đồng tử, mắt lệch ngoài – xuống + liệt chi đối bên</div><div class="a">→</div><div class="c c2">Dây III đi xuyên qua cuống não</div><div class="a">→</div><div class="c c3">Nhánh xuyên P1 → Weber</div></div>
+<div class="chn"><div class="c c1">Mắt không liếc ra ngoài + liệt mặt ngoại biên cùng bên + liệt chi đối bên</div><div class="a">→</div><div class="c c2">Sợi VI, VII ở cầu não dưới, mặt bụng</div><div class="a">→</div><div class="c c3">Nhánh xuyên thân nền → Millard–Gubler</div></div>
+
+<h3 id="h-nt-tt">2.6. Mất thị trường — đi dọc đường thị giác</h3>
+<div class="why"><strong>Vì sao:</strong> đường thị giác chạy từ trước ra sau, qua nhiều vùng cấp máu:<br>
+• <strong>Võng mạc/dây thị</strong> (động mạch mắt – ICA): mất một mắt.<br>
+• <strong>Dải thị – thể gối ngoài</strong> (mạch mạc trước ± P2): bán manh đồng danh.<br>
+• <strong>Tia thị</strong> trong chất trắng: phần dưới vòng qua thái dương (quai Meyer, M2 thân dưới) mang thị trường TRÊN; phần trên đi qua đỉnh mang thị trường DƯỚI.<br>
+• <strong>Vỏ chẩm</strong> (PCA): bán manh, nhưng thường <strong>tha hoàng điểm</strong> vì cực chẩm có thêm máu từ MCA.<br>
+Càng ra sau, hai mắt càng khớp nhau (bán manh "đồng dạng").</div>
+<div class="chn-h"><span>TRIỆU CHỨNG</span><span></span><span>VÙNG NÃO (VÌ SAO)</span><span></span><span>ĐỘNG MẠCH</span></div>
+<div class="chn"><div class="c c1">Mù một mắt thoáng qua như 'tấm màn kéo xuống'</div><div class="a">→</div><div class="c c2">Võng mạc</div><div class="a">→</div><div class="c c3">Động mạch mắt → hẹp ICA cùng bên</div></div>
+<div class="chn"><div class="c c1">Bán manh đồng danh ĐƠN ĐỘC, tha hoàng điểm, không yếu</div><div class="a">→</div><div class="c c2">Vỏ chẩm</div><div class="a">→</div><div class="c c3">PCA đối bên (nhánh xa)</div></div>
+<div class="chn"><div class="c c1">Bán manh + mất cảm giác nửa người (không yếu)</div><div class="a">→</div><div class="c c2">Vỏ chẩm + đồi thị bụng sau</div><div class="a">→</div><div class="c c3">PCA đối bên đoạn gần (P1–P2)</div></div>
+<div class="chn"><div class="c c1">Bán manh + liệt + mất cảm giác nửa người, không dấu vỏ</div><div class="a">→</div><div class="c c2">Dải thị/thể gối + cánh tay sau bao trong</div><div class="a">→</div><div class="c c3">Mạch mạc trước</div></div>
+<div class="chn"><div class="c c1">Bán manh góc trên + mất ngôn ngữ Wernicke</div><div class="a">→</div><div class="c c2">Quai Meyer + thái dương sau</div><div class="a">→</div><div class="c c3">M2 thân dưới MCA trái</div></div>
+<div class="chn"><div class="c c1">Mù hai mắt, đồng tử phản xạ bình thường, có thể phủ định mù</div><div class="a">→</div><div class="c c2">Vỏ chẩm HAI bên (đường phản xạ đồng tử không qua vỏ)</div><div class="a">→</div><div class="c c3">Đỉnh thân nền → hai PCA</div></div>
+
+<h3 id="h-nt-yt">2.7. Giảm ý thức — cần "công tắc" ở giữa</h3>
+<div class="why"><strong>Vì sao:</strong> tỉnh táo cần <strong>hệ lưới hoạt hoá</strong> (phần trên thân não → đồi thị cạnh giữa) chiếu lên <strong>cả hai bán cầu</strong>. Tổn thương một bán cầu không làm hôn mê, trừ khi ổ rất lớn, phù, chèn ép. Ngược lại, một ổ <strong>nhỏ ở đường giữa</strong> (não giữa, đồi thị cạnh giữa, cầu não trên) đủ làm mất ý thức đột ngột.</div>
+<div class="chn-h"><span>TRIỆU CHỨNG</span><span></span><span>VÙNG NÃO (VÌ SAO)</span><span></span><span>ĐỘNG MẠCH</span></div>
+<div class="chn"><div class="c c1">Ngủ gà/hôn mê đột ngột, ít yếu chi, liệt nhìn dọc</div><div class="a">→</div><div class="c c2">Đồi thị cạnh giữa hai bên ± não giữa</div><div class="a">→</div><div class="c c3">Percheron / đỉnh thân nền</div></div>
+<div class="chn"><div class="c c1">Hôn mê + liệt tứ chi + đồng tử nhỏ, liệt nhìn ngang</div><div class="a">→</div><div class="c c2">Cầu não hai bên</div><div class="a">→</div><div class="c c3">Thân nền</div></div>
+<div class="chn"><div class="c c1">Giảm ý thức tăng dần ngày 2–4 sau nhồi máu bán cầu lớn</div><div class="a">→</div><div class="c c2">Phù não chèn đường giữa</div><div class="a">→</div><div class="c c3">MCA/ICA (phù não ác tính)</div></div>
+<div class="chn"><div class="c c1">Giảm ý thức sau vài ngày, nhồi máu tiểu não</div><div class="a">→</div><div class="c c2">Phù tiểu não chèn não thất IV và thân não</div><div class="a">→</div><div class="c c3">PICA/SCA (cần giải áp hố sau)</div></div>
+
+<h3 id="h-nt-td">2.8. Chóng mặt, thất điều, điếc — tiền đình và tiểu não ở hố sau</h3>
+<div class="why"><strong>Vì sao:</strong><br>
+• <strong>Tiểu não điều khiển CÙNG bên</strong>: đường ra – vào bắt chéo hai lần, nên ổ tiểu não phải gây vụng tay chân phải.<br>
+• <strong>Thuỳ nhộng</strong> (đường giữa) giữ thăng bằng thân, còn <strong>bán cầu tiểu não</strong> điều phối chi. Vì vậy ổ thuỳ nhộng làm không đứng/ngồi vững nhưng thử ngón tay – mũi vẫn tốt.<br>
+• <strong>Nhân tiền đình</strong> ở hành não – cầu não bên, nên chóng mặt cấp + dấu thân não là hố sau.<br>
+• <strong>Tai trong</strong> được nuôi bởi động mạch mê nhĩ, nhánh của AICA, nên chóng mặt + <strong>điếc đột ngột</strong> là AICA.</div>
+<div class="chn-h"><span>TRIỆU CHỨNG</span><span></span><span>VÙNG NÃO (VÌ SAO)</span><span></span><span>ĐỘNG MẠCH</span></div>
+<div class="chn"><div class="c c1">Chóng mặt, nôn, không đứng/ngồi vững, chi gần bình thường; HINTS trung ương</div><div class="a">→</div><div class="c c2">Thuỳ nhộng dưới – nút</div><div class="a">→</div><div class="c c3">Nhánh trong PICA</div></div>
+<div class="chn"><div class="c c1">Thất điều chi CÙNG bên, nói khó kiểu tiểu não, ít chóng mặt</div><div class="a">→</div><div class="c c2">Mặt trên bán cầu tiểu não</div><div class="a">→</div><div class="c c3">SCA cùng bên</div></div>
+<div class="chn"><div class="c c1">Chóng mặt + điếc đột ngột + liệt mặt ngoại biên cùng bên</div><div class="a">→</div><div class="c c2">Tai trong + cầu não bên dưới + cuống tiểu não giữa</div><div class="a">→</div><div class="c c3">AICA cùng bên</div></div>
+<div class="chn"><div class="c c1">Chóng mặt + Horner + khàn, nuốt khó + bắt chéo cảm giác</div><div class="a">→</div><div class="c c2">Hành não bên</div><div class="a">→</div><div class="c c3">PICA/V4 cùng bên</div></div>
+<div class="chn"><div class="c c1">Liệt nhẹ + thất điều CÙNG phía liệt</div><div class="a">→</div><div class="c c2">Bó tháp + sợi cầu – tiểu não ở chân cầu não (hoặc bao trong)</div><div class="a">→</div><div class="c c3">Nhánh xuyên thân nền (ổ khuyết liệt nhẹ – thất điều)</div></div>
+<div class="trap"><div class="tt">BẪY</div>NIHSS không chấm dáng đi, thân, nuốt → đột quỵ hố sau có NIHSS thấp. Luôn cho bệnh nhân ngồi dậy, đi thử (POST-NIHSS).</div>
+
+<h3 id="h-nt-tn">2.9. Thân não: "quy tắc 4" — tầng nào và trong hay ngoài</h3>
+<div class="why"><strong>Vì sao:</strong> thân não được nuôi theo hai kiểu.<br>
+• <strong>Nhánh xuyên cạnh giữa</strong> nuôi phần TRONG.<br>
+• <strong>Nhánh mũ dài</strong> (PICA, AICA, SCA) nuôi phần NGOÀI.<br>
+Vì vậy chỉ cần trả lời hai câu: <strong>tầng nào</strong> (dựa vào dây sọ) và <strong>trong hay ngoài</strong> (dựa vào bó dài và triệu chứng đi kèm).</div>
 <div class="tbl-wrap"><table>
-<caption>Bảng 2a. Đa giác Willis — 10 thành phần, theo màu của bài giảng</caption>
-<tr><th>Màu trong bài giảng</th><th>Thành phần</th><th>Số lượng</th><th>Điều cần nhớ khi đọc CTA</th></tr>
-<tr><td><span style="color:#DC2626;font-weight:bold">■ Đỏ</span></td><td>ICA (cảnh trong) đoạn tận</td><td>2</td><td>Chỗ chia thành ACA và MCA; tắc ở đây = tắc chữ I/L/T</td></tr>
-<tr><td><span style="color:#D97706;font-weight:bold">■ Vàng cam</span></td><td>A1 (đoạn ngang ACA)</td><td>2</td><td>So kích thước hai bên: A1 thiểu sản rất hay gặp → một A1 nuôi cả hai A2</td></tr>
-<tr><td><span style="color:#16A34A;font-weight:bold">■ Xanh lá</span></td><td>Động mạch thông trước (AComA)</td><td>1</td><td>Đường nối bù trừ trước; vị trí phình mạch hay gặp nhất</td></tr>
-<tr><td><span style="color:#2563EB;font-weight:bold">■ Xanh dương</span></td><td>Động mạch thông sau (PComA)</td><td>2</td><td>To bằng P1 hoặc to hơn → PCA kiểu bào thai</td></tr>
-<tr><td><span style="color:#65A30D;font-weight:bold">■ Xanh lá nhạt</span></td><td>Động mạch thân nền (BA)</td><td>1</td><td>Không ngấm thuốc = tắc thân nền → tìm từ chỗ hợp lưu đốt sống lên đỉnh</td></tr>
-<tr><td><span style="color:#7C3AED;font-weight:bold">■ Tím</span></td><td>P1 (đoạn trước thông của PCA)</td><td>2</td><td>Cho nhánh xuyên đồi thị sau (Percheron)</td></tr>
+<caption>Bảng 2. Quy tắc 4 (Gates) — để định khu thân não</caption>
+<tr><th>Câu hỏi</th><th>Cách trả lời</th></tr>
+<tr><td><strong>Tầng nào?</strong></td><td>4 dây sọ ở <strong>hành não</strong>: IX, X, XI, XII · 4 dây ở <strong>cầu não</strong>: V, VI, VII, VIII · 4 dây <strong>trên cầu não</strong>: I, II (không ở thân não), III, IV (não giữa)</td></tr>
+<tr><td><strong>Phía TRONG</strong> — 4 chữ "M" (Motor…)</td><td>Bó vận động (tháp) → liệt chi ĐỐI bên · Liềm giữa → mất cảm giác sâu đối bên · Bó dọc giữa → liệt vận nhãn liên nhân · Nhân vận động dây sọ chia hết cho 12 (III, IV, VI, XII) → liệt cùng bên. <strong>Nhánh xuyên cạnh giữa</strong></td></tr>
+<tr><td><strong>Phía NGOÀI</strong> — 4 chữ "S"</td><td>Tiểu não (Spinocerebellar) → thất điều cùng bên · Gai – đồi thị → mất đau – nhiệt thân ĐỐI bên · Bó tuỷ sống V (Sensory V) → mất đau – nhiệt mặt CÙNG bên · Giao cảm (Sympathetic) → Horner cùng bên. Thêm dây V, VII, VIII, IX, X. <strong>Nhánh mũ dài: PICA (hành), AICA (cầu dưới), SCA (cầu trên – não giữa)</strong></td></tr>
 </table></div>
-<p style="font-size:14px"><span class="src s-b">Giải phẫu</span>. Đa giác Willis đủ và cân đối chỉ gặp ở <strong>dưới một nửa</strong> số người; vì vậy cùng một chỗ tắc nhưng triệu chứng khác nhau giữa các bệnh nhân (ví dụ tắc A1 hoặc tắc ICA cổ có khi im lặng, có khi gây nhồi máu lớn).</p>
+<div class="chn-h"><span>TRIỆU CHỨNG</span><span></span><span>VÙNG NÃO (VÌ SAO)</span><span></span><span>ĐỘNG MẠCH</span></div>
+<div class="chn"><div class="c c1">Lưỡi lệch cùng bên + liệt chi đối bên + mất cảm giác sâu đối bên</div><div class="a">→</div><div class="c c2">Hành não, phía trong (XII + tháp + liềm giữa)</div><div class="a">→</div><div class="c c3">Xuyên cạnh giữa đốt sống/gai trước — Déjérine</div></div>
+<div class="chn"><div class="c c1">Horner, đau – nhiệt mặt cùng bên, thân đối bên, khàn, thất điều, KHÔNG liệt</div><div class="a">→</div><div class="c c2">Hành não, phía ngoài</div><div class="a">→</div><div class="c c3">PICA/V4 — Wallenberg</div></div>
+<div class="chn"><div class="c c1">Liệt VI ± VII cùng bên + liệt chi đối bên</div><div class="a">→</div><div class="c c2">Cầu não, phía trong – bụng</div><div class="a">→</div><div class="c c3">Xuyên thân nền — Millard–Gubler/Foville</div></div>
+<div class="chn"><div class="c c1">Liệt III cùng bên + liệt chi đối bên</div><div class="a">→</div><div class="c c2">Não giữa, phía bụng</div><div class="a">→</div><div class="c c3">Xuyên P1 — Weber</div></div>
 
+<h3 id="h-nt-hv">2.10. Hành vi, trí nhớ — mạch trán – thể vân – đồi thị và hồi hải mã</h3>
+<div class="why"><strong>Vì sao:</strong><br>
+• <strong>Động lực, khởi động hành vi</strong> đi qua một vòng gồm vỏ trán trong – hồi đai → nhân đuôi → đồi thị cạnh giữa. Tổn thương bất kỳ chỗ nào trên vòng gây <strong>mất động lực</strong>, rất dễ nhầm trầm cảm hay lú lẫn.<br>
+• <strong>Ghi nhớ mới</strong> cần hồi hải mã (thái dương trong) và đồi thị trước/cạnh giữa.</div>
+<div class="chn-h"><span>TRIỆU CHỨNG</span><span></span><span>VÙNG NÃO (VÌ SAO)</span><span></span><span>ĐỘNG MẠCH</span></div>
+<div class="chn"><div class="c c1">Thờ ơ, nằm im, hỏi mới trả lời</div><div class="a">→</div><div class="c c2">Vỏ trán trong – hồi đai / đầu nhân đuôi / đồi thị cạnh giữa</div><div class="a">→</div><div class="c c3">ACA / Heubner – bèo vân trong / P1 – Percheron</div></div>
+<div class="chn"><div class="c c1">Quên chuyện mới xảy ra + bán manh</div><div class="a">→</div><div class="c c2">Hồi hải mã + vỏ chẩm</div><div class="a">→</div><div class="c c3">PCA (nhánh thái dương dưới)</div></div>
+<div class="chn"><div class="c c1">Không đọc được nhưng vẫn viết được + bán manh phải</div><div class="a">→</div><div class="c c2">Vỏ chẩm trái + lồi thể chai</div><div class="a">→</div><div class="c c3">PCA trái</div></div>
+
+<h3 id="h-nt-kq">2.11. Ổ khuyết — vì sao hội chứng "đơn thuần"</h3>
+<div class="why"><strong>Vì sao:</strong> một nhánh xuyên nhỏ chỉ nuôi một vùng nhỏ, nơi <strong>một loại sợi</strong> đi dồn chặt. Tắc nhánh đó gây mất <strong>trọn một chức năng</strong> trên cả nửa người (đều mặt – tay – chân), nhưng <strong>không chạm tới vỏ</strong> → không mất ngôn ngữ, không lãng quên, không bán manh, không lệch mắt. Thấy "dấu vỏ" thì không còn nghĩ ổ khuyết, phải nghĩ tắc mạch lớn và chụp CTA.</div>
+<div class="chn-h"><span>TRIỆU CHỨNG</span><span></span><span>VÙNG NÃO (VÌ SAO)</span><span></span><span>ĐỘNG MẠCH</span></div>
+<div class="chn"><div class="c c1">Liệt đều đơn thuần</div><div class="a">→</div><div class="c c2">Cánh tay sau bao trong / chân cầu não</div><div class="a">→</div><div class="c c3">Bèo vân ngoài / xuyên thân nền</div></div>
+<div class="chn"><div class="c c1">Mất cảm giác đều đơn thuần</div><div class="a">→</div><div class="c c2">Đồi thị bụng sau</div><div class="a">→</div><div class="c c3">Đồi thị – gối (P2)</div></div>
+<div class="chn"><div class="c c1">Nói khó + vụng một tay</div><div class="a">→</div><div class="c c2">Chân cầu não / gối bao trong</div><div class="a">→</div><div class="c c3">Xuyên thân nền / bèo vân</div></div>
+
+<h3 id="h-nt-tom">2.12. Ôn nhanh: hai câu hỏi đầu tiên tại giường</h3>
 <div class="tbl-wrap"><table>
-<caption>Bảng 2b. Động mạch cảnh trong — 7 đoạn (Bouthillier C1–C7) và nhánh</caption>
-<tr><th>Đoạn</th><th>Vị trí</th><th>Nhánh</th><th>Ý nghĩa lâm sàng</th></tr>
-<tr><td>C1 cổ</td><td>Từ chỗ chia đôi cảnh chung đến lỗ ống cảnh</td><td>Không có nhánh</td><td>Xơ vữa chỗ chia đôi, bóc tách (sau sang chấn, xoay cổ): Horner + đau cổ – mặt</td></tr>
-<tr><td>C2 đá</td><td>Trong ống cảnh xương đá (đoạn ngang)</td><td>Nhánh cảnh – nhĩ, động mạch Vidian</td><td>—</td></tr>
-<tr><td>C3 lỗ rách</td><td>Đi trên lỗ rách</td><td>Không có nhánh</td><td>Mốc kết thúc là dây chằng đá – lưỡi</td></tr>
-<tr><td>C4 xoang hang</td><td>Trong xoang hang</td><td>Thân màng não – tuyến yên, thân dưới bên</td><td>Thành ngoài xoang có <strong>III, IV, V1, V2</strong>; riêng <strong>VI nằm trong xoang, sát ICA</strong> → phình/bóc tách ICA xoang hang hay gây liệt VI trước tiên</td></tr>
-<tr><td>C5 mỏm yên</td><td>Đoạn ngắn giữa hai vòng màng cứng</td><td>Không có nhánh</td><td>—</td></tr>
-<tr><td>C6 mắt (trên mỏm yên)</td><td>Từ vòng màng cứng xa đến trước thông sau</td><td><strong>Động mạch mắt</strong>, động mạch tuyến yên trên</td><td>Mù một mắt thoáng qua → nghĩ ICA cùng bên; tắc ICA trước chỗ tách động mạch mắt có thể được bù qua nối cảnh ngoài – mắt</td></tr>
-<tr><td>C7 thông</td><td>Từ thông sau đến chỗ chia đôi</td><td><strong>Thông sau</strong>, <strong>mạch mạc trước (AChA)</strong>, rồi chia <strong>ACA</strong> và <strong>MCA</strong></td><td>Tắc đoạn tận chặn cả AChA → nhồi máu bao trong sau kèm vùng MCA</td></tr>
+<caption>Bảng 3. Trước hay sau? Vỏ hay sâu? — chỉ dùng để ôn sau khi đã hiểu các mục trên</caption>
+<tr><th>Câu hỏi</th><th>Nghiêng về</th><th>Lý do (từ cơ chế)</th></tr>
+<tr><td>Trước hay sau?</td><td><strong>Trước:</strong> mất ngôn ngữ, lãng quên, lệch mắt về phía tổn thương, mù một mắt.<br><strong>Sau:</strong> bắt chéo dây sọ – chi, chóng mặt + dấu thân não, thất điều, bán manh đơn độc, hôn mê đột ngột, liệt tứ chi</td><td>Ngôn ngữ, chú ý, vùng mắt trán đều thuộc MCA. Dây sọ, tiểu não, vỏ chẩm, hệ lưới thuộc tuần hoàn sau</td></tr>
+<tr><td>Vỏ hay sâu?</td><td><strong>Vỏ:</strong> liệt không đều + dấu vỏ → tắc mạch lớn/tắc mạch → CTA.<br><strong>Sâu:</strong> liệt/rối loạn cảm giác đều, không dấu vỏ → ổ khuyết</td><td>Ở vỏ các vùng xa nhau, ở bao trong sợi dồn chặt (mục 2.1, 2.11)</td></tr>
 </table></div>
-
-<div class="tbl-wrap"><table>
-<caption>Bảng 2c. Các đoạn ACA, MCA, PCA, đốt sống – thân nền theo bài giảng</caption>
-<tr><th>Động mạch</th><th>Đoạn → mốc</th><th>Nhánh chính</th><th>Mẹo nhận trên CTA</th></tr>
-<tr><td><strong>ACA</strong></td><td>A1 ngang (ICA → thông trước) · A2 đứng (thông trước → gối thể chai) · A3 quanh gối thể chai</td><td>A1: <strong>bèo vân trong</strong>, thông trước · A2: <strong>quặt ngược Heubner</strong> (thường ở đầu A2 hoặc chỗ nối A1–A2), trán ổ mắt, cực trán · A3: <strong>quanh thể chai</strong> (pericallosal) và <strong>viền đai</strong> (callosomarginal)</td><td>Lát đứng dọc giữa: pericallosal ôm sát thể chai, callosomarginal chạy trong rãnh đai phía trên</td></tr>
-<tr><td><strong>MCA</strong></td><td>M1 ngang (trong bể Sylvius) · M2 thuỳ đảo · M3 nắp · M4 vỏ</td><td>M1: <strong>bèo vân ngoài</strong>, thái dương trước · M2: các nhánh thuỳ đảo · M4: trước trung tâm (trước Rolando), trung tâm (Rolando), đỉnh trước (sau Rolando), đỉnh sau, góc, thái dương giữa, thái dương sau, thái dương – chẩm</td><td>Lát đứng ngang: các nhánh bèo vân đi thẳng lên từ M1 vào nhân bèo; M2 uốn trên thuỳ đảo như "chân nến"</td></tr>
-<tr><td><strong>PCA</strong></td><td>P1 cạnh dây III (trước thông sau) · P2 cạnh dây IV, trong bể quanh cuống não · P3 trong bể củ não sinh tư · P4 vỏ (rãnh cựa)</td><td>P1: <strong>xuyên đồi thị sau</strong> · P2: thái dương trước/sau, <strong>đồi thị – gối</strong>, xuyên cuống, mạch mạc sau trong/ngoài · P4: thân trong (cựa, đỉnh – chẩm), thân ngoài</td><td>Lát ngang MIP: P2 ôm vòng quanh cuống não hai bên; mất một bên → tắc PCA</td></tr>
-<tr><td><strong>Đốt sống</strong></td><td>V1 ngoài xương (dưới đòn → lỗ ngang C6) · V2 trong lỗ ngang (C6 → C1) · V3 ngoài tuỷ (lỗ C1 → lỗ chẩm) · V4 trong màng cứng</td><td>V2: màng não trước · V3: màng não sau · V4: <strong>tuỷ sống trước/sau</strong>, nhánh xuyên hành não, <strong>PICA</strong> (hành não, mạch mạc, hạnh nhân, tiểu não dưới)</td><td>Bóc tách hay ở V3 (vòng quanh C1) và V2; V4 một bên nhỏ (thiểu sản) là biến thể thường gặp</td></tr>
-<tr><td><strong>Thân nền</strong></td><td>Từ hợp lưu hai V4 đến đỉnh (chia hai PCA)</td><td>AICA → <strong>động mạch mê nhĩ</strong> (tai trong) · nhánh xuyên thân nền (cầu não) · SCA · hai PCA</td><td>Tắc đỉnh: còn thân nền nhưng mất P1 hai bên và SCA</td></tr>
-</table></div>
-
-<div class="tbl-wrap"><table>
-<caption>Bảng 2d. Nhánh xuyên — nuôi cấu trúc sâu ở đáy não (lỗ hổng hay bỏ sót nhất khi định khu)</caption>
-<tr><th>Nguồn</th><th>Nhánh xuyên</th><th>Nuôi</th><th>Tắc gây</th></tr>
-<tr><td>Thông trước</td><td>Nhánh xuyên thông trước</td><td>Vùng hạ đồi trước, giao thoa thị, gối thể chai, hồi đai, cột vòm</td><td>Rối loạn trí nhớ, thay đổi nhân cách (hay gặp sau phẫu thuật/vỡ phình thông trước)</td></tr>
-<tr><td>A1 (± đầu A2)</td><td>Bèo vân trong, quặt ngược Heubner</td><td>Đầu nhân đuôi, phần trước nhân bèo, cánh tay trước bao trong</td><td>Mất động lực, liệt mặt – tay, nói khó</td></tr>
-<tr><td>M1</td><td>Bèo vân ngoài</td><td>Nhân bèo, phần trên bao trong, thân nhân đuôi</td><td>Ổ khuyết hoặc nhồi máu thể vân – bao trong</td></tr>
-<tr><td>ICA C7</td><td>Mạch mạc trước (AChA)</td><td>Thuỳ thái dương trong, <strong>cánh tay sau bao trong</strong>, phần sau cạnh thân não thất bên, dải thị</td><td>Liệt + mất cảm giác + bán manh nửa người</td></tr>
-<tr><td>Thông sau</td><td>Xuyên đồi thị trước (củ – đồi thị)</td><td>Đồi thị trước</td><td>Rối loạn trí nhớ, thờ ơ</td></tr>
-<tr><td>P1</td><td>Xuyên đồi thị sau (± Percheron)</td><td>Đồi thị cạnh giữa, não giữa</td><td>Giảm ý thức, liệt nhìn dọc</td></tr>
-<tr><td>P2</td><td>Đồi thị – gối, xuyên cuống, mạch mạc sau</td><td>Đồi thị bụng sau, cuống não, gối thể</td><td>Mất cảm giác nửa người, đau đồi thị</td></tr>
-<tr><td>Thân nền</td><td>Nhánh xuyên cạnh giữa và mũ ngắn</td><td>Cầu não</td><td>Ổ khuyết cầu não, hội chứng bắt chéo</td></tr>
-</table></div>
-
-<figure class="fig"><div class="zh">Chạm vào hình để phóng to / thu nhỏ</div>
-<img src="img/dinh-khu/muc-hanh-cau-nao.jpg" alt="Vùng cấp máu ở mức hành não và cầu não" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block;margin:6px 0">
-<figcaption><strong>Hình 2b-1.</strong> Mức thấp. <strong>Trái — mức hành não:</strong> <span style="color:#1D4ED8;font-weight:bold">xanh dương đậm = PICA</span> (phần lớn mặt dưới tiểu não), <span style="color:#DB2777;font-weight:bold">hồng = AICA</span> (dải trước ngoài), <span style="color:#0284C7;font-weight:bold">xanh nhạt = nhánh động mạch đốt sống</span> nuôi hành não. Thuỳ trán dưới: ACA đỏ và MCA vàng; thuỳ thái dương dưới trong: PCA xanh lá. <strong>Phải — mức cầu não:</strong> <span style="color:#7C3AED;font-weight:bold">tím nhạt = SCA</span> (phần trên tiểu não), PICA còn một viền sau dưới, AICA hai bên, <span style="color:#15803D;font-weight:bold">xanh lá = nhánh thân nền</span> nuôi cầu não, <span style="color:#0891B2;font-weight:bold">xanh lơ = AChA</span> (thái dương trong, hồi hải mã). <span class="src s-e">Bài giảng RadiologyShare – DrThuan</span></figcaption>
-</figure>
-<figure class="fig"><div class="zh">Chạm vào hình để phóng to / thu nhỏ</div>
-<img src="img/dinh-khu/muc-nao-giua-hach-nen.jpg" alt="Vùng cấp máu ở mức não giữa và hạch nền" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block;margin:6px 0">
-<figcaption><strong>Hình 2b-2.</strong> Mức giữa. <strong>Trái — mức não giữa:</strong> SCA (tím nhạt) chiếm thuỳ nhộng và tiểu não trên; não giữa và đồi thị dưới do nhánh xuyên PCA (xanh lá); đầu nhân đuôi do bèo vân trong (đỏ đậm); nhân bèo do LSA (cam); AChA (xanh lơ) nằm giữa nhân bèo và đồi thị. <strong>Phải — mức hạch nền:</strong> từ trước ra sau là ACA (đỏ), LSA (cam), AChA (xanh lơ, cánh tay sau bao trong), đồi thị (xanh lá, thông sau/P1/P2), rồi PCA ở thuỳ chẩm. Hai mức cao hơn xem Hình 2A. <span class="src s-e">Bài giảng RadiologyShare – DrThuan</span></figcaption>
-</figure>
-<figure class="fig"><div class="zh">Chạm vào hình để phóng to / thu nhỏ</div>
-<img src="img/dinh-khu/pca-vung.jpg" alt="Vùng cấp máu PCA nhìn từ mặt ngoài, mặt trong, mặt trên và mặt dưới bán cầu" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block;margin:6px 0">
-<figcaption><strong>Hình 2d.</strong> Vùng PCA (tô tím) nhìn từ bốn mặt của bán cầu:
-<br>• <strong>Mặt ngoài</strong> (trên trái): chỉ phần dưới thái dương và cực chẩm.
-<br>• <strong>Mặt trong</strong> (trên phải): toàn bộ thuỳ chẩm quanh rãnh cựa, lồi thể chai, thái dương trong.
-<br>• <strong>Mặt trên</strong> (dưới trái): một mảng nhỏ ở cực sau.
-<br>• <strong>Mặt dưới</strong> (dưới phải): gần hết mặt dưới thái dương – chẩm.
-<br>Vì vậy tắc PCA biểu hiện chủ yếu là bán manh và rối loạn trí nhớ, ít khi yếu chi. <span class="src s-e">Bài giảng RadiologyShare – DrThuan</span></figcaption>
-</figure>
-
-<div class="tbl-wrap"><table>
-<caption>Bảng 2e. Tiểu não — ba động mạch theo tầng (bài giảng mức 1–2–3)</caption>
-<tr><th>Động mạch</th><th>Vùng tiểu não</th><th>Thân não đi kèm</th><th>Dấu hiệu gợi ý</th></tr>
-<tr><td><strong>PICA</strong></td><td>Mặt dưới – sau tiểu não, hạnh nhân, thuỳ nhộng dưới</td><td>Hành não bên</td><td>Chóng mặt, nôn, thất điều thân, không đứng được ± Wallenberg; nhồi máu lớn gây phù chèn não thất IV</td></tr>
-<tr><td><strong>AICA</strong></td><td>Dải trước – ngoài (nhung não, cuống tiểu não giữa)</td><td>Cầu não bên dưới, tai trong</td><td>Chóng mặt + <strong>điếc đột ngột</strong> cùng bên + liệt mặt ngoại biên</td></tr>
-<tr><td><strong>SCA</strong></td><td>Mặt trên tiểu não, nhân răng</td><td>Cầu não bên trên, não giữa</td><td>Thất điều chi, nói khó; ít chóng mặt hơn PICA; hay đi kèm tắc đỉnh thân nền</td></tr>
-</table></div>
-<figure class="fig"><div class="zh">Chạm vào hình để phóng to / thu nhỏ</div>
-<img src="img/dinh-khu/tieu-nao-3-muc.jpg" alt="Vùng cấp máu tiểu não ở 3 mức cắt: PICA, AICA, nhánh xuyên thân nền, SCA" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block;margin:6px 0">
-<figcaption><strong>Hình 2e.</strong> Tiểu não ở 3 mức cắt; hình nhỏ bên trái cho biết vị trí các mức 1–2–3. <strong>Chú ý: slide này dùng bộ màu KHÁC các hình trên</strong>: <span style="color:#E11D48;font-weight:bold">hồng = PICA</span>, <span style="color:#CA8A04;font-weight:bold">vàng = AICA</span>, <span style="color:#0284C7;font-weight:bold">xanh nhạt = nhánh xuyên thân nền</span>, <span style="color:#15803D;font-weight:bold">xanh lá = SCA</span>.
-<br>• <strong>Mức 1</strong> (hành não): PICA chiếm gần hết bán cầu tiểu não và cả phần hành não bên (mũi tên trắng: vùng Wallenberg); AICA chỉ là một dải ngoài.
-<br>• <strong>Mức 2</strong> (cầu não dưới): PICA vẫn ở mặt dưới (mũi tên trắng), AICA ở dải trước ngoài, thân nền nuôi cầu não.
-<br>• <strong>Mức 3</strong> (cầu não trên – não giữa): SCA chiếm phần lớn, AICA thu nhỏ thành dải bên (mũi tên xanh), PICA chỉ còn ở hai góc sau dưới.
-<br>Quy luật: <strong>đi lên thì PICA nhường chỗ cho SCA</strong>. <span class="src s-e">Bài giảng RadiologyShare – DrThuan</span></figcaption>
-</figure>
-<p style="font-size:14px"><span class="src s-b">Giải phẫu</span> <span class="src s-e">Bài giảng</span>. Đối chiếu với bài giảng: 10 thành phần đa giác Willis, các đoạn C1–C7, A1–A3, M1–M4, P1–P4, V1–V4 và bản đồ màu vùng cấp máu khớp với Osborn's Brain và Radiopaedia. Một điểm cần lưu ý: bài giảng xếp Heubner vào A2. Đúng là đa số tách từ đầu A2, nhưng một tỷ lệ tách ngay chỗ nối A1–A2 hoặc từ A1. Vì vậy tắc A1 chỉ đôi khi kéo theo vùng Heubner.</p>
-
-<h3 id="h-gp-kieu">1.5. Kiểu nhồi máu theo vùng tưới — đọc hình đoán cơ chế</h3>
-<div class="easy"><div class="et">VÌ SAO CẦN</div>
-Hình dạng và vị trí ổ nhồi máu cho biết <strong>cơ chế</strong>: tắc một động mạch (huyết khối tắc mạch, xơ vữa), giảm tưới máu (vùng giáp ranh), tắc một nhánh xuyên (ổ khuyết), hay <strong>không phải nhồi máu động mạch</strong> (huyết khối tĩnh mạch, PRES). Mỗi cơ chế dẫn tới một hướng tìm nguyên nhân và điều trị khác nhau.</div>
-
-<figure class="fig"><div class="zh">Chạm vào hình để phóng to / thu nhỏ</div>
-<svg viewBox="0 0 600 400" role="img" aria-label="Vùng giáp ranh vỏ và giáp ranh trong">
-<style>.rl{font-size:12px;font-family:sans-serif;fill:#111827}.rb{font-size:13px;font-family:sans-serif;fill:#111827;font-weight:bold}.rw{font-size:12px;font-family:sans-serif;fill:#fff;font-weight:bold}</style>
-<defs><clipPath id="wsc"><ellipse cx="170" cy="200" rx="135" ry="170"/></clipPath><pattern id="wsh" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff" opacity=".35"/><line x1="0" y1="0" x2="0" y2="8" stroke="#7f1d1d" stroke-width="3"/></pattern></defs>
-<text x="170" y="20" text-anchor="middle" class="rb">Lát ngang mức trung tâm bán bầu dục</text>
-<g clip-path="url(#wsc)"><rect x="0" y="0" width="340" height="400" fill="#FACC15"/>
-<polygon points="122,25 218,25 222,255 118,255" fill="#F87171"/><polygon points="118,255 222,255 228,380 112,380" fill="#86EFAC"/>
-<polygon points="122,25 100,30 60,110 96,150 128,140" fill="url(#wsh)"/><polygon points="218,25 240,30 280,110 244,150 212,140" fill="url(#wsh)"/>
-<polygon points="118,255 70,300 80,345 115,330 128,280" fill="url(#wsh)"/><polygon points="222,255 270,300 260,345 225,330 212,280" fill="url(#wsh)"/>
-</g><ellipse cx="170" cy="200" rx="135" ry="170" fill="none" stroke="#374151" stroke-width="2"/>
-<path d="M150,150 C140,190 140,230 150,260" stroke="#111827" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M190,150 C200,190 200,230 190,260" stroke="#111827" stroke-width="7" fill="none" stroke-linecap="round"/>
-<circle cx="118" cy="150" r="7" fill="#7C3AED" stroke="#fff"/><circle cx="112" cy="175" r="7" fill="#7C3AED" stroke="#fff"/><circle cx="110" cy="200" r="7" fill="#7C3AED" stroke="#fff"/><circle cx="112" cy="225" r="7" fill="#7C3AED" stroke="#fff"/><circle cx="118" cy="250" r="7" fill="#7C3AED" stroke="#fff"/><circle cx="222" cy="150" r="7" fill="#7C3AED" stroke="#fff"/><circle cx="228" cy="175" r="7" fill="#7C3AED" stroke="#fff"/><circle cx="230" cy="200" r="7" fill="#7C3AED" stroke="#fff"/><circle cx="228" cy="225" r="7" fill="#7C3AED" stroke="#fff"/><circle cx="222" cy="250" r="7" fill="#7C3AED" stroke="#fff"/>
-<text x="170" y="85" text-anchor="middle" class="rb">ACA</text><text x="45" y="205" class="rb">MCA</text><text x="268" y="205" class="rb">MCA</text><text x="170" y="345" text-anchor="middle" class="rb">PCA</text>
-<rect x="330" y="40" width="262" height="320" rx="10" fill="#fff" stroke="#e5e7eb"/>
-<rect x="344" y="58" width="16" height="16" fill="url(#wsh)" stroke="#7f1d1d"/><text x="368" y="71" class="rb" style="fill:#7f1d1d">Giáp ranh vỏ (ngoài)</text>
-<text x="344" y="92" class="rl">Vỏ và chất trắng dưới vỏ ở ranh giới</text><text x="344" y="108" class="rl">ACA–MCA (trán) và MCA–PCA (đỉnh – chẩm)</text>
-<text x="344" y="124" class="rl">→ hình nêm từ vỏ vào trong</text>
-<circle cx="352" cy="152" r="7" fill="#7C3AED"/><text x="368" y="157" class="rb" style="fill:#6D28D9">Giáp ranh trong (sâu)</text>
-<text x="344" y="178" class="rl">Chất trắng vành tia – bán bầu dục, giữa</text><text x="344" y="194" class="rl">nhánh xuyên bèo vân và nhánh tuỷ sâu</text><text x="344" y="210" class="rl">MCA → chuỗi ổ tròn dọc não thất bên</text>
-<text x="344" y="240" class="rb" style="fill:#B91C1C">Ý nghĩa</text>
-<text x="344" y="260" class="rl">Do giảm tưới máu (tụt áp, hẹp/tắc ICA nặng),</text><text x="344" y="276" class="rl">không phải do tắc một nhánh.</text>
-<text x="344" y="296" class="rl">Thấy chuỗi ổ giáp ranh trong → chụp ngay</text><text x="344" y="312" class="rl">động mạch cảnh (CTA/siêu âm) tìm hẹp, tắc.</text>
-<text x="344" y="340" class="rl" style="font-style:italic">Tránh hạ huyết áp quá mức ở các BN này.</text>
-</svg>
-<figcaption>Hình 2c (tự vẽ, sơ đồ hoá theo mô tả của Radiology Assistant và Derdeyn 2001). Hai kiểu nhồi máu vùng giáp ranh: <strong>giáp ranh vỏ</strong> (hình nêm ở ranh giới ACA–MCA phía trán, MCA–PCA phía đỉnh – chẩm) và <strong>giáp ranh trong</strong> (chuỗi ổ tròn trong chất trắng vành tia – trung tâm bán bầu dục, dọc theo não thất bên).</figcaption>
-</figure>
-
-<div class="tbl-wrap"><table>
-<caption>Bảng 2f. Kiểu tổn thương trên hình ảnh → cơ chế → việc cần làm</caption>
-<tr><th>Kiểu trên CT/MRI</th><th>Đặc điểm nhận dạng</th><th>Gợi ý cơ chế / việc cần làm</th></tr>
-<tr><td><strong>Nhồi máu vùng một động mạch</strong> (ACA, MCA, PCA)</td><td>Theo đúng bản đồ vùng tưới, có cả vỏ ± nhân sâu. MCA: nhánh vỏ và nhánh bèo vân có thể bị riêng hoặc cùng nhau</td><td>Huyết khối tắc mạch hoặc xơ vữa động mạch lớn → CTA, tìm nguồn tắc mạch (ECG, Holter, siêu âm tim)</td></tr>
-<tr><td><strong>Nhồi máu vùng bèo vân ngoài</strong></td><td>Giới hạn ở nhân bèo – bao trong – thân nhân đuôi, hình dấu phẩy; có thể chảy máu ngay từ đầu</td><td>Tắc M1 rồi tái thông sớm (vùng nhánh xuyên không có bàng hệ) hoặc tắc gốc nhánh xuyên</td></tr>
-<tr><td><strong>PCA gần (sâu) và xa (nông)</strong></td><td>Gần: đồi thị ± não giữa kèm vỏ; xa: chỉ vỏ thái dương trong – chẩm, lồi thể chai</td><td>PCA chỉ chiếm khoảng 5% nhồi máu nhưng dễ bỏ sót (bán manh). Dấu sớm trên CT: mất ranh giới xám – trắng thuỳ chẩm</td></tr>
-<tr><td><strong>PICA, cầu não</strong></td><td>Ranh giới đường giữa <strong>sắc nét</strong> vì nhánh nhộng trên và nhánh thân nền chạy dọc, không bắt chéo đường giữa. Giai đoạn sớm phù có thể lan qua đường giữa gây nhầm</td><td>PICA: tìm bóc tách động mạch đốt sống. Cầu não: thường là ổ cạnh giữa (nhánh xuyên thân nền)</td></tr>
-<tr><td><strong>Giáp ranh vỏ / giáp ranh trong</strong></td><td>Hình nêm ở ranh giới vùng tưới / chuỗi ổ tròn dọc não thất bên</td><td>Giảm tưới máu: <strong>hẹp/tắc ICA nặng</strong> hoặc tụt huyết áp → luôn chụp động mạch cảnh; tránh hạ áp quá mức</td></tr>
-<tr><td><strong>Ổ khuyết</strong></td><td>&lt; 15 mm (cấp &lt; 20 mm trên DWI), ở hạch nền, đồi thị, chất trắng, thân não; có thể khó thấy trên FLAIR</td><td>Khoảng 25% nhồi máu; bệnh mạch máu nhỏ (THA, ĐTĐ) là chính, nhưng ~25% có nguồn tắc mạch từ tim → vẫn tầm soát</td></tr>
-<tr><td><strong>Giống ổ khuyết: khoang Virchow–Robin</strong></td><td>Tín hiệu giống dịch não tuỷ trên mọi chuỗi xung (không sáng trên FLAIR, không hạn chế khuếch tán); hay ở quanh mép trước, gặp cả người trẻ</td><td>Không phải nhồi máu → không điều trị như đột quỵ</td></tr>
-<tr><td><strong>"Tưới máu xa xỉ"</strong> sau nhồi máu MCA</td><td>Ngấm thuốc dạng hồi não lan rộng trên CT/MRI có cản quang (bán cấp)</td><td>Dễ nhầm u; theo vùng tưới động mạch + bệnh sử cấp → nhồi máu</td></tr>
-<tr><td><strong>PRES</strong></td><td>Phù vận mạch đỉnh – chẩm hai bên (vỏ, dưới vỏ) trên FLAIR; có thể ở hạch nền, thân não, tiểu não; DWI thường không hạn chế</td><td>THA nặng, tiền sản giật – sản giật, cyclosporin/tacrolimus → kiểm soát HA, ngừng thuốc gây ra; hồi phục sau vài ngày</td></tr>
-<tr><td><strong>Huyết khối tĩnh mạch não</strong></td><td>Nhồi máu ± chảy máu <strong>không theo vùng tưới động mạch</strong> (thái dương sát xoang ngang, cạnh đường giữa); xoang tăng tỷ trọng trên CT</td><td>Mất nước, thai – hậu sản, tăng đông, nhiễm trùng xương chũm → CT/MR tĩnh mạch; xoang ngang một bên không thấy trên MRA có thể chỉ là thiểu sản, cần T1/có cản quang xác nhận</td></tr>
-<tr><td><strong>Huyết khối tĩnh mạch sâu</strong></td><td>Tổn thương đồi thị – hạch nền <strong>hai bên</strong>; mất tín hiệu dòng chảy tĩnh mạch não trong, xoang thẳng</td><td>Hôn mê, rối loạn vận nhãn – đồng tử; hay gặp ở phụ nữ trẻ; thể nhẹ dễ bỏ sót → chẩn đoán phân biệt với Percheron và đỉnh thân nền</td></tr>
-</table></div>
-<p style="font-size:14px"><span class="src s-e">Radiology Assistant</span> <span class="src s-b">Giải phẫu</span>. Bản đồ vùng tưới trên Radiology Assistant (chuyển thể từ Savoiardo) dùng <strong>cùng bộ màu</strong> với bài giảng ở mục 1.4: ACA đỏ, MCA vàng, PCA xanh lá, bèo vân ngoài cam, bèo vân trong đỏ đậm, PICA xanh dương, SCA xám, cầu não xanh lá. Radiology Assistant cũng nhấn mạnh <strong>vùng tưới thay đổi giữa các cá thể</strong>: PICA lớn thì AICA nhỏ và ngược lại, và trên MRI đánh dấu spin động mạch chọn lọc, có trường hợp thuỳ trán trái được ICA phải nuôi, hoặc vỏ chẩm được ICA cấp máu.</p>
-
-<h2 id="h-nt">2. Nguyên tắc định khu tại giường</h2>
-<div class="tbl-wrap"><table>
-<caption>Bảng 3. Các "câu hỏi định khu" và dấu hiệu trả lời</caption>
-<tr><th>Câu hỏi</th><th>Gợi ý A</th><th>Gợi ý B</th></tr>
-<tr><td>Trước hay sau?</td><td><strong>Trước</strong>: mất ngôn ngữ, lãng quên, lệch mắt liên hợp, liệt mặt kiểu trung ương cùng bên liệt chi, mù một mắt (ICA)</td><td><strong>Sau</strong>: chóng mặt + dấu thân não, nhìn đôi, <strong>hội chứng bắt chéo</strong> (dây sọ một bên + liệt/rối loạn cảm giác chi bên kia), thất điều, bán manh đơn độc, liệt tứ chi, hôn mê đột ngột</td></tr>
-<tr><td>Vỏ hay dưới vỏ?</td><td><strong>Vỏ</strong>: ngôn ngữ, lãng quên, bán manh, lệch mắt, mất nhận thức cảm giác vỏ (không nhận đồ vật trong tay, không phân biệt 2 điểm), liệt không đều (mặt – tay &gt;&gt; chân)</td><td><strong>Sâu</strong> (ổ khuyết): liệt đều mặt – tay – chân hoặc rối loạn cảm giác đều nửa người, <strong>không</strong> dấu vỏ</td></tr>
-<tr><td>Bán cầu nào?</td><td><strong>Ưu thế</strong> (trái ở &gt; 95% người thuận tay phải, ~ 70% thuận tay trái): mất ngôn ngữ, hội chứng Gerstmann, mất dùng động tác hai bên</td><td><strong>Không ưu thế</strong> (phải): lãng quên nửa người trái, mất nhận biết bệnh (anosognosia), mất dùng động tác mặc quần áo, dựng hình</td></tr>
-<tr><td>Lệch mắt về phía nào?</td><td>Tổn thương <strong>bán cầu</strong> (vùng mắt trán): mắt nhìn <strong>về phía tổn thương</strong>, tức nhìn xa phía liệt</td><td>Tổn thương <strong>cầu não</strong>: mắt nhìn <strong>về phía liệt</strong> (xa tổn thương). Cơn co giật: nhìn xa ổ động kinh</td></tr>
-<tr><td>Liệt mặt kiểu gì?</td><td><strong>Trung ương</strong> (nửa dưới mặt, tha trán) cùng bên liệt chi → trên nhân (bán cầu, bao trong)</td><td><strong>Ngoại biên</strong> (cả trán) bên đối diện liệt chi → cầu não (Millard–Gubler)</td></tr>
-</table></div>
-<p style="font-size:14px"><span class="src s-b">Giải phẫu</span>. Quy tắc nhanh: tìm <strong>dây sọ bị ảnh hưởng</strong> để xác định tầng thân não (III–IV: não giữa; V–VIII: cầu não; IX–XII: hành não), rồi tìm bó dài bị ảnh hưởng (bó tháp, bó gai đồi thị, liềm giữa) để xác định trong – ngoài.</p>
-
 <h2 id="h-hc">3. Các hội chứng mạch máu</h2>
 <h3 id="h-hc-truoc">3.1. Tuần hoàn trước</h3>
 <div class="tbl-wrap"><table>
@@ -700,6 +730,11 @@ Hình dạng và vị trí ổ nhồi máu cho biết <strong>cơ chế</strong>
 </div>
 <p style="font-size:14px"><span class="src s-a">AHA 2026</span> <span class="src s-b">Osborn</span></p>
 
+<div class="easy"><div class="et">MẸO NHẬN TỪNG MẠCH TRÊN CTA</div>
+• <strong>ACA:</strong> A2 đi lên trong khe liên bán cầu; trên lát đứng dọc, nhánh quanh thể chai ôm sát thể chai.<br>
+• <strong>MCA:</strong> M1 chạy ngang trong bể Sylvius; trên lát đứng ngang thấy nhánh bèo vân đi thẳng lên; M2 uốn trên thuỳ đảo như "chân nến".<br>
+• <strong>PCA:</strong> P2 ôm vòng quanh cuống não. Mất một bên → tắc PCA.<br>
+• <strong>Đốt sống – thân nền:</strong> một V4 nhỏ thường là thiểu sản bẩm sinh, không phải tắc. Thân nền không ngấm thuốc → tắc; theo dõi tiếp từ chỗ hợp lưu lên đỉnh.</div>
 <h3 id="h-cta-dh">5.2. Các kiểu tắc động mạch cảnh trong đoạn tận</h3>
 <div class="tbl-wrap"><table>
 <caption>Bảng 10. Tắc ICA đoạn tận theo hình dạng huyết khối</caption>
@@ -844,6 +879,55 @@ Hình dạng và vị trí ổ nhồi máu cho biết <strong>cơ chế</strong>
 <figcaption>Hình 5d (tự vẽ, sơ đồ hoá). Lõi (vàng) và vùng tranh tối tranh sáng (xanh). A: bất tương xứng lớn — nhiều mô cứu được, lợi ích tái tưới máu cao. B: tương xứng — vùng giảm tưới máu gần như đã chết hết. Ngưỡng định lượng theo phần mềm RAPID dùng trong DEFUSE-3 và EXTEND.</figcaption>
 </figure>
 <p style="font-size:14px"><span class="src s-e">Radiology Assistant</span> <span class="src s-a">AHA 2026</span>. CT tưới máu và MRI tưới máu theo dõi lần đi qua đầu tiên của thuốc cản quang. Khoảng 1/4 bệnh nhân cần đến hình ảnh tưới máu mới chẩn đoán đúng. Hạn chế chính của tưới máu là vùng phủ giải phẫu có giới hạn. Ngày nay <strong>tưới máu không bắt buộc</strong> trong 0–24 giờ nếu đã có CT không cản quang (ASPECTS) và CTA, vì vậy đừng để việc chờ tưới máu làm chậm lấy huyết khối. Tưới máu hữu ích nhất khi cửa sổ không rõ, ASPECTS khó đọc, hoặc cần chọn bệnh nhân tiêu huyết khối kiểu EXTEND.</p>
+
+<h3 id="h-gp-kieu">5.6. Kiểu nhồi máu theo vùng tưới — đọc hình đoán cơ chế</h3>
+<div class="easy"><div class="et">VÌ SAO CẦN</div>
+Hình dạng và vị trí ổ nhồi máu cho biết <strong>cơ chế</strong>: tắc một động mạch (huyết khối tắc mạch, xơ vữa), giảm tưới máu (vùng giáp ranh), tắc một nhánh xuyên (ổ khuyết), hay <strong>không phải nhồi máu động mạch</strong> (huyết khối tĩnh mạch, PRES). Mỗi cơ chế dẫn tới một hướng tìm nguyên nhân và điều trị khác nhau.</div>
+
+<figure class="fig"><div class="zh">Chạm vào hình để phóng to / thu nhỏ</div>
+<svg viewBox="0 0 600 400" role="img" aria-label="Vùng giáp ranh vỏ và giáp ranh trong">
+<style>.rl{font-size:12px;font-family:sans-serif;fill:#111827}.rb{font-size:13px;font-family:sans-serif;fill:#111827;font-weight:bold}.rw{font-size:12px;font-family:sans-serif;fill:#fff;font-weight:bold}</style>
+<defs><clipPath id="wsc"><ellipse cx="170" cy="200" rx="135" ry="170"/></clipPath><pattern id="wsh" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff" opacity=".35"/><line x1="0" y1="0" x2="0" y2="8" stroke="#7f1d1d" stroke-width="3"/></pattern></defs>
+<text x="170" y="20" text-anchor="middle" class="rb">Lát ngang mức trung tâm bán bầu dục</text>
+<g clip-path="url(#wsc)"><rect x="0" y="0" width="340" height="400" fill="#FACC15"/>
+<polygon points="122,25 218,25 222,255 118,255" fill="#F87171"/><polygon points="118,255 222,255 228,380 112,380" fill="#86EFAC"/>
+<polygon points="122,25 100,30 60,110 96,150 128,140" fill="url(#wsh)"/><polygon points="218,25 240,30 280,110 244,150 212,140" fill="url(#wsh)"/>
+<polygon points="118,255 70,300 80,345 115,330 128,280" fill="url(#wsh)"/><polygon points="222,255 270,300 260,345 225,330 212,280" fill="url(#wsh)"/>
+</g><ellipse cx="170" cy="200" rx="135" ry="170" fill="none" stroke="#374151" stroke-width="2"/>
+<path d="M150,150 C140,190 140,230 150,260" stroke="#111827" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M190,150 C200,190 200,230 190,260" stroke="#111827" stroke-width="7" fill="none" stroke-linecap="round"/>
+<circle cx="118" cy="150" r="7" fill="#7C3AED" stroke="#fff"/><circle cx="112" cy="175" r="7" fill="#7C3AED" stroke="#fff"/><circle cx="110" cy="200" r="7" fill="#7C3AED" stroke="#fff"/><circle cx="112" cy="225" r="7" fill="#7C3AED" stroke="#fff"/><circle cx="118" cy="250" r="7" fill="#7C3AED" stroke="#fff"/><circle cx="222" cy="150" r="7" fill="#7C3AED" stroke="#fff"/><circle cx="228" cy="175" r="7" fill="#7C3AED" stroke="#fff"/><circle cx="230" cy="200" r="7" fill="#7C3AED" stroke="#fff"/><circle cx="228" cy="225" r="7" fill="#7C3AED" stroke="#fff"/><circle cx="222" cy="250" r="7" fill="#7C3AED" stroke="#fff"/>
+<text x="170" y="85" text-anchor="middle" class="rb">ACA</text><text x="45" y="205" class="rb">MCA</text><text x="268" y="205" class="rb">MCA</text><text x="170" y="345" text-anchor="middle" class="rb">PCA</text>
+<rect x="330" y="40" width="262" height="320" rx="10" fill="#fff" stroke="#e5e7eb"/>
+<rect x="344" y="58" width="16" height="16" fill="url(#wsh)" stroke="#7f1d1d"/><text x="368" y="71" class="rb" style="fill:#7f1d1d">Giáp ranh vỏ (ngoài)</text>
+<text x="344" y="92" class="rl">Vỏ và chất trắng dưới vỏ ở ranh giới</text><text x="344" y="108" class="rl">ACA–MCA (trán) và MCA–PCA (đỉnh – chẩm)</text>
+<text x="344" y="124" class="rl">→ hình nêm từ vỏ vào trong</text>
+<circle cx="352" cy="152" r="7" fill="#7C3AED"/><text x="368" y="157" class="rb" style="fill:#6D28D9">Giáp ranh trong (sâu)</text>
+<text x="344" y="178" class="rl">Chất trắng vành tia – bán bầu dục, giữa</text><text x="344" y="194" class="rl">nhánh xuyên bèo vân và nhánh tuỷ sâu</text><text x="344" y="210" class="rl">MCA → chuỗi ổ tròn dọc não thất bên</text>
+<text x="344" y="240" class="rb" style="fill:#B91C1C">Ý nghĩa</text>
+<text x="344" y="260" class="rl">Do giảm tưới máu (tụt áp, hẹp/tắc ICA nặng),</text><text x="344" y="276" class="rl">không phải do tắc một nhánh.</text>
+<text x="344" y="296" class="rl">Thấy chuỗi ổ giáp ranh trong → chụp ngay</text><text x="344" y="312" class="rl">động mạch cảnh (CTA/siêu âm) tìm hẹp, tắc.</text>
+<text x="344" y="340" class="rl" style="font-style:italic">Tránh hạ huyết áp quá mức ở các BN này.</text>
+</svg>
+<figcaption>Hình 5e (tự vẽ, sơ đồ hoá theo mô tả của Radiology Assistant và Derdeyn 2001). Hai kiểu nhồi máu vùng giáp ranh: <strong>giáp ranh vỏ</strong> (hình nêm ở ranh giới ACA–MCA phía trán, MCA–PCA phía đỉnh – chẩm) và <strong>giáp ranh trong</strong> (chuỗi ổ tròn trong chất trắng vành tia – trung tâm bán bầu dục, dọc theo não thất bên).</figcaption>
+</figure>
+
+<div class="tbl-wrap"><table>
+<caption>Bảng 11c. Kiểu tổn thương trên hình ảnh → cơ chế → việc cần làm</caption>
+<tr><th>Kiểu trên CT/MRI</th><th>Đặc điểm nhận dạng</th><th>Gợi ý cơ chế / việc cần làm</th></tr>
+<tr><td><strong>Nhồi máu vùng một động mạch</strong> (ACA, MCA, PCA)</td><td>Theo đúng bản đồ vùng tưới, có cả vỏ ± nhân sâu. MCA: nhánh vỏ và nhánh bèo vân có thể bị riêng hoặc cùng nhau</td><td>Huyết khối tắc mạch hoặc xơ vữa động mạch lớn → CTA, tìm nguồn tắc mạch (ECG, Holter, siêu âm tim)</td></tr>
+<tr><td><strong>Nhồi máu vùng bèo vân ngoài</strong></td><td>Giới hạn ở nhân bèo – bao trong – thân nhân đuôi, hình dấu phẩy; có thể chảy máu ngay từ đầu</td><td>Tắc M1 rồi tái thông sớm (vùng nhánh xuyên không có bàng hệ) hoặc tắc gốc nhánh xuyên</td></tr>
+<tr><td><strong>PCA gần (sâu) và xa (nông)</strong></td><td>Gần: đồi thị ± não giữa kèm vỏ; xa: chỉ vỏ thái dương trong – chẩm, lồi thể chai</td><td>PCA chỉ chiếm khoảng 5% nhồi máu nhưng dễ bỏ sót (bán manh). Dấu sớm trên CT: mất ranh giới xám – trắng thuỳ chẩm</td></tr>
+<tr><td><strong>PICA, cầu não</strong></td><td>Ranh giới đường giữa <strong>sắc nét</strong> vì nhánh nhộng trên và nhánh thân nền chạy dọc, không bắt chéo đường giữa. Giai đoạn sớm phù có thể lan qua đường giữa gây nhầm</td><td>PICA: tìm bóc tách động mạch đốt sống. Cầu não: thường là ổ cạnh giữa (nhánh xuyên thân nền)</td></tr>
+<tr><td><strong>Giáp ranh vỏ / giáp ranh trong</strong></td><td>Hình nêm ở ranh giới vùng tưới / chuỗi ổ tròn dọc não thất bên</td><td>Giảm tưới máu: <strong>hẹp/tắc ICA nặng</strong> hoặc tụt huyết áp → luôn chụp động mạch cảnh; tránh hạ áp quá mức</td></tr>
+<tr><td><strong>Ổ khuyết</strong></td><td>&lt; 15 mm (cấp &lt; 20 mm trên DWI), ở hạch nền, đồi thị, chất trắng, thân não; có thể khó thấy trên FLAIR</td><td>Khoảng 25% nhồi máu; bệnh mạch máu nhỏ (THA, ĐTĐ) là chính, nhưng ~25% có nguồn tắc mạch từ tim → vẫn tầm soát</td></tr>
+<tr><td><strong>Giống ổ khuyết: khoang Virchow–Robin</strong></td><td>Tín hiệu giống dịch não tuỷ trên mọi chuỗi xung (không sáng trên FLAIR, không hạn chế khuếch tán); hay ở quanh mép trước, gặp cả người trẻ</td><td>Không phải nhồi máu → không điều trị như đột quỵ</td></tr>
+<tr><td><strong>"Tưới máu xa xỉ"</strong> sau nhồi máu MCA</td><td>Ngấm thuốc dạng hồi não lan rộng trên CT/MRI có cản quang (bán cấp)</td><td>Dễ nhầm u; theo vùng tưới động mạch + bệnh sử cấp → nhồi máu</td></tr>
+<tr><td><strong>PRES</strong></td><td>Phù vận mạch đỉnh – chẩm hai bên (vỏ, dưới vỏ) trên FLAIR; có thể ở hạch nền, thân não, tiểu não; DWI thường không hạn chế</td><td>THA nặng, tiền sản giật – sản giật, cyclosporin/tacrolimus → kiểm soát HA, ngừng thuốc gây ra; hồi phục sau vài ngày</td></tr>
+<tr><td><strong>Huyết khối tĩnh mạch não</strong></td><td>Nhồi máu ± chảy máu <strong>không theo vùng tưới động mạch</strong> (thái dương sát xoang ngang, cạnh đường giữa); xoang tăng tỷ trọng trên CT</td><td>Mất nước, thai – hậu sản, tăng đông, nhiễm trùng xương chũm → CT/MR tĩnh mạch; xoang ngang một bên không thấy trên MRA có thể chỉ là thiểu sản, cần T1/có cản quang xác nhận</td></tr>
+<tr><td><strong>Huyết khối tĩnh mạch sâu</strong></td><td>Tổn thương đồi thị – hạch nền <strong>hai bên</strong>; mất tín hiệu dòng chảy tĩnh mạch não trong, xoang thẳng</td><td>Hôn mê, rối loạn vận nhãn – đồng tử; hay gặp ở phụ nữ trẻ; thể nhẹ dễ bỏ sót → chẩn đoán phân biệt với Percheron và đỉnh thân nền</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-e">Radiology Assistant</span> <span class="src s-b">Giải phẫu</span>. Bản đồ vùng tưới trên Radiology Assistant (chuyển thể từ Savoiardo) dùng <strong>cùng bộ màu</strong> với các hình ở mục 1.2: ACA đỏ, MCA vàng, PCA xanh lá, bèo vân ngoài cam, bèo vân trong đỏ đậm, PICA xanh dương, SCA xám, cầu não xanh lá. Radiology Assistant cũng nhấn mạnh <strong>vùng tưới thay đổi giữa các cá thể</strong>: PICA lớn thì AICA nhỏ và ngược lại, và trên MRI đánh dấu spin động mạch chọn lọc, có trường hợp thuỳ trán trái được ICA phải nuôi, hoặc vỏ chẩm được ICA cấp máu.</p>
+
 
 <h2 id="h-qg">6. Lâm sàng khi đã quá giờ tiêu huyết khối</h2>
 <div class="flow">
