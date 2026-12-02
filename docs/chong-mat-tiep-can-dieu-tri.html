@@ -107,6 +107,20 @@
   .fig figcaption{font-size:12.5px;color:var(--ink-2);margin-top:6px;text-align:left}
   .vid{font-size:13.5px;margin:6px 0}.vid a{font-weight:600}
   .s-u{background:#E0F2FE;color:#075985}
+  .hx{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:20px 0;font-size:14px}
+  .hx-head{background:#0B4F8A;color:#fff;padding:14px 16px}.hx-head b{display:block;font-size:17px;letter-spacing:.04em}.hx-head span{font-size:13px;opacity:.9}
+  .hx-cols,.hx-row{display:grid;grid-template-columns:1fr 1.15fr 1fr;grid-template-areas:"c m p"}
+  .hx-cols>div{padding:10px;font-weight:700;text-align:center;font-size:13px}.hx-cols small{display:block;font-weight:400;font-size:11.5px}
+  .hx-c{grid-area:c;background:#EEF4FF;color:#1E3A8A}.hx-p{grid-area:p;background:#ECFDF5;color:#065F46}.hx-m{grid-area:m;background:#fff;color:var(--ink)}
+  .hx-cols .hx-m{background:#F5F5F4;color:#92400E}
+  .hx-row>div{padding:10px 12px;border-top:1px solid var(--border)}.hx-row .hx-m b{color:#92400E}
+  .hx-note{background:#DBEAFE;color:#1E3A8A;font-size:12.5px;padding:6px 12px}
+  .hx-sub{background:#F5F5F4;text-align:center;font-weight:700;color:#92400E;padding:6px;border-top:1px solid var(--border)}
+  .hx-svg{width:100%;max-width:200px;display:block;margin:6px auto}
+  .hx-ey{display:inline-block;margin:3px 0;font-weight:600}
+  .hx-key{background:#0B4F8A;color:#fff;padding:12px 16px}.hx-key ul{margin:6px 0 0;padding-left:18px}.hx-key b{color:#fff}
+  .hx-src{font-size:12px;padding:8px 12px;margin:0;color:var(--ink-2)}
+  @media(max-width:700px){.hx-cols,.hx-row{grid-template-columns:1fr 1fr;grid-template-areas:"m m" "c p"}.hx-cols .hx-m{display:none}}
   @media(max-width:700px){.flow .ar span{white-space:normal;width:160px}}
   .gl{border:1px solid var(--border);border-left:4px solid #0284C7;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:14.5px}
   .gl .gt{font-weight:700;margin-bottom:4px}.gl .gy{margin-top:6px;color:var(--ink-2)}
@@ -473,7 +487,51 @@
 <div class="st"><b class="h">VERTIGO TỪNG CƠN</b>• Cơn <b>rất ngắn, đơn độc</b>, do cử động/tư thế đầu đoán trước được → <b>BPPV</b> → Dix–Hallpike.<br>• Cơn <b>phút – giờ</b>: kèm đau đầu → <b>migraine tiền đình</b>; nghe kém một bên, ù tai, đầy tai → <b>Ménière</b>; dấu thân não khác → <b>thiếu máu thoáng qua sống – nền</b>.</div>
 </div>
 </div>
-<p style="font-size:14px">Sơ đồ gốc chi tiết: UpToDate Graphic 139797 — "Chóng mặt cấp kéo dài ở người lớn: phân biệt nguồn gốc trung ương với ngoại biên" (xem trên UpToDate). <span class="src s-u">UpToDate</span>. Chấn thương đầu gần đây và nguyên nhân hiếm được trình bày ở các bài riêng của UpToDate ("Causes of vertigo", "Sequelae of mild traumatic brain injury").</p>
+<div class="hx">
+<div class="hx-head"><b>CHÓNG MẶT CẤP KÉO DÀI</b><span>Chóng mặt khởi phát đột ngột và liên tục — trung ương hay ngoại biên?</span></div>
+<div class="hx-cols"><div class="hx-c">TRUNG ƯƠNG<small>vd. đột quỵ thân não, tiểu não</small></div><div class="hx-m">CÁCH KHÁM</div><div class="hx-p">NGOẠI BIÊN<small>vd. viêm thần kinh tiền đình, viêm mê nhĩ</small></div></div>
+<div class="hx-note">Chỉ cần <b>MỘT</b> dấu ở cột trung ương là nghĩ nguồn gốc trung ương</div>
+
+<div class="hx-row">
+<div class="hx-c"><b>CÓ dấu thần kinh khu trú</b><br><small>Không có cũng chưa loại trừ trung ương</small></div>
+<div class="hx-m"><b>Khám thần kinh</b><br>Tìm: nhìn đôi, yếu, tê, đồng tử không đều, thất điều, nói khó</div>
+<div class="hx-p"><b>KHÔNG có</b> dấu thần kinh khu trú</div>
+</div>
+
+<div class="hx-sub">HINTS — khám 3 bước</div>
+
+<div class="hx-row">
+<div class="hx-c"><b>BÌNH THƯỜNG</b>
+<svg viewBox="0 0 200 70" class="hx-svg"><g fill="none" stroke="#1D4ED8" stroke-width="2"><ellipse cx="55" cy="30" rx="34" ry="24"/><ellipse cx="145" cy="30" rx="34" ry="24"/></g><g fill="#1D4ED8"><circle cx="47" cy="30" r="4"/><circle cx="63" cy="30" r="4"/><circle cx="137" cy="30" r="4"/><circle cx="153" cy="30" r="4"/></g><path d="M30 60 Q55 70 80 60" stroke="#DC2626" stroke-width="2" fill="none" marker-end="url(#ar)"/><text x="100" y="35" font-size="16" text-anchor="middle" fill="#1D4ED8">→</text><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#DC2626"/></marker></defs></svg>
+<small><b>VOR còn nguyên</b>: đầu xoay nhưng mắt vẫn dán vào mục tiêu</small></div>
+<div class="hx-m"><b>H — Head Impulse (xoay đầu nhanh)</b><br>BN nhìn cố định một điểm (vd. mũi người khám). Người khám xoay nhẹ đầu BN sang một bên khoảng 30°, rồi <b>xoay thật nhanh về giữa</b>, quan sát mắt. Làm lại với bên kia.</div>
+<div class="hx-p"><b>BẤT THƯỜNG</b>
+<svg viewBox="0 0 200 70" class="hx-svg"><g fill="none" stroke="#047857" stroke-width="2"><ellipse cx="55" cy="30" rx="34" ry="24"/><ellipse cx="145" cy="30" rx="34" ry="24"/></g><g fill="#047857"><circle cx="40" cy="30" r="4"/><circle cx="56" cy="30" r="4"/><circle cx="137" cy="30" r="4"/><circle cx="153" cy="30" r="4"/></g><text x="100" y="35" font-size="14" text-anchor="middle" fill="#047857">⟶</text><text x="55" y="66" font-size="11" text-anchor="middle" fill="#047857">mắt trôi theo đầu</text><text x="145" y="66" font-size="11" text-anchor="middle" fill="#047857">giật về mục tiêu</text></svg>
+<small><b>VOR hỏng</b>: đầu xoay làm mắt trôi khỏi mục tiêu, sau đó một <b>cú giật nhanh (saccade)</b> kéo mắt trở lại. Bất thường chỉ xảy ra khi xoay về <b>một bên</b>.</small></div>
+</div>
+
+<div class="hx-row">
+<div class="hx-c"><b>RUNG GIẬT ĐỔI HƯỚNG</b><br><span class="hx-ey">Nhìn trái: ◀ đập trái</span><br><span class="hx-ey">Nhìn phải: đập phải ▶</span><br><small>Hướng rung giật <b>thay đổi</b> khi BN nhìn trái và nhìn phải</small></div>
+<div class="hx-m"><b>N — Nystagmus (rung giật nhãn cầu)</b><br>Bảo BN nhìn sang trái rồi sang phải; xem <b>pha nhanh</b> đập về hướng nào.</div>
+<div class="hx-p"><b>RUNG GIẬT MỘT HƯỚNG</b><br><span class="hx-ey">Nhìn trái: đập phải ▶ (yếu)</span><br><span class="hx-ey">Nhìn phải: đập phải ▶ (mạnh)</span><br><small>Hướng rung giật <b>giữ nguyên</b> khi BN nhìn trái và nhìn phải</small></div>
+</div>
+
+<div class="hx-row">
+<div class="hx-c"><b>CÓ LỆCH TRỤC DỌC (SKEW)</b><br><span class="hx-ey">👁 ⬆ khi bỏ che</span><br><small>Mắt vừa được bỏ che <b>di chuyển lên/xuống (hoặc chéo)</b> khi chuyển miếng che</small></div>
+<div class="hx-m"><b>T — Test of Skew (che mắt luân phiên)</b><br>BN nhìn mũi người khám. Che mắt trái rồi chuyển nhanh miếng che sang mắt phải → quan sát <b>mắt trái</b> có dịch lên/xuống không. Chuyển che trở lại mắt trái → quan sát <b>mắt phải</b>.</div>
+<div class="hx-p"><b>KHÔNG LỆCH TRỤC</b><br><span class="hx-ey">👁 — đứng yên</span><br><small>Không mắt nào di chuyển dọc hay chéo khi chuyển miếng che</small></div>
+</div>
+
+<div class="hx-key"><b>Ý CHÍNH</b>
+<ul>
+<li><b>Đột quỵ thân não hoặc tiểu não là nguyên nhân trung ương hay gặp nhất</b> của chóng mặt cấp kéo dài ở người lớn → phải nhận ra sớm. Có <b>bất kỳ một</b> dấu thần kinh khu trú hoặc một dấu HINTS trung ương (head impulse bình thường, rung giật đổi hướng, có skew) → <b>chụp hình ảnh thần kinh khẩn</b>.</li>
+<li>Nghĩ nhiều nhất <b>ngoại biên</b> khi có <b>ĐỦ CẢ 4</b>: không dấu thần kinh khu trú · head impulse bất thường · rung giật một hướng · không skew. Nghe kém và/hoặc ù tai kèm theo cũng ủng hộ ngoại biên. Viêm thần kinh tiền đình và viêm mê nhĩ là hai nguyên nhân ngoại biên chính.</li>
+<li><b>Hiếm khi HINTS đánh lừa</b>: nhồi máu tai trong do đột quỵ hệ sống – nền cho kết quả HINTS <b>giống hệt ngoại biên</b>. Vì vậy BN có nguy cơ đột quỵ nền cao (vd. người lớn tuổi có yếu tố nguy cơ tim mạch) bị chóng mặt cấp kéo dài cũng nên <b>chụp hình ảnh thần kinh khẩn</b>.</li>
+</ul></div>
+<p class="hx-src">Sơ đồ do người biên soạn vẽ lại bằng tiếng Việt theo nội dung UpToDate Graphic 139797 ("Acute-onset sustained vertigo in adults: Distinguishing central origin from peripheral origin"). <span class="src s-u">UpToDate</span></p>
+</div>
+
+<p style="font-size:14px"><span class="src s-u">UpToDate</span>. Chấn thương đầu gần đây và nguyên nhân hiếm được trình bày ở các bài riêng của UpToDate ("Causes of vertigo", "Sequelae of mild traumatic brain injury").</p>
 
 <div class="box" style="background:#F5F5F4">
 <div class="box-title">TÓM TẮT – KHUYẾN NGHỊ (UpToDate)</div>
