@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rỗng tuỷ sống (syringomyelia) — tiếp cận và điều trị</title>
+<style>
+  :root{
+    --bg:#FAFAF7; --surface:#FFFFFF; --ink:#211F1B; --ink-2:#6B6862;
+    --border:#E4E1D8; --accent:#2F4B8A; --accent-ink:#172447; --accent-bg:#E8EDF7;
+    --warn-bg:#FBEFE0; --warn-ink:#6B3E06; --warn-border:#EBCE9C;
+    --hl:#FFE58A;
+    --serif:"Source Serif 4","Iowan Old Style",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --sidebar-w:290px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.7; font-size:16px;}
+  a{color:var(--accent-ink);}
+  #progress{position:fixed; top:0; left:0; height:3px; background:var(--accent); width:0%; z-index:100; transition:width .1s linear;}
+  #topbar{display:none; position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 14px; align-items:center; gap:10px;}
+  #topbar button{background:none; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:14px; color:var(--ink); cursor:pointer;}
+  #topbar .ttl{font-family:var(--serif); font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .layout{display:flex; max-width:1180px; margin:0 auto;}
+  #sidebar{width:var(--sidebar-w); flex-shrink:0; position:sticky; top:0; align-self:flex-start; height:100vh; overflow-y:auto; padding:28px 18px 40px 28px; border-right:1px solid var(--border);}
+  #sidebar .eyebrow{font-size:11px; letter-spacing:.03em; color:var(--accent-ink); font-weight:600; margin-bottom:6px;}
+  #sidebar .doc-title{font-family:var(--serif); font-size:16.5px; font-weight:600; line-height:1.35; margin-bottom:14px;}
+  #readpct{font-size:12px; color:var(--ink-2); margin-bottom:18px;}
+  #toc{list-style:none; margin:0; padding:0; font-size:13.5px;}
+  #toc li{margin:0;}
+  #toc a{display:block; padding:6px 8px; border-radius:6px; color:var(--ink-2); text-decoration:none; border-left:2px solid transparent;}
+  #toc a.lvl2{font-weight:600; color:var(--ink); margin-top:6px;}
+  #toc a.lvl3{padding-left:20px; font-size:13px;}
+  #toc a.lvl4{padding-left:34px; font-size:12.5px; padding-top:3px; padding-bottom:3px;}
+  h4{scroll-margin-top:20px;}
+  #toc a:hover{background:var(--accent-bg);}
+  #toc a.active{border-left:2px solid var(--accent); color:var(--accent-ink); background:var(--accent-bg); font-weight:600;}
+  #sidebar-foot{margin-top:22px; padding-top:14px; border-top:1px solid var(--border);}
+  #sidebar-foot button{width:100%; background:none; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:12.5px; color:var(--ink-2); cursor:pointer;}
+  #sidebar-foot button:hover{border-color:var(--accent); color:var(--accent-ink);}
+  #hlcount{font-size:12px; color:var(--ink-2); margin-bottom:8px;}
+  main{flex:1; min-width:0; padding:44px 48px 120px; max-width:780px;}
+  .kicker{display:inline-block; background:var(--accent); color:#fff; font-size:11.5px; letter-spacing:.06em; font-weight:600; padding:4px 10px; border-radius:4px; margin-bottom:16px;}
+  h1{font-family:var(--serif); font-size:32px; line-height:1.22; font-weight:600; margin:0 0 10px;}
+  .byline{color:var(--ink-2); font-size:14px; margin-bottom:4px;}
+  .cite{color:var(--ink-2); font-size:12.5px; margin-bottom:30px; border-bottom:1px solid var(--border); padding-bottom:26px;}
+  h2{font-family:var(--serif); font-size:23px; font-weight:600; margin:44px 0 14px; scroll-margin-top:20px;}
+  h3{font-family:var(--serif); font-size:18.5px; font-weight:600; margin:30px 0 10px; scroll-margin-top:20px;}
+  p{margin:0 0 16px;}
+  .sup{font-size:11px; vertical-align:super; color:var(--accent-ink);}
+  strong{font-weight:600;}
+  .box{background:var(--accent-bg); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:20px 0;}
+  .box .box-title{font-weight:600; color:var(--accent-ink); font-size:13px; letter-spacing:.02em; margin-bottom:8px;}
+  .box ul{margin:0; padding-left:20px;}
+  .box li{margin-bottom:6px;}
+  .rec{background:#F1EFE6; border-left:3px solid var(--accent); border-radius:6px; padding:12px 16px; margin:14px 0; font-size:14.5px;}
+  .rec .num{font-weight:700; color:var(--accent-ink);}
+  .grade{display:inline-block; font-weight:700; font-size:11.5px; background:var(--accent); color:#fff; border-radius:4px; padding:1px 6px; margin-left:4px;}
+  .warn{background:var(--warn-bg); border:1px solid var(--warn-border); border-radius:10px; padding:16px 20px; margin:20px 0; color:var(--warn-ink); font-size:14.5px;}
+  table{width:100%; border-collapse:collapse; margin:18px 0 26px; font-size:13.5px;}
+  caption{caption-side:top; text-align:left; font-weight:600; font-size:13.5px; margin-bottom:8px; color:var(--ink);}
+  th,td{border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#F1EFE6; font-weight:600;}
+  tr:nth-child(even) td{background:#FCFCFA;}
+  .tbl-wrap{overflow-x:auto;}
+  ul,ol{padding-left:22px;}
+  li{margin-bottom:6px;}
+  .fig-caption{font-size:13px; color:var(--ink-2); font-style:italic; margin-top:8px;}
+  hr.sect{border:none; border-top:1px solid var(--border); margin:36px 0;}
+  mark.hl{background:var(--hl); padding:0 1px; border-radius:2px; cursor:pointer;}
+  #hlbtn{position:absolute; display:none; z-index:80; background:var(--ink); color:#fff; font-size:12.5px; padding:7px 12px; border-radius:6px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); user-select:none;}
+  #hlbtn:hover{background:#000;}
+  @media (max-width:880px){
+    #topbar{display:flex;}
+    .layout{flex-direction:column;}
+    #sidebar{position:fixed; top:0; left:0; height:100%; z-index:70; background:var(--surface); width:82vw; max-width:320px; transform:translateX(-100%); transition:transform .22s ease; box-shadow:8px 0 30px rgba(0,0,0,.12);}
+    #sidebar.open{transform:translateX(0);}
+    #overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:65;}
+    #overlay.show{display:block;}
+    main{padding:28px 20px 100px; max-width:100%;}
+    h1{font-size:25px;}
+  }
+  main{overflow-wrap:break-word;}
+  @media(max-width:700px){.tbl-wrap table{min-width:620px}}
+  .src{display:inline-block;font:600 11px/1.5 Inter,Arial,sans-serif;padding:0 6px;border-radius:4px;vertical-align:1px;white-space:nowrap;letter-spacing:.01em}
+  .s-ilae{background:#E8EDF7;color:#2F4B8A}.s-utd{background:#E3F2EA;color:#14532D}.s-aes{background:#F4E8F6;color:#5B2163}.s-goc{background:#FBEFE0;color:#6B3E06}.s-khac{background:#EFEDE7;color:#4A4741}
+  [data-theme="dark"] .s-ilae,.dark .s-ilae{background:#22304f;color:#c9d6f5}
+
+  .s-a{background:#E8EDF7;color:#2F4B8A}.s-b{background:#E3F2EA;color:#14532D}.s-c{background:#F4E8F6;color:#5B2163}.s-d{background:#FBEFE0;color:#6B3E06}.s-e{background:#EFEDE7;color:#4A4741}.s-f{background:#FDE8E8;color:#8A1C1C}
+  .flow{margin:22px 0;display:flex;flex-direction:column;align-items:stretch}
+  .flow .st{background:var(--surface);border:1.5px solid var(--accent);border-radius:10px;padding:12px 16px;font-size:14.5px}
+  .flow .st b.h{display:block;color:var(--accent-ink);font-size:13px;letter-spacing:.03em;margin-bottom:4px}
+  .flow .st.red{border-color:#B42318;background:#FEF3F2}.flow .st.red b.h{color:#B42318}
+  .flow .st.grn{border-color:#15803D;background:#F0FDF4}.flow .st.grn b.h{color:#15803D}
+  .flow .ar{align-self:center;width:2px;height:26px;background:var(--accent);position:relative;margin:2px 0 8px}
+  .flow .ar:after{content:"";position:absolute;left:-6px;bottom:-8px;border:7px solid transparent;border-top:9px solid var(--accent)}
+  .flow .ar span{position:absolute;left:12px;top:2px;font-size:12px;color:var(--ink-2);white-space:nowrap}
+  .flow .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .order{background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #15803D;border-radius:8px;padding:12px 16px;margin:16px 0;font-size:14.5px}
+  .order .ot{font-weight:700;color:#14532D;font-size:13px;letter-spacing:.03em;margin-bottom:6px}
+  .order ol,.order ul{margin:0}
+  .trap{background:#FEF3F2;border:1px solid #FECDCA;border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14.5px}
+  .trap .tt{font-weight:700;color:#B42318;font-size:13px;margin-bottom:6px}
+  .s-t{background:#EDE4FF;color:#4C1D95}
+  .fig{margin:16px 0;text-align:center}.fig img{max-width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:#fff}
+  .fig figcaption{font-size:12.5px;color:var(--ink-2);margin-top:6px;text-align:left}
+  .vid{font-size:13.5px;margin:6px 0}.vid a{font-weight:600}
+  .s-u{background:#E0F2FE;color:#075985}
+  .hx{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:20px 0;font-size:14px}
+  .hx-head{background:#0B4F8A;color:#fff;padding:14px 16px}.hx-head b{display:block;font-size:17px;letter-spacing:.04em}.hx-head span{font-size:13px;opacity:.9}
+  .hx-cols,.hx-row{display:grid;grid-template-columns:1fr 1.15fr 1fr;grid-template-areas:"c m p"}
+  .hx-cols>div{padding:10px;font-weight:700;text-align:center;font-size:13px}.hx-cols small{display:block;font-weight:400;font-size:11.5px}
+  .hx-c{grid-area:c;background:#EEF4FF;color:#1E3A8A}.hx-p{grid-area:p;background:#ECFDF5;color:#065F46}.hx-m{grid-area:m;background:#fff;color:var(--ink)}
+  .hx-cols .hx-m{background:#F5F5F4;color:#92400E}
+  .hx-row>div{padding:10px 12px;border-top:1px solid var(--border)}.hx-row .hx-m b{color:#92400E}
+  .hx-note{background:#DBEAFE;color:#1E3A8A;font-size:12.5px;padding:6px 12px}
+  .hx-sub{background:#F5F5F4;text-align:center;font-weight:700;color:#92400E;padding:6px;border-top:1px solid var(--border)}
+  .hx-svg{width:100%;max-width:200px;display:block;margin:6px auto}
+  .hx-ey{display:inline-block;margin:3px 0;font-weight:600}
+  .hx-key{background:#0B4F8A;color:#fff;padding:12px 16px}.hx-key ul{margin:6px 0 0;padding-left:18px}.hx-key b{color:#fff}
+  .hx-src{font-size:12px;padding:8px 12px;margin:0;color:var(--ink-2)}
+  @media(max-width:700px){.hx-cols,.hx-row{grid-template-columns:1fr 1fr;grid-template-areas:"m m" "c p"}.hx-cols .hx-m{display:none}}
+  @media(max-width:700px){.flow .ar span{white-space:normal;width:160px}}
+  .gl{border:1px solid var(--border);border-left:4px solid #0284C7;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:14.5px}
+  .gl .gt{font-weight:700;margin-bottom:4px}.gl .gy{margin-top:6px;color:var(--ink-2)}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="topbar"><button id="menuBtn" aria-label="Mục lục">☰ Mục lục</button><div class="ttl">Rỗng tuỷ sống: tiếp cận và điều trị</div></div>
+<div id="overlay"></div>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="eyebrow">CHUYÊN ĐỀ THẦN KINH · TỔNG HỢP 2026</div>
+    <div class="doc-title">Rỗng tuỷ sống (syringomyelia): tiếp cận và điều trị</div>
+    <div id="readpct">Đã đọc: 0%</div>
+    <ul id="toc"></ul>
+    <div id="sidebar-foot">
+      <div id="hlcount">0 đoạn đã highlight</div>
+      <button id="clearHl">Xoá tất cả highlight</button>
+    </div>
+  </aside>
+
+  <main id="content">
+<span class="kicker">CHUYÊN ĐỀ THẦN KINH · TIẾP CẬN VÀ ĐIỀU TRỊ</span>
+<h1>Rỗng tuỷ sống (syringomyelia) — sinh lý bệnh dòng dịch não tuỷ, định khu, chẩn đoán nguyên nhân, chỉ định phẫu thuật và điều trị nội khoa</h1>
+<div class="byline">Biên soạn: BS. Huỳnh Hữu Minh (với hỗ trợ của Claude) · Đồng thuận quốc tế Chiari – rỗng tuỷ người lớn và trẻ em (Neurol Sci 2022) · Hướng dẫn CNS về dị dạng Chiari (Neurosurgery 2023) · Thử nghiệm ngẫu nhiên Park-Reeves (NEJM 2026) · NeuPSIG đau thần kinh (Lancet Neurol 2025) · Đồng thuận OAA sản khoa (IJOA 2026)</div>
+<div class="cite">Bản tổng hợp tóm lược bằng lời của người biên soạn. Liều cho người lớn, chức năng gan thận bình thường. Tài liệu học tập — đối chiếu phác đồ bệnh viện. Bằng chứng về rỗng tuỷ phần lớn là đồng thuận chuyên gia và nghiên cứu quan sát; chỗ nào là ý kiến chuyên gia đều ghi rõ.</div>
+
+<div class="box">
+<div class="box-title">ĐỌC NHÃN NGUỒN</div>
+<p style="margin:0"><span class="src s-a">Đồng thuận 2022</span> Ciaramitaro (người lớn), Massimi (trẻ em), Chiari &amp; Syringomyelia Consortium · <span class="src s-b">CNS 2023</span> hướng dẫn Chiari của Congress of Neurological Surgeons · <span class="src s-c">NEJM 2026</span> thử nghiệm PFD có/không vá màng cứng · <span class="src s-f">NeuPSIG 2025</span> điều trị đau thần kinh · <span class="src s-t">OAA 2026</span> thai kỳ – vô cảm · <span class="src s-d">Sinh lý</span> Oldfield, Heiss, Milhorat, Greitz · <span class="src s-e">Khác</span> nghiên cứu, tổng quan ghi tên.</p>
+</div>
+
+<div class="box">
+<div class="box-title">MỘT MÀN HÌNH: BỆNH NHÂN NGHI RỖNG TUỶ</div>
+<ol style="margin:0;padding-left:20px">
+<li><strong>Nghĩ đến khi</strong>: mất cảm giác đau – nhiệt kiểu <strong>"áo choàng"</strong> (vai, hai tay, ngực trên) mà <strong>sờ, rung âm thoa, tư thế khớp còn</strong>; bỏng hoặc vết thương tay không đau; teo cơ nhỏ bàn tay + yếu, tăng phản xạ hai chân; đau đầu vùng chẩm khi ho, rặn; vẹo cột sống ngực <strong>cong trái</strong> hoặc tiến triển nhanh; khớp vai/khuỷu sưng to không đau (khớp Charcot).</li>
+<li><strong>Chụp MRI toàn bộ trục thần kinh</strong>: não + tuỷ cổ – ngực – thắt lưng, T1/T2 đứng dọc và ngang. Không có Chiari hay bất thường bản lề cổ – chẩm → <strong>tiêm gadolinium</strong> tìm u và chụp T2 độ phân giải cao (CISS/FIESTA) tìm màng nhện dính. <span class="src s-a">Đồng thuận 2022</span></li>
+<li><strong>Rỗng tuỷ là hậu quả, không phải bệnh</strong>: điều trị hướng vào <strong>nguyên nhân cản trở dòng dịch não tuỷ</strong> (Chiari, dính màng nhện, u, tuỷ bám thấp). Dẫn lưu ổ rỗng (shunt) là lựa chọn cuối.</li>
+<li><strong>Không triệu chứng hoặc nhẹ, ổn định</strong> → theo dõi lâm sàng + MRI. <strong>Triệu chứng thần kinh tiến triển hoặc ổ rỗng lớn dần</strong> → hội chẩn phẫu thuật thần kinh. <strong>Dấu hành tuỷ</strong> (nuốt sặc, khàn tiếng, ngưng thở khi ngủ) → khẩn.</li>
+<li><strong>Đau thần kinh</strong>: pregabalin/gabapentin, duloxetin hoặc amitriptylin là hàng đầu; mổ thường <strong>chặn tiến triển</strong> hơn là làm hết đau. <span class="src s-f">NeuPSIG 2025</span></li>
+<li><strong>Cẩn trọng chọc dò tuỷ sống</strong> khi có hạnh nhân tiểu não thoát vị/lỗ chẩm chật — hỏi ý kiến phẫu thuật thần kinh trước.</li>
+</ol>
+</div>
+
+<h2 id="h-tn">0. Giải thích thuật ngữ — đọc trước khi vào bài</h2>
+<p style="font-size:14px">Mỗi mục gồm: thuật ngữ → nghĩa đơn giản → 👉 ý nghĩa khi khám, đọc phim hoặc điều trị.</p>
+<div class="gl"><div class="gt"><b>Ổ rỗng (syrinx) – rỗng tuỷ (syringomyelia)</b></div><div>Khoang chứa dịch (giống dịch não tuỷ) nằm <b>trong nhu mô tuỷ sống</b>, kéo dài theo chiều dọc nhiều đốt. Khi dịch nằm trong ống trung tâm còn lót tế bào màng ống tuỷ, một số tác giả gọi là <b>hydromyelia</b>; trên MRI hai dạng không phân biệt được nên thực hành gọi chung là rỗng tuỷ.</div><div class="gy">👉 Ngưỡng hay dùng: đường kính ngang <b>≥ 3 mm</b>. Mảnh, &lt; 2–3 mm, không triệu chứng thường là <b>ống trung tâm giãn/tồn tại</b> — biến thể bình thường.</div></div>
+<div class="gl"><div class="gt"><b>Rỗng hành não (syringobulbia)</b></div><div>Ổ rỗng lan lên hoặc nằm ở <b>hành não</b>.</div><div class="gy">👉 Gây liệt dây IX–X–XII, rung giật nhãn cầu, mất cảm giác mặt kiểu "vỏ hành"; nguy cơ sặc, ngưng thở khi ngủ → cần xử trí sớm.</div></div>
+<div class="gl"><div class="gt"><b>Tiền rỗng tuỷ (presyrinx)</b></div><div>Tuỷ <b>phù</b> (tăng tín hiệu T2 lan toả, tuỷ to) do dịch thấm vào nhu mô nhưng <b>chưa thành khoang</b>.</div><div class="gy">👉 Có thể <b>hồi phục hoàn toàn</b> nếu gỡ tắc nghẽn sớm; dễ nhầm với viêm tuỷ, u tuỷ.</div></div>
+<div class="gl"><div class="gt"><b>Mất cảm giác phân ly (dissociated sensory loss)</b></div><div>Mất cảm giác <b>đau và nhiệt</b> nhưng còn <b>sờ nhẹ, rung, tư thế khớp</b>.</div><div class="gy">👉 Do ổ rỗng cắt các sợi gai – đồi thị <b>bắt chéo ở mép trắng trước</b> ngay trước ống trung tâm, trong khi cột sau còn nguyên.</div></div>
+<div class="gl"><div class="gt"><b>Mất cảm giác "treo" kiểu áo choàng (suspended, cape-like)</b></div><div>Vùng mất cảm giác chỉ ở các khoanh bị ổ rỗng chiếm (thường C4–T2), <b>phía trên và dưới vẫn bình thường</b>.</div><div class="gy">👉 Khác tổn thương chèn ép ngoài tuỷ (mất cảm giác "từ một mức trở xuống").</div></div>
+<div class="gl"><div class="gt"><b>Dị dạng Chiari typ 1 (CM1)</b></div><div>Hạnh nhân tiểu não tụt xuống dưới lỗ chẩm, đo so với <b>đường McRae</b> (nối basion – opisthion). Quy ước hay dùng: <b>≥ 5 mm</b>; 3–5 mm là vùng ranh giới.</div><div class="gy">👉 Hạnh nhân tụt + <b>khoang dịch não tuỷ quanh lỗ chẩm bị xoá</b> mới là yếu tố gây rỗng tuỷ — không chỉ con số mm. Chiari "0": có rỗng tuỷ, lỗ chẩm chật nhưng hạnh nhân tụt &lt; 3 mm.</div></div>
+<div class="gl"><div class="gt"><b>Rỗng tuỷ thông thương / không thông thương</b></div><div>Thông thương: ổ rỗng nối với não thất IV (thường kèm não úng thuỷ). Không thông thương: ổ rỗng không nối với hệ não thất — <b>dạng hay gặp nhất</b> (Chiari, dính màng nhện, chấn thương).</div><div class="gy">👉 Có não úng thuỷ → xử trí não úng thuỷ trước.</div></div>
+<div class="gl"><div class="gt"><b>Khoang quanh mạch (Virchow–Robin)</b></div><div>Khe dịch bao quanh động mạch xuyên vào tuỷ; là đường dịch não tuỷ đi vào nhu mô.</div><div class="gy">👉 Giả thuyết hiện nay: dịch não tuỷ bị "bơm" vào tuỷ qua các khoang này theo nhịp tim.</div></div>
+<div class="gl"><div class="gt"><b>PFD / PFDD</b></div><div>PFD: giải ép hố sau bằng mở xương chẩm + cung sau C1, giữ màng cứng. PFDD: thêm <b>mở màng cứng và vá rộng</b> (duraplasty) ± đốt co/cắt hạnh nhân.</div><div class="gy">👉 Cả hai cải thiện triệu chứng; PFDD làm ổ rỗng nhỏ nhiều hơn, ít mổ lại hơn. <span class="src s-c">NEJM 2026</span></div></div>
+<div class="gl"><div class="gt"><b>Dẫn lưu ổ rỗng (shunt)</b></div><div>Ống nối ổ rỗng với khoang dưới nhện (syringo-subarachnoid), màng phổi (syringo-pleural) hoặc phúc mạc (syringo-peritoneal).</div><div class="gy">👉 Không sửa nguyên nhân; tắc ống và tái phát nhiều theo thời gian → để dành khi không gỡ được tắc nghẽn.</div></div>
+<div class="gl"><div class="gt"><b>Khớp Charcot (bệnh khớp thần kinh)</b></div><div>Khớp bị phá huỷ do mất cảm giác đau – bản thể, chịu vi chấn thương lặp lại.</div><div class="gy">👉 Ở rỗng tuỷ thường gặp <b>vai, khuỷu</b> (chi trên); ở đái tháo đường thường ở bàn chân. Sưng to mà ít đau.</div></div>
+<div class="gl"><div class="gt"><b>Đau đầu do ho / Valsalva</b></div><div>Đau vùng chẩm – gáy, xuất hiện ngay khi ho, cười, rặn, cúi, kéo dài giây đến vài phút.</div><div class="gy">👉 Triệu chứng gợi ý Chiari nhất; đau đầu mạn lan toả không kèm yếu tố Valsalva ít khi do Chiari.</div></div>
+<p style="font-size:13px"><span class="src s-a">Đồng thuận 2022</span> · <span class="src s-d">Sinh lý</span> Milhorat 1995, Fischbein 1999 (presyrinx).</p>
+
+<h2 id="h-sl">1. Giải phẫu và sinh lý bệnh</h2>
+<h3 id="h-sl-dnt">1.1. Dòng dịch não tuỷ bình thường</h3>
+<ul>
+<li>Mỗi nhịp tim, não giãn ra trong thì tâm thu → đẩy một lượng dịch não tuỷ <b>qua lỗ chẩm xuống ống sống</b>; thì tâm trương dịch quay ngược lên. Khoang dưới nhện quanh lỗ chẩm (bể lớn) là "van xả" của dao động áp lực này.</li>
+<li>Dịch não tuỷ cũng đi <b>vào nhu mô tuỷ qua khoang quanh mạch</b> rồi thoát ra — bình thường hai chiều cân bằng.</li>
+<li>Ho, rặn (Valsalva) làm tăng áp lực tĩnh mạch ngoài màng cứng → dịch bị đẩy lên sọ; khi hết rặn dịch dội xuống.</li>
+</ul>
+<h3 id="h-sl-cc">1.2. Ổ rỗng hình thành thế nào</h3>
+<p>Điểm chung của mọi giả thuyết: <b>tắc nghẽn dòng dịch não tuỷ trong khoang dưới nhện</b> (ở lỗ chẩm hay ở một đoạn tuỷ) làm mất "van xả" → sóng áp lực tác động trực tiếp lên tuỷ → dịch tích vào nhu mô.</p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 1. Các giả thuyết chính và ý nghĩa thực hành</caption>
+<tr><th>Giả thuyết</th><th>Nội dung</th><th>Hiện nay</th></tr>
+<tr><td><b>Gardner (búa nước, 1950–60)</b></td><td>Lỗ Magendie bị bít → sóng mạch từ não thất IV đập thẳng vào ống trung tâm</td><td>Bị bác bỏ phần lớn: đa số ổ rỗng Chiari <b>không thông</b> với não thất IV</td></tr>
+<tr><td><b>Williams (chênh áp sọ – tuỷ)</b></td><td>Ho/rặn → dịch lên sọ, lỗ chẩm bị hạnh nhân bít như van một chiều → áp lực sọ &gt; tuỷ, dịch bị "hút" vào ống trung tâm</td><td>Giải thích được triệu chứng nặng lên khi ho, nhưng không đủ</td></tr>
+<tr><td><b>Oldfield – Heiss ("piston" hạnh nhân, 1994–99)</b></td><td>Hạnh nhân tụt hoạt động như <b>piston</b>: mỗi thì tâm thu đẩy mạnh xuống khoang dưới nhện tuỷ cổ → sóng áp lực lớn ép dịch vào tuỷ qua khoang quanh mạch</td><td><b>Được chấp nhận rộng rãi nhất</b>; chứng minh bằng MRI cine và đo áp lực trong mổ. Giải ép hố sau → hạnh nhân hết "đập", ổ rỗng nhỏ lại</td></tr>
+<tr><td><b>Greitz (áp lực mạch trong tuỷ)</b></td><td>Dòng dịch tốc độ cao qua chỗ hẹp gây <b>giảm áp lực tại chỗ (Venturi)</b> → tuỷ giãn, dịch ngoại bào tích lại; ổ rỗng là dịch ngoại bào chứ không phải dịch não tuỷ</td><td>Giải thích presyrinx</td></tr>
+<tr><td><b>Stoodley (dòng quanh mạch)</b></td><td>Khi tắc nghẽn, thời điểm sóng áp lực lệch pha với nhịp động mạch → khoang quanh mạch mở đúng lúc áp lực dưới nhện cao → dịch đi vào mà không ra</td><td>Bổ sung cơ chế ở mức vi thể</td></tr>
+</table></div>
+<div class="rec"><span class="num">Ý nghĩa thực hành:</span> mục tiêu điều trị là <b>khôi phục khoang dưới nhện thông thoáng</b> (giải ép lỗ chẩm, gỡ dính màng nhện, cắt u, gỡ tuỷ bám). Khi tắc nghẽn được gỡ, ổ rỗng tự nhỏ lại; dẫn lưu ổ rỗng mà để nguyên tắc nghẽn thì dễ tái phát. <span class="src s-d">Sinh lý</span> Oldfield 1994, Heiss 1999, Heiss 2023</div>
+
+<h3 id="h-sl-pl">1.3. Phân loại theo nguyên nhân</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 2. Nguyên nhân rỗng tuỷ — gợi ý nhận biết và hướng xử trí</caption>
+<tr><th>Nhóm</th><th>Gợi ý</th><th>Hướng xử trí</th></tr>
+<tr><td><b>Bất thường bản lề cổ – chẩm</b>: Chiari 1 (nguyên nhân hay gặp nhất), Chiari 0, Chiari 1.5, lõm nền sọ, màng nhện/màng ở lỗ chẩm</td><td>Ổ rỗng cổ – ngực, bắt đầu từ C2–C4; đau đầu khi ho; MRI thấy hạnh nhân tụt, bể lớn xoá</td><td>Giải ép hố sau (PFD/PFDD); lõm nền sọ có chèn ép phía trước → nắn chỉnh/cố định chẩm – cổ</td></tr>
+<tr><td><b>Sau chấn thương tuỷ</b></td><td>Xuất hiện <b>nhiều tháng – nhiều năm</b> sau chấn thương; mất thêm chức năng ở trên mức tổn thương cũ, đau mới, tăng co cứng, tăng tiết mồ hôi</td><td>Gỡ dính màng nhện, gỡ tuỷ bám ± vá màng cứng; shunt nếu không làm được</td></tr>
+<tr><td><b>Sau viêm – xuất huyết</b>: viêm màng não (lao, mủ), xuất huyết dưới nhện, sau mổ cột sống, sau tiêm thuốc vào khoang tuỷ</td><td>Dính màng nhện nhiều đoạn, vách hoá trên CISS/FIESTA</td><td>Gỡ dính nếu khu trú; lan toả → shunt, kết quả kém hơn</td></tr>
+<tr><td><b>U</b>: u màng ống tuỷ (ependymoma), u nguyên bào mạch máu (hemangioblastoma — tìm bệnh von Hippel–Lindau), u sao bào</td><td>Ổ rỗng "phía trên và dưới" khối u; <b>ngấm thuốc</b>, có nốt đặc, phù tuỷ</td><td><b>Cắt u</b> → ổ rỗng tự xẹp; không dẫn lưu ổ rỗng</td></tr>
+<tr><td><b>Tuỷ bám thấp, dị tật ống thần kinh</b></td><td>Ổ rỗng thấp (ngực – thắt lưng), nón tuỷ dưới L2, dấu da vùng thắt lưng – cùng, rối loạn tiểu</td><td>Gỡ tuỷ bám</td></tr>
+<tr><td><b>Não úng thuỷ</b> (rỗng tuỷ thông thương)</td><td>Não thất giãn, triệu chứng tăng áp lực nội sọ</td><td><b>Xử trí não úng thuỷ trước</b> (dẫn lưu, mở thông não thất III)</td></tr>
+<tr><td><b>Vô căn (rỗng tuỷ đơn độc)</b></td><td>Không tìm thấy nguyên nhân dù đã chụp đủ; thường ổ mảnh, ổn định</td><td>Theo dõi; tiến triển → tìm lại màng nhện/web bằng chuỗi xung độ phân giải cao, myelo-CT</td></tr>
+</table></div>
+<p style="font-size:13px;margin:-14px 0 18px"><span class="src s-a">Đồng thuận 2022</span> (mục rỗng tuỷ đơn độc) · <span class="src s-e">Khác</span> Milhorat 1995; Kleindienst 2020 (sau chấn thương).</p>
+
+<h3 id="h-sl-dk">1.4. Vì sao triệu chứng lại như vậy — định khu trên mặt cắt tuỷ</h3>
+<div class="fig">
+<svg viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mặt cắt ngang tuỷ cổ có ổ rỗng trung tâm và các đường dẫn truyền bị ảnh hưởng" style="max-width:800px;width:100%;font-family:Arial,sans-serif">
+<rect x="0" y="0" width="800" height="360" fill="#ffffff"/>
+<g transform="translate(40,0)">
+<ellipse cx="340" cy="185" rx="165" ry="120" fill="#F5F1E8" stroke="#6B6862" stroke-width="2"/>
+<path d="M340 120 C 300 85, 250 70, 230 95 C 215 115, 255 150, 285 165 C 250 175, 220 215, 230 255 C 245 290, 300 265, 340 230 C 380 265, 435 290, 450 255 C 460 215, 430 175, 395 165 C 425 150, 465 115, 450 95 C 430 70, 380 85, 340 120 Z" fill="#D9D2C3" stroke="#8A8478" stroke-width="1.5"/>
+<ellipse cx="340" cy="178" rx="34" ry="28" fill="#93C5FD" stroke="#1D4ED8" stroke-width="2"/>
+<text x="340" y="183" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">Ổ rỗng</text>
+<path d="M300 212 L380 212" stroke="#B42318" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="262" cy="248" rx="26" ry="20" fill="#FCD34D" opacity=".75" stroke="#B45309"/>
+<ellipse cx="418" cy="248" rx="26" ry="20" fill="#FCD34D" opacity=".75" stroke="#B45309"/>
+<ellipse cx="208" cy="175" rx="22" ry="26" fill="#C4B5FD" opacity=".8" stroke="#6D28D9"/>
+<ellipse cx="472" cy="175" rx="22" ry="26" fill="#C4B5FD" opacity=".8" stroke="#6D28D9"/>
+<ellipse cx="340" cy="92" rx="38" ry="22" fill="#BBF7D0" stroke="#15803D"/>
+<ellipse cx="398" cy="168" rx="10" ry="9" fill="#FDA4AF" stroke="#BE123C"/>
+<text x="340" y="30" text-anchor="middle" font-size="13" fill="#4A4741">PHÍA SAU</text>
+<text x="340" y="350" text-anchor="middle" font-size="13" fill="#4A4741">PHÍA TRƯỚC</text>
+<line x1="378" y1="92" x2="520" y2="58" stroke="#15803D" stroke-width="1.5"/>
+<line x1="380" y1="214" x2="520" y2="292" stroke="#B42318" stroke-width="1.5"/>
+<line x1="262" y1="262" x2="118" y2="312" stroke="#B45309" stroke-width="1.5"/>
+<line x1="186" y1="175" x2="118" y2="124" stroke="#6D28D9" stroke-width="1.5"/>
+<line x1="408" y1="168" x2="520" y2="168" stroke="#BE123C" stroke-width="1.5"/>
+</g>
+<text x="564" y="52" font-size="12.5" fill="#14532D" font-weight="700">Cột sau — CÒN NGUYÊN</text>
+<text x="564" y="68" font-size="12" fill="#14532D">sờ, rung, tư thế khớp bình thường</text>
+<text x="564" y="292" font-size="12.5" fill="#B42318" font-weight="700">Mép trắng trước — tổn thương SỚM</text>
+<text x="564" y="308" font-size="12" fill="#B42318">sợi đau – nhiệt bắt chéo bị cắt →</text>
+<text x="564" y="323" font-size="12" fill="#B42318">mất đau, nhiệt hai bên, kiểu áo choàng</text>
+<text x="564" y="164" font-size="12.5" fill="#9F1239" font-weight="700">Cột trung gian bên C8–T2</text>
+<text x="564" y="180" font-size="12" fill="#9F1239">Horner, rối loạn tiết mồ hôi</text>
+<text x="8" y="306" font-size="12.5" fill="#92400E" font-weight="700">Sừng trước</text>
+<text x="8" y="322" font-size="12" fill="#92400E">teo cơ nhỏ bàn tay,</text>
+<text x="8" y="337" font-size="12" fill="#92400E">giảm phản xạ tay</text>
+<text x="8" y="104" font-size="12.5" fill="#5B21B6" font-weight="700">Bó tháp bên (muộn)</text>
+<text x="8" y="120" font-size="12" fill="#5B21B6">yếu, co cứng, tăng phản xạ,</text>
+<text x="8" y="135" font-size="12" fill="#5B21B6">Babinski hai chân</text>
+</svg>
+<figcaption>Hình 1. Ổ rỗng nằm cạnh ống trung tâm: nở dần ra phía trước (mép trắng trước, sừng trước) rồi sang bên (bó tháp). Cột sau nằm xa nên còn nguyên đến muộn. Hình tự vẽ minh hoạ, không theo tỉ lệ.</figcaption>
+</div>
+<div class="tbl-wrap"><table>
+<caption>Bảng 3. Cấu trúc bị ảnh hưởng → dấu hiệu</caption>
+<tr><th>Cấu trúc</th><th>Dấu hiệu</th><th>Ghi chú</th></tr>
+<tr><td>Sợi gai – đồi thị bắt chéo ở mép trắng trước</td><td>Mất đau – nhiệt hai bên, <b>treo</b>, kiểu áo choàng/khăn choàng; bỏng, vết cắt không đau ở tay</td><td>Dấu sớm nhất, nhiều khi BN không tự nhận ra</td></tr>
+<tr><td>Sừng trước (tế bào vận động alpha)</td><td>Teo cơ liên cốt, ô mô cái – ô mô út, bàn tay vuốt; giảm/mất phản xạ chi trên; rung giật bó cơ</td><td>Dễ nhầm xơ cứng cột bên teo cơ (nhưng xơ cứng cột bên không mất cảm giác)</td></tr>
+<tr><td>Bó vỏ – gai bên</td><td>Yếu, co cứng, tăng phản xạ, Babinski hai chân</td><td>Biểu hiện "neuron vận động dưới ở tay + trên ở chân" — kiểu của tổn thương tuỷ cổ</td></tr>
+<tr><td>Cột trung gian bên C8–T2</td><td>Hội chứng Horner một/hai bên; tăng hoặc mất tiết mồ hôi vùng mặt – tay</td><td></td></tr>
+<tr><td>Cơ cạnh sống, phân bố thần kinh không cân xứng</td><td><b>Vẹo cột sống</b> (hay gặp ở trẻ em, thanh thiếu niên)</td><td>Vẹo ngực <b>cong trái</b>, tiến triển nhanh, kèm đau hoặc dấu thần kinh → chụp MRI</td></tr>
+<tr><td>Đường cảm giác đau – bản thể của khớp</td><td>Khớp Charcot vai, khuỷu, cổ tay</td><td>Khớp Charcot chi trên → luôn nghĩ đến rỗng tuỷ</td></tr>
+<tr><td>Rễ sau, sừng sau</td><td><b>Đau thần kinh</b>: bỏng rát, buốt, dị cảm, đau khi chạm (allodynia) vùng cổ – vai – tay</td><td>Triệu chứng làm BN khổ nhất, ít đáp ứng mổ</td></tr>
+<tr><td>Hành não (rỗng hành não)</td><td>Rung giật nhãn cầu (thường xoay/đập xuống), liệt dây IX, X, XII (nuốt sặc, khàn, teo lưỡi), mất cảm giác mặt kiểu vỏ hành (nhân tuỷ dây V), ngưng thở khi ngủ</td><td>Nguy cơ hít sặc, suy hô hấp</td></tr>
+</table></div>
+
+<h2 id="h-ls">2. Lâm sàng</h2>
+<h3 id="h-ls-tc">2.1. Bệnh cảnh thường gặp</h3>
+<ul>
+<li><b>Tuổi</b>: thường biểu hiện ở 20–50 tuổi; ngày nay nhiều ca phát hiện <b>tình cờ</b> trên MRI cột sống cổ.</li>
+<li><b>Khởi phát</b>: âm thầm, tiến triển chậm nhiều năm, có thể từng đợt; đôi khi <b>nặng lên đột ngột sau ho mạnh, rặn, chấn thương nhẹ</b>.</li>
+<li><b>Triệu chứng hay gặp nhất</b>: đau cổ – vai – tay kiểu thần kinh, tê, yếu và vụng tay, mất cảm giác nóng lạnh (BN kể "không biết nước nóng", bị bỏng mà không đau).</li>
+<li><b>Chiari đi kèm</b>: đau đầu chẩm khi ho/rặn, chóng mặt, rung giật nhãn cầu <b>đập xuống</b>, mất vững, ù tai, ngủ ngáy – ngưng thở khi ngủ (trung ương hoặc tắc nghẽn), khó nuốt.</li>
+<li><b>Sau chấn thương tuỷ</b>: BN liệt cũ xuất hiện <b>đau mới, mất thêm cảm giác hoặc vận động ở trên mức tổn thương</b>, tăng co cứng, tăng tiết mồ hôi, rối loạn thần kinh tự chủ.</li>
+</ul>
+<h3 id="h-ls-kham">2.2. Khám tại giường — làm gì</h3>
+<div class="order"><div class="ot">KHÁM THẦN KINH TRỌNG ĐIỂM KHI NGHI RỖNG TUỶ</div>
+<ol>
+<li><b>Cảm giác đau</b> (kim) và <b>nhiệt</b> (ống nghiệm nước nóng – lạnh) theo từng khoanh, hai bên, từ mặt xuống chân → vẽ bản đồ; tìm <b>mức trên và mức dưới</b> của vùng mất (kiểu treo).</li>
+<li>So sánh với <b>sờ nhẹ, rung âm thoa 128 Hz, tư thế khớp</b> → xác nhận phân ly.</li>
+<li><b>Vận động</b>: teo cơ bàn tay, rung giật bó cơ, sức cơ từng nhóm; trương lực, phản xạ hai tay (giảm) – hai chân (tăng), Babinski, Hoffmann.</li>
+<li><b>Dây sọ</b>: rung giật nhãn cầu (nhìn xuống, nhìn ngang), cảm giác mặt, phản xạ hầu, vận động lưỡi (teo, rung giật), giọng nói.</li>
+<li><b>Thần kinh tự chủ</b>: Horner (sụp mi nhẹ, co đồng tử), da – mồ hôi, cầu bàng quang, trương lực hậu môn.</li>
+<li><b>Cơ xương khớp</b>: vẹo cột sống (cúi gập tìm gù sườn), khớp vai/khuỷu sưng to không đau, sẹo bỏng ở ngón tay.</li>
+<li><b>Hỏi ngủ</b>: ngáy, ngưng thở, ngủ ngày nhiều → đo đa ký giấc ngủ.</li>
+</ol></div>
+<h3 id="h-ls-dt">2.3. Diễn tiến tự nhiên</h3>
+<ul>
+<li>Rất thay đổi: nhiều ổ rỗng <b>ổn định nhiều năm</b>, một số <b>tự nhỏ lại</b>, một số tiến triển.</li>
+<li>Đoàn hệ 156 BN Chiari – rỗng tuỷ <b>mức nhẹ</b> không mổ, theo dõi trung bình &gt; 10 năm: xấu đi rõ ~<b>3,9%/năm</b>; khoảng <b>một phần ba</b> ổ rỗng tự nhỏ &gt; 50%. Yếu tố tiên lượng xấu: <b>không tự thoái lui</b>, <b>có dấu Babinski</b>, ngưng thở tắc nghẽn khi ngủ (liên quan ở ngưỡng ý nghĩa). <span class="src s-e">Yuan, JNNP 2025</span></li>
+<li>Tổn thương thần kinh đã có (mất cảm giác, teo cơ) thường <b>khó hồi phục</b> → lý do can thiệp khi đang tiến triển, không chờ đến khi tàn phế.</li>
+</ul>
+
+<h2 id="h-cls">3. Cận lâm sàng</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 4. Xét nghiệm hình ảnh và chức năng</caption>
+<tr><th>Xét nghiệm</th><th>Khi nào</th><th>Tìm gì</th></tr>
+<tr><td><b>MRI não + toàn bộ tuỷ sống</b> (T1, T2 đứng dọc + ngang)</td><td>Mọi BN</td><td>Vị trí, chiều dài, đường kính tối đa, vách ngăn của ổ rỗng; Chiari (hạnh nhân, bể lớn, độ dài – nghiêng xương nền), não úng thuỷ, tuỷ bám thấp, nón tuỷ</td></tr>
+<tr><td><b>MRI tiêm gadolinium</b></td><td>Không có Chiari/bất thường lỗ chẩm giải thích; ổ rỗng lệch tâm, có vách, phù tuỷ, tiền sử u; nghi von Hippel–Lindau</td><td>Nốt ngấm thuốc (u nguyên bào mạch máu), u màng ống tuỷ, viêm; ngấm màng nhện (viêm, lao)</td></tr>
+<tr><td><b>T2 độ phân giải cao</b> (CISS / FIESTA / SPACE)</td><td>Rỗng tuỷ "vô căn", sau viêm màng não, sau chấn thương</td><td>Màng nhện (web), nang nhện, dính, chỗ tuỷ bị kéo lệch ("dấu dao mổ" của web màng nhện ngực)</td></tr>
+<tr><td><b>MRI dòng chảy cine pha tương phản</b></td><td>Hỗ trợ (không bắt buộc) ở Chiari ranh giới, Chiari 0, trước mổ lại</td><td>Dòng dịch não tuỷ qua lỗ chẩm bị cản; hạnh nhân di động theo nhịp tim</td></tr>
+<tr><td><b>CT bản lề cổ – chẩm (± tái tạo 3D), X-quang cúi – ngửa</b></td><td>Chiari kèm nghi lõm nền sọ, dính khối chẩm – đốt đội, mất vững; trước mổ</td><td>Lõm nền sọ, mỏm nha ra sau, góc nền sọ, mất vững C1–C2 (thay đổi phương án mổ)</td></tr>
+<tr><td><b>Myelo-CT</b></td><td>Không chụp được MRI; tìm chỗ tắc dưới nhện khi MRI chưa rõ</td><td>Chỗ thuốc cản quang dừng/chảy chậm</td></tr>
+<tr><td><b>Điện cơ – dẫn truyền thần kinh, điện thế gợi cảm giác/vận động</b></td><td>Làm cơ bản trước điều trị; chẩn đoán phân biệt</td><td>Tổn thương sừng trước khu trú; loại trừ hội chứng ống cổ tay, bệnh rễ, bệnh thần kinh ngoại biên, xơ cứng cột bên</td></tr>
+<tr><td><b>Đa ký giấc ngủ</b></td><td>Chiari có ngáy, ngưng thở, mệt ban ngày; dấu hành não</td><td>Ngưng thở trung ương hoặc tắc nghẽn (có thể là chỉ định mổ)</td></tr>
+<tr><td><b>Nội soi thanh quản, đánh giá nuốt</b></td><td>Khàn, sặc, rỗng hành não</td><td>Liệt dây thanh, hít sặc thầm lặng</td></tr>
+<tr><td><b>X-quang toàn bộ cột sống</b></td><td>Có vẹo cột sống</td><td>Góc Cobb, theo dõi tiến triển</td></tr>
+<tr><td><b>Niệu động học</b></td><td>Rối loạn tiểu</td><td>Bàng quang thần kinh (tăng hoạt cơ detrusor, mất đồng vận)</td></tr>
+</table></div>
+<div class="rec"><span class="num">Đồng thuận quốc tế 2022:</span> chẩn đoán rỗng tuỷ và Chiari dựa vào MRI; với rỗng tuỷ chưa rõ nguyên nhân cần chụp toàn bộ trục thần kinh có tiêm thuốc và chuỗi xung độ phân giải cao trước khi gọi là "vô căn". MRI dòng chảy là công cụ hỗ trợ, chưa đủ chuẩn hoá để quyết định chỉ định một mình. <span class="src s-a">Đồng thuận 2022</span> <span class="src s-b">CNS 2023</span></div>
+<div class="warn"><b>Chọc dò tuỷ sống</b>: ở BN có hạnh nhân tụt và bể lớn bị xoá, rút dịch ở thắt lưng có thể làm chênh áp sọ – tuỷ, hạnh nhân tụt thêm và nặng triệu chứng. Không làm thường quy (dịch não tuỷ không giúp chẩn đoán rỗng tuỷ). Khi bắt buộc (nghi viêm màng não), chụp hình ảnh trước và bàn với phẫu thuật thần kinh. Ở BN chỉ có rỗng tuỷ, không có Chiari/tăng áp lực nội sọ, chọc dò không bị cấm nhưng hiếm khi cần.</div>
+
+<h2 id="h-cd">4. Chẩn đoán</h2>
+<h3 id="h-cd-xd">4.1. Xác định và mô tả ổ rỗng</h3>
+<ul>
+<li><b>Ổ rỗng</b>: khoang tín hiệu như dịch não tuỷ (giảm T1, tăng T2) trong tuỷ, đường kính ngang thường ≥ 3 mm, dài ≥ 2 đốt. Ghi lại: <b>vị trí đầu – cuối, đường kính tối đa, tỉ lệ đường kính ổ rỗng / tuỷ, có vách hay không, phù tuỷ quanh ổ</b> — các số đo này dùng để so sánh khi theo dõi.</li>
+<li><b>Không phải rỗng tuỷ bệnh lý</b>: ống trung tâm giãn mảnh (&lt; 2–3 mm), đều, ở giữa, không triệu chứng; não thất cuối (ventriculus terminalis) ở nón tuỷ; nhuyễn tuỷ sau chấn thương (khoang không đều, tuỷ teo).</li>
+<li><b>Dấu gợi ý u</b>: ổ rỗng lệch tâm, bờ không đều, có nốt/thành ngấm thuốc, tuỷ to + phù, ổ rỗng ở hai đầu khối, xuất huyết cũ (viền hemosiderin).</li>
+</ul>
+<h3 id="h-cd-pb">4.2. Chẩn đoán phân biệt trên lâm sàng</h3>
+<div class="tbl-wrap"><table class="wide">
+<caption>Bảng 5. Bệnh dễ nhầm với rỗng tuỷ</caption>
+<tr><th>Bệnh</th><th>Giống</th><th>Điểm phân biệt</th></tr>
+<tr><td>Xơ cứng cột bên teo cơ</td><td>Teo cơ bàn tay + tăng phản xạ</td><td><b>Không mất cảm giác</b>; rung giật bó cơ lan toả, teo lưỡi; điện cơ tổn thương sừng trước nhiều vùng</td></tr>
+<tr><td>Bệnh tuỷ cổ do thoái hoá (thoát vị, gai xương, dày dây chằng)</td><td>Tay vụng, teo cơ, tăng phản xạ chân</td><td>Đau cổ, dấu rễ; mất cảm giác không phân ly rõ; MRI thấy chèn ép ngoài tuỷ</td></tr>
+<tr><td>U nội tuỷ</td><td>Triệu chứng y hệt</td><td>MRI có ngấm thuốc, tuỷ to; đau về đêm</td></tr>
+<tr><td>Viêm tuỷ (xơ cứng rải rác, viêm tuỷ thị thần kinh, sarcoidose)</td><td>Tăng T2 trong tuỷ, tuỷ to (giống presyrinx)</td><td>Khởi phát bán cấp; ngấm thuốc; tổn thương não, dây thị; dịch não tuỷ, kháng thể AQP4, MOG</td></tr>
+<tr><td>Hội chứng tuỷ trung tâm do chấn thương</td><td>Yếu tay &gt; chân, rối loạn cảm giác treo</td><td>Có chấn thương ưỡn cổ, khởi phát cấp</td></tr>
+<tr><td><b>Bệnh phong</b> (Việt Nam cần nghĩ)</td><td>Mất cảm giác đau – nhiệt, teo cơ bàn tay, loét – bỏng không đau</td><td>Dát da mất cảm giác, <b>thần kinh ngoại biên to</b> (trụ, mác chung, tai lớn), phân bố theo dây thần kinh chứ không theo khoanh tuỷ; phản xạ chân bình thường</td></tr>
+<tr><td>Bệnh thần kinh sợi nhỏ (đái tháo đường, di truyền)</td><td>Mất đau – nhiệt</td><td>Kiểu <b>bít tất – găng tay</b>, chân trước tay; không có dấu tháp</td></tr>
+<tr><td>Hội chứng ống cổ tay, bệnh rễ C8 – T1, hội chứng lối thoát ngực</td><td>Tê, teo cơ bàn tay</td><td>Một bên, theo dây/rễ; điện cơ khu trú</td></tr>
+<tr><td>Thiếu vitamin B12 (thoái hoá tuỷ bán cấp phối hợp)</td><td>Bệnh tuỷ + bệnh thần kinh</td><td>Tổn thương <b>cột sau</b> (mất rung, tư thế — ngược với rỗng tuỷ); tăng T2 cột sau hình chữ V ngược</td></tr>
+</table></div>
+<h3 id="h-cd-nn">4.3. Chẩn đoán nguyên nhân — trình tự</h3>
+<div class="flow">
+<div class="st"><b class="h">CÓ Ổ RỖNG TRÊN MRI</b>Đường kính ngang thường ≥ 3 mm, dài nhiều đốt. Đối chiếu triệu chứng: có giải thích được lâm sàng không?</div>
+<div class="ar"><span>có não úng thuỷ?</span></div>
+<div class="st">Có não úng thuỷ → <strong>xử trí não úng thuỷ trước</strong>, chụp lại ổ rỗng sau đó.</div>
+<div class="ar"><span>bản lề cổ – chẩm</span></div>
+<div class="row">
+<div class="st"><b class="h">CÓ CHIARI 1 / CHIARI 0 / LÕM NỀN SỌ</b>Hạnh nhân tụt, bể lớn xoá. Làm thêm cắt lớp vi tính bản lề cổ – chẩm, phim cúi – ngửa nếu nghi mất vững hoặc lõm nền sọ.</div>
+<div class="st"><b class="h">KHÔNG CÓ BẤT THƯỜNG LỖ CHẨM</b>Chụp tiêm gadolinium toàn bộ tuỷ + chuỗi xung độ phân giải cao (CISS/FIESTA).</div>
+</div>
+<div class="ar"><span>không có bất thường lỗ chẩm</span></div>
+<div class="row">
+<div class="st red"><b class="h">NGẤM THUỐC / CÓ KHỐI</b>Nghĩ u nội tuỷ (u màng ống tuỷ, u nguyên bào mạch máu → tìm von Hippel–Lindau).</div>
+<div class="st"><b class="h">MÀNG NHỆN DÍNH / WEB / NANG</b>Hỏi tiền sử chấn thương, viêm màng não, lao, xuất huyết dưới nhện, mổ cột sống.</div>
+<div class="st"><b class="h">TUỶ BÁM THẤP</b>Nón tuỷ thấp, dây cùng dày, dị tật ống thần kinh.</div>
+<div class="st grn"><b class="h">KHÔNG THẤY GÌ</b>Rỗng tuỷ đơn độc (vô căn) → theo dõi; nếu tiến triển, tìm lại bằng myelo-CT.</div>
+</div>
+</div>
+
+<h2 id="h-dt">5. Điều trị</h2>
+<h3 id="h-dt-nt">5.1. Nguyên tắc</h3>
+<ol>
+<li><b>Điều trị nguyên nhân tắc nghẽn</b>, không điều trị con số đường kính ổ rỗng.</li>
+<li><b>Chỉ định mổ dựa vào lâm sàng</b>: triệu chứng thần kinh do ổ rỗng/Chiari gây ra, nhất là khi <b>đang tiến triển</b>; hình ảnh tăng kích thước là yếu tố bổ sung.</li>
+<li><b>Mục tiêu thực tế</b>: chặn tiến triển. Yếu vận động và triệu chứng Chiari (đau đầu khi ho, dấu hành não) cải thiện khá; <b>mất cảm giác và đau thần kinh thường tồn tại</b> → bàn trước với BN.</li>
+<li><b>Điều trị nội khoa triệu chứng</b> song song (đau thần kinh, co cứng, bàng quang), phục hồi chức năng, dự phòng bỏng – loét.</li>
+</ol>
+<h3 id="h-dt-nhom">5.2. Phân nhóm bệnh nhân để quyết định</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 6. Nhóm lâm sàng → hướng xử trí</caption>
+<tr><th>Nhóm</th><th>Đặc điểm</th><th>Xử trí</th></tr>
+<tr><td><b>A. Tình cờ, không triệu chứng</b></td><td>Ổ rỗng nhỏ – vừa, khám thần kinh bình thường</td><td>Không mổ. Giải thích; khám + MRI lại sau 6–12 tháng, sau đó thưa dần nếu ổn định. Dặn dấu hiệu cần tái khám sớm. <span class="src s-a">Đồng thuận 2022</span></td></tr>
+<tr><td><b>B. Triệu chứng nhẹ, ổn định</b></td><td>Đau/tê nhẹ, không yếu, không dấu tháp, không dấu hành não</td><td>Có thể theo dõi định kỳ (lâm sàng + MRI), điều trị đau; cân nhắc mổ nếu triệu chứng Chiari ảnh hưởng sinh hoạt. Có Babinski hoặc ngưng thở khi ngủ → nguy cơ xấu đi cao hơn, nghiêng về mổ sớm. <span class="src s-e">Yuan 2025</span></td></tr>
+<tr><td><b>C. Tiến triển</b></td><td>Yếu, teo cơ, mất cảm giác lan rộng, dấu tháp mới, vẹo cột sống tiến triển, ổ rỗng to lên</td><td><b>Mổ theo nguyên nhân</b> (bảng 7)</td></tr>
+<tr><td><b>D. Cấp / hành não</b></td><td>Nặng lên nhanh sau ho, chấn thương; nuốt sặc, khàn, ngưng thở khi ngủ, suy hô hấp</td><td>Nhập viện, bảo vệ đường thở, đánh giá nuốt; hội chẩn phẫu thuật thần kinh <b>khẩn</b></td></tr>
+</table></div>
+<h3 id="h-dt-mo">5.3. Phẫu thuật theo nguyên nhân</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 7. Lựa chọn phẫu thuật</caption>
+<tr><th>Nguyên nhân</th><th>Phẫu thuật ưu tiên</th><th>Ghi chú</th></tr>
+<tr><td>Chiari 1 ± rỗng tuỷ</td><td>Giải ép hố sau: mở xương chẩm hạn chế + cung sau C1, <b>có hoặc không</b> mở và vá màng cứng; ± đốt co/cắt bớt hạnh nhân</td><td>Không cần dẫn lưu ổ rỗng ngay từ đầu — đa số ổ rỗng nhỏ lại sau giải ép. Mở xương chẩm quá rộng → sa tiểu não</td></tr>
+<tr><td>Lõm nền sọ, chèn ép phía trước, mất vững</td><td>Nắn chỉnh + cố định chẩm – cổ ± cắt mỏm nha</td><td>Giải ép phía sau đơn thuần có thể thất bại hoặc làm mất vững thêm</td></tr>
+<tr><td>Sau chấn thương, sau viêm (dính khu trú)</td><td>Cắt bóc màng nhện dính, gỡ tuỷ bám, vá rộng màng cứng</td><td>Kết quả cải thiện/ổn định cao hơn và ít mổ lại hơn shunt trong loạt ca so sánh; tổng quan hệ thống chưa chứng minh phương pháp nào vượt trội <span class="src s-e">Aghakhani 2010; Kleindienst 2020</span></td></tr>
+<tr><td>Web màng nhện, nang nhện</td><td>Cắt web/nang</td><td>Ổ rỗng thường xẹp nhanh</td></tr>
+<tr><td>U nội tuỷ</td><td>Cắt u</td><td>Ổ rỗng tự hết khi u được lấy</td></tr>
+<tr><td>Não úng thuỷ</td><td>Dẫn lưu não thất – ổ bụng hoặc mở thông sàn não thất III</td><td>Trước mọi can thiệp khác</td></tr>
+<tr><td>Không gỡ được tắc nghẽn (dính lan toả), thất bại giải ép</td><td>Dẫn lưu ổ rỗng: vào khoang dưới nhện, màng phổi hoặc ổ bụng</td><td>Tắc ống, tái phát, tổn thương tuỷ khi đặt; lựa chọn cuối</td></tr>
+</table></div>
+<h3 id="h-dt-bc">5.4. Bằng chứng: giải ép có hay không vá màng cứng</h3>
+<div class="rec"><span class="num">Thử nghiệm Park-Reeves (NEJM 2026):</span> 162 trẻ em và người trẻ &lt; 22 tuổi có Chiari 1 (hạnh nhân tụt ≥ 5 mm) và ổ rỗng 3–9 mm, phân nhóm ngẫu nhiên theo trung tâm. Biến chứng phẫu thuật trong 6 tháng tương đương giữa hai nhóm. Ở 24 tháng: cải thiện lâm sàng 58% (có vá màng cứng) so với 46% (không vá); ổ rỗng nhỏ đi trung bình 3,08 mm so với 1,22 mm; nhóm vá màng cứng ít phải giải ép lại hơn; chất lượng sống không khác. <span class="src s-c">NEJM 2026</span></div>
+<div class="rec"><span class="num">CNS 2023:</span> giải ép có hoặc không vá màng cứng, có hoặc không thu nhỏ hạnh nhân đều có lợi cho triệu chứng và ổ rỗng; chưa đủ bằng chứng để chọn kỹ thuật cho từng nhóm. Cải thiện triệu chứng <b>không tương quan chặt</b> với mức xẹp ổ rỗng. Nhiều phẫu thuật viên chờ <b>6–12 tháng</b> trước khi tính mổ lại vì ổ rỗng tồn tại. <span class="src s-b">CNS 2023</span></div>
+<p style="font-size:14px"><b>Áp dụng</b>: kết quả thử nghiệm chủ yếu ở người trẻ, ổ rỗng nhỏ – vừa; ở người lớn có ổ rỗng, phần lớn trung tâm vẫn mở và vá màng cứng. Sau giải ép, ổ rỗng nhỏ lại <b>chậm trong nhiều tháng</b>; tỉ lệ thất bại (ổ rỗng tồn tại/tái phát) được báo cáo 10–40% tuỳ loạt ca. <span class="src s-e">Heiss 2010</span></p>
+<h3 id="h-dt-saumo">5.5. Sau mổ — theo dõi và biến chứng cần biết ở khoa Nội</h3>
+<ul>
+<li><b>Rò dịch não tuỷ, giả thoát vị màng não</b> (khối phồng mềm dưới vết mổ chẩm, to lên khi ho): băng ép, nằm đầu cao, hội chẩn ngoại; rò kéo dài → mổ lại.</li>
+<li><b>Viêm màng não</b>: sốt, cứng gáy, đau đầu vài ngày – vài tuần sau mổ. Phân biệt <b>viêm màng não vô khuẩn (hoá học)</b> do mảnh vá/máu với <b>viêm màng não vi khuẩn</b> — luôn cấy dịch não tuỷ, điều trị kháng sinh theo kinh nghiệm cho đến khi loại trừ vi khuẩn; corticoid chỉ dùng khi đã loại trừ nhiễm khuẩn, theo chỉ định của phẫu thuật viên.</li>
+<li><b>Não úng thuỷ sau mổ, tụ dịch dưới màng cứng</b>: đau đầu tăng, nôn, li bì → CT sọ.</li>
+<li><b>Sa tiểu não</b> (mở xương quá rộng): đau đầu tái phát muộn.</li>
+<li><b>Theo dõi</b>: khám + MRI khoảng 3–6 và 12 tháng, sau đó định kỳ; triệu chứng Valsalva thường hết sớm, ổ rỗng xẹp chậm hơn.</li>
+</ul>
+
+<h2 id="h-dl">6. Dược lý — điều trị nội khoa triệu chứng</h2>
+<p>Không có thuốc làm nhỏ ổ rỗng. Thuốc nhằm vào <b>đau thần kinh</b> (cơ chế: tổn thương sừng sau → tăng nhạy cảm trung ương, mất ức chế), <b>co cứng</b> và <b>bàng quang thần kinh</b>. Thử nghiệm riêng cho rỗng tuỷ rất ít; dùng bằng chứng của đau thần kinh trung ương/tổn thương tuỷ. NeuPSIG 2025 giữ ba nhóm hàng đầu: <b>gắn α2δ, ức chế tái hấp thu serotonin – noradrenalin, chống trầm cảm ba vòng</b>; miếng dán tại chỗ hàng hai; opioid, độc tố botulinum hàng ba. Lợi ích của mọi nhóm đều <b>khiêm tốn</b>. <span class="src s-f">NeuPSIG 2025</span></p>
+<div class="tbl-wrap"><table class="wide">
+<caption>Bảng 8. Thuốc đau thần kinh và co cứng</caption>
+<tr><th>Thuốc</th><th>Cơ chế</th><th>Liều người lớn</th><th>Lưu ý</th></tr>
+<tr><td><b>Pregabalin</b></td><td>Gắn tiểu đơn vị α2δ kênh Ca²⁺ → giảm phóng glutamat, chất P</td><td>75 mg × 2 (người già: 25–50 mg tối) → 150 mg × 2 sau 1 tuần; tối đa 300 mg × 2</td><td>Chóng mặt, buồn ngủ, phù, tăng cân. <b>Chỉnh theo độ thanh thải creatinin</b> (30–60 mL/phút: giảm một nửa). Phối hợp opioid → ức chế hô hấp</td></tr>
+<tr><td><b>Gabapentin</b></td><td>Như trên</td><td>300 mg tối ngày 1 → tăng 300 mg mỗi 1–3 ngày; đích 1.800–3.600 mg/ngày chia 3</td><td>Hấp thu bão hoà; chỉnh theo chức năng thận; ngưng giảm dần</td></tr>
+<tr><td><b>Duloxetin</b></td><td>Ức chế tái hấp thu serotonin + noradrenalin → tăng ức chế đi xuống</td><td>30 mg/ngày × 1 tuần → 60 mg/ngày (tối đa 120 mg)</td><td>Buồn nôn, tăng HA nhẹ; tránh khi độ thanh thải &lt; 30, bệnh gan; hội chứng serotonin với tramadol</td></tr>
+<tr><td><b>Amitriptylin</b></td><td>Ức chế tái hấp thu + chẹn kênh Na⁺</td><td>10 mg tối → tăng 10–25 mg mỗi tuần; đích 25–75 mg tối</td><td>Kháng cholinergic, hạ HA tư thế, kéo dài QT (ECG nếu &gt; 40 tuổi hoặc bệnh tim); tránh ở người già, glôcôm góc đóng, phì đại tuyến tiền liệt</td></tr>
+<tr><td>Lidocain 5% miếng dán</td><td>Chẹn kênh Na⁺ tại chỗ</td><td>Tối đa 3 miếng, dán 12 giờ – nghỉ 12 giờ</td><td>Đau khu trú, có allodynia; ít tác dụng toàn thân</td></tr>
+<tr><td>Tramadol</td><td>Chủ vận μ yếu + ức chế tái hấp thu</td><td>50 mg × 2–3 khi cần; tối đa 400 mg/ngày</td><td>Hàng ba; hạ ngưỡng co giật, hội chứng serotonin khi phối hợp duloxetin/amitriptylin</td></tr>
+<tr><td><b>Baclofen</b></td><td>Chủ vận GABA-B ở tuỷ</td><td>5 mg × 3 → tăng 5 mg/liều mỗi 3 ngày; tối đa 80 mg/ngày</td><td>Buồn ngủ, yếu; <b>không ngưng đột ngột</b> (co giật, ảo giác); giảm liều khi suy thận</td></tr>
+<tr><td>Tizanidin</td><td>Chủ vận α2 trung ương</td><td>2 mg tối → tăng 2 mg mỗi 3–4 ngày; tối đa 36 mg/ngày chia 3</td><td>Hạ HA, độc gan (men gan); <b>chống chỉ định với ciprofloxacin, fluvoxamin</b></td></tr>
+<tr><td>Bàng quang tăng hoạt</td><td>Kháng muscarinic / chủ vận β3</td><td>Oxybutynin 5 mg × 2–3; mirabegron 25–50 mg/ngày</td><td>Kháng muscarinic gây lú lẫn ở người già; bí tiểu, mất đồng vận → thông tiểu ngắt quãng sạch</td></tr>
+</table></div>
+<div class="trap"><div class="tt">LƯU Ý KHI DÙNG THUỐC</div>
+<ul style="margin:0">
+<li>Bắt đầu một thuốc, chỉnh đến liều hiệu quả 2–4 tuần rồi mới đánh giá; đáp ứng một phần → <b>phối hợp</b> hai nhóm khác cơ chế (vd. pregabalin + duloxetin) thay vì tăng quá liều.</li>
+<li>Tránh opioid kéo dài; tránh benzodiazepin + gabapentinoid + opioid cùng lúc.</li>
+<li>Dặn BN <b>thử nhiệt độ nước bằng nhiệt kế/khuỷu tay bên lành</b>, mang găng khi nấu ăn — mất cảm giác nhiệt là nguyên nhân bỏng hay gặp.</li>
+</ul></div>
+
+<h2 id="h-dd">7. Tình huống đặc biệt</h2>
+<h3 id="h-dd-thai">7.1. Thai kỳ, chuyển dạ, vô cảm</h3>
+<div class="rec"><span class="num">Đồng thuận OAA 2026 (BN không triệu chứng hoặc ổn định):</span> mọi thai phụ cần được bác sĩ sản và gây mê đánh giá trước sinh. Không cần chụp lại MRI hay gửi phẫu thuật thần kinh thường quy nếu triệu chứng ổn định. Chiari ± rỗng tuỷ <b>không chống chỉ định sinh thường</b>; cách sinh theo chỉ định sản khoa và mong muốn của sản phụ. Có thể <b>gây tê ngoài màng cứng giảm đau chuyển dạ</b>; khi mổ lấy thai, chọn vô cảm theo yếu tố sản – gây mê. Thủng màng cứng (cố ý hoặc vô tình) có thể làm nặng triệu chứng — rất hiếm nhưng cần giải thích trước. Triệu chứng <b>mới hoặc nặng lên</b> (kể cả dấu tăng áp lực nội sọ) → hội chẩn đa chuyên khoa khẩn; mổ lấy thai có thể là lựa chọn an toàn hơn. <span class="src s-t">OAA 2026</span></div>
+<h3 id="h-dd-sh">7.2. Sinh hoạt hằng ngày</h3>
+<ul>
+<li>Lời khuyên theo kinh nghiệm chuyên gia (không có thử nghiệm): hạn chế động tác <b>rặn – nín thở kéo dài</b> (nâng vật rất nặng, tập tạ nặng), tránh thể thao va chạm/chấn thương cổ khi Chiari có triệu chứng chưa mổ; điều trị táo bón, ho mạn.</li>
+<li>Hoạt động thể lực bình thường, đi bộ, bơi được khuyến khích.</li>
+<li>Gây mê toàn thân: báo trước cho gây mê; tránh ngửa – cúi cổ quá mức khi đặt nội khí quản ở BN Chiari/lõm nền sọ chưa mổ.</li>
+</ul>
+
+<h2 id="h-yl">8. Y lệnh mẫu</h2>
+<div class="order"><div class="ot">Y LỆNH MẪU 1 — Nam 38 tuổi, Chiari 1 + ổ rỗng C3–T4 đường kính 7 mm, đau rát vai – tay hai bên, teo cơ liên cốt tay phải tăng dần trong 6 tháng, Babinski (+) hai bên; CrCl 90 mL/phút</div>
+<ol>
+<li>Chăm sóc cấp III. Chế độ ăn thường, nhuận tràng: lactulose 10 g × 2 lần/ngày (tránh rặn).</li>
+<li><b>Pregabalin 75 mg</b> × 2 lần/ngày, uống (sáng – tối); hẹn tăng 150 mg × 2 sau 1 tuần nếu dung nạp.</li>
+<li>Paracetamol 1 g uống khi đau, cách ≥ 6 giờ, tối đa 4 g/ngày.</li>
+<li>MRI não + toàn bộ tuỷ sống (nếu chưa đủ), CT bản lề cổ – chẩm; điện cơ – dẫn truyền thần kinh hai tay; đa ký giấc ngủ nếu ngáy/ngưng thở.</li>
+<li><b>Hội chẩn phẫu thuật thần kinh</b>: rỗng tuỷ có triệu chứng tiến triển (teo cơ, dấu tháp) → chỉ định giải ép hố sau.</li>
+<li>Không chọc dò tuỷ sống. Dặn tránh rặn, nâng vật nặng; phòng bỏng tay.</li>
+<li>Theo dõi: sức cơ tay, bản đồ cảm giác, nuốt, giọng nói mỗi ngày.</li>
+</ol></div>
+<div class="order"><div class="ot">Y LỆNH MẪU 2 — Nữ 52 tuổi, ổ rỗng C5–C7 đường kính 3 mm phát hiện tình cờ khi chụp MRI vì đau cổ; khám thần kinh bình thường; MRI tiêm thuốc không thấy u; không có Chiari</div>
+<ol>
+<li>Không điều trị đặc hiệu, không mổ. Giải thích: ổ rỗng nhỏ, không gây triệu chứng, đa số ổn định.</li>
+<li>Đau cổ cơ học: paracetamol 500 mg – 1 g khi đau; vật lý trị liệu.</li>
+<li>Hẹn khám thần kinh + <b>MRI tuỷ cổ lại sau 6–12 tháng</b> (cùng máy, cùng chuỗi xung để so sánh), sau đó mỗi 1–2 năm nếu ổn định.</li>
+<li>Dặn tái khám sớm khi: tê/mất cảm giác nóng lạnh ở tay, yếu – teo cơ tay, đi lại vụng, đau đầu khi ho, nuốt sặc, rối loạn tiểu.</li>
+</ol></div>
+
+<h2 id="h-sodo">9. Sơ đồ tóm tắt</h2>
+<div class="flow">
+<div class="st"><b class="h">NGHI RỖNG TUỶ</b>Mất cảm giác đau – nhiệt kiểu áo choàng, còn sờ – rung – tư thế · teo cơ bàn tay · tăng phản xạ chân · đau đầu chẩm khi ho · vẹo cột sống không điển hình · khớp Charcot chi trên</div>
+<div class="ar"><span>MRI não + toàn bộ tuỷ</span></div>
+<div class="row">
+<div class="st"><b class="h">CÓ CHIARI / BẤT THƯỜNG LỖ CHẨM</b>Thêm cắt lớp vi tính bản lề cổ – chẩm. Có não úng thuỷ → xử trí não úng thuỷ trước.</div>
+<div class="st"><b class="h">KHÔNG CÓ</b>Tiêm gadolinium + chuỗi xung độ phân giải cao: tìm u, màng nhện dính, tuỷ bám thấp. Không thấy → rỗng tuỷ đơn độc.</div>
+</div>
+<div class="ar"><span>mức độ, diễn tiến</span></div>
+<div class="row">
+<div class="st grn"><b class="h">KHÔNG TRIỆU CHỨNG HOẶC NHẸ, ỔN ĐỊNH</b>Theo dõi: khám + cộng hưởng từ sau 6–12 tháng rồi thưa dần. Điều trị đau thần kinh: pregabalin 75 mg × 2 lần/ngày hoặc duloxetin 30 → 60 mg/ngày hoặc amitriptylin 10 → 25–75 mg tối.</div>
+<div class="st"><b class="h">TRIỆU CHỨNG TIẾN TRIỂN HOẶC Ổ RỖNG TO LÊN</b>Mổ theo nguyên nhân: giải ép hố sau (có/không vá màng cứng) · cắt bóc màng nhện dính · cắt u · gỡ tuỷ bám. Dẫn lưu ổ rỗng là lựa chọn cuối.</div>
+<div class="st red"><b class="h">DẤU HÀNH NÃO HOẶC NẶNG NHANH</b>Nuốt sặc, khàn tiếng, ngưng thở khi ngủ, suy hô hấp → nhập viện, bảo vệ đường thở, hội chẩn phẫu thuật thần kinh khẩn.</div>
+</div>
+<div class="ar"><span>sau mổ</span></div>
+<div class="st">Theo dõi rò dịch não tuỷ, viêm màng não (cấy dịch não tuỷ trước khi kết luận vô khuẩn), não úng thuỷ. Khám + cộng hưởng từ ở 3–6 và 12 tháng; chờ 6–12 tháng trước khi kết luận ổ rỗng tồn tại.</div>
+</div>
+
+<h2 id="h-bay">10. Bẫy hay gặp</h2>
+<div class="trap"><div class="tt">9 SAI LẦM VỚI BỆNH NHÂN RỖNG TUỶ</div>
+<ol style="margin:0">
+<li>Chỉ khám cảm giác sờ (bông) → bỏ sót mất cảm giác đau – nhiệt phân ly.</li>
+<li>Gọi ống trung tâm giãn mảnh 1–2 mm là "rỗng tuỷ" và làm BN lo lắng, đi mổ.</li>
+<li>Chỉ chụp tuỷ cổ → bỏ sót Chiari, não úng thuỷ, tuỷ bám thấp hay u ở đoạn khác.</li>
+<li>Gọi là "vô căn" khi chưa tiêm thuốc và chưa chụp chuỗi xung độ phân giải cao (bỏ sót u nguyên bào mạch máu, web màng nhện).</li>
+<li>Chẩn đoán xơ cứng cột bên ở BN teo cơ bàn tay + tăng phản xạ mà không khám kỹ cảm giác nhiệt.</li>
+<li>Chọc dò tuỷ sống ở BN Chiari có lỗ chẩm chật.</li>
+<li>Mổ vì con số mm mà không có triệu chứng tương ứng; ngược lại chờ đến khi teo cơ nặng mới gửi ngoại.</li>
+<li>Hứa với BN rằng mổ sẽ hết đau — đau thần kinh và mất cảm giác thường tồn tại.</li>
+<li>Sốt + cứng gáy sau mổ Chiari kết luận ngay "viêm màng não vô khuẩn" mà chưa cấy dịch não tuỷ.</li>
+</ol></div>
+
+<h2 id="h-tl">11. Tài liệu tham khảo</h2>
+<ul style="font-size:14px">
+<li>Ciaramitaro P, Massimi L, Bertuccio A, et al. Diagnosis and treatment of Chiari malformation and syringomyelia in adults: international consensus document. <i>Neurol Sci</i> 2022;43(2):1327–42. doi:10.1007/s10072-021-05347-3</li>
+<li>Massimi L, Peretta P, Erbetta A, et al. Diagnosis and treatment of Chiari malformation type 1 in children: the International Consensus Document. <i>Neurol Sci</i> 2022;43(2):1311–26. doi:10.1007/s10072-021-05317-9</li>
+<li>Congress of Neurological Surgeons. Systematic Review and Evidence-Based Guidelines for Chiari Malformation: Diagnosis; Symptoms; Surgical Interventions (Bauer DF và cs.). <i>Neurosurgery</i> 2023. PMID 37646504 (chương phẫu thuật)</li>
+<li>Limbrick DD Jr, Shannon CN, Bayman EO, et al.; Park-Reeves Syringomyelia Research Consortium. Decompression with or without duraplasty for Chiari I and syringomyelia. <i>N Engl J Med</i> 2026;394(20):2015–25. doi:10.1056/NEJMoa2402821</li>
+<li>Yuan C, Du Y, Yao Q, et al. Natural history of Chiari I malformation-syringomyelia: longitudinal cohort study. <i>J Neurol Neurosurg Psychiatry</i> 2025;96(12):e336023. doi:10.1136/jnnp-2025-336023</li>
+<li>Holly LT, Batzdorf U. Chiari malformation and syringomyelia. <i>J Neurosurg Spine</i> 2019;31(5):619–28. doi:10.3171/2019.7.SPINE181139</li>
+<li>Heiss JD. Cerebrospinal fluid hydrodynamics in Chiari I malformation and syringomyelia: modeling pathophysiology. <i>Neurosurg Clin N Am</i> 2023;34(1):81–90. doi:10.1016/j.nec.2022.08.007</li>
+<li>Oldfield EH, Muraszko K, Shawker TH, Patronas NJ. Pathophysiology of syringomyelia associated with Chiari I malformation of the cerebellar tonsils. <i>J Neurosurg</i> 1994;80(1):3–15.</li>
+<li>Heiss JD, Patronas N, DeVroom HL, et al. Elucidating the pathophysiology of syringomyelia. <i>J Neurosurg</i> 1999;91(4):553–62.</li>
+<li>Heiss JD, et al. Pathophysiology of persistent syringomyelia after decompressive craniocervical surgery. <i>J Neurosurg Spine</i> 2010;13(6). doi:10.3171/2010.6.SPINE10200</li>
+<li>Milhorat TH, Capocelli AL Jr, Anzil AP, et al. Pathological basis of spinal cord cavitation in syringomyelia: analysis of 105 autopsy cases. <i>J Neurosurg</i> 1995;82(5):802–12.</li>
+<li>Fischbein NJ, Dillon WP, Cobbs C, Weinstein PR. The "presyrinx" state: a reversible myelopathic condition that may precede syringomyelia. <i>AJNR Am J Neuroradiol</i> 1999;20(1):7–20.</li>
+<li>Greitz D. Unraveling the riddle of syringomyelia. <i>Neurosurg Rev</i> 2006;29(4):251–63.</li>
+<li>Kleindienst A, Laut FM, Roeckelein V, et al. Treatment of posttraumatic syringomyelia: evidence from a systematic review. <i>Acta Neurochir (Wien)</i> 2020. doi:10.1007/s00701-020-04529-w</li>
+<li>Aghakhani N, Baussart B, David P, et al. Surgical treatment of posttraumatic syringomyelia. <i>Neurosurgery</i> 2010;66(6). PMID 20495426</li>
+<li>Soliman N, et al.; NeuPSIG Review Update Study Group. Pharmacotherapy and non-invasive neuromodulation for neuropathic pain: a systematic review and meta-analysis. <i>Lancet Neurol</i> 2025;24(5):413–28. doi:10.1016/S1474-4422(25)00068-7</li>
+<li>Metodiev Y, Brodbelt A, Kennedy N, et al. Anaesthetic management of obstetric patients with Chiari 1 malformation with or without syringomyelia: a multidisciplinary consensus statement from the Obstetric Anaesthetists' Association. <i>Int J Obstet Anesth</i> 2026;67:105189.</li>
+</ul>
+
+</main>
+</div>
+
+<div id="hlbtn">Đánh dấu</div>
+
+<script>
+(function(){
+  const content = document.getElementById('content');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const progress = document.getElementById('progress');
+  const readpct = document.getElementById('readpct');
+  const tocEl = document.getElementById('toc');
+  const hlbtn = document.getElementById('hlbtn');
+  const hlcount = document.getElementById('hlcount');
+  const clearHlBtn = document.getElementById('clearHl');
+  const STORAGE_KEY = 'hl-rong-tuy-syringomyelia';
+
+  menuBtn.addEventListener('click', ()=>{ sidebar.classList.add('open'); overlay.classList.add('show'); });
+  overlay.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+
+  const headings = Array.from(content.querySelectorAll('h2, h3, h4'));
+  const links = [];
+  headings.forEach(h=>{
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#'+h.id;
+    a.textContent = h.textContent;
+    a.className = h.tagName === 'H2' ? 'lvl2' : (h.tagName === 'H3' ? 'lvl3' : 'lvl4');
+    a.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+    li.appendChild(a);
+    tocEl.appendChild(li);
+    links.push({id:h.id, el:a});
+  });
+
+  function onScroll(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop/docHeight)*100)) : 0;
+    progress.style.width = pct + '%';
+    readpct.textContent = 'Đã đọc: ' + pct + '%';
+    let currentId = links[0] ? links[0].id : null;
+    for (const h of headings){
+      const rect = h.getBoundingClientRect();
+      if (rect.top - 90 <= 0) currentId = h.id;
+    }
+    links.forEach(l=> l.el.classList.toggle('active', l.id === currentId));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const blocks = Array.from(content.querySelectorAll('p, li, td'));
+  blocks.forEach((el, i)=>{ el.setAttribute('data-hid', 'b'+i); });
+
+  function getTextOffset(container, node, offset){
+    let total = 0; let found = false;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while(n = walker.nextNode()){
+      if (n === node){ total += offset; found = true; break; }
+      total += n.textContent.length;
+    }
+    return found ? total : null;
+  }
+
+  function wrapRange(container, start, end, hlid){
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let pos = 0; let n; const toWrap = [];
+    while(n = walker.nextNode()){
+      const len = n.textContent.length;
+      const nStart = pos, nEnd = pos+len;
+      if (nEnd > start && nStart < end){
+        const wStart = Math.max(0, start-nStart);
+        const wEnd = Math.min(len, end-nStart);
+        toWrap.push({node:n, wStart, wEnd});
+      }
+      pos += len;
+      if (pos >= end) break;
+    }
+    toWrap.reverse().forEach(({node, wStart, wEnd})=>{
+      const range = document.createRange();
+      range.setStart(node, wStart);
+      range.setEnd(node, wEnd);
+      const mark = document.createElement('mark');
+      mark.className = 'hl';
+      mark.setAttribute('data-hlid', hlid);
+      mark.title = 'Bấm để xoá highlight';
+      try{ range.surroundContents(mark); }catch(e){}
+    });
+  }
+
+  function loadHighlights(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list.forEach(item=>{
+      const container = content.querySelector('[data-hid="'+item.bid+'"]');
+      if (container) wrapRange(container, item.start, item.end, item.id);
+    });
+    updateHlCount();
+  }
+
+  function saveHighlight(bid, start, end, text){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    list.push({id, bid, start, end, text});
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateHlCount();
+  }
+
+  function removeHighlight(hlid){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list = list.filter(x=>x.id !== hlid);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    document.querySelectorAll('mark.hl[data-hlid="'+hlid+'"]').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  }
+
+  function updateHlCount(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    hlcount.textContent = list.length + ' đoạn đã highlight';
+  }
+
+  content.addEventListener('click', (e)=>{
+    if (e.target.tagName === 'MARK' && e.target.classList.contains('hl')){
+      const hlid = e.target.getAttribute('data-hlid');
+      if (confirm('Xoá highlight này?')) removeHighlight(hlid);
+    }
+  });
+
+  clearHlBtn.addEventListener('click', ()=>{
+    if (!confirm('Xoá toàn bộ highlight đã lưu?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('mark.hl').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  });
+
+  let pendingSelection = null;
+  document.addEventListener('mouseup', (e)=>{
+    if (e.target === hlbtn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0){ hlbtn.style.display='none'; return; }
+    const range = sel.getRangeAt(0);
+    const container = range.commonAncestorContainer;
+    const el = container.nodeType === 1 ? container : container.parentElement;
+    const block = el.closest ? el.closest('[data-hid]') : null;
+    if (!block || !content.contains(block)){ hlbtn.style.display='none'; return; }
+    const start = getTextOffset(block, range.startContainer, range.startOffset);
+    const end = getTextOffset(block, range.endContainer, range.endOffset);
+    if (start === null || end === null || end <= start){ hlbtn.style.display='none'; return; }
+    pendingSelection = { bid: block.getAttribute('data-hid'), start, end, text: sel.toString() };
+    const rect = range.getBoundingClientRect();
+    hlbtn.style.left = (window.scrollX + rect.left + rect.width/2 - 34) + 'px';
+    hlbtn.style.top = (window.scrollY + rect.top - 38) + 'px';
+    hlbtn.style.display = 'block';
+  });
+
+  hlbtn.addEventListener('mousedown', (e)=> e.preventDefault());
+  hlbtn.addEventListener('click', ()=>{
+    if (!pendingSelection) return;
+    const { bid, start, end } = pendingSelection;
+    const container = content.querySelector('[data-hid="'+bid+'"]');
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    if (container) wrapRange(container, start, end, id);
+    saveHighlight(bid, start, end, pendingSelection.text);
+    window.getSelection().removeAllRanges();
+    hlbtn.style.display = 'none';
+    pendingSelection = null;
+  });
+
+  document.addEventListener('mousedown', (e)=>{
+    if (e.target !== hlbtn) hlbtn.style.display = 'none';
+  });
+
+  loadHighlights();
+})();
+</script>
+</body>
+</html>
