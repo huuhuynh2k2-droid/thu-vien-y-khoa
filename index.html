@@ -105,6 +105,7 @@ tbody tr:nth-child(even){background:var(--wash)}
 tbody tr:hover{background:color-mix(in srgb, var(--gold) 12%, transparent)}
 td .nm{font-weight:700;display:block}
 td .cat{font-size:12.5px;color:var(--ink2);margin-top:2px}
+thead th:first-child{width:30%}details.dt{margin-top:3px}details.dt summary{cursor:pointer;font-size:11.5px;color:var(--muted);font-weight:600;list-style:none}details.dt summary::-webkit-details-marker{display:none}details.dt summary::before{content:"▸ "}details.dt[open] summary::before{content:"▾ "}
 tr.grouphead td{padding:9px 12px;background:linear-gradient(120deg, color-mix(in srgb, var(--gc,var(--accent)) 14%, var(--surface)), color-mix(in srgb, var(--gc,var(--accent)) 5%, var(--surface)));border-top:1px solid var(--grid);font-weight:800;font-size:12.5px;letter-spacing:.2px;color:var(--ink)}
 tr.grouphead .gicon{display:inline-flex;align-items:center;gap:7px}
 tr.grouphead .gicon i{width:9px;height:9px;border-radius:50%;background:var(--gc,var(--accent));flex:none}
@@ -233,7 +234,8 @@ function renderSpecialties(){
 // Thứ tự chuyên khoa (để gom nhóm ổn định) + thứ tự "topic" đầu tiên xuất hiện trong mỗi chuyên khoa
 // (giữ đúng thứ tự tác giả sắp trong library-data.js, không sắp lại theo abc).
 var SPIDX={};L.specialties.forEach(function(s,i){SPIDX[s.id]=i});
-var TOPICIDX={};(function(){var c=0;L.items.forEach(function(it){var k=it.sp+"|"+(it.topic||"");if(!(k in TOPICIDX))TOPICIDX[k]=c++})})();
+var TOPICIDX={};(function(){var TO=L.topicOrder||{};Object.keys(TO).forEach(function(sp){TO[sp].forEach(function(t,i){TOPICIDX[sp+"|"+t]=i})});var c=100;L.items.forEach(function(it){var k=it.sp+"|"+(it.topic||"");if(!(k in TOPICIDX))TOPICIDX[k]=c++})})();
+function dname(it){return it.short||it.title}
 
 function renderTable(){
   var q=F.q.trim().toLowerCase();
@@ -241,7 +243,7 @@ function renderTable(){
   var list=L.items.filter(function(it){
     if(F.sp!=="all"&&it.sp!==F.sp)return false;
     if(F.st!=="all"&&String(it.status)!==F.st)return false;
-    if(q){var hay=(it.title+" "+(it.org||"")+" "+(it.year||"")+" "+(it.cat||"")+" "+(it.topic||"")).toLowerCase();if(hay.indexOf(q)<0)return false}
+    if(q){var hay=(it.title+" "+(it.short||"")+" "+(it.org||"")+" "+(it.year||"")+" "+(it.cat||"")+" "+(it.topic||"")).toLowerCase();if(hay.indexOf(q)<0)return false}
     return true;
   }).sort(function(a,b){
     if(grouping){
@@ -249,7 +251,8 @@ function renderTable(){
       if(ga!==gb)return ga-gb;
       var ta=TOPICIDX[a.sp+"|"+(a.topic||"")]||0,tb=TOPICIDX[b.sp+"|"+(b.topic||"")]||0;
       if(ta!==tb)return ta-tb;
-      var r=a.title<b.title?-1:a.title>b.title?1:0;return r*F.dir;
+      var oa=a.ord!=null?a.ord:999,ob=b.ord!=null?b.ord:999;if(oa!==ob)return (oa-ob)*F.dir;
+      var r=dname(a)<dname(b)?-1:dname(a)>dname(b)?1:0;return r*F.dir;
     }
     var x=a[F.sort],y=b[F.sort];
     if(F.sort==="sp"){x=SP[a.sp]?SP[a.sp].name:"";y=SP[b.sp]?SP[b.sp].name:""}
@@ -273,8 +276,8 @@ function renderTable(){
       lastKey=null; // các bài chưa gắn topic hiển thị liền mạch, không chèn tiêu đề nhóm
     }
     var u=openUrl(it),sp=SP[it.sp]?SP[it.sp].name:it.sp;
-    var nm=u?'<a class="open" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(it.title)+'</a>':esc(it.title);
-    html+='<tr><td data-l="Tên bài"><span class="nm">'+nm+'</span>'+(it.cat?'<div class="cat">'+esc(it.cat)+'</div>':'')+(it.note?'<div class="note">'+esc(it.note)+'</div>':'')+'</td>'+
+    var nm=u?'<a class="open" href="'+esc(u)+'" target="_blank" rel="noopener" title="'+esc(it.title)+'">'+esc(dname(it))+'</a>':'<span title="'+esc(it.title)+'">'+esc(dname(it))+'</span>';
+    html+='<tr><td data-l="Tên bài"><span class="nm">'+nm+'</span>'+((it.cat||it.note||it.short)?'<details class="dt"><summary>Chi tiết</summary>'+(it.short?'<div class="cat"><b>'+esc(it.title)+'</b></div>':'')+(it.cat?'<div class="cat">'+esc(it.cat)+'</div>':'')+(it.note?'<div class="note">'+esc(it.note)+'</div>':'')+'</details>':'')+'</td>'+
       '<td data-l="Chuyên khoa"><span class="spdot" style="--sc:var(--c-'+it.sp+')"><i></i>'+esc(sp)+'</span></td>'+
       '<td data-l="Tổ chức / Nguồn">'+(it.doi?'<a class="open" href="'+esc(it.doi)+'" target="_blank" rel="noopener">'+esc(it.org||"Nguồn")+'</a>':esc(it.org||"–"))+'</td>'+
       '<td data-l="Năm" class="dim">'+(it.year||"–")+'</td>'+
