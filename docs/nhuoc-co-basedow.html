@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nhược cơ trong bệnh Basedow — chẩn đoán phân biệt, điều trị phối hợp</title>
+<style>
+  :root{
+    --bg:#FAFAF7; --surface:#FFFFFF; --ink:#211F1B; --ink-2:#6B6862;
+    --border:#E4E1D8; --accent:#2F4B8A; --accent-ink:#172447; --accent-bg:#E8EDF7;
+    --warn-bg:#FBEFE0; --warn-ink:#6B3E06; --warn-border:#EBCE9C;
+    --hl:#FFE58A;
+    --serif:"Source Serif 4","Iowan Old Style",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --sidebar-w:290px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.7; font-size:16px;}
+  a{color:var(--accent-ink);}
+  #progress{position:fixed; top:0; left:0; height:3px; background:var(--accent); width:0%; z-index:100; transition:width .1s linear;}
+  #topbar{display:none; position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 14px; align-items:center; gap:10px;}
+  #topbar button{background:none; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:14px; color:var(--ink); cursor:pointer;}
+  #topbar .ttl{font-family:var(--serif); font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .layout{display:flex; max-width:1180px; margin:0 auto;}
+  #sidebar{width:var(--sidebar-w); flex-shrink:0; position:sticky; top:0; align-self:flex-start; height:100vh; overflow-y:auto; padding:28px 18px 40px 28px; border-right:1px solid var(--border);}
+  #sidebar .eyebrow{font-size:11px; letter-spacing:.03em; color:var(--accent-ink); font-weight:600; margin-bottom:6px;}
+  #sidebar .doc-title{font-family:var(--serif); font-size:16.5px; font-weight:600; line-height:1.35; margin-bottom:14px;}
+  #readpct{font-size:12px; color:var(--ink-2); margin-bottom:18px;}
+  #toc{list-style:none; margin:0; padding:0; font-size:13.5px;}
+  #toc li{margin:0;}
+  #toc a{display:block; padding:6px 8px; border-radius:6px; color:var(--ink-2); text-decoration:none; border-left:2px solid transparent;}
+  #toc a.lvl2{font-weight:600; color:var(--ink); margin-top:6px;}
+  #toc a.lvl3{padding-left:20px; font-size:13px;}
+  #toc a.lvl4{padding-left:34px; font-size:12.5px; padding-top:3px; padding-bottom:3px;}
+  h4{scroll-margin-top:20px;}
+  #toc a:hover{background:var(--accent-bg);}
+  #toc a.active{border-left:2px solid var(--accent); color:var(--accent-ink); background:var(--accent-bg); font-weight:600;}
+  #sidebar-foot{margin-top:22px; padding-top:14px; border-top:1px solid var(--border);}
+  #sidebar-foot button{width:100%; background:none; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:12.5px; color:var(--ink-2); cursor:pointer;}
+  #sidebar-foot button:hover{border-color:var(--accent); color:var(--accent-ink);}
+  #hlcount{font-size:12px; color:var(--ink-2); margin-bottom:8px;}
+  main{flex:1; min-width:0; padding:44px 48px 120px; max-width:780px;}
+  .kicker{display:inline-block; background:var(--accent); color:#fff; font-size:11.5px; letter-spacing:.06em; font-weight:600; padding:4px 10px; border-radius:4px; margin-bottom:16px;}
+  h1{font-family:var(--serif); font-size:32px; line-height:1.22; font-weight:600; margin:0 0 10px;}
+  .byline{color:var(--ink-2); font-size:14px; margin-bottom:4px;}
+  .cite{color:var(--ink-2); font-size:12.5px; margin-bottom:30px; border-bottom:1px solid var(--border); padding-bottom:26px;}
+  h2{font-family:var(--serif); font-size:23px; font-weight:600; margin:44px 0 14px; scroll-margin-top:20px;}
+  h3{font-family:var(--serif); font-size:18.5px; font-weight:600; margin:30px 0 10px; scroll-margin-top:20px;}
+  p{margin:0 0 16px;}
+  .sup{font-size:11px; vertical-align:super; color:var(--accent-ink);}
+  strong{font-weight:600;}
+  .box{background:var(--accent-bg); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:20px 0;}
+  .box .box-title{font-weight:600; color:var(--accent-ink); font-size:13px; letter-spacing:.02em; margin-bottom:8px;}
+  .box ul{margin:0; padding-left:20px;}
+  .box li{margin-bottom:6px;}
+  .rec{background:#F1EFE6; border-left:3px solid var(--accent); border-radius:6px; padding:12px 16px; margin:14px 0; font-size:14.5px;}
+  .rec .num{font-weight:700; color:var(--accent-ink);}
+  .grade{display:inline-block; font-weight:700; font-size:11.5px; background:var(--accent); color:#fff; border-radius:4px; padding:1px 6px; margin-left:4px;}
+  .warn{background:var(--warn-bg); border:1px solid var(--warn-border); border-radius:10px; padding:16px 20px; margin:20px 0; color:var(--warn-ink); font-size:14.5px;}
+  table{width:100%; border-collapse:collapse; margin:18px 0 26px; font-size:13.5px;}
+  caption{caption-side:top; text-align:left; font-weight:600; font-size:13.5px; margin-bottom:8px; color:var(--ink);}
+  th,td{border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#F1EFE6; font-weight:600;}
+  tr:nth-child(even) td{background:#FCFCFA;}
+  .tbl-wrap{overflow-x:auto;}
+  ul,ol{padding-left:22px;}
+  li{margin-bottom:6px;}
+  .fig-caption{font-size:13px; color:var(--ink-2); font-style:italic; margin-top:8px;}
+  hr.sect{border:none; border-top:1px solid var(--border); margin:36px 0;}
+  mark.hl{background:var(--hl); padding:0 1px; border-radius:2px; cursor:pointer;}
+  #hlbtn{position:absolute; display:none; z-index:80; background:var(--ink); color:#fff; font-size:12.5px; padding:7px 12px; border-radius:6px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); user-select:none;}
+  #hlbtn:hover{background:#000;}
+  @media (max-width:880px){
+    #topbar{display:flex;}
+    .layout{flex-direction:column;}
+    #sidebar{position:fixed; top:0; left:0; height:100%; z-index:70; background:var(--surface); width:82vw; max-width:320px; transform:translateX(-100%); transition:transform .22s ease; box-shadow:8px 0 30px rgba(0,0,0,.12);}
+    #sidebar.open{transform:translateX(0);}
+    #overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:65;}
+    #overlay.show{display:block;}
+    main{padding:28px 20px 100px; max-width:100%;}
+    h1{font-size:25px;}
+  }
+  main{overflow-wrap:break-word;}
+  @media(max-width:700px){.tbl-wrap table{min-width:620px}.box .tbl-wrap table{min-width:0!important}}
+  .src{display:inline-block;font:600 11px/1.5 Inter,Arial,sans-serif;padding:0 6px;border-radius:4px;vertical-align:1px;white-space:nowrap;letter-spacing:.01em}
+  .s-ilae{background:#E8EDF7;color:#2F4B8A}.s-utd{background:#E3F2EA;color:#14532D}.s-aes{background:#F4E8F6;color:#5B2163}.s-goc{background:#FBEFE0;color:#6B3E06}.s-khac{background:#EFEDE7;color:#4A4741}
+  [data-theme="dark"] .s-ilae,.dark .s-ilae{background:#22304f;color:#c9d6f5}
+
+  .s-a{background:#E8EDF7;color:#2F4B8A}.s-b{background:#E3F2EA;color:#14532D}.s-c{background:#F4E8F6;color:#5B2163}.s-d{background:#FBEFE0;color:#6B3E06}.s-e{background:#EFEDE7;color:#4A4741}.s-f{background:#FDE8E8;color:#8A1C1C}
+  .flow{margin:22px 0;display:flex;flex-direction:column;align-items:stretch}
+  .flow .st{background:var(--surface);border:1.5px solid var(--accent);border-radius:10px;padding:12px 16px;font-size:14.5px}
+  .flow .st b.h{display:block;color:var(--accent-ink);font-size:13px;letter-spacing:.03em;margin-bottom:4px}
+  .flow .st.red{border-color:#B42318;background:#FEF3F2}.flow .st.red b.h{color:#B42318}
+  .flow .st.grn{border-color:#15803D;background:#F0FDF4}.flow .st.grn b.h{color:#15803D}
+  .flow .ar{align-self:center;width:2px;height:26px;background:var(--accent);position:relative;margin:2px 0 8px}
+  .flow .ar:after{content:"";position:absolute;left:-6px;bottom:-8px;border:7px solid transparent;border-top:9px solid var(--accent)}
+  .flow .ar span{position:absolute;left:12px;top:2px;font-size:12px;color:var(--ink-2);white-space:nowrap}
+  .flow .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .order{background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #15803D;border-radius:8px;padding:12px 16px;margin:16px 0;font-size:14.5px}
+  .order .ot{font-weight:700;color:#14532D;font-size:13px;letter-spacing:.03em;margin-bottom:6px}
+  .order ol,.order ul{margin:0}
+  .trap{background:#FEF3F2;border:1px solid #FECDCA;border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14.5px}
+  .trap .tt{font-weight:700;color:#B42318;font-size:13px;margin-bottom:6px}
+  .flow.bigf .ar{height:38px;margin:4px 0 10px}
+  .flow.bigf .row .st{font-size:14px}
+  .flow.bigf .ar span{white-space:normal;width:min(320px,42vw);line-height:1.3}
+  .flow.nmcf .ar{height:38px;margin:4px 0 10px}
+  .flow.nmcf .row .st{font-size:14px}
+  .flow.nmcf .ar span{white-space:normal;width:min(320px,42vw);line-height:1.3}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="topbar"><button id="menuBtn" aria-label="Mục lục">☰ Mục lục</button><div class="ttl">Nhược cơ trong Basedow</div></div>
+<div id="overlay"></div>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="eyebrow">CHUYÊN ĐỀ THẦN KINH – NỘI TIẾT 2026</div>
+    <div class="doc-title">Nhược cơ trong bệnh Basedow</div>
+    <div id="readpct">Đã đọc: 0%</div>
+    <ul id="toc"></ul>
+    <div id="sidebar-foot">
+      <div id="hlcount">0 đoạn đã highlight</div>
+      <button id="clearHl">Xoá tất cả highlight</button>
+    </div>
+  </aside>
+
+  <main id="content">
+<span class="kicker">CHUYÊN ĐỀ THẦN KINH – NỘI TIẾT · THẦN KINH CƠ</span>
+<h1>Nhược cơ trong bệnh Basedow — phân biệt yếu cơ và nhìn đôi, chẩn đoán, điều trị phối hợp, cơn nhược cơ kèm cơn bão giáp</h1>
+<div class="byline">Biên soạn: BS. Huỳnh Hữu Minh (với hỗ trợ của Claude) · Hiệp hội Nhược cơ Hoa Kỳ (MGFA) 2016/2020 · Hiệp hội các nhà Thần kinh học Anh (ABN) 2025 · Hiệp hội Tuyến giáp Hoa Kỳ (ATA) 2016 · Nhóm Bệnh mắt Basedow châu Âu (EUGOGO) 2021 · Hiệp hội Tuyến giáp Nhật Bản (JTA) 2016 · nghiên cứu Marinò 1997/2000, Chen 2013, MGTX 2016</div>
+<div class="cite">Bản tổng hợp tóm lược bằng lời của người biên soạn. Liều cho người lớn, chức năng gan thận bình thường. Phần lớn khuyến cáo riêng cho bệnh nhân có <strong>cả hai bệnh</strong> dựa trên loạt ca và ý kiến chuyên gia; các hướng dẫn chỉ khuyến cáo cho từng bệnh riêng lẻ.</div>
+
+<div class="box">
+<div class="box-title">ĐỌC NHÃN NGUỒN — TÊN ĐẦY ĐỦ CỦA HIỆP HỘI / TỔ CHỨC</div>
+<div class="tbl-wrap"><table style="margin:6px 0 0;background:#fff;min-width:0">
+<tr><th>Nhãn</th><th>Tên đầy đủ</th><th>Văn bản tham khảo</th></tr>
+<tr><td><span class="src s-a">MGFA</span></td><td>Hiệp hội Nhược cơ Hoa Kỳ<br><em>Myasthenia Gravis Foundation of America</em></td><td>Đồng thuận quốc tế về điều trị nhược cơ 2016, cập nhật 2020; danh sách thuốc cần thận trọng</td></tr>
+<tr><td><span class="src s-a">ABN</span></td><td>Hiệp hội các nhà Thần kinh học Anh<br><em>Association of British Neurologists</em></td><td>Hướng dẫn điều trị nhược cơ tự miễn, cập nhật 2025</td></tr>
+<tr><td><span class="src s-b">ATA</span></td><td>Hiệp hội Tuyến giáp Hoa Kỳ<br><em>American Thyroid Association</em></td><td>Hướng dẫn chẩn đoán và điều trị cường giáp và các nguyên nhân nhiễm độc giáp khác, 2016</td></tr>
+<tr><td><span class="src s-c">EUGOGO</span></td><td>Nhóm Bệnh mắt Basedow châu Âu<br><em>European Group on Graves' Orbitopathy</em> (được Hiệp hội Nội tiết châu Âu – European Society of Endocrinology bảo trợ)</td><td>Hướng dẫn điều trị nội khoa bệnh mắt Basedow 2021</td></tr>
+<tr><td><span class="src s-b">JTA</span></td><td>Hiệp hội Tuyến giáp Nhật Bản<br><em>Japan Thyroid Association</em> (cùng Hiệp hội Nội tiết Nhật Bản – Japan Endocrine Society)</td><td>Hướng dẫn xử trí cơn bão giáp 2016</td></tr>
+<tr><td><span class="src s-d">Sinh lý</span></td><td colspan="2">Giải thích cơ chế của người biên soạn</td></tr>
+<tr><td><span class="src s-e">Nghiên cứu</span></td><td colspan="2">Nghiên cứu, tổng quan, loạt ca ghi tên trong câu (Marinò 1997 và 2000 — Đại học Pisa, Ý; Chen 2013 — Đài Loan; MGTX 2016 — thử nghiệm cắt tuyến ức trong nhược cơ, tạp chí New England Journal of Medicine)</td></tr>
+<tr><td><span class="src s-e">Thực hành</span></td><td colspan="2">Ghi chú áp dụng của người biên soạn, chưa có hướng dẫn trực tiếp</td></tr>
+</table></div>
+</div>
+
+<div class="box">
+<div class="box-title">MỘT MÀN HÌNH: BỆNH NHÂN BASEDOW CÓ SỤP MI, NHÌN ĐÔI HOẶC YẾU CƠ</div>
+<ol style="margin:0;padding-left:20px">
+<li><strong>Sụp mi không phải dấu của Basedow</strong> — Basedow gây <em>co rút</em> mi. Sụp mi, nhìn đôi thay đổi trong ngày, yếu cơ tăng khi gắng sức → nghĩ nhược cơ. <span class="src s-e">Nghiên cứu</span></li>
+<li>Xét nghiệm <strong>kháng thể kháng thụ thể acetylcholin</strong> (và kháng MuSK nếu âm), điện cơ kích thích lặp lại; <strong>chụp cắt lớp lồng ngực</strong> tìm u tuyến ức. <span class="src s-a">MGFA</span></li>
+<li>Đưa về <strong>bình giáp sớm bằng methimazol</strong>; nhiễm độc giáp làm yếu cơ nặng thêm và khó đánh giá nhược cơ. <span class="src s-b">ATA</span></li>
+<li><strong>Thận trọng thuốc chẹn beta</strong> (có thể làm nặng nhược cơ): liều thấp, chọn lọc tim, theo dõi sát; hoặc thay bằng diltiazem. <span class="src s-a">MGFA</span> <span class="src s-b">ATA</span></li>
+<li>Corticoid điều trị được cả hai bệnh nhưng có thể <strong>làm nặng nhược cơ trong 2 tuần đầu</strong>; bắt đầu liều thấp, hoặc truyền liều cao trong bệnh viện. <span class="src s-a">MGFA</span></li>
+<li>Khó thở, nuốt sặc, yếu cơ cổ → đo dung tích sống; cơn nhược cơ kèm cơn bão giáp là cấp cứu hồi sức. <span class="src s-a">MGFA</span> <span class="src s-b">JTA</span></li>
+</ol>
+</div>
+
+<h2 id="h-dt">1. Dịch tễ — hai bệnh hay đi cùng nhau</h2>
+<ul>
+<li>Bệnh tuyến giáp tự miễn là bệnh tự miễn hay đi kèm nhược cơ nhất. Khoảng <strong>3–8% bệnh nhân nhược cơ</strong> có bệnh tuyến giáp tự miễn; Basedow gặp ở khoảng 5% bệnh nhân nhược cơ, trong khi nhược cơ chỉ gặp ở khoảng <strong>0,2% bệnh nhân Basedow</strong>. <span class="src s-e">Nghiên cứu</span></li>
+<li>Đài Loan (Chen 2013, 1482 bệnh nhân nhược cơ): 8,2% có bệnh tuyến giáp tự miễn, trong đó Basedow 5,7%. <span class="src s-e">Nghiên cứu</span></li>
+<li><strong>Nhược cơ đi kèm bệnh tuyến giáp tự miễn thường nhẹ hơn</strong>: ưu thế thể mắt, ít bệnh lý tuyến ức hơn, ít có kháng thể kháng thụ thể acetylcholin hơn (36% so với khoảng 57% ở nhóm không có bệnh tuyến giáp) — Marinò 1997. <span class="src s-e">Nghiên cứu</span></li>
+<li>Ở bệnh nhân Basedow, <strong>có bệnh mắt Basedow thì nhược cơ thể mắt gặp nhiều hơn</strong> (58% so với 17% ở người không có bệnh mắt); ngược lại, bệnh nhân Basedow có nhược cơ thể mắt có bệnh mắt Basedow tới 85% — Marinò 1997, 2000. Hai bệnh cùng ở mắt nên rất dễ bỏ sót bệnh thứ hai. <span class="src s-e">Nghiên cứu</span></li>
+<li>Thứ tự xuất hiện thay đổi: có thể cùng lúc, Basedow trước hoặc nhược cơ trước. <span class="src s-e">Nghiên cứu</span></li>
+</ul>
+
+<h2 id="h-sl">2. Sinh lý bệnh — hai kháng thể, hai đích, chung một nền</h2>
+<div class="flow">
+<div class="st"><b class="h">① NỀN TỰ MIỄN CHUNG</b>Cơ địa di truyền chung (nhóm HLA liên quan tự miễn), rối loạn dung nạp miễn dịch, vai trò của <strong>tuyến ức</strong> (tăng sản tuyến ức gặp ở cả hai bệnh). Một người có một bệnh tự miễn dễ có thêm bệnh tự miễn thứ hai.</div>
+<div class="ar"></div>
+<div class="row">
+<div class="st"><b class="h">② BASEDOW</b>Kháng thể <strong>kích thích</strong> thụ thể TSH (TRAb) → tuyến giáp tăng tiết hormon. Thụ thể TSH và thụ thể IGF-1 ở nguyên bào sợi hốc mắt bị kích hoạt → phì đại cơ vận nhãn, tăng mỡ hốc mắt (bệnh mắt Basedow): <strong>hạn chế cơ học</strong>, lồi mắt, co rút mi.</div>
+<div class="st"><b class="h">③ NHƯỢC CƠ</b>Kháng thể <strong>chặn và phá</strong> thụ thể acetylcholin ở bản vận động (hoạt hoá bổ thể) → giảm số thụ thể → dẫn truyền thần kinh – cơ không đủ an toàn, càng co cơ lặp lại càng hụt → <strong>yếu dao động, mỏi khi gắng sức</strong>. Cơ mắt và cơ mi dễ bị trước.</div>
+</div>
+<div class="ar"></div>
+<div class="st red"><b class="h">④ CƯỜNG GIÁP LÀM YẾU THÊM</b>Hormon giáp thừa gây <strong>bệnh cơ do nhiễm độc giáp</strong> (dị hoá cơ, yếu gốc chi), tăng tiêu thụ năng lượng, có thể ảnh hưởng dẫn truyền thần kinh – cơ → yếu cơ cộng thêm, che lấp hoặc làm nặng nhược cơ. Phần lớn bệnh nhân cải thiện nhược cơ khi về bình giáp. Một số ít ca được mô tả quan hệ "bập bênh" (giáp ổn thì nhược cơ nặng lên, hoặc ngược lại) — lý do phải đánh giá lại nhược cơ sau mỗi lần thay đổi tình trạng tuyến giáp.</div>
+</div>
+<p style="font-size:14px"><span class="src s-d">Sinh lý</span> <span class="src s-e">Nghiên cứu</span></p>
+
+<h2 id="h-cd">3. Chẩn đoán</h2>
+<h3 id="h-cd-pb">3.1. Phân biệt yếu cơ, sụp mi và nhìn đôi ở bệnh nhân Basedow</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 1. Năm nguyên nhân cần phân biệt</caption>
+<tr><th>Đặc điểm</th><th>Nhược cơ</th><th>Bệnh mắt Basedow</th><th>Bệnh cơ do nhiễm độc giáp</th><th>Liệt chu kỳ hạ kali do nhiễm độc giáp</th></tr>
+<tr><td>Kiểu yếu</td><td><strong>Dao động</strong>, nặng chiều tối, mỏi khi lặp lại, đỡ khi nghỉ</td><td>Không yếu chi; nhìn đôi thường nặng <strong>buổi sáng</strong> (phù hốc mắt sau nằm)</td><td>Yếu <strong>gốc chi</strong> từ từ, đối xứng, không dao động; teo cơ</td><td><strong>Cơn liệt cấp</strong> tứ chi, hay về đêm hoặc sau bữa nhiều tinh bột, sau vận động; tỉnh</td></tr>
+<tr><td>Mi mắt</td><td><strong>Sụp mi</strong>, thay đổi, đổi bên</td><td><strong>Co rút mi</strong>, chậm hạ mi khi nhìn xuống</td><td>Bình thường</td><td>Bình thường</td></tr>
+<tr><td>Vận nhãn</td><td>Liệt không theo dây thần kinh, thay đổi theo thời gian</td><td>Hạn chế <strong>cơ học</strong> (hay nhất: hạn chế nhìn lên do cơ thẳng dưới xơ hoá); nghiệm pháp kéo cưỡng bức dương tính</td><td>Bình thường</td><td>Bình thường</td></tr>
+<tr><td>Cơ hành tuỷ, hô hấp</td><td>Nói giọng mũi, nuốt sặc, yếu cơ nhai, yếu cơ cổ; có thể suy hô hấp</td><td>Không</td><td>Hiếm (khó nuốt nhẹ)</td><td>Hiếm suy hô hấp; loạn nhịp do hạ kali</td></tr>
+<tr><td>Phản xạ gân xương</td><td>Bình thường</td><td>Bình thường</td><td>Bình thường hoặc nhanh</td><td>Giảm/mất trong cơn</td></tr>
+<tr><td>Xét nghiệm then chốt</td><td>Kháng thể kháng thụ thể acetylcholin, kháng MuSK; điện cơ kích thích lặp lại giảm biên độ; điện cơ sợi đơn độc</td><td>TRAb; chụp cắt lớp hoặc cộng hưởng từ hốc mắt: <strong>bụng cơ</strong> phì đại, gân bám không to</td><td>CK thường bình thường; hết khi bình giáp</td><td><strong>Kali máu thấp</strong> trong cơn; ngoài cơn bình thường</td></tr>
+<tr><td>Nghiệm pháp chườm đá (2 phút lên mi sụp)</td><td>Mi nâng ≥ 2 mm → gợi ý nhược cơ</td><td>Không đổi</td><td>—</td><td>—</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-e">Nghiên cứu</span> (tổng quan bệnh mắt Basedow và nhược cơ thể mắt, Curr Opin Neurol 2025) · <span class="src s-e">Thực hành</span>: nguyên nhân thứ năm là <strong>hạ kali, hạ phosphat do điều trị</strong> và tác dụng phụ thuốc (statin, corticoid liều cao gây bệnh cơ).</p>
+<div class="warn"><strong>Câu hỏi then chốt</strong>: bệnh nhân Basedow có <strong>sụp mi</strong>, hoặc <strong>một mắt co rút mi – mắt kia sụp mi</strong>, hoặc nhìn đôi <strong>tăng về chiều</strong>, hoặc lác thay đổi giữa các lần khám → làm xét nghiệm nhược cơ dù đã có bệnh mắt Basedow. Ngược lại, bệnh nhân nhược cơ có nhìn đôi <strong>không đáp ứng pyridostigmin</strong>, lồi mắt, đỏ phù kết mạc → nghĩ bệnh mắt Basedow, chụp hốc mắt. <span class="src s-e">Thực hành</span></div>
+
+<h3 id="h-cd-xn">3.2. Xét nghiệm cần làm</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 2. Bộ xét nghiệm khi nghi có cả hai bệnh</caption>
+<tr><th>Nhóm</th><th>Xét nghiệm</th><th>Ghi chú</th></tr>
+<tr><td>Nhược cơ</td><td><strong>Kháng thể kháng thụ thể acetylcholin</strong>; nếu âm → kháng thể kháng MuSK (± LRP4)</td><td>Thể mắt có tỷ lệ dương thấp hơn (khoảng 50%); nhóm có bệnh giáp tự miễn càng thấp hơn — âm tính không loại trừ. <span class="src s-a">MGFA</span> <span class="src s-e">Nghiên cứu</span></td></tr>
+<tr><td></td><td><strong>Điện cơ kích thích lặp lại</strong> tần số thấp (3 Hz): giảm biên độ &gt; 10%; <strong>điện cơ sợi đơn độc</strong> (nhạy nhất) khi huyết thanh âm tính</td><td>Ngưng pyridostigmin 12 giờ trước đo nếu an toàn. <span class="src s-a">ABN</span></td></tr>
+<tr><td></td><td><strong>Chụp cắt lớp lồng ngực có cản quang</strong> (hoặc cộng hưởng từ)</td><td>Tìm u tuyến ức ở mọi bệnh nhân nhược cơ. Thuốc cản quang iod: xem mục 5.4. <span class="src s-a">MGFA</span> <span class="src s-a">ABN</span></td></tr>
+<tr><td></td><td>Dung tích sống gắng sức, áp lực hít vào/thở ra tối đa</td><td>Khi có triệu chứng hành tuỷ, khó thở, yếu cơ cổ.</td></tr>
+<tr><td>Tuyến giáp</td><td><strong>TSH, FT4, FT3</strong>, <strong>TRAb</strong>; siêu âm tuyến giáp; xạ hình nếu chẩn đoán chưa rõ</td><td>Mọi bệnh nhân nhược cơ mới nên kiểm tra chức năng tuyến giáp. <span class="src s-b">ATA</span> <span class="src s-a">ABN</span></td></tr>
+<tr><td>Mắt</td><td>Khám chuyên khoa mắt: độ lồi (thước Hertel), thang hoạt tính bệnh (CAS), thị lực, thị trường, sắc giác; chụp hốc mắt</td><td>Phát hiện chèn ép thần kinh thị — cấp cứu. <span class="src s-c">EUGOGO</span></td></tr>
+<tr><td>Nền</td><td>Kali, magie, phosphat, CK, đường máu, men gan, công thức máu; viêm gan B, lao tiềm ẩn trước khi ức chế miễn dịch</td><td>Men gan, công thức máu nền cần cho cả methimazol lẫn azathioprin.</td></tr>
+</table></div>
+
+<h4 id="h-sd1" style="margin:22px 0 8px">Sơ đồ 1. Tiếp cận chẩn đoán bệnh nhân Basedow có sụp mi, nhìn đôi hoặc yếu cơ</h4>
+<div class="flow bigf">
+<div class="st"><b class="h">BỆNH NHÂN BASEDOW (HOẶC NGHI CƯỜNG GIÁP) CÓ TRIỆU CHỨNG MẮT HOẶC YẾU CƠ</b>Hỏi kiểu diễn tiến trong ngày, gắng sức, nói, nhai, nuốt, thở. Khám mi mắt, vận nhãn từng hướng, độ lồi, sức cơ gốc chi và cơ cổ, phản xạ gân xương. Đo kali máu ngay nếu yếu tứ chi cấp.</div>
+<div class="ar"><span>có dấu hiệu nguy hiểm không?</span></div>
+<div class="row">
+<div class="st red"><b class="h">CẤP CỨU NGAY</b>Khó thở, nói khó, nuốt sặc, yếu cơ cổ nặng, dung tích sống dưới 20 ml/kg → nghi cơn nhược cơ, vào hồi sức (sơ đồ 2). Giảm thị lực, giảm sắc giác → nghi chèn ép thần kinh thị do bệnh mắt Basedow, khám mắt cấp cứu. Liệt tứ chi cấp với kali thấp → liệt chu kỳ hạ kali.</div>
+<div class="st grn"><b class="h">KHÔNG CÓ DẤU NGUY HIỂM</b>Phân tích kiểu triệu chứng theo bảng 1.</div>
+</div>
+<div class="ar"><span>kiểu triệu chứng</span></div>
+<div class="row">
+<div class="st"><b class="h">GỢI Ý NHƯỢC CƠ</b>Sụp mi, nhìn đôi tăng về chiều, mỏi khi lặp lại, nghiệm pháp chườm đá dương tính, yếu cơ hành tuỷ hoặc cơ cổ.<br>→ Kháng thể kháng thụ thể acetylcholin (âm thì kháng MuSK), điện cơ kích thích lặp lại, điện cơ sợi đơn độc nếu vẫn âm; chụp cắt lớp lồng ngực tìm u tuyến ức.</div>
+<div class="st"><b class="h">GỢI Ý BỆNH MẮT BASEDOW</b>Co rút mi, lồi mắt, đỏ phù kết mạc, hạn chế nhìn lên kiểu cơ học, nhìn đôi nặng buổi sáng.<br>→ Chụp cắt lớp hoặc cộng hưởng từ hốc mắt, đánh giá hoạt tính và độ nặng (EUGOGO).</div>
+<div class="st"><b class="h">GỢI Ý BỆNH CƠ DO NHIỄM ĐỘC GIÁP</b>Yếu gốc chi từ từ, không dao động, không sụp mi, không nhìn đôi.<br>→ Kiểm soát cường giáp, đánh giá lại sau 6–8 tuần bình giáp.</div>
+</div>
+<div class="ar"><span>chú ý: hai bệnh có thể cùng lúc</span></div>
+<div class="st red"><b class="h">ĐÃ CÓ BỆNH MẮT BASEDOW NHƯNG CÒN DẤU KHÔNG GIẢI THÍCH ĐƯỢC</b>Sụp mi, nhìn đôi thay đổi theo giờ, yếu ngoài mắt → vẫn làm xét nghiệm nhược cơ. Đã có nhược cơ nhưng nhìn đôi không đáp ứng pyridostigmin, lồi mắt → chụp hốc mắt.</div>
+<div class="ar"><span>xác định</span></div>
+<div class="st grn"><b class="h">PHÂN LOẠI ĐỂ ĐIỀU TRỊ</b>Nhược cơ thể mắt hay toàn thân (phân độ MGFA I–V), có u tuyến ức không, kháng thể gì. Cường giáp mức độ nào (FT4 gấp bao nhiêu lần giới hạn trên). Bệnh mắt Basedow có hoạt động không, nặng mức nào → sang mục 4.</div>
+</div>
+
+<h2 id="h-dtr">4. Điều trị</h2>
+<div class="box">
+<div class="box-title">NGUYÊN TẮC</div>
+<ol style="margin:0;padding-left:20px">
+<li>Đưa tuyến giáp về <strong>bình giáp càng sớm càng tốt</strong> — thường cải thiện cả yếu cơ lẫn nhược cơ. <span class="src s-e">Nghiên cứu</span></li>
+<li>Điều trị nhược cơ <strong>theo hướng dẫn nhược cơ</strong>, không khác người không có Basedow. <span class="src s-a">MGFA</span></li>
+<li>Chọn thuốc sao cho <strong>một thuốc lợi cho cả hai</strong> (corticoid, mycophenolat, rituximab) và <strong>tránh thuốc lợi cho bệnh này nhưng hại cho bệnh kia</strong> (chẹn beta, độc tố botulinum, iod cản quang liều cao). <span class="src s-e">Thực hành</span></li>
+<li>Phối hợp thần kinh – nội tiết – nhãn khoa – gây mê (nếu mổ).</li>
+</ol>
+</div>
+
+<h3 id="h-dtr-giap">4.1. Điều trị Basedow ở bệnh nhân nhược cơ</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 3. Lựa chọn điều trị cường giáp</caption>
+<tr><th>Biện pháp</th><th>Cách dùng</th><th>Lưu ý riêng khi có nhược cơ</th></tr>
+<tr><td><strong>Methimazol (thiamazol)</strong> — lựa chọn đầu tay</td><td>Liều khởi đầu theo FT4: gấp 1–1,5 lần giới hạn trên → 5–10 mg/ngày; 1,5–2 lần → 10–20 mg/ngày; 2–3 lần → 30–40 mg/ngày; uống 1 lần. Kiểm tra lại chức năng giáp sau 2–6 tuần, giảm dần liều. Thời gian 12–18 tháng. <span class="src s-b">ATA</span></td><td>Không ảnh hưởng dẫn truyền thần kinh – cơ. <strong>Cùng gây giảm bạch cầu với azathioprin</strong> → theo dõi công thức máu chặt khi phối hợp. Propylthiouracil chỉ dùng trong 3 tháng đầu thai kỳ, cơn bão giáp, hoặc dị ứng nhẹ với methimazol. <span class="src s-b">ATA</span></td></tr>
+<tr><td><strong>Kiểm soát nhịp tim</strong></td><td>ATA khuyên chẹn beta cho nhiễm độc giáp có triệu chứng; khi chống chỉ định có thể dùng thuốc chẹn kênh calci nhóm non-dihydropyridin (diltiazem, verapamil). <span class="src s-b">ATA</span></td><td><strong>Chẹn beta có thể làm nặng nhược cơ</strong> (cả propranolol và thuốc nhỏ mắt timolol). Nếu cần: liều thấp, chọn lọc tim, tăng dần, theo dõi sức cơ và hô hấp; hoặc dùng diltiazem 30–60 mg × 3–4 lần/ngày. Tránh propranolol liều cao. <span class="src s-a">MGFA</span> <span class="src s-e">Thực hành</span></td></tr>
+<tr><td><strong>Iod phóng xạ</strong></td><td>Liều đủ trong một lần; ngưng methimazol vài ngày trước; có thể dùng lại methimazol 3–7 ngày sau ở người nguy cơ cao. <span class="src s-b">ATA</span></td><td>Có thể gây nhiễm độc giáp thoáng qua và làm nặng bệnh mắt Basedow. Nếu có bệnh mắt Basedow nhẹ hoạt động/có yếu tố nguy cơ → <strong>prednisolon dự phòng</strong> (EUGOGO: liều thấp uống; ATA: 0,3–0,5 mg/kg/ngày, giảm dần trong 3 tháng) — <strong>corticoid có thể làm nặng nhược cơ giai đoạn đầu</strong>, theo dõi. Bệnh mắt Basedow trung bình – nặng hoạt động: ưu tiên kháng giáp, không dùng iod phóng xạ. Loạt ca cho thấy nhược cơ thường cải thiện khi bình giáp sau iod phóng xạ. <span class="src s-c">EUGOGO</span> <span class="src s-b">ATA</span> <span class="src s-e">Nghiên cứu</span></td></tr>
+<tr><td><strong>Phẫu thuật cắt toàn bộ tuyến giáp</strong></td><td>Đưa về bình giáp bằng methimazol trước mổ; kali iodid (dung dịch Lugol) 10 ngày trước mổ. <span class="src s-b">ATA</span></td><td>Gây mê: bệnh nhân nhược cơ <strong>rất nhạy thuốc giãn cơ không khử cực</strong> (dùng liều nhỏ, theo dõi bằng máy kích thích thần kinh, ưu tiên rocuronium vì đảo ngược được bằng sugammadex), kháng succinylcholin. Nguy cơ suy hô hấp sau mổ → hồi sức sau mổ. Đã có báo cáo <strong>cắt tuyến giáp và tuyến ức cùng một lần mổ</strong> khi có chỉ định cả hai. Tối ưu nhược cơ trước mổ (có thể truyền immunoglobulin hoặc thay huyết tương trước mổ nếu nhược cơ chưa ổn). <span class="src s-a">MGFA</span> <span class="src s-e">Nghiên cứu</span></td></tr>
+</table></div>
+
+<h3 id="h-dtr-nc">4.2. Điều trị nhược cơ</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 4. Điều trị nhược cơ theo bậc</caption>
+<tr><th>Bậc</th><th>Thuốc và liều</th><th>Ghi chú</th></tr>
+<tr><td><strong>Triệu chứng</strong></td><td><strong>Pyridostigmin</strong> 30 mg × 3–4 lần/ngày, tăng dần tới 60 mg × 4–6 lần/ngày tuỳ đáp ứng (thường không quá 360–480 mg/ngày)</td><td>Tác dụng phụ muscarin (đau quặn bụng, tiêu chảy, tăng tiết) — giảm bằng uống cùng bữa ăn. Nhìn đôi đáp ứng kém hơn sụp mi. <span class="src s-a">MGFA</span> <span class="src s-a">ABN</span></td></tr>
+<tr><td><strong>Corticoid</strong></td><td>Prednisolon: thể mắt bắt đầu 5–10 mg/ngày, tăng 5 mg mỗi 3–7 ngày tới liều đáp ứng (thường 15–40 mg/ngày); thể toàn thân có thể tới 0,75–1 mg/kg/ngày. Khi ổn định giảm dần tới liều thấp nhất. ABN 2025 khuyên dùng hằng ngày (không cách ngày). Kèm canxi, vitamin D, bảo vệ dạ dày.</td><td><strong>Làm nặng thoáng qua trong 2 tuần đầu</strong> (đặc biệt khi bắt đầu liều cao) → bắt đầu thấp tăng dần ở ngoại trú; liều cao chỉ bắt đầu trong bệnh viện. MGFA 2020: corticoid cho nhược cơ thể mắt không đỡ với pyridostigmin. <span class="src s-a">MGFA</span> <span class="src s-a">ABN</span></td></tr>
+<tr><td><strong>Ức chế miễn dịch tiết kiệm corticoid</strong></td><td><strong>Azathioprin</strong> 2–3 mg/kg/ngày (kiểm tra TPMT trước; hiệu quả sau 6–12 tháng); mycophenolat mofetil 1–1,5 g × 2 lần/ngày; methotrexat, tacrolimus là lựa chọn khác</td><td>Azathioprin + methimazol: cộng dồn nguy cơ giảm bạch cầu và độc gan → công thức máu, men gan mỗi 2–4 tuần lúc đầu. Mycophenolat cũng dùng trong bệnh mắt Basedow (EUGOGO) → hữu ích cho cả hai. <span class="src s-a">MGFA</span> <span class="src s-c">EUGOGO</span></td></tr>
+<tr><td><strong>Cắt tuyến ức</strong></td><td>Có u tuyến ức: cắt cho mọi bệnh nhân. Không có u: nhược cơ toàn thân, có kháng thể kháng thụ thể acetylcholin, 18–50 tuổi → nên cắt sớm (thử nghiệm MGTX 2016: giảm điểm nhược cơ và liều prednisolon)</td><td>Làm khi bệnh ổn định và <strong>đã bình giáp</strong>. Bệnh nhân có bệnh giáp tự miễn ít bệnh lý tuyến ức hơn; thể mắt đơn thuần thường không có chỉ định. ABN 2025 nhấn mạnh cắt tuyến ức sớm. <span class="src s-a">MGFA</span> <span class="src s-a">ABN</span> <span class="src s-e">Nghiên cứu</span></td></tr>
+<tr><td><strong>Kháng trị</strong></td><td>Rituximab (đặc biệt kháng thể kháng MuSK; MGFA 2020), thuốc ức chế bổ thể (eculizumab, ravulizumab), thuốc chẹn thụ thể FcRn (efgartigimod, rozanolixizumab)</td><td>Rituximab cũng có dữ liệu trong bệnh mắt Basedow. Thuốc ức chế bổ thể bắt buộc tiêm vắc xin não mô cầu (xem chuyên đề viêm màng não, mục 6.6). <span class="src s-a">MGFA</span> <span class="src s-a">ABN</span></td></tr>
+<tr><td><strong>Đợt cấp / cơn nhược cơ</strong></td><td>Immunoglobulin truyền tĩnh mạch 2 g/kg chia 2–5 ngày, hoặc thay huyết tương 5 lần (cách ngày)</td><td>Cũng dùng làm "cầu nối" khi bắt đầu corticoid liều cao hoặc trước mổ. <span class="src s-a">MGFA</span></td></tr>
+</table></div>
+
+<h3 id="h-dtr-mat">4.3. Khi có cả bệnh mắt Basedow</h3>
+<ul>
+<li>Phân độ hoạt tính (thang CAS) và độ nặng theo EUGOGO; bỏ thuốc lá, giữ bình giáp ổn định, nước mắt nhân tạo; selen 100 µg × 2 lần/ngày × 6 tháng cho thể nhẹ hoạt động ở vùng thiếu selen. <span class="src s-c">EUGOGO</span></li>
+<li>Trung bình – nặng, hoạt động: <strong>methylprednisolon truyền tĩnh mạch 500 mg/tuần × 6 tuần, rồi 250 mg/tuần × 6 tuần</strong> (tổng 4,5 g), phối hợp <strong>mycophenolat</strong>. Liều tích luỹ không quá 8 g mỗi đợt (độc gan). <span class="src s-c">EUGOGO</span></li>
+<li><strong>Với nhược cơ</strong>: corticoid liều cao có thể làm nặng nhược cơ trong những ngày đầu → các liều đầu truyền <strong>trong bệnh viện</strong>, theo dõi dung tích sống, nuốt; với nhược cơ toàn thân chưa ổn định cân nhắc immunoglobulin hoặc thay huyết tương trước. Lợi điểm: cùng một đợt corticoid và mycophenolat điều trị được cả hai bệnh. <span class="src s-a">MGFA</span> <span class="src s-e">Thực hành</span></li>
+<li>Nhìn đôi còn lại khi bệnh mắt Basedow đã bất hoạt: lăng kính, phẫu thuật lác. <strong>Không dùng độc tố botulinum</strong> để chỉnh lác hay co rút mi ở bệnh nhân nhược cơ (MGFA khuyên tránh). <span class="src s-a">MGFA</span> <span class="src s-c">EUGOGO</span></li>
+<li>Teprotumumab (chẹn thụ thể IGF-1) là lựa chọn thứ hai trong EUGOGO 2021; chưa có dữ liệu tương tác với nhược cơ. <span class="src s-c">EUGOGO</span></li>
+</ul>
+
+<h3 id="h-dtr-con">4.4. Cơn nhược cơ kèm nhiễm độc giáp nặng / cơn bão giáp</h3>
+<p>Hiếm nhưng nguy hiểm: cơn bão giáp làm tăng nhu cầu thông khí và chuyển hoá đúng lúc cơ hô hấp yếu. Có ca được báo cáo xảy ra đồng thời. <span class="src s-e">Nghiên cứu</span></p>
+
+<h4 id="h-sd2" style="margin:22px 0 8px">Sơ đồ 2. Điều trị bệnh nhân có cả nhược cơ và Basedow</h4>
+<div class="flow bigf">
+<div class="st"><b class="h">ĐÁNH GIÁ BAN ĐẦU</b>Mức độ nhược cơ (thể mắt hay toàn thân, có triệu chứng hành tuỷ hoặc hô hấp không, dung tích sống). Mức độ cường giáp (FT4, nhịp tim, dấu hiệu cơn bão giáp). Bệnh mắt Basedow (hoạt động, độ nặng, thị lực).</div>
+<div class="ar"><span>có suy hô hấp, nuốt sặc, hoặc cơn bão giáp không?</span></div>
+<div class="row">
+<div class="st red"><b class="h">CÓ — HỒI SỨC</b>Đo dung tích sống mỗi 4–6 giờ; đặt nội khí quản khi dưới 15–20 ml/kg, áp lực hít vào tối đa yếu hơn âm 20–30 cmH₂O, tăng CO₂. Immunoglobulin truyền tĩnh mạch 2 g/kg chia 2–5 ngày, hoặc thay huyết tương 5 lần (thay huyết tương còn loại bỏ được hormon giáp và kháng thể). Tạm ngưng pyridostigmin khi đã thở máy (giảm tiết đờm).<br><br><strong>Cơn bão giáp:</strong> propylthiouracil 500–1000 mg liều nạp rồi 250 mg mỗi 4 giờ (hoặc methimazol 60–80 mg/ngày); <strong>1 giờ sau</strong> thuốc kháng giáp mới cho iod (Lugol hoặc kali iodid); hydrocortison 300 mg liều nạp rồi 100 mg mỗi 8 giờ; hạ sốt bằng paracetamol (tránh aspirin); kiểm soát nhịp tim — nếu đã thở máy có thể dùng esmolol truyền chỉnh liều được; chưa thở máy thì ưu tiên diltiazem, nếu dùng chẹn beta phải theo dõi hô hấp sát.</div>
+<div class="st grn"><b class="h">KHÔNG — ĐIỀU TRỊ NỘI TRÚ HOẶC NGOẠI TRÚ</b>Bắt đầu song song hai nhánh dưới đây. Rà soát danh sách thuốc: ngưng hoặc tránh thuốc làm nặng nhược cơ (mục 5.4).</div>
+</div>
+<div class="ar"><span>song song</span></div>
+<div class="row">
+<div class="st"><b class="h">NHÁNH TUYẾN GIÁP</b>Methimazol 10–40 mg/ngày tuỳ FT4. Nhịp nhanh có triệu chứng: diltiazem 30–60 mg 3–4 lần/ngày, hoặc chẹn beta chọn lọc tim liều thấp (ví dụ bisoprolol 1,25–2,5 mg/ngày) có theo dõi. Kiểm tra TSH, FT4 sau 4–6 tuần; công thức máu, men gan.</div>
+<div class="st"><b class="h">NHÁNH NHƯỢC CƠ</b>Pyridostigmin 30 mg 3–4 lần/ngày, tăng dần tới 60 mg 4–6 lần/ngày. Không đủ: prednisolon bắt đầu 5–10 mg/ngày, tăng 5 mg mỗi 3–7 ngày (thể toàn thân có thể cần tới 0,75–1 mg/kg/ngày, bắt đầu liều cao trong bệnh viện). Cần tiết kiệm corticoid: azathioprin 2–3 mg/kg/ngày (sau xét nghiệm TPMT) hoặc mycophenolat 1–1,5 gam 2 lần/ngày. Chụp cắt lớp lồng ngực tìm u tuyến ức.</div>
+</div>
+<div class="ar"><span>khi bình giáp (thường sau 6–12 tuần)</span></div>
+<div class="st"><b class="h">ĐÁNH GIÁ LẠI NHƯỢC CƠ</b>Yếu cơ còn lại sau bình giáp mới phản ánh đúng mức độ nhược cơ. Có thể giảm pyridostigmin nếu hết triệu chứng; hoặc tăng điều trị nếu nhược cơ nặng lên (quan hệ "bập bênh" ít gặp).</div>
+<div class="ar"><span>quyết định điều trị triệt để</span></div>
+<div class="row">
+<div class="st"><b class="h">BỆNH MẮT BASEDOW TRUNG BÌNH – NẶNG HOẠT ĐỘNG</b>Tiếp tục methimazol. Methylprednisolon truyền tĩnh mạch 500 mg mỗi tuần trong 6 tuần, rồi 250 mg mỗi tuần trong 6 tuần, phối hợp mycophenolat — các liều đầu truyền trong bệnh viện, theo dõi nhược cơ.</div>
+<div class="st"><b class="h">CÓ CHỈ ĐỊNH CẮT TUYẾN ỨC</b>U tuyến ức, hoặc nhược cơ toàn thân có kháng thể kháng thụ thể acetylcholin ở người 18–50 tuổi. Mổ khi đã bình giáp và nhược cơ ổn định; cân nhắc cắt tuyến giáp cùng lúc nếu chọn phẫu thuật cho Basedow.</div>
+<div class="st"><b class="h">TÁI PHÁT SAU 12–18 THÁNG KHÁNG GIÁP</b>Iod phóng xạ (kèm prednisolon dự phòng nếu có bệnh mắt Basedow, theo dõi nhược cơ) hoặc cắt toàn bộ tuyến giáp (gây mê theo quy trình cho bệnh nhân nhược cơ).</div>
+</div>
+<div class="ar"><span>lâu dài</span></div>
+<div class="st grn"><b class="h">THEO DÕI</b>Chức năng giáp mỗi 2–3 tháng; sau iod phóng xạ hoặc mổ chú ý suy giáp (bù levothyroxin, tránh dư liều gây nhiễm độc giáp). Đánh giá nhược cơ theo thang MG-ADL ở mỗi lần khám. Phát thẻ cảnh báo "bệnh nhân nhược cơ" và danh sách thuốc cần tránh.</div>
+</div>
+<p style="font-size:14px"><span class="src s-a">MGFA</span> <span class="src s-b">ATA</span> <span class="src s-b">JTA</span> <span class="src s-c">EUGOGO</span> <span class="src s-e">Thực hành</span> — phần phối hợp hai nhánh là cách áp dụng của người biên soạn.</p>
+
+<h2 id="h-thuoc">5. Thuốc và lưu ý dùng thuốc</h2>
+<h3 id="h-thuoc-loi">5.1. Thuốc "một mũi tên hai đích"</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 5. Thuốc tác động cả hai bệnh</caption>
+<tr><th>Thuốc</th><th>Với nhược cơ</th><th>Với Basedow / bệnh mắt Basedow</th></tr>
+<tr><td>Corticoid</td><td>Điều trị nền; nặng thoáng qua lúc đầu</td><td>Điều trị bệnh mắt Basedow hoạt động; dự phòng sau iod phóng xạ; dùng trong cơn bão giáp</td></tr>
+<tr><td>Mycophenolat</td><td>Thuốc tiết kiệm corticoid (dùng rộng rãi dù thử nghiệm chưa đạt tiêu chí chính)</td><td>Phối hợp methylprednisolon là lựa chọn đầu tay cho bệnh mắt Basedow trung bình – nặng (EUGOGO 2021)</td></tr>
+<tr><td>Rituximab</td><td>Kháng trị, nhất là kháng thể kháng MuSK</td><td>Lựa chọn thứ hai cho bệnh mắt Basedow</td></tr>
+<tr><td>Thay huyết tương</td><td>Đợt cấp, cơn nhược cơ</td><td>Cơn bão giáp kháng trị (loại bỏ hormon giáp)</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-a">MGFA</span> <span class="src s-c">EUGOGO</span> <span class="src s-b">JTA</span></p>
+
+<h3 id="h-thuoc-tranh">5.2. Thuốc làm nặng nhược cơ hay gặp ở bệnh nhân Basedow</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 6. Thuốc cần thận trọng (theo danh sách của MGFA)</caption>
+<tr><th>Thuốc</th><th>Hay gặp trong bối cảnh</th><th>Xử trí</th></tr>
+<tr><td><strong>Chẹn beta</strong> (uống và nhỏ mắt timolol)</td><td>Kiểm soát nhịp nhanh do cường giáp, glôcôm</td><td>Liều thấp, chọn lọc tim, theo dõi; hoặc diltiazem</td></tr>
+<tr><td><strong>Độc tố botulinum</strong></td><td>Chỉnh lác, co rút mi trong bệnh mắt Basedow</td><td>Tránh</td></tr>
+<tr><td>Corticoid liều cao</td><td>Bệnh mắt Basedow, dự phòng sau iod phóng xạ</td><td>Không tránh — bắt đầu trong bệnh viện, theo dõi 2 tuần đầu</td></tr>
+<tr><td>Magie tĩnh mạch</td><td>Hạ magie, loạn nhịp</td><td>Chỉ dùng khi thật cần, theo dõi sức cơ</td></tr>
+<tr><td>Kháng sinh fluoroquinolon, macrolid, aminoglycosid; telithromycin</td><td>Nhiễm khuẩn kèm theo</td><td>Chọn kháng sinh khác nếu có; telithromycin không dùng</td></tr>
+<tr><td>Statin</td><td>Rối loạn lipid</td><td>Liều thấp nhất, theo dõi</td></tr>
+<tr><td>Thuốc cản quang iod</td><td>Chụp cắt lớp lồng ngực tìm u tuyến ức</td><td>Các danh sách cũ ghi có thể làm nặng; thuốc thế hệ mới hiếm gây vấn đề — theo dõi sau chụp. Lượng iod lớn cũng ảnh hưởng tuyến giáp (làm chậm iod phóng xạ vài tuần)</td></tr>
+<tr><td>Thuốc giãn cơ không khử cực</td><td>Gây mê mổ tuyến giáp, tuyến ức</td><td>Liều nhỏ, theo dõi bằng máy kích thích thần kinh</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-a">MGFA</span> — danh sách thuốc cần thận trọng. MGFA nhấn mạnh: phần lớn là thận trọng chứ không cấm tuyệt đối; cần cân nhắc lợi ích và theo dõi khi bắt đầu.</p>
+
+<h2 id="h-yl">6. Y lệnh mẫu</h2>
+<div class="order"><div class="ot">NỮ 32 TUỔI, BASEDOW MỚI PHÁT HIỆN (FT4 GẤP 2,2 LẦN GIỚI HẠN TRÊN, TRAb DƯƠNG TÍNH), 3 TUẦN NAY SỤP MI PHẢI VỀ CHIỀU, NHÌN ĐÔI, MỎI HÀM KHI NHAI. MẠCH 118 LẦN/PHÚT. KHÔNG KHÓ THỞ, NUỐT BÌNH THƯỜNG. MẮT TRÁI CO RÚT MI NHẸ, KHÔNG LỒI.</div>
+<ol>
+<li>Nghiệm pháp chườm đá mi phải; khám vận nhãn, cơ cổ, cơ gốc chi; đo dung tích sống.</li>
+<li>Kháng thể kháng thụ thể acetylcholin; điện cơ kích thích lặp lại; chụp cắt lớp lồng ngực; công thức máu, men gan, kali, CK; khám mắt chuyên khoa.</li>
+<li><strong>Methimazol 30 mg uống 1 lần/ngày</strong>; xét nghiệm lại FT4 sau 4 tuần.</li>
+<li>Nhịp tim: <strong>diltiazem 30 mg uống × 3 lần/ngày</strong> (tránh propranolol); tăng tới 60 mg × 3 lần nếu mạch vẫn trên 100 lần/phút.</li>
+<li><strong>Pyridostigmin 30 mg uống × 4 lần/ngày</strong>, tăng tới 60 mg × 4 lần nếu chưa đỡ và dung nạp.</li>
+<li>Dặn: khó thở, nói giọng mũi, nuốt sặc, sốt cao, hồi hộp nhiều → vào viện ngay. Phát danh sách thuốc cần tránh.</li>
+<li>Tái khám sau 2–4 tuần: kết quả kháng thể, chụp ngực; nếu nhược cơ vẫn còn → prednisolon 10 mg/ngày tăng dần; khi bình giáp đánh giá lại nhược cơ và chỉ định cắt tuyến ức.</li>
+</ol></div>
+
+<div class="order"><div class="ot">NAM 45 TUỔI, NHƯỢC CƠ TOÀN THÂN ĐANG DÙNG PYRIDOSTIGMIN, BỎ THUỐC KHÁNG GIÁP 2 THÁNG; NAY SỐT 39 °C, MẠCH 150 LẦN/PHÚT, VẬT VÃ, NÓI GIỌNG MŨI, KHÓ THỞ, DUNG TÍCH SỐNG 14 ml/kg</div>
+<ol>
+<li>Chuyển hồi sức; <strong>đặt nội khí quản chủ động</strong> (dung tích sống dưới 15 ml/kg); giãn cơ: tránh hoặc dùng liều rất thấp. Tạm ngưng pyridostigmin khi thở máy.</li>
+<li><strong>Immunoglobulin truyền tĩnh mạch 0,4 g/kg/ngày × 5 ngày</strong> (hoặc thay huyết tương 5 lần — cũng giúp hạ hormon giáp).</li>
+<li><strong>Propylthiouracil 500 mg</strong> qua ống thông dạ dày, sau đó 250 mg mỗi 4 giờ.</li>
+<li>1 giờ sau liều propylthiouracil: <strong>dung dịch Lugol 10 giọt mỗi 8 giờ</strong>.</li>
+<li><strong>Hydrocortison 300 mg tĩnh mạch</strong>, sau đó 100 mg mỗi 8 giờ.</li>
+<li>Nhịp tim: <strong>esmolol</strong> truyền tĩnh mạch chỉnh liều (đã thở máy); paracetamol hạ sốt; làm mát.</li>
+<li>Tìm yếu tố khởi phát (nhiễm khuẩn — tránh fluoroquinolon, macrolid, aminoglycosid); dịch, điện giải, dinh dưỡng; dự phòng huyết khối.</li>
+<li>Sau cơn: methimazol, kế hoạch điều trị triệt để Basedow; prednisolon + thuốc tiết kiệm corticoid cho nhược cơ; đánh giá cắt tuyến ức.</li>
+</ol></div>
+<p style="font-size:14px"><span class="src s-a">MGFA</span> <span class="src s-b">JTA</span> <span class="src s-b">ATA</span> <span class="src s-e">Thực hành</span></p>
+
+<h2 id="h-bay">7. Bẫy hay gặp</h2>
+<div class="trap"><div class="tt">10 SAI LẦM</div>
+<ol style="margin:0">
+<li>Quy hết nhìn đôi cho bệnh mắt Basedow, bỏ sót nhược cơ thể mắt — nhất là khi có <strong>sụp mi</strong>.</li>
+<li>Quy hết yếu cơ cho nhược cơ, bỏ sót bệnh cơ do nhiễm độc giáp hoặc liệt chu kỳ hạ kali (không đo kali).</li>
+<li>Kết luận "không phải nhược cơ" chỉ vì kháng thể âm tính — nhóm có bệnh giáp tự miễn hay âm tính; cần điện cơ.</li>
+<li>Cho propranolol liều cao để kiểm soát nhịp tim rồi nhược cơ nặng lên; nhỏ mắt timolol.</li>
+<li>Bắt đầu prednisolon 1 mg/kg hoặc truyền methylprednisolon 500 mg ngoại trú ở bệnh nhân nhược cơ toàn thân.</li>
+<li>Tiêm độc tố botulinum chỉnh lác hoặc co rút mi khi chưa loại trừ nhược cơ.</li>
+<li>Không theo dõi công thức máu khi phối hợp methimazol với azathioprin.</li>
+<li>Đánh giá mức độ nhược cơ (và quyết định cắt tuyến ức) khi bệnh nhân còn cường giáp.</li>
+<li>Đưa bệnh nhân nhược cơ chưa ổn định đi mổ tuyến giáp mà không chuẩn bị hồi sức sau mổ và không báo gây mê.</li>
+<li>Theo dõi cơn bão giáp mà quên đo dung tích sống — suy hô hấp do nhược cơ có thể xảy ra trước khi bệnh nhân than khó thở.</li>
+</ol></div>
+
+<h2 id="h-tl">8. Tài liệu chính</h2>
+<ul style="font-size:14px">
+<li>Hiệp hội Nhược cơ Hoa Kỳ (MGFA): Sanders DB, et al. International consensus guidance for management of myasthenia gravis. Neurology 2016;87:419–25. · Narayanaswami P, et al. International consensus guidance for management of myasthenia gravis: 2020 update. Neurology 2021;96:114–22. · MGFA Cautionary Drug List (2024).</li>
+<li>Hiệp hội các nhà Thần kinh học Anh (ABN): Jacob S, et al. ABN autoimmune myasthenia gravis management guidelines (2025 update). Pract Neurol 2025;25:422–37.</li>
+<li>Hiệp hội Tuyến giáp Hoa Kỳ (ATA): Ross DS, et al. 2016 ATA guidelines for diagnosis and management of hyperthyroidism and other causes of thyrotoxicosis. Thyroid 2016;26:1343–421.</li>
+<li>Nhóm Bệnh mắt Basedow châu Âu (EUGOGO): Bartalena L, Kahaly GJ, et al. The 2021 EUGOGO clinical practice guidelines for the medical management of Graves' orbitopathy. Eur J Endocrinol 2021;185:G43–67.</li>
+<li>Hiệp hội Tuyến giáp Nhật Bản (JTA) và Hiệp hội Nội tiết Nhật Bản: Satoh T, et al. 2016 guidelines for the management of thyroid storm. Endocr J 2016;63:1025–64.</li>
+<li>Marinò M, et al. Mild clinical expression of myasthenia gravis associated with autoimmune thyroid diseases. J Clin Endocrinol Metab 1997;82:438–43. · Marinò M, et al. Increased frequency of euthyroid ophthalmopathy in patients with Graves' disease associated with myasthenia gravis. Thyroid 2000;10:799–802.</li>
+<li>Chen YL, Yeh JH, Chiu HC. Clinical features of myasthenia gravis patients with autoimmune thyroid disease in Taiwan. Acta Neurol Scand 2013;127:170–4.</li>
+<li>Wolfe GI, et al. Randomized trial of thymectomy in myasthenia gravis (MGTX). N Engl J Med 2016;375:511–22.</li>
+<li>Shabto JM, Stevens S, Kazim M. Thyroid eye disease and ocular myasthenia gravis. Curr Opin Neurol 2025;38:71–8.</li>
+<li>Gilhus NE, et al. Generalized myasthenia gravis with acetylcholine receptor antibodies: a guidance for treatment. Eur J Neurol 2024;31:e16229.</li>
+</ul>
+
+</main>
+</div>
+
+<div id="hlbtn">Đánh dấu</div>
+
+<script>
+(function(){
+  const content = document.getElementById('content');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const progress = document.getElementById('progress');
+  const readpct = document.getElementById('readpct');
+  const tocEl = document.getElementById('toc');
+  const hlbtn = document.getElementById('hlbtn');
+  const hlcount = document.getElementById('hlcount');
+  const clearHlBtn = document.getElementById('clearHl');
+  const STORAGE_KEY = 'hl-nhuoc-co-basedow';
+
+  menuBtn.addEventListener('click', ()=>{ sidebar.classList.add('open'); overlay.classList.add('show'); });
+  overlay.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+
+  const headings = Array.from(content.querySelectorAll('h2, h3, h4'));
+  const links = [];
+  headings.forEach(h=>{
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#'+h.id;
+    a.textContent = h.textContent;
+    a.className = h.tagName === 'H2' ? 'lvl2' : (h.tagName === 'H3' ? 'lvl3' : 'lvl4');
+    a.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+    li.appendChild(a);
+    tocEl.appendChild(li);
+    links.push({id:h.id, el:a});
+  });
+
+  function onScroll(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop/docHeight)*100)) : 0;
+    progress.style.width = pct + '%';
+    readpct.textContent = 'Đã đọc: ' + pct + '%';
+    let currentId = links[0] ? links[0].id : null;
+    for (const h of headings){
+      const rect = h.getBoundingClientRect();
+      if (rect.top - 90 <= 0) currentId = h.id;
+    }
+    links.forEach(l=> l.el.classList.toggle('active', l.id === currentId));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const blocks = Array.from(content.querySelectorAll('p, li, td'));
+  blocks.forEach((el, i)=>{ el.setAttribute('data-hid', 'b'+i); });
+
+  function getTextOffset(container, node, offset){
+    let total = 0; let found = false;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while(n = walker.nextNode()){
+      if (n === node){ total += offset; found = true; break; }
+      total += n.textContent.length;
+    }
+    return found ? total : null;
+  }
+
+  function wrapRange(container, start, end, hlid){
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let pos = 0; let n; const toWrap = [];
+    while(n = walker.nextNode()){
+      const len = n.textContent.length;
+      const nStart = pos, nEnd = pos+len;
+      if (nEnd > start && nStart < end){
+        const wStart = Math.max(0, start-nStart);
+        const wEnd = Math.min(len, end-nStart);
+        toWrap.push({node:n, wStart, wEnd});
+      }
+      pos += len;
+      if (pos >= end) break;
+    }
+    toWrap.reverse().forEach(({node, wStart, wEnd})=>{
+      const range = document.createRange();
+      range.setStart(node, wStart);
+      range.setEnd(node, wEnd);
+      const mark = document.createElement('mark');
+      mark.className = 'hl';
+      mark.setAttribute('data-hlid', hlid);
+      mark.title = 'Bấm để xoá highlight';
+      try{ range.surroundContents(mark); }catch(e){}
+    });
+  }
+
+  function loadHighlights(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list.forEach(item=>{
+      const container = content.querySelector('[data-hid="'+item.bid+'"]');
+      if (container) wrapRange(container, item.start, item.end, item.id);
+    });
+    updateHlCount();
+  }
+
+  function saveHighlight(bid, start, end, text){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    list.push({id, bid, start, end, text});
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateHlCount();
+  }
+
+  function removeHighlight(hlid){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list = list.filter(x=>x.id !== hlid);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    document.querySelectorAll('mark.hl[data-hlid="'+hlid+'"]').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  }
+
+  function updateHlCount(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    hlcount.textContent = list.length + ' đoạn đã highlight';
+  }
+
+  content.addEventListener('click', (e)=>{
+    if (e.target.tagName === 'MARK' && e.target.classList.contains('hl')){
+      const hlid = e.target.getAttribute('data-hlid');
+      if (confirm('Xoá highlight này?')) removeHighlight(hlid);
+    }
+  });
+
+  clearHlBtn.addEventListener('click', ()=>{
+    if (!confirm('Xoá toàn bộ highlight đã lưu?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('mark.hl').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  });
+
+  let pendingSelection = null;
+  document.addEventListener('mouseup', (e)=>{
+    if (e.target === hlbtn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0){ hlbtn.style.display='none'; return; }
+    const range = sel.getRangeAt(0);
+    const container = range.commonAncestorContainer;
+    const el = container.nodeType === 1 ? container : container.parentElement;
+    const block = el.closest ? el.closest('[data-hid]') : null;
+    if (!block || !content.contains(block)){ hlbtn.style.display='none'; return; }
+    const start = getTextOffset(block, range.startContainer, range.startOffset);
+    const end = getTextOffset(block, range.endContainer, range.endOffset);
+    if (start === null || end === null || end <= start){ hlbtn.style.display='none'; return; }
+    pendingSelection = { bid: block.getAttribute('data-hid'), start, end, text: sel.toString() };
+    const rect = range.getBoundingClientRect();
+    hlbtn.style.left = (window.scrollX + rect.left + rect.width/2 - 34) + 'px';
+    hlbtn.style.top = (window.scrollY + rect.top - 38) + 'px';
+    hlbtn.style.display = 'block';
+  });
+
+  hlbtn.addEventListener('mousedown', (e)=> e.preventDefault());
+  hlbtn.addEventListener('click', ()=>{
+    if (!pendingSelection) return;
+    const { bid, start, end } = pendingSelection;
+    const container = content.querySelector('[data-hid="'+bid+'"]');
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    if (container) wrapRange(container, start, end, id);
+    saveHighlight(bid, start, end, pendingSelection.text);
+    window.getSelection().removeAllRanges();
+    hlbtn.style.display = 'none';
+    pendingSelection = null;
+  });
+
+  document.addEventListener('mousedown', (e)=>{
+    if (e.target !== hlbtn) hlbtn.style.display = 'none';
+  });
+
+  loadHighlights();
+})();
+</script>
+</body>
+</html>
