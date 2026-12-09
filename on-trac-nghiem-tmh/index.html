@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ôn trắc nghiệm TMH</title>
-<meta name="claude:search" content="App ôn tập trắc nghiệm Tai Mũi Họng gồm 957 câu chia theo 19 bài. Người dùng chọn bài để làm từng câu, thi thử ngẫu nhiên, ôn lại câu sai và câu đánh dấu, nhập đáp án theo bài. Giao diện danh sách gọn, có chế độ tối. Còn gọi là quiz TMH, ngân hàng câu hỏi tai mũi họng.">
+<meta name="claude:search" content="App ôn tập trắc nghiệm Tai Mũi Họng gồm 957 câu chia theo 19 bài. Người dùng chọn bài để làm từng câu, thi thử ngẫu nhiên, ôn lại câu sai và câu đánh dấu, tự đánh giá Lại/Khó/Được/Dễ để app hẹn ngày ôn lại như Anki, nhập đáp án theo bài. Giao diện danh sách gọn, có chế độ tối. Còn gọi là quiz TMH, ngân hàng câu hỏi tai mũi họng.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -70,6 +70,10 @@ label.opt{display:flex;gap:8px;align-items:center;font-size:14px}
 .g.sel{background:var(--acc-bg);border-color:var(--acc)}.g.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.g.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
 .g.cur{outline:2px solid var(--ink);outline-offset:1px}
 details summary{padding:10px 12px;cursor:pointer;font-size:14px;font-weight:500}
+.rate{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.rate .btn{display:flex;flex-direction:column;align-items:center;padding:8px 4px;line-height:1.3}
+.rate span{font-size:12px;color:var(--mute);font-weight:400}
+.rate .r0 b{color:var(--bad)}.rate .r3 b{color:var(--ok)}
 textarea{width:100%;min-height:180px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px}
 </style>
 </head>
@@ -84,10 +88,10 @@ textarea{width:100%;min-height:180px;font:14px/1.5 ui-monospace,Menlo,Consolas,m
 const KEY_BUILTIN = {};
 const LS = "tmh-on-tap-v1";
 let DB = [], Q = {}, V = {name:"home"};
-let S = {ans:{}, key:{}, star:{}, opt:{hide:true, shuffle:false}};
+let S = {ans:{}, key:{}, star:{}, srs:{}, opt:{hide:true, shuffle:false}};
 const L = "ABCDEF";
 
-function loadS(){try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s){S.ans=s.ans||{};S.key=s.key||{};S.star=s.star||{};S.opt=Object.assign(S.opt,s.opt||{})}}catch(e){}}
+function loadS(){try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s){S.ans=s.ans||{};S.key=s.key||{};S.star=s.star||{};S.srs=s.srs||{};S.opt=Object.assign(S.opt,s.opt||{})}}catch(e){}}
 function saveS(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 function h(tag,attrs,...kids){const e=document.createElement(tag);for(const k in (attrs||{})){const v=attrs[k];if(k==="class")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(v===true)e.setAttribute(k,"");else if(v!==false&&v!=null)e.setAttribute(k,v)}
   for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(c))}return e}
@@ -97,9 +101,20 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 function mask(t,shown){if(shown||!S.opt.hide)return t;
   return t.replace(/\s*\(([^()]*)\)/g,(m,c)=>(/chọn/i.test(c)||/^[A-ZĐ0-9 .\-]{1,8}$/.test(c.trim()))?m:"").replace(/\s+([:?.,])/g,"$1").trim()}
 function stats(qs){let keyed=0,done=0,ok=0;for(const q of qs){const k=keyOf(q);if(k!=null){keyed++;const a=S.ans[q.id];if(a!=null){done++;if(a===k)ok++}}}return {n:qs.length,keyed,done,ok}}
+// Lịch ôn ngắt quãng kiểu Anki: mỗi câu lưu khoảng cách (ngày), hệ số dễ và ngày đến hạn
+function today(){const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000)}
+function nextSrs(c,g){let iv=c?c.iv:0,ef=c?c.ef:2.5;
+  if(g===0){iv=0;ef=Math.max(1.3,ef-0.2)}
+  else if(g===1){iv=iv<1?1:Math.max(iv+1,Math.round(iv*1.2));ef=Math.max(1.3,ef-0.15)}
+  else if(g===2){iv=iv<1?3:Math.max(iv+1,Math.round(iv*ef))}
+  else{iv=iv<1?7:Math.max(iv+2,Math.round(iv*ef*1.3));ef=ef+0.15}
+  return {iv,ef:Math.round(ef*100)/100,due:today()+iv}}
+function ivText(n){return n<1?"hôm nay":n<30?n+" ngày":n<365?Math.round(n/30)+" tháng":(n/365).toFixed(1)+" năm"}
+function rate(q,g){S.srs[q.id]=nextSrs(S.srs[q.id],g);V.r[q.id]=g;saveS();if(V.i<V.list.length-1)go(V.i+1);else render()}
+function dueQ(){const t=today();return allQ().filter(q=>S.srs[q.id]&&S.srs[q.id].due<=t).sort((a,b)=>S.srs[a.id].due-S.srs[b.id].due)}
 function allQ(){return DB.flatMap(c=>c.qs)}
 
-function start(title,qs,exam){if(!qs.length)return;V={name:"quiz",title,list:qs.map(q=>q.id),i:0,a:{},exam:!!exam,done:false,ask:false};render();window.scrollTo(0,0)}
+function start(title,qs,exam){if(!qs.length)return;V={name:"quiz",title,list:qs.map(q=>q.id),i:0,a:{},r:{},exam:!!exam,done:false,ask:false};render();window.scrollTo(0,0)}
 
 function render(){const app=document.getElementById("app");app.textContent="";
   (V.name==="quiz"?viewQuiz:V.name==="key"?viewKey:viewHome)(app)}
@@ -108,12 +123,13 @@ function viewHome(app){
   const all=allQ(), st=stats(all);
   const wrong=all.filter(q=>{const k=keyOf(q),a=S.ans[q.id];return k!=null&&a!=null&&a!==k});
   const starred=all.filter(q=>S.star[q.id]);
-  const keyed=all.filter(q=>keyOf(q)!=null);
+  const keyed=all.filter(q=>keyOf(q)!=null), due=dueQ(), sched=Object.keys(S.srs).length;
   app.append(h("h1",null,"Ôn trắc nghiệm Tai Mũi Họng"),
-    h("p",{class:"mute num"},`${st.n} câu · ${DB.length} bài · đã làm ${st.done} · đúng ${st.ok}`));
+    h("p",{class:"mute num"},`${st.n} câu · ${DB.length} bài · đã làm ${st.done} · đúng ${st.ok} · đang hẹn ôn ${sched} câu`));
   if(st.keyed<st.n)app.append(h("p",{class:"note"},`Còn ${st.n-st.keyed} câu chưa có đáp án. Bấm “Đáp án” ở từng bài để dán đáp án, hoặc khi làm bài lưu lựa chọn làm đáp án đúng.`));
   app.append(h("div",{class:"row"},
-    h("button",{class:"btn pri",disabled:!keyed.length,onclick:()=>start("Thi thử ngẫu nhiên",shuffle(keyed).slice(0,40),true)},`Thi thử ${Math.min(40,keyed.length)||40} câu`),
+    h("button",{class:"btn pri",disabled:!due.length,onclick:()=>start("Ôn hôm nay",due)},`Ôn hôm nay (${due.length})`),
+    h("button",{class:"btn",disabled:!keyed.length,onclick:()=>start("Thi thử ngẫu nhiên",shuffle(keyed).slice(0,40),true)},`Thi thử ${Math.min(40,keyed.length)||40} câu`),
     h("button",{class:"btn",disabled:!wrong.length,onclick:()=>start("Ôn câu sai",wrong)},`Câu sai (${wrong.length})`),
     h("button",{class:"btn",disabled:!starred.length,onclick:()=>start("Câu đánh dấu",starred)},`Đánh dấu (${starred.length})`)));
   const list=h("div",{class:"card list"});
@@ -126,7 +142,7 @@ function viewHome(app){
       h("div",{class:"bar"},h("i",{style:`width:${100*s.ok/s.n}%`}),h("b",{style:`width:${100*(s.done-s.ok)/s.n}%`}))))});
   app.append(list);
   const ck=(id,k,label)=>h("label",{class:"opt",for:id},h("input",{type:"checkbox",id,checked:S.opt[k],onchange:e=>{S.opt[k]=e.target.checked;saveS()}}),label);
-  const rs=h("button",{class:"btn",onclick:()=>{if(rs.dataset.ask){S.ans={};saveS();render()}else{rs.dataset.ask=1;rs.textContent="Bấm lần nữa để xóa kết quả"}}},"Xóa kết quả làm bài");
+  const rs=h("button",{class:"btn",onclick:()=>{if(rs.dataset.ask){S.ans={};S.srs={};saveS();render()}else{rs.dataset.ask=1;rs.textContent="Bấm lần nữa để xóa kết quả và lịch ôn"}}},"Xóa kết quả và lịch ôn");
   app.append(h("div",{class:"row",style:"flex-direction:column;align-items:flex-start"},
     ck("opt-shuffle","shuffle","Trộn thứ tự câu khi ôn theo bài"),
     ck("opt-hide","hide","Ẩn chú thích trong ngoặc cho tới khi trả lời (tránh lộ đáp án)"),rs),
@@ -156,6 +172,9 @@ function viewQuiz(app){
       h("div",null,h("button",{class:"btn",onclick:()=>{S.key[q.id]=ch;saveS();render()}},`Lưu ${L[ch]} làm đáp án đúng`)));
     else{card.append(h("div",{class:"fb "+(ch===k?"ok":"bad")},ch===k?"Đúng.":`Sai. Đáp án đúng: ${L[k]}.`));
       if(q.id in S.key)card.append(h("div",null,h("button",{class:"btn",style:"font-size:13px",onclick:()=>{delete S.key[q.id];saveS();render()}},"Xóa đáp án tự nhập của câu này")))}
+    if(V.r[q.id]==null){const cur=S.srs[q.id];card.append(h("div",{class:"mute"},"Anh nhớ câu này ở mức nào? App sẽ hẹn ngày ôn lại theo đó."),
+      h("div",{class:"rate"},["Lại","Khó","Được","Dễ"].map((t,g)=>h("button",{class:"btn r"+g,onclick:()=>rate(q,g)},h("b",null,t),h("span",null,ivText(nextSrs(cur,g).iv))))))}
+    else{const iv=S.srs[q.id].iv;card.append(h("div",{class:"mute"},`Đã hẹn ôn lại ${iv<1?"trong hôm nay":"sau "+ivText(iv)}.`))}
   }
   app.append(card);
   const last=V.i===V.list.length-1;
@@ -198,7 +217,9 @@ function viewKey(app){const c=V.ch,s=stats(c.qs);
 
 document.addEventListener("keydown",e=>{if(V.name!=="quiz"||/^(TEXTAREA|INPUT)$/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.key==="ArrowRight")go(V.i+1);else if(e.key==="ArrowLeft")go(V.i-1);
-  else{const q=Q[V.list[V.i]];let i="abcde".indexOf(e.key.toLowerCase());if(i<0)i="12345".indexOf(e.key);if(i>=0&&i<q.o.length)pick(q,i)}});
+  else{const q=Q[V.list[V.i]];
+    if(V.a[q.id]!=null&&(!V.exam||V.done)){const g="1234".indexOf(e.key);if(g>=0&&V.r[q.id]==null)rate(q,g);return}
+    let i="abcde".indexOf(e.key.toLowerCase());if(i<0)i="12345".indexOf(e.key);if(i>=0&&i<q.o.length)pick(q,i)}});
 
 loadS();
 fetch("data.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
