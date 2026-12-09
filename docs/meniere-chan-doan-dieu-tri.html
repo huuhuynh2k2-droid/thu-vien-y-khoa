@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bệnh Ménière — sinh lý bệnh, tiêu chuẩn chẩn đoán, điều trị theo guideline</title>
+<style>
+  :root{
+    --bg:#FAFAF7; --surface:#FFFFFF; --ink:#211F1B; --ink-2:#6B6862;
+    --border:#E4E1D8; --accent:#2F4B8A; --accent-ink:#172447; --accent-bg:#E8EDF7;
+    --warn-bg:#FBEFE0; --warn-ink:#6B3E06; --warn-border:#EBCE9C;
+    --hl:#FFE58A;
+    --serif:"Source Serif 4","Iowan Old Style",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --sidebar-w:290px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.7; font-size:16px;}
+  a{color:var(--accent-ink);}
+  #progress{position:fixed; top:0; left:0; height:3px; background:var(--accent); width:0%; z-index:100; transition:width .1s linear;}
+  #topbar{display:none; position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 14px; align-items:center; gap:10px;}
+  #topbar button{background:none; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:14px; color:var(--ink); cursor:pointer;}
+  #topbar .ttl{font-family:var(--serif); font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .layout{display:flex; max-width:1180px; margin:0 auto;}
+  #sidebar{width:var(--sidebar-w); flex-shrink:0; position:sticky; top:0; align-self:flex-start; height:100vh; overflow-y:auto; padding:28px 18px 40px 28px; border-right:1px solid var(--border);}
+  #sidebar .eyebrow{font-size:11px; letter-spacing:.03em; color:var(--accent-ink); font-weight:600; margin-bottom:6px;}
+  #sidebar .doc-title{font-family:var(--serif); font-size:16.5px; font-weight:600; line-height:1.35; margin-bottom:14px;}
+  #readpct{font-size:12px; color:var(--ink-2); margin-bottom:18px;}
+  #toc{list-style:none; margin:0; padding:0; font-size:13.5px;}
+  #toc li{margin:0;}
+  #toc a{display:block; padding:6px 8px; border-radius:6px; color:var(--ink-2); text-decoration:none; border-left:2px solid transparent;}
+  #toc a.lvl2{font-weight:600; color:var(--ink); margin-top:6px;}
+  #toc a.lvl3{padding-left:20px; font-size:13px;}
+  #toc a.lvl4{padding-left:34px; font-size:12.5px; padding-top:3px; padding-bottom:3px;}
+  h4{scroll-margin-top:20px;}
+  #toc a:hover{background:var(--accent-bg);}
+  #toc a.active{border-left:2px solid var(--accent); color:var(--accent-ink); background:var(--accent-bg); font-weight:600;}
+  #sidebar-foot{margin-top:22px; padding-top:14px; border-top:1px solid var(--border);}
+  #sidebar-foot button{width:100%; background:none; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:12.5px; color:var(--ink-2); cursor:pointer;}
+  #sidebar-foot button:hover{border-color:var(--accent); color:var(--accent-ink);}
+  #hlcount{font-size:12px; color:var(--ink-2); margin-bottom:8px;}
+  main{flex:1; min-width:0; padding:44px 48px 120px; max-width:780px;}
+  .kicker{display:inline-block; background:var(--accent); color:#fff; font-size:11.5px; letter-spacing:.06em; font-weight:600; padding:4px 10px; border-radius:4px; margin-bottom:16px;}
+  h1{font-family:var(--serif); font-size:32px; line-height:1.22; font-weight:600; margin:0 0 10px;}
+  .byline{color:var(--ink-2); font-size:14px; margin-bottom:4px;}
+  .cite{color:var(--ink-2); font-size:12.5px; margin-bottom:30px; border-bottom:1px solid var(--border); padding-bottom:26px;}
+  h2{font-family:var(--serif); font-size:23px; font-weight:600; margin:44px 0 14px; scroll-margin-top:20px;}
+  h3{font-family:var(--serif); font-size:18.5px; font-weight:600; margin:30px 0 10px; scroll-margin-top:20px;}
+  p{margin:0 0 16px;}
+  .sup{font-size:11px; vertical-align:super; color:var(--accent-ink);}
+  strong{font-weight:600;}
+  .box{background:var(--accent-bg); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:20px 0;}
+  .box .box-title{font-weight:600; color:var(--accent-ink); font-size:13px; letter-spacing:.02em; margin-bottom:8px;}
+  .box ul{margin:0; padding-left:20px;}
+  .box li{margin-bottom:6px;}
+  .rec{background:#F1EFE6; border-left:3px solid var(--accent); border-radius:6px; padding:12px 16px; margin:14px 0; font-size:14.5px;}
+  .rec .num{font-weight:700; color:var(--accent-ink);}
+  .grade{display:inline-block; font-weight:700; font-size:11.5px; background:var(--accent); color:#fff; border-radius:4px; padding:1px 6px; margin-left:4px;}
+  .warn{background:var(--warn-bg); border:1px solid var(--warn-border); border-radius:10px; padding:16px 20px; margin:20px 0; color:var(--warn-ink); font-size:14.5px;}
+  table{width:100%; border-collapse:collapse; margin:18px 0 26px; font-size:13.5px;}
+  caption{caption-side:top; text-align:left; font-weight:600; font-size:13.5px; margin-bottom:8px; color:var(--ink);}
+  th,td{border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#F1EFE6; font-weight:600;}
+  tr:nth-child(even) td{background:#FCFCFA;}
+  .tbl-wrap{overflow-x:auto;}
+  ul,ol{padding-left:22px;}
+  li{margin-bottom:6px;}
+  .fig-caption{font-size:13px; color:var(--ink-2); font-style:italic; margin-top:8px;}
+  hr.sect{border:none; border-top:1px solid var(--border); margin:36px 0;}
+  mark.hl{background:var(--hl); padding:0 1px; border-radius:2px; cursor:pointer;}
+  #hlbtn{position:absolute; display:none; z-index:80; background:var(--ink); color:#fff; font-size:12.5px; padding:7px 12px; border-radius:6px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); user-select:none;}
+  #hlbtn:hover{background:#000;}
+  @media (max-width:880px){
+    #topbar{display:flex;}
+    .layout{flex-direction:column;}
+    #sidebar{position:fixed; top:0; left:0; height:100%; z-index:70; background:var(--surface); width:82vw; max-width:320px; transform:translateX(-100%); transition:transform .22s ease; box-shadow:8px 0 30px rgba(0,0,0,.12);}
+    #sidebar.open{transform:translateX(0);}
+    #overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:65;}
+    #overlay.show{display:block;}
+    main{padding:28px 20px 100px; max-width:100%;}
+    h1{font-size:25px;}
+  }
+  main{overflow-wrap:break-word;}
+  @media(max-width:700px){.tbl-wrap table{min-width:620px}}
+  .src{display:inline-block;font:600 11px/1.5 Inter,Arial,sans-serif;padding:0 6px;border-radius:4px;vertical-align:1px;white-space:nowrap;letter-spacing:.01em}
+  .s-ilae{background:#E8EDF7;color:#2F4B8A}.s-utd{background:#E3F2EA;color:#14532D}.s-aes{background:#F4E8F6;color:#5B2163}.s-goc{background:#FBEFE0;color:#6B3E06}.s-khac{background:#EFEDE7;color:#4A4741}
+  [data-theme="dark"] .s-ilae,.dark .s-ilae{background:#22304f;color:#c9d6f5}
+
+  .s-a{background:#E8EDF7;color:#2F4B8A}.s-b{background:#E3F2EA;color:#14532D}.s-c{background:#F4E8F6;color:#5B2163}.s-d{background:#FBEFE0;color:#6B3E06}.s-e{background:#EFEDE7;color:#4A4741}.s-f{background:#FDE8E8;color:#8A1C1C}
+  .flow{margin:22px 0;display:flex;flex-direction:column;align-items:stretch}
+  .flow .st{background:var(--surface);border:1.5px solid var(--accent);border-radius:10px;padding:12px 16px;font-size:14.5px}
+  .flow .st b.h{display:block;color:var(--accent-ink);font-size:13px;letter-spacing:.03em;margin-bottom:4px}
+  .flow .st.red{border-color:#B42318;background:#FEF3F2}.flow .st.red b.h{color:#B42318}
+  .flow .st.grn{border-color:#15803D;background:#F0FDF4}.flow .st.grn b.h{color:#15803D}
+  .flow .ar{align-self:center;width:2px;height:26px;background:var(--accent);position:relative;margin:2px 0 8px}
+  .flow .ar:after{content:"";position:absolute;left:-6px;bottom:-8px;border:7px solid transparent;border-top:9px solid var(--accent)}
+  .flow .ar span{position:absolute;left:12px;top:2px;font-size:12px;color:var(--ink-2);white-space:nowrap}
+  .flow .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .order{background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #15803D;border-radius:8px;padding:12px 16px;margin:16px 0;font-size:14.5px}
+  .order .ot{font-weight:700;color:#14532D;font-size:13px;letter-spacing:.03em;margin-bottom:6px}
+  .order ol,.order ul{margin:0}
+  .trap{background:#FEF3F2;border:1px solid #FECDCA;border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14.5px}
+  .trap .tt{font-weight:700;color:#B42318;font-size:13px;margin-bottom:6px}
+  .mech{background:#F4F1FE;border:1px solid #D9D0F7;border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14.5px}
+  .mech .tt{font-weight:700;color:#4B2E9E;font-size:13px;margin-bottom:6px;letter-spacing:.01em}
+  .mech p{margin:6px 0}.mech ul{margin:6px 0;padding-left:20px}.mech table{font-size:14px}
+  .s-t{background:#EDE4FF;color:#4C1D95}
+  .fig{margin:16px 0;text-align:center}.fig img{max-width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:#fff}
+  .fig figcaption{font-size:12.5px;color:var(--ink-2);margin-top:6px;text-align:left}
+  .vid{font-size:13.5px;margin:6px 0}.vid a{font-weight:600}
+  a.rf{font-size:11.5px;text-decoration:none;vertical-align:1px;color:var(--accent-ink)}
+  ol.refs li{margin-bottom:5px}ol.refs li:target{background:#FEF9C3}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="topbar"><button id="menuBtn" aria-label="Mục lục">☰ Mục lục</button><div class="ttl">Bệnh Ménière</div></div>
+<div id="overlay"></div>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="eyebrow">CHUYÊN ĐỀ TAI – THẦN KINH · 2026</div>
+    <div class="doc-title">Bệnh Ménière: sinh lý bệnh – chẩn đoán – điều trị</div>
+    <div id="readpct">Đã đọc: 0%</div>
+    <ul id="toc"></ul>
+    <div id="sidebar-foot">
+      <div id="hlcount">0 đoạn đã highlight</div>
+      <button id="clearHl">Xoá tất cả highlight</button>
+    </div>
+  </aside>
+
+  <main id="content">
+<span class="kicker">CHUYÊN ĐỀ TAI – THẦN KINH · SINH LÝ BỆNH – CHẨN ĐOÁN – ĐIỀU TRỊ</span>
+<h1>Bệnh Ménière — sinh lý bệnh, tiêu chuẩn chẩn đoán và điều trị theo guideline</h1>
+<div class="byline">Biên soạn: BS. Huỳnh Hữu Minh (với hỗ trợ của Claude) · Bárány Society 2015 · AAO-HNS 2020 · EAONO 2018 · Cochrane 2023 · Bộ Y tế 2015</div>
+<div class="cite">Mọi tiêu chuẩn, khuyến cáo và con số trong bài đều gắn số tài liệu [n] dẫn tới mục Tài liệu tham khảo. Nội dung guideline được <b>diễn đạt lại bằng tiếng Việt sát nghĩa</b>, kèm một câu trích ngắn nguyên văn tiếng Anh ở những khuyến cáo then chốt; bài không chép lại nguyên văn các đoạn dài của guideline — cần nguyên văn đầy đủ thì mở bản gốc theo đường dẫn ở cuối bài. Liều cho người lớn. Tài liệu học tập — đối chiếu bản gốc và phác đồ bệnh viện trước khi kê đơn.</div>
+
+<div class="box">
+<div class="box-title">ĐỌC NHÃN NGUỒN</div>
+<p style="margin:0"><span class="src s-b">GL chẩn đoán</span> tiêu chuẩn chẩn đoán của hiệp hội · <span class="src s-c">GL điều trị</span> guideline/đồng thuận điều trị · <span class="src s-d">RCT/Tổng quan</span> thử nghiệm ngẫu nhiên, tổng quan hệ thống Cochrane, bài tổng quan · <span class="src s-e">Bộ Y tế</span> hướng dẫn của Bộ Y tế Việt Nam.</p>
+</div>
+
+<div class="box">
+<div class="box-title">MỘT MÀN HÌNH: BỆNH MÉNIÈRE</div>
+<ul>
+<li><strong>Là gì:</strong> bệnh tai trong gây <b>cơn chóng mặt tự phát từng đợt</b> kèm <b>nghe kém tiếp nhận tần số thấp – trung dao động</b>, ù tai, đầy tai ở tai bệnh. Tương quan mô bệnh học là <b>ứ nước nội dịch</b> (endolymphatic hydrops). <a class="rf" href="#r-2">[2]</a><a class="rf" href="#r-10">[10]</a></li>
+<li><strong>Chẩn đoán xác định (Bárány 2015):</strong> ≥ 2 cơn chóng mặt tự phát, mỗi cơn <b>20 phút – 12 giờ</b> + nghe kém tiếp nhận tần số thấp – trung <b>có thính lực đồ chứng minh</b> ở tai bệnh + triệu chứng tai dao động + không có chẩn đoán tiền đình nào giải thích tốt hơn. <a class="rf" href="#r-1">[1]</a><a class="rf" href="#r-2">[2]</a></li>
+<li><strong>Xét nghiệm bắt buộc duy nhất:</strong> <b>thính lực đồ</b> (khuyến cáo mạnh). Không làm thường quy nghiệm pháp tiền đình hay điện ốc tai để chẩn đoán. <a class="rf" href="#r-2">[2]</a></li>
+<li><strong>Luôn hỏi tiêu chuẩn migraine tiền đình</strong> — bệnh dễ nhầm nhất. <a class="rf" href="#r-2">[2]</a></li>
+<li><strong>Điều trị theo bậc:</strong> giáo dục + ăn giảm muối → lợi tiểu và/hoặc betahistin (mức "có thể") → tiêm corticoid qua màng nhĩ → tiêm gentamicin qua màng nhĩ → phẫu thuật huỷ mê nhĩ khi tai không còn sức nghe hữu dụng. Thuốc ức chế tiền đình <b>chỉ dùng trong cơn</b>. <a class="rf" href="#r-2">[2]</a><a class="rf" href="#r-3">[3]</a></li>
+<li><strong>Mức bằng chứng:</strong> các tổng quan Cochrane 2023 xếp bằng chứng cho thuốc uống, tiêm gentamicin và tiêm corticoid qua màng nhĩ đều ở mức thấp đến rất thấp. <a class="rf" href="#r-5">[5]</a><a class="rf" href="#r-6">[6]</a><a class="rf" href="#r-7">[7]</a></li>
+</ul>
+</div>
+
+<h2 id="h-p1">PHẦN 1. Định nghĩa và dịch tễ</h2>
+<ul>
+<li>Guideline của Viện Hàn lâm Tai Mũi Họng – Phẫu thuật Đầu Cổ Hoa Kỳ (American Academy of Otolaryngology–Head and Neck Surgery, viết tắt AAO-HNS) năm 2020 định nghĩa bệnh Ménière là tình trạng lâm sàng gồm các cơn chóng mặt tự phát (mỗi cơn 20 phút đến 12 giờ) kèm nghe kém tiếp nhận tần số thấp – trung được ghi nhận ở tai bệnh trước, trong hoặc sau một cơn, cùng triệu chứng tai dao động (nghe kém, ù tai, đầy tai). <a class="rf" href="#r-2">[2]</a></li>
+<li><b>Tần suất:</b> khoảng 50–200 trên 100.000 người lớn; các nghiên cứu trên thế giới báo cáo từ 3,5 đến 513 trên 100.000; một nghiên cứu dữ liệu bảo hiểm tại Hoa Kỳ cho 190 trên 100.000. <a class="rf" href="#r-2">[2]</a></li>
+<li><b>Tuổi – giới:</b> hay gặp nhất 40–60 tuổi; dưới 3% khởi phát trước 18 tuổi; tỉ lệ nữ : nam tại Hoa Kỳ 1,89 : 1. <a class="rf" href="#r-2">[2]</a></li>
+<li><b>Hai tai:</b> khởi phát hai tai cùng lúc rất hiếm; theo thời gian khoảng 10–25% trở thành bệnh hai tai. <a class="rf" href="#r-2">[2]</a></li>
+<li><b>Diễn tiến tự nhiên:</b> cơn xảy ra khoảng 6–11 lần mỗi năm, xen kẽ các giai đoạn lui bệnh kéo dài nhiều tháng đến nhiều năm; trong một nghiên cứu theo dõi 20 năm, 82% người bệnh có nghe kém mức vừa đến nặng. Nghe kém có thể nặng dần, tồn tại hoặc ổn định; mất thăng bằng tồn dư có thể cần phục hồi chức năng tiền đình lâu dài. <a class="rf" href="#r-2">[2]</a></li>
+</ul>
+<p style="font-size:14px"><span class="src s-c">AAO-HNS 2020</span> <a class="rf" href="#r-2">[2]</a></p>
+
+<h2 id="h-p2">PHẦN 2. Sinh lý bệnh</h2>
+
+<h3 id="h-2-1">2.1. Sinh lý nội dịch bình thường</h3>
+<ul>
+<li>Mê nhĩ màng chứa <b>nội dịch</b> — dịch có thành phần giống dịch nội bào: kali cao (157 mM), natri thấp (1,3 mM), canxi thấp (0,023 mM). Bên ngoài mê nhĩ màng là ngoại dịch, giàu natri. <a class="rf" href="#r-10">[10]</a></li>
+<li>Kali được <b>tái tuần hoàn</b>: qua tế bào lông → nguyên bào sợi của dây chằng xoắn → vân mạch (stria vascularis), nơi duy trì điện thế nội ốc tai. <a class="rf" href="#r-10">[10]</a></li>
+<li>Ở trạng thái thể tích bình thường, nội dịch gần như không có dòng chảy theo thể tích; cân bằng nội dịch phụ thuộc vận chuyển ion và chênh lệch thẩm thấu nhiều hơn là "tiết – hấp thu" theo thể tích. Mô hình cũ (rối loạn tiết dịch) đã bị bác bỏ. <a class="rf" href="#r-10">[10]</a></li>
+<li><b>Túi nội dịch</b> (endolymphatic sac) có các chức năng: tái hấp thu nước, trao đổi ion, dọn mảnh vụn, miễn dịch tại chỗ, tiết glycoprotein. Khi thể tích nội dịch tăng nhiều, nội dịch chảy dọc về phía túi để được hấp thu; chỗ eo hẹp của ống nội dịch giới hạn dòng chảy này. <a class="rf" href="#r-10">[10]</a></li>
+</ul>
+
+<h3 id="h-2-2">2.2. Ứ nước nội dịch — tổn thương mô bệnh học của bệnh</h3>
+<ul>
+<li>Năm 1938, Hallpike và Cairns (Anh) và Yamakawa (Nhật) độc lập mô tả <b>giãn khoang nội dịch</b> trên xương thái dương người bệnh Ménière. <a class="rf" href="#r-15">[15]</a><a class="rf" href="#r-10">[10]</a><a class="rf" href="#r-13">[13]</a></li>
+<li>Tần suất ứ nước theo vị trí trong bệnh Ménière: <b>ốc tai 100%</b>, <b>cầu nang 86,3%</b>, soan nang 50%, các ống bán khuyên 36,4%. Cầu nang là nơi ứ nước nặng nhất hay gặp. <a class="rf" href="#r-10">[10]</a></li>
+<li>Hiện ứ nước nội dịch chỉ khẳng định chắc chắn bằng mô bệnh học xương thái dương sau tử vong; cộng hưởng từ tai trong độ phân giải cao (sau tiêm gadolinium qua màng nhĩ hoặc tĩnh mạch, chụp muộn) đã cho phép thấy ứ nước ở người sống, nhưng không thay thế tiêu chuẩn lâm sàng. <a class="rf" href="#r-10">[10]</a><a class="rf" href="#r-3">[3]</a><a class="rf" href="#r-12">[12]</a></li>
+</ul>
+
+<h3 id="h-2-3">2.3. Từ ứ nước đến cơn bệnh — các giả thuyết</h3>
+<div class="tbl-wrap"><table style="min-width:0">
+<tr><th style="width:36%">Giả thuyết</th><th>Nội dung</th></tr>
+<tr><td><b>Vỡ màng – nhiễm độc kali</b> (Schuknecht)</td><td>Khoang nội dịch căng giãn làm rách màng Reissner → nội dịch giàu kali tràn sang ngoại dịch, bao quanh tế bào lông và sợi thần kinh số VIII. Tiếp xúc lặp lại có thể giải thích <b>cơn chóng mặt từng đợt</b> và <b>suy giảm thính lực – tiền đình về lâu dài</b>. <a class="rf" href="#r-10">[10]</a></td></tr>
+<tr><td><b>Tắc dòng chảy dọc</b></td><td>Tắc ống nối (ductus reuniens) hoặc ống nội dịch; cống tiền đình ở tai bệnh hẹp hơn có ý nghĩa so với tai lành; mảnh sỏi tai từ cầu nang có thể làm tắc. <a class="rf" href="#r-10">[10]</a></td></tr>
+<tr><td><b>Rối loạn chức năng túi nội dịch</b></td><td>Túi tham gia điều hoà áp lực nội dịch; thụ thể vasopressin V2 tăng biểu hiện ở túi nội dịch người bệnh, có thể làm giảm hấp thu dịch; nồng độ hormon chống bài niệu tăng trong cơn ở một số nghiên cứu (kết quả chưa thống nhất). <a class="rf" href="#r-10">[10]</a></td></tr>
+<tr><td><b>Aldosteron – vân mạch</b></td><td>Aldosteron làm tăng bơm Na-K ATPase ở vân mạch, có thể làm tăng tiết kali vào nội dịch. <a class="rf" href="#r-10">[10]</a></td></tr>
+</table></div>
+
+<h3 id="h-2-4">2.4. Yếu tố nguyên nhân được đề xuất</h3>
+<div class="tbl-wrap"><table style="min-width:0">
+<tr><th style="width:30%">Yếu tố</th><th>Dữ kiện</th></tr>
+<tr><td><b>Di truyền</b></td><td>Khuynh hướng di truyền ở 2,6–12% người bệnh; thể gia đình di truyền trội nhiễm sắc thể thường, độ thấm khoảng 60%. Chưa xác định được gen gây bệnh duy nhất. <a class="rf" href="#r-10">[10]</a></td></tr>
+<tr><td><b>Tự miễn</b></td><td>Phức hợp miễn dịch lưu hành tăng ở 21–96% người bệnh tuỳ nghiên cứu; kháng thể kháng giáp gặp ở 38% trong một nghiên cứu. <a class="rf" href="#r-10">[10]</a></td></tr>
+<tr><td><b>Dị ứng</b></td><td>Một nghiên cứu ghi nhận dị ứng đường hô hấp (xác định hoặc nghi ngờ) ở 59,2% và dị ứng thức ăn ở 40,3% người bệnh. Guideline AAO-HNS ghi dị ứng liên quan triệu chứng ở tới 30% người bệnh. <a class="rf" href="#r-10">[10]</a><a class="rf" href="#r-2">[2]</a></td></tr>
+<tr><td><b>Virus</b></td><td>Tìm thấy kháng thể kháng herpes simplex 1 trong ngoại dịch và DNA virus trong hạch tiền đình; khó diễn giải vì virus này rất phổ biến. <a class="rf" href="#r-10">[10]</a></td></tr>
+<tr><td><b>Mạch máu</b></td><td>Dữ liệu về lưu lượng máu ốc tai ở tai ứ nước còn trái ngược nhau. <a class="rf" href="#r-10">[10]</a></td></tr>
+</table></div>
+
+<h3 id="h-2-5">2.5. Ứ nước là nguyên nhân hay chỉ là dấu chỉ điểm?</h3>
+<ul>
+<li>Merchant và cộng sự (2005) đề xuất ứ nước nội dịch là <b>dấu chỉ điểm của rối loạn hằng định mê nhĩ</b>: một yếu tố chưa biết gây ra cả triệu chứng lẫn ứ nước, chứ ứ nước không trực tiếp sinh ra triệu chứng. <a class="rf" href="#r-14">[14]</a><a class="rf" href="#r-10">[10]</a></li>
+<li>Ứ nước có thể vắng mặt ở một số ca Ménière và có mặt ở người mắc bệnh khác; các tổng quan gần đây tiếp tục đặt câu hỏi liệu ứ nước là động lực chính của bệnh hay một hiện tượng thứ phát. <a class="rf" href="#r-10">[10]</a><a class="rf" href="#r-13">[13]</a></li>
+<li>Kết luận của bài tổng quan [10]: ứ nước nội dịch vẫn là nguyên lý trung tâm hợp lý nhất, nhưng căn nguyên chưa rõ và nhiều yếu tố có thể cùng tác động. Các tổng quan Cochrane 2023 cũng ghi nhận nguyên nhân nền của bệnh chưa biết, và cách các thuốc tác động (nếu có) cũng chưa biết. <a class="rf" href="#r-10">[10]</a><a class="rf" href="#r-5">[5]</a></li>
+</ul>
+
+<div class="mech"><div class="tt">SINH LÝ BỆNH → GIẢI THÍCH TIÊU CHUẨN VÀ ĐIỀU TRỊ</div>
+<div class="tbl-wrap"><table style="min-width:0">
+<tr><th style="width:38%">Tiêu chuẩn / điều trị</th><th>Cơ sở sinh lý bệnh có trong tài liệu</th></tr>
+<tr><td>Tiêu chuẩn đòi hỏi <b>cả</b> chóng mặt lẫn triệu chứng ốc tai (nghe kém, ù, đầy tai)</td><td>Ứ nước gặp ở ốc tai (100%) và cầu nang (86,3%) — bệnh của toàn bộ mê nhĩ màng, không riêng phần tiền đình. <a class="rf" href="#r-10">[10]</a></td></tr>
+<tr><td>Cơn <b>từng đợt</b>, nghe kém <b>dao động</b> rồi nặng dần</td><td>Giả thuyết vỡ màng – nhiễm độc kali: mỗi lần nội dịch giàu kali tràn ra là một cơn; lặp lại nhiều lần gây suy giảm thính lực và tiền đình lâu dài. <a class="rf" href="#r-10">[10]</a></td></tr>
+<tr><td>Chẩn đoán dựa lâm sàng + thính lực đồ, không dựa hình ảnh ứ nước</td><td>Ứ nước không đặc hiệu tuyệt đối cho bệnh và kỹ thuật chụp chưa thay được tiêu chuẩn lâm sàng. <a class="rf" href="#r-3">[3]</a><a class="rf" href="#r-10">[10]</a></td></tr>
+<tr><td>Nghiệm pháp nhiệt bình thường không loại trừ bệnh</td><td>Đáp ứng nhiệt chỉ giảm ở khoảng 65% người bệnh. <a class="rf" href="#r-2">[2]</a><a class="rf" href="#r-10">[10]</a></td></tr>
+<tr><td>Ăn giảm muối, lợi tiểu</td><td>Nhằm vào giả thuyết tăng thể tích nội dịch; guideline mô tả lợi tiểu là thuốc loại bớt dịch thừa của cơ thể. Hiệu quả chưa được chứng minh chắc chắn. <a class="rf" href="#r-2">[2]</a><a class="rf" href="#r-5">[5]</a></td></tr>
+<tr><td>Betahistin</td><td>Chất tương tự histamin (đồng vận yếu H1, đối vận mạnh hơn H3), được cho là làm giãn mạch tai trong. <a class="rf" href="#r-2">[2]</a><a class="rf" href="#r-3">[3]</a></td></tr>
+<tr><td>Corticoid qua màng nhĩ</td><td>Phù hợp với các giả thuyết tự miễn – dị ứng – viêm; không huỷ chức năng tai trong. <a class="rf" href="#r-9">[9]</a><a class="rf" href="#r-10">[10]</a></td></tr>
+<tr><td>Gentamicin qua màng nhĩ, cắt mê nhĩ, cắt dây tiền đình</td><td>Không sửa cơ chế bệnh mà <b>loại bỏ tín hiệu tiền đình</b> từ tai bệnh: gentamicin độc với tiền đình nhiều hơn ốc tai nhưng vẫn có nguy cơ giảm nghe. <a class="rf" href="#r-3">[3]</a><a class="rf" href="#r-2">[2]</a></td></tr>
+</table></div>
+<p style="font-size:13px;margin:6px 0 0"><span class="src s-d">Tổng quan</span> <a class="rf" href="#r-10">[10]</a><a class="rf" href="#r-11">[11]</a><a class="rf" href="#r-12">[12]</a><a class="rf" href="#r-13">[13]</a><a class="rf" href="#r-14">[14]</a></p></div>
+
+<h2 id="h-p3">PHẦN 3. Tiêu chuẩn chẩn đoán</h2>
+
+<h3 id="h-3-1">3.1. Tiêu chuẩn Bárány Society 2015 — tiêu chuẩn quốc tế hiện hành</h3>
+<p>Do Uỷ ban Phân loại của Bárány Society soạn chung với Hội Nghiên cứu Thăng bằng Nhật Bản, Viện Hàn lâm Tai – Thần kinh tai châu Âu (European Academy of Otology and Neurotology, viết tắt EAONO), Uỷ ban Thăng bằng của AAO-HNS và Hội Thăng bằng Hàn Quốc. Chỉ còn <b>hai mức</b>: xác định và có thể. <a class="rf" href="#r-1">[1]</a> Guideline AAO-HNS 2020 dùng đúng tiêu chuẩn này. <a class="rf" href="#r-2">[2]</a></p>
+<div class="tbl-wrap"><table style="min-width:0">
+<tr><th style="width:50%">Bệnh Ménière xác định (definite)</th><th>Bệnh Ménière có thể (probable)</th></tr>
+<tr style="background:#ECFDF3"><td>A. <b>≥ 2 cơn chóng mặt tự phát</b>, mỗi cơn kéo dài <b>20 phút đến 12 giờ</b></td><td>A. <b>≥ 2 cơn chóng mặt hoặc choáng váng</b>, mỗi cơn kéo dài <b>20 phút đến 24 giờ</b></td></tr>
+<tr style="background:#ECFDF3"><td>B. <b>Nghe kém tiếp nhận tần số thấp đến trung, có thính lực đồ ghi nhận</b>, ở tai bệnh, ít nhất một lần trước, trong hoặc sau một cơn chóng mặt</td><td>—</td></tr>
+<tr style="background:#ECFDF3"><td>C. <b>Triệu chứng tai dao động</b> (nghe kém, ù tai hoặc đầy tai) ở tai bệnh</td><td>B. <b>Triệu chứng tai dao động</b> (nghe kém, ù tai hoặc đầy tai) ở tai bệnh</td></tr>
+<tr style="background:#ECFDF3"><td>D. Không có chẩn đoán tiền đình nào khác giải thích tốt hơn</td><td>C. Không có chẩn đoán tiền đình nào khác giải thích tốt hơn</td></tr>
+</table></div>
+<ul>
+<li><b>"Tần số thấp đến trung"</b> là các tần số thính lực đồ từ 2000 Hz trở xuống. <a class="rf" href="#r-2">[2]</a></li>
+<li><b>Ngưỡng nghe kém một bên theo tiêu chuẩn Bárány:</b> ngưỡng nghe tai bệnh kém hơn tai lành trên 30 dB ở ít nhất hai tần số liền kề dưới 2000 Hz (theo mô tả trong nghiên cứu [16]; nghiên cứu này nhận xét mốc 30 dB có thể quá chặt vì chỉ 48% trong 275 người bệnh đạt). <a class="rf" href="#r-16">[16]</a></li>
+<li><b>Nghe kém không đối xứng theo AAO-HNS:</b> chênh lệch giữa hai tai trên 15 dB ở trung bình ngưỡng nghe (500, 1000, 2000 Hz) hoặc chênh trên 15% điểm nhận biết lời. <a class="rf" href="#r-2">[2]</a></li>
+</ul>
+<p style="font-size:14px"><span class="src s-b">Bárány 2015</span> <a class="rf" href="#r-1">[1]</a> · <span class="src s-c">AAO-HNS 2020</span> <a class="rf" href="#r-2">[2]</a>. Bảng trên là bản dịch sát nghĩa theo bảng tiêu chuẩn in lại trong guideline AAO-HNS 2020 và tóm tắt của bài gốc; chưa đối chiếu với toàn văn bài gốc trên <i>Journal of Vestibular Research</i>.</p>
+
+<h3 id="h-3-2">3.2. Các tiêu chuẩn cũ còn gặp trong tài liệu</h3>
+<div class="tbl-wrap"><table style="min-width:0">
+<tr><th style="width:32%">Tiêu chuẩn</th><th>Nội dung</th></tr>
+<tr><td><b>AAO-HNS 1995</b> (bốn mức)</td><td><b>Chắc chắn:</b> Ménière xác định + khẳng định mô bệnh học sau tử vong. <b>Xác định:</b> ≥ 2 cơn chóng mặt (xoay tự phát &gt; 20 phút) + nghe kém tiếp nhận có thính lực đồ + ù tai hoặc đầy tai + loại trừ nguyên nhân khác. <b>Có thể (probable):</b> 1 cơn chóng mặt + nghe kém có thính lực đồ + ù tai hoặc đầy tai. <b>Nghi ngờ (possible):</b> có cơn chóng mặt mà không nghe kém, hoặc nghe kém tiếp nhận kèm mất thăng bằng. <a class="rf" href="#r-17">[17]</a></td></tr>
+<tr><td><b>Bộ Y tế Việt Nam 2015</b> (Quyết định 5643/QĐ-BYT)</td><td>Dẫn tiêu chuẩn của AAO-HNS năm 1972: nghe kém tiếp nhận dao động hoặc tiến triển; chóng mặt từng cơn kéo dài 20 phút đến 24 giờ, không mất ý thức, có rung giật nhãn cầu; ù tai, thường một bên; chóng mặt lúc tăng lúc giảm. <a class="rf" href="#r-4">[4]</a></td></tr>
+</table></div>
+<p style="font-size:14px">Điểm khác chính của tiêu chuẩn 2015: bỏ mức "chắc chắn" và "nghi ngờ"; thêm giới hạn trên của cơn (12 giờ cho mức xác định); yêu cầu nghe kém <b>tần số thấp – trung</b>. <a class="rf" href="#r-1">[1]</a><a class="rf" href="#r-17">[17]</a></p>
+
+<h2 id="h-p4">PHẦN 4. Tiếp cận chẩn đoán theo AAO-HNS 2020</h2>
+<div class="tbl-wrap"><table style="min-width:0">
+<tr><th style="width:8%">Số</th><th>Khuyến cáo (diễn đạt lại)</th><th style="width:24%">Mức</th></tr>
+<tr><td>1</td><td>Chẩn đoán Ménière xác định hoặc có thể ở người có ≥ 2 cơn chóng mặt kèm triệu chứng tai (nghe kém, ù tai, đầy tai) mà không bệnh nào khác giải thích tốt hơn.</td><td>Khuyến cáo</td></tr>
+<tr><td>2</td><td>Khi đánh giá Ménière phải xác định người bệnh có đủ tiêu chuẩn <b>migraine tiền đình</b> hay không.</td><td>Khuyến cáo</td></tr>
+<tr style="background:#ECFDF3"><td>3</td><td><b>Đo thính lực đồ</b> khi đánh giá người bệnh để chẩn đoán Ménière.</td><td><b>Khuyến cáo mạnh</b></td></tr>
+<tr><td>4</td><td><b>Có thể</b> chụp cộng hưởng từ ống tai trong và hố sau ở người nghi Ménière có nghe kém tiếp nhận không đối xứng đã xác minh bằng thính lực đồ.</td><td>Tuỳ chọn</td></tr>
+<tr style="background:#FEF3F2"><td>5</td><td><b>Không</b> chỉ định thường quy nghiệm pháp chức năng tiền đình hoặc điện ốc tai để xác lập chẩn đoán.</td><td>Khuyến cáo không làm</td></tr>
+</table></div>
+<ul>
+<li><b>Vì sao không làm nghiệm pháp tiền đình thường quy:</b> chẩn đoán dựa lâm sàng và thính lực đồ; kết quả nghiệm pháp dao động và tương quan kém với mức độ tàn tật; nghiệm pháp nhiệt bất thường ở khoảng 65% nên kết quả bình thường không loại trừ bệnh; độ nhạy điện ốc tai 66,7–85,7% trong một tổng quan hệ thống và chưa chuẩn hoá. Nghiệm pháp vẫn hữu ích trong tình huống riêng, ví dụ trước điều trị huỷ mê nhĩ. <a class="rf" href="#r-2">[2]</a></li>
+<li><b>Cộng hưởng từ:</b> mục đích chính là loại trừ tổn thương tai trong hoặc sau ốc tai (ví dụ u dây VIII), không phải để khẳng định Ménière. <a class="rf" href="#r-2">[2]</a></li>
+<li>Đồng thuận châu Âu (EAONO 2018) cũng coi thính lực đồ là bắt buộc — nguyên văn: <i>"an audiologic evaluation following a relevant history taking is mandatory"</i> <a class="rf" href="#r-3">[3]</a>; đồng thời mô tả vai trò bổ trợ của khám vận nhãn tại giường, nghiệm pháp xung đầu ghi video, nghiệm pháp nhiệt, điện thế cơ kích thích tiền đình (theo dõi chức năng sỏi tai và hiệu quả gentamicin), và cộng hưởng từ sau tiêm gadolinium để thấy ứ nước. <a class="rf" href="#r-3">[3]</a></li>
+</ul>
+
+<h3 id="h-4-1">4.1. Chẩn đoán phân biệt</h3>
+<div class="tbl-wrap"><table style="min-width:0">
+<tr><th style="width:34%">Bệnh</th><th>Điểm khác với Ménière</th></tr>
+<tr style="background:#FFF7ED"><td><b>Migraine tiền đình</b></td><td>Tiền sử migraine; đặc điểm migraine (đau đầu, sợ ánh sáng/tiếng động, tiền triệu thị giác) trong ≥ 50% số cơn tiền đình; nghe kém nhẹ hoặc không có và ổn định; cơn có thể &lt; 15 phút hoặc &gt; 24 giờ; triệu chứng tai thường hai bên. Tiêu chuẩn Bárány: ≥ 5 cơn triệu chứng tiền đình mức vừa – nặng kéo dài 5 phút đến 72 giờ.</td></tr>
+<tr><td>Chóng mặt tư thế kịch phát lành tính</td><td>Cơn vài giây, theo tư thế, không nghe kém.</td></tr>
+<tr><td>Viêm thần kinh tiền đình</td><td>Chóng mặt kéo dài (không từng cơn ngắn), không nghe kém.</td></tr>
+<tr><td>Viêm mê nhĩ</td><td>Không từng cơn, có nghe kém.</td></tr>
+<tr><td>U dây VIII (schwannoma tiền đình)</td><td>Mất thăng bằng mạn tính, nghe kém không đối xứng <b>không dao động</b>.</td></tr>
+<tr><td>Đột quỵ</td><td>Thiếu hụt cố định, có dấu thần kinh khác.</td></tr>
+<tr><td>Bệnh tai trong tự miễn</td><td>Nghe kém hai bên tiến triển, đáp ứng corticoid.</td></tr>
+<tr><td>Giang mai tai, nguyên nhân nhiễm trùng khác</td><td>Nghe kém thường vĩnh viễn; cần xét nghiệm huyết thanh.</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-c">AAO-HNS 2020</span> <a class="rf" href="#r-2">[2]</a>. Tiếp cận chóng mặt nói chung (TiTrATE, HINTS): xem chuyên đề <a href="chong-mat-tiep-can-dieu-tri.html">Chóng mặt ở người lớn</a>.</p>
+
+<h2 id="h-p5">PHẦN 5. Điều trị</h2>
+<p><b>Mục tiêu điều trị</b> theo AAO-HNS 2020: phòng hoặc giảm tần suất và mức độ cơn chóng mặt; giảm hoặc phòng nghe kém, ù tai, đầy tai; cải thiện chất lượng sống. <a class="rf" href="#r-2">[2]</a></p>
+
+<h3 id="h-5-1">5.1. Mười một khuyến cáo điều trị của AAO-HNS 2020</h3>
+<div class="tbl-wrap"><table style="min-width:0">
+<tr><th style="width:8%">Số</th><th>Khuyến cáo (diễn đạt lại)</th><th style="width:24%">Mức</th></tr>
+<tr><td>6</td><td>Giáo dục người bệnh về diễn tiến tự nhiên, biện pháp kiểm soát triệu chứng, lựa chọn điều trị và kết cục.</td><td>Khuyến cáo</td></tr>
+<tr><td>7</td><td>Cho <b>một đợt ngắn thuốc ức chế tiền đình</b>, <b>chỉ trong cơn</b> Ménière.</td><td>Khuyến cáo</td></tr>
+<tr><td>8</td><td>Hướng dẫn thay đổi chế độ ăn và lối sống có thể giảm hoặc phòng triệu chứng.</td><td>Khuyến cáo</td></tr>
+<tr><td>9</td><td><b>Có thể</b> dùng <b>lợi tiểu và/hoặc betahistin</b> điều trị duy trì để giảm triệu chứng hoặc phòng cơn.</td><td>Tuỳ chọn</td></tr>
+<tr style="background:#FEF3F2"><td>10</td><td><b>Không</b> kê liệu pháp áp lực dương. Nguyên văn: <i>"Clinicians should not prescribe positive pressure therapy to patients with Ménière's disease."</i></td><td>Khuyến cáo không làm</td></tr>
+<tr><td>11</td><td><b>Có thể</b> tiêm (hoặc chuyển tiêm) <b>corticoid qua màng nhĩ</b> cho Ménière đang hoạt động không đáp ứng điều trị không xâm lấn.</td><td>Tuỳ chọn</td></tr>
+<tr style="background:#ECFDF3"><td>12</td><td><b>Nên</b> tiêm (hoặc chuyển tiêm) <b>gentamicin qua màng nhĩ</b> cho Ménière đang hoạt động không đáp ứng điều trị không huỷ.</td><td>Khuyến cáo</td></tr>
+<tr><td>13</td><td>Có thể phẫu thuật (hoặc chuyển phẫu thuật) <b>cắt mê nhĩ</b> cho Ménière đang hoạt động đã thất bại với điều trị ít triệt để hơn <b>và tai không còn sức nghe hữu dụng</b>.</td><td>Khuyến cáo</td></tr>
+<tr><td>14a</td><td>Phục hồi chức năng tiền đình/vật lý trị liệu cho người <b>mất thăng bằng mạn tính</b>.</td><td>Khuyến cáo</td></tr>
+<tr style="background:#FEF3F2"><td>14b</td><td><b>Không</b> dùng phục hồi chức năng tiền đình để xử trí cơn chóng mặt cấp.</td><td>Khuyến cáo không làm</td></tr>
+<tr><td>15</td><td>Tư vấn (hoặc chuyển tư vấn) về máy trợ thính và thiết bị hỗ trợ nghe cho người có nghe kém.</td><td>Khuyến cáo</td></tr>
+<tr><td>16</td><td>Ghi nhận sự hết, cải thiện hay nặng lên của chóng mặt, ù tai, nghe kém và thay đổi chất lượng sống sau điều trị.</td><td>Khuyến cáo</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-c">AAO-HNS 2020</span> <a class="rf" href="#r-2">[2]</a>. Guideline gồm 16 khuyến cáo (số 14 chia 14a và 14b); số 1–5 về chẩn đoán ở Phần 4.</p>
+
+<h3 id="h-5-2">5.2. Trong cơn chóng mặt</h3>
+<p>Thuốc ức chế tiền đình chỉ dùng trong cơn, đợt ngắn, vì dùng kéo dài cản trở bù trừ trung ương. Tác dụng phụ: buồn ngủ, khô miệng, bí tiểu, nhìn mờ; mọi benzodiazepin đều có nguy cơ lệ thuộc. <a class="rf" href="#r-2">[2]</a></p>
+<div class="tbl-wrap"><table style="min-width:0">
+<tr><th style="width:32%">Nhóm</th><th>Thuốc và liều nêu trong guideline AAO-HNS 2020</th></tr>
+<tr><td><b>Kháng histamin</b></td><td>Dimenhydrinat 25–50 mg mỗi 6 giờ; meclizin 12,5–25 mg mỗi 8 giờ; diphenhydramin 25–50 mg mỗi 6 giờ; promethazin (có nêu tên).</td></tr>
+<tr><td><b>Benzodiazepin</b></td><td>Diazepam 2–10 mg mỗi 8 giờ; lorazepam 1–2 mg mỗi 8 giờ; clonazepam 0,5–1,0 mg mỗi 8 giờ. Đa số chuyên gia khuyên tránh alprazolam.</td></tr>
+<tr><td><b>Kháng cholinergic</b></td><td>Scopolamin, atropin, glycopyrrolat.</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-c">AAO-HNS 2020</span> <a class="rf" href="#r-2">[2]</a>. Hướng dẫn Bộ Y tế 2015 liệt kê cho cơn cấp: promethazin, diphenhydramin, dimenhydrinat, hyoscin (scopolamin), prochlorperazin, meclizin. <span class="src s-e">Bộ Y tế</span> <a class="rf" href="#r-4">[4]</a></p>
+
+<h3 id="h-5-3">5.3. Chế độ ăn và lối sống</h3>
+<ul>
+<li><b>Natri:</b> mục tiêu 1500–2300 mg/ngày (lý tưởng ≤ 1500 mg) — con số lấy từ Hội Tim mạch Hoa Kỳ, <b>không có ngưỡng riêng cho Ménière</b>. Bằng chứng: một nghiên cứu quan sát (136 người bệnh) và một thử nghiệm ngẫu nhiên nhỏ âm tính. <a class="rf" href="#r-2">[2]</a></li>
+<li><b>Caffein, rượu:</b> khuyên hạn chế; không có thử nghiệm ngẫu nhiên ủng hộ. Đồng thuận châu Âu cho rằng caffein lượng thấp (khoảng 100 mg/ngày) khó gây khởi phát triệu chứng, và gợi ý ăn ít natri kèm uống nhiều nước. <a class="rf" href="#r-2">[2]</a><a class="rf" href="#r-3">[3]</a></li>
+<li><b>Dị ứng, căng thẳng, giấc ngủ:</b> tìm và xử trí dị ứng; quản lý căng thẳng; người có cơn dày nên được đánh giá ngưng thở khi ngủ. <a class="rf" href="#r-2">[2]</a></li>
+<li><b>Bệnh đi kèm:</b> điều trị cá thể hoá các bệnh đi kèm như dị ứng, migraine, viêm khớp tự miễn. <a class="rf" href="#r-3">[3]</a></li>
+<li>Tổng quan Cochrane 2023 về can thiệp lối sống – ăn uống: không rút ra được kết luận có ý nghĩa từ dữ liệu hiện có. <a class="rf" href="#r-8">[8]</a></li>
+</ul>
+
+<h3 id="h-5-4">5.4. Thuốc uống duy trì</h3>
+<div class="tbl-wrap"><table style="min-width:0">
+<tr><th style="width:26%">Thuốc</th><th>Nội dung trong tài liệu</th></tr>
+<tr><td><b>Lợi tiểu</b></td><td>Thiazid (đơn độc hoặc phối hợp thuốc giữ kali như hydrochlorothiazid/triamteren, spironolacton); acetazolamid là lựa chọn hàng hai. Theo dõi điện giải và huyết áp. Thận trọng: thiazid ở người gout; thuốc giữ kali ở suy thận cấp hoặc nặng. <a class="rf" href="#r-2">[2]</a> Đồng thuận châu Âu: bằng chứng yếu, lợi tiểu nhóm thiazid "có thể là một phần" của điều trị nội khoa. <a class="rf" href="#r-3">[3]</a></td></tr>
+<tr><td><b>Betahistin</b></td><td>Tổng quan Cochrane 2016 (mọi nguyên nhân chóng mặt): nguy cơ tương đối 1,30 (khoảng tin cậy 95% 1,05–1,60); riêng nhóm Ménière (139 người) 1,56 (0,92–2,65) — không có ý nghĩa thống kê. <b>Thử nghiệm BEMED</b>: giả dược so với 48 mg/ngày và 144 mg/ngày trong 9 tháng — <b>không khác biệt</b> về tần suất cơn ở tháng 7–9. Thận trọng ở hen và loét dạ dày – tá tràng; tránh ở u tuỷ thượng thận. <a class="rf" href="#r-2">[2]</a> Đồng thuận châu Âu, dựa kinh nghiệm lâm sàng: 48 mg × 2 lần/ngày trong 3–6 tháng. <a class="rf" href="#r-3">[3]</a> Bộ Y tế 2015: betahistin 16 mg × 3 lần/ngày. <a class="rf" href="#r-4">[4]</a></td></tr>
+<tr><td><b>Thời gian dùng</b></td><td>Không có dữ liệu rõ; tái đánh giá định kỳ và bàn việc giảm liều khi triệu chứng lui. <a class="rf" href="#r-2">[2]</a></td></tr>
+</table></div>
+<div class="trap"><div class="tt">MỨC BẰNG CHỨNG — COCHRANE 2023</div>
+<ul style="margin:0">
+<li>Tổng quan thuốc toàn thân (10 nghiên cứu, 848 người; betahistin, lợi tiểu, kháng virus, corticoid): nguyên văn kết luận — <i>"The evidence for systemic pharmacological interventions for Ménière's disease is very uncertain."</i> Bảy thử nghiệm betahistin (548 người) đo kết cục khác nhau nên không gộp được; hai thử nghiệm lợi tiểu; mọi bằng chứng ở mức rất thấp. <a class="rf" href="#r-5">[5]</a></li>
+<li>Hệ quả thực hành: lợi tiểu và betahistin là lựa chọn "có thể dùng" sau khi bàn với người bệnh, không phải điều trị bắt buộc. <a class="rf" href="#r-2">[2]</a><a class="rf" href="#r-5">[5]</a></li>
+</ul></div>
+<p style="font-size:14px">Hướng dẫn Bộ Y tế 2015 còn liệt kê cho điều trị nền: ăn nhạt và lợi tiểu, acetazolamid 250 mg/ngày, acetyl-leucin 500 mg 3–6 viên/ngày, trimetazidin 20 mg × 3 lần/ngày. <span class="src s-e">Bộ Y tế</span> <a class="rf" href="#r-4">[4]</a> Acetyl-leucin và trimetazidin không nằm trong khuyến cáo của AAO-HNS 2020 hay đồng thuận EAONO 2018. <a class="rf" href="#r-2">[2]</a><a class="rf" href="#r-3">[3]</a></p>
+
+<h3 id="h-5-5">5.5. Tiêm corticoid qua màng nhĩ</h3>
+<ul>
+<li><b>Chỉ định:</b> Ménière đang hoạt động không đáp ứng điều trị không xâm lấn (mức tuỳ chọn). <a class="rf" href="#r-2">[2]</a></li>
+<li><b>Thuốc và cách tiêm theo AAO-HNS 2020:</b> dexamethason natri phosphat (chế phẩm sẵn 4 hoặc 10 mg/mL; pha chế 16 hoặc 24 mg/mL) hoặc methylprednisolon natri succinat (sẵn 30 hoặc 40 mg/mL; pha chế 62,5 mg/mL); bơm 0,4–0,8 mL vào hòm nhĩ, một lần hoặc tới 3–4 lần cách nhau 3–7 ngày. <a class="rf" href="#r-2">[2]</a></li>
+<li><b>Hiệu quả và an toàn (số liệu trong guideline):</b> kiểm soát chóng mặt 31–90% với corticoid so với 70–87% với gentamicin; giảm nghe 0–8% với corticoid so với 12,5–15,4% với gentamicin. Biến chứng: viêm tai giữa 7%, thủng nhĩ tồn tại 3–38%. <a class="rf" href="#r-2">[2]</a></li>
+<li><b>Thử nghiệm của Patel và cộng sự (Lancet 2016):</b> 60 người Ménière một bên kháng trị, chia ngẫu nhiên mù đôi, hai mũi methylprednisolon 62,5 mg/mL hoặc gentamicin 40 mg/mL cách nhau 2 tuần, theo dõi 2 năm. Số cơn chóng mặt trong 6 tháng giảm từ 19,9 xuống 2,5 (giảm 87%) ở nhóm gentamicin và từ 16,4 xuống 1,6 (giảm 90%) ở nhóm methylprednisolon; chênh lệch −0,9 (khoảng tin cậy 95% −3,4 đến 1,6). Nguyên văn kết luận: <i>"Methylprednisolone injections are a non-ablative, effective treatment for refractory Ménière's disease."</i> <a class="rf" href="#r-9">[9]</a></li>
+<li><b>Đồng thuận châu Âu:</b> xếp là bậc hai; ưa dexamethason hơn methylprednisolon vì methylprednisolon gây rát tai giữa. <a class="rf" href="#r-3">[3]</a></li>
+<li><b>Cochrane 2023:</b> corticoid qua màng nhĩ có thể tạo ít hoặc không khác biệt về tỉ lệ người báo cải thiện chóng mặt sau 6–12 tháng so với giả dược (96,8% so với 96,6%; bằng chứng mức rất thấp); kết luận chung là bằng chứng chưa chắc chắn. <a class="rf" href="#r-7">[7]</a></li>
+</ul>
+
+<h3 id="h-5-6">5.6. Tiêm gentamicin qua màng nhĩ</h3>
+<ul>
+<li><b>Chỉ định:</b> Ménière đang hoạt động không đáp ứng điều trị không huỷ (mức khuyến cáo). <a class="rf" href="#r-2">[2]</a></li>
+<li><b>Trước khi tiêm:</b> phải đánh giá chức năng tiền đình <b>tai đối bên</b>, vì bệnh hai tai có thể xuất hiện ở tới 50% trong một thập kỷ; huỷ một tai khi tai kia yếu sẽ gây suy tiền đình hai bên. <a class="rf" href="#r-2">[2]</a></li>
+<li><b>Hiệu quả:</b> tổng quan hệ thống 27 nghiên cứu, 980 người: kiểm soát hoàn toàn chóng mặt 73,6% (81,7% với cách tiêm chuẩn độ theo đáp ứng). <a class="rf" href="#r-2">[2]</a></li>
+<li><b>Nguy cơ giảm nghe:</b> chung 25,1%; cao nhất với tiêm nhiều lần mỗi ngày (34,7%), thấp nhất với tiêm hằng tuần chuẩn độ (13,1%); điếc sâu 6,6%. <a class="rf" href="#r-2">[2]</a></li>
+<li><b>Phác đồ:</b> AAO-HNS mô tả tiêm hằng tuần hoặc khi cần, hay dùng 30 mg/mL. Đồng thuận châu Âu (xếp bậc bốn): một mũi 26,7 mg/mL, theo dõi bằng số cơn, khám tại giường, điện thế cơ kích thích tiền đình và nghiệm pháp xung đầu ghi video. Bộ Y tế 2015: 0,6 mL dung dịch 40 mg/mL, mỗi tuần một lần đến khi giảm chóng mặt. <a class="rf" href="#r-2">[2]</a><a class="rf" href="#r-3">[3]</a><a class="rf" href="#r-4">[4]</a></li>
+<li><b>Cochrane 2023:</b> bằng chứng cho gentamicin qua màng nhĩ rất không chắc chắn; các nghiên cứu ít báo cáo biến cố bất lợi. <a class="rf" href="#r-6">[6]</a></li>
+</ul>
+
+<h3 id="h-5-7">5.7. Phẫu thuật</h3>
+<div class="tbl-wrap"><table style="min-width:0">
+<tr><th style="width:30%">Phương pháp</th><th>Nội dung trong tài liệu</th></tr>
+<tr><td><b>Cắt mê nhĩ</b> (huỷ cả nghe)</td><td>Chỉ định: chóng mặt gây tàn phế dai dẳng, thất bại điều trị ít triệt để hơn, <b>tai không còn sức nghe hữu dụng</b>. Kiểm soát chóng mặt khoảng 95% trở lên trong các loạt ca (97%, 95,3%). Có thể cấy ốc tai điện tử cùng thì. <a class="rf" href="#r-2">[2]</a> Đồng thuận châu Âu: ngày nay giới hạn ở người lớn tuổi; có thể phối hợp cấy ốc tai. <a class="rf" href="#r-3">[3]</a></td></tr>
+<tr><td><b>Cắt dây thần kinh tiền đình</b> (bảo tồn nghe)</td><td>Kiểm soát chóng mặt 78% đến trên 90% trong các nghiên cứu hồi cứu; nguy cơ giảm nghe và tổn thương dây VII. <a class="rf" href="#r-2">[2]</a> Đồng thuận châu Âu: hiệu quả nhất cho cơn ngã khuỵu và Ménière gây tàn phế; bảo tồn dây ốc tai. <a class="rf" href="#r-3">[3]</a></td></tr>
+<tr><td><b>Phẫu thuật túi nội dịch</b></td><td>AAO-HNS <b>không đưa khuyến cáo</b>. Kiểm soát hoàn toàn hoặc đáng kể khoảng 80–90% ở 2 năm, khoảng 60% ở 5 năm. Nghiên cứu phẫu thuật giả của Đan Mạch (30 người): khoảng 70% nhóm giả (chỉ khoét chũm) cũng hết chóng mặt, khác biệt không đáng kể. <a class="rf" href="#r-2">[2]</a> Đồng thuận châu Âu xếp bậc ba, ghi bằng chứng thấp. <a class="rf" href="#r-3">[3]</a></td></tr>
+</table></div>
+<p><b>Sức nghe hữu dụng theo phân lớp AAO-HNS</b> (dùng để quyết định điều trị huỷ): lớp A — trung bình ngưỡng nghe ≤ 30 dB và nhận biết lời &gt; 70%; lớp B — 30–50 dB và &gt; 50%; lớp C — &gt; 50 dB và &gt; 50%; lớp D — nhận biết lời &lt; 50% ở bất kỳ ngưỡng nào. <a class="rf" href="#r-2">[2]</a></p>
+
+<h3 id="h-5-8">5.8. Phục hồi chức năng, trợ thính, theo dõi</h3>
+<ul>
+<li><b>Phục hồi chức năng tiền đình:</b> dành cho mất thăng bằng mạn tính, kể cả sau điều trị huỷ; không dùng cho cơn cấp. <a class="rf" href="#r-2">[2]</a></li>
+<li><b>Nghe kém:</b> tư vấn máy trợ thính và thiết bị hỗ trợ nghe. <a class="rf" href="#r-2">[2]</a> Bộ Y tế 2015 nêu máy che lấp tiếng ù cho ù tai. <a class="rf" href="#r-4">[4]</a></li>
+<li><b>Mỗi lần tái khám ghi lại:</b> chóng mặt (số cơn), ù tai, nghe (thính lực đồ), chất lượng sống — hết, cải thiện hay nặng lên. <a class="rf" href="#r-2">[2]</a></li>
+</ul>
+
+<h3 id="h-5-9">5.9. So sánh bậc thang điều trị giữa hai tài liệu</h3>
+<div class="tbl-wrap"><table style="min-width:0">
+<tr><th style="width:14%">Bậc</th><th>EAONO 2018 <a class="rf" href="#r-3">[3]</a></th><th>AAO-HNS 2020 <a class="rf" href="#r-2">[2]</a></th></tr>
+<tr><td>1</td><td>Cá thể hoá, ăn giảm muối – caffein, betahistin, lợi tiểu</td><td>Giáo dục, ăn uống – lối sống (khuyến cáo); lợi tiểu và/hoặc betahistin (tuỳ chọn)</td></tr>
+<tr><td>2</td><td>Corticoid qua màng nhĩ</td><td>Corticoid qua màng nhĩ (tuỳ chọn)</td></tr>
+<tr><td>3</td><td>Phẫu thuật túi nội dịch</td><td>Không khuyến cáo ủng hộ hay phản đối</td></tr>
+<tr><td>4</td><td>Gentamicin qua màng nhĩ</td><td>Gentamicin qua màng nhĩ (khuyến cáo)</td></tr>
+<tr><td>5</td><td>Cắt dây tiền đình; cắt mê nhĩ</td><td>Cắt mê nhĩ khi không còn sức nghe hữu dụng (khuyến cáo)</td></tr>
+<tr><td>Không dùng</td><td>—</td><td>Liệu pháp áp lực dương; phục hồi chức năng tiền đình trong cơn cấp</td></tr>
+</table></div>
+
+<h3 id="h-5-10">5.10. Sơ đồ xử trí</h3>
+<div class="flow">
+<div class="st"><b class="h">BƯỚC 1 — NGHI NGỜ</b>≥ 2 cơn chóng mặt tự phát kéo dài 20 phút – 12 giờ, kèm nghe kém, ù tai hoặc đầy tai dao động ở một tai</div>
+<div class="ar"></div>
+<div class="st"><b class="h">BƯỚC 2 — XÁC LẬP CHẨN ĐOÁN</b>Đo thính lực đồ (bắt buộc): tìm nghe kém tiếp nhận tần số ≤ 2000 Hz ở tai bệnh. Hỏi tiêu chuẩn migraine tiền đình. Nghe kém không đối xứng → cân nhắc cộng hưởng từ ống tai trong – hố sau. Không làm thường quy nghiệm pháp tiền đình, điện ốc tai</div>
+<div class="ar"></div>
+<div class="st grn"><b class="h">BƯỚC 3 — MỌI NGƯỜI BỆNH</b>Giáo dục về bệnh; natri 1500–2300 mg/ngày, hạn chế caffein – rượu, xử trí dị ứng, căng thẳng. Trong cơn: một đợt ngắn kháng histamin hoặc benzodiazepin. Có thể thêm lợi tiểu thiazid và/hoặc betahistin, tái đánh giá định kỳ</div>
+<div class="ar"></div>
+<div class="st"><b class="h">BƯỚC 4 — CÒN CƠN DÙ ĐIỀU TRỊ KHÔNG XÂM LẤN</b>Chuyển chuyên khoa Tai Mũi Họng: tiêm corticoid qua màng nhĩ (dexamethason hoặc methylprednisolon)</div>
+<div class="ar"></div>
+<div class="st red"><b class="h">BƯỚC 5 — VẪN KHÔNG KIỂM SOÁT</b>Đánh giá tai đối bên → tiêm gentamicin qua màng nhĩ (tư vấn nguy cơ giảm nghe). Tai không còn sức nghe hữu dụng → cắt mê nhĩ. Còn nghe, tàn phế nặng → cân nhắc cắt dây thần kinh tiền đình</div>
+<div class="ar"></div>
+<div class="st"><b class="h">SONG SONG</b>Mất thăng bằng mạn tính → phục hồi chức năng tiền đình. Nghe kém → máy trợ thính. Mỗi lần khám ghi: số cơn, ù tai, thính lực, chất lượng sống</div>
+</div>
+<p style="font-size:14px">Sơ đồ do người biên soạn dựng từ các khuyến cáo số 1–16 của AAO-HNS 2020 <a class="rf" href="#r-2">[2]</a> và bậc thang của EAONO 2018 <a class="rf" href="#r-3">[3]</a>; không phải sơ đồ gốc của guideline.</p>
+
+<h2 id="h-p6">PHẦN 6. Bẫy hay gặp</h2>
+<div class="trap"><div class="tt">BẪY CHẨN ĐOÁN VÀ ĐIỀU TRỊ</div>
+<ul style="margin:0">
+<li>Chẩn đoán Ménière khi <b>chưa có thính lực đồ</b> — tiêu chuẩn xác định bắt buộc có nghe kém tần số thấp – trung được ghi nhận. <a class="rf" href="#r-1">[1]</a><a class="rf" href="#r-2">[2]</a></li>
+<li>Bỏ qua <b>migraine tiền đình</b>: cơn &lt; 15 phút hoặc &gt; 24 giờ, triệu chứng tai hai bên, nghe ổn định gợi ý migraine hơn Ménière. <a class="rf" href="#r-2">[2]</a></li>
+<li>Nghe kém không đối xứng <b>không dao động</b> kèm mất thăng bằng mạn → nghĩ u dây VIII, cân nhắc cộng hưởng từ. <a class="rf" href="#r-2">[2]</a></li>
+<li>Coi nghiệm pháp nhiệt bình thường là loại trừ Ménière (chỉ bất thường ở khoảng 65%). <a class="rf" href="#r-2">[2]</a></li>
+<li>Dùng thuốc ức chế tiền đình <b>kéo dài hằng ngày</b> — cản trở bù trừ trung ương. <a class="rf" href="#r-2">[2]</a></li>
+<li>Xem betahistin là điều trị đã được chứng minh: thử nghiệm BEMED không thấy khác giả dược; bằng chứng Cochrane mức rất thấp. <a class="rf" href="#r-2">[2]</a><a class="rf" href="#r-5">[5]</a></li>
+<li>Tiêm gentamicin khi chưa đánh giá tai đối bên. <a class="rf" href="#r-2">[2]</a></li>
+<li>Kê thiết bị áp lực dương, hoặc cho tập phục hồi chức năng tiền đình ngay trong cơn cấp. <a class="rf" href="#r-2">[2]</a></li>
+</ul></div>
+
+<h2 id="h-tl">PHẦN 7. Tài liệu tham khảo</h2>
+<p style="font-size:14px;margin-bottom:4px"><b>Tiêu chuẩn và guideline</b></p>
+<ol class="refs" style="font-size:13.5px">
+<li id="r-1">Lopez-Escamez JA, Carey J, Chung WH, et al. Diagnostic criteria for Menière's disease. <i>J Vestib Res</i> 2015;25(1):1–7. <a href="https://doi.org/10.3233/VES-150549">doi:10.3233/VES-150549</a></li>
+<li id="r-2">Basura GJ, Adams ME, Monfared A, et al. Clinical Practice Guideline: Ménière's Disease. <i>Otolaryngol Head Neck Surg</i> 2020;162(2_suppl):S1–S55. <a href="https://doi.org/10.1177/0194599820909438">doi:10.1177/0194599820909438</a></li>
+<li id="r-3">Magnan J, Özgirgin ON, Trabalzini F, et al. European Position Statement on Diagnosis, and Treatment of Meniere's Disease. <i>J Int Adv Otol</i> 2018;14(2):317–321. <a href="https://doi.org/10.5152/iao.2018.140818">doi:10.5152/iao.2018.140818</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6354459">toàn văn PMC6354459</a></li>
+<li id="r-4">Bộ Y tế. Hướng dẫn chẩn đoán và điều trị một số bệnh về tai mũi họng (ban hành kèm Quyết định số 5643/QĐ-BYT ngày 31/12/2015). Nhà xuất bản Y học, Hà Nội, 2016; bài "Bệnh Ménière", tr. 41. <a href="https://kcb.vn/upload/2005611/20210723//HD%C4%90T-TMH.pdf">kcb.vn</a></li>
+</ol>
+<p style="font-size:14px;margin-bottom:4px"><b>Tổng quan hệ thống và thử nghiệm ngẫu nhiên</b></p>
+<ol class="refs" start="5" style="font-size:13.5px">
+<li id="r-5">Webster KE, Galbraith K, Harrington-Benton NA, et al. Systemic pharmacological interventions for Ménière's disease. <i>Cochrane Database Syst Rev</i> 2023;2(2):CD015171. <a href="https://doi.org/10.1002/14651858.CD015171.pub2">doi:10.1002/14651858.CD015171.pub2</a></li>
+<li id="r-6">Webster KE, Galbraith K, Lee A, et al. Intratympanic gentamicin for Ménière's disease. <i>Cochrane Database Syst Rev</i> 2023;2:CD015246. <a href="https://doi.org/10.1002/14651858.CD015246.pub2">doi:10.1002/14651858.CD015246.pub2</a></li>
+<li id="r-7">Webster KE, Lee A, Galbraith K, et al. Intratympanic corticosteroids for Ménière's disease. <i>Cochrane Database Syst Rev</i> 2023;2(2):CD015245. <a href="https://doi.org/10.1002/14651858.CD015245.pub2">doi:10.1002/14651858.CD015245.pub2</a></li>
+<li id="r-8">Webster KE, George B, Lee A, et al. Lifestyle and dietary interventions for Ménière's disease. <i>Cochrane Database Syst Rev</i> 2023.</li>
+<li id="r-9">Patel M, Agarwal K, Arshad Q, et al. Intratympanic methylprednisolone versus gentamicin in patients with unilateral Ménière's disease: a randomised, double-blind, comparative effectiveness trial. <i>Lancet</i> 2016;388(10061):2753–2762. <a href="https://doi.org/10.1016/S0140-6736(16)31461-1">doi:10.1016/S0140-6736(16)31461-1</a></li>
+</ol>
+<p style="font-size:14px;margin-bottom:4px"><b>Sinh lý bệnh</b></p>
+<ol class="refs" start="10" style="font-size:13.5px">
+<li id="r-10">Oberman BS, Patel VA, Cureoglu S, Isildak H. The aetiopathologies of Ménière's disease: a contemporary review. <i>Acta Otorhinolaryngol Ital</i> 2017;37(4):250–263. <a href="https://doi.org/10.14639/0392-100X-793">doi:10.14639/0392-100X-793</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5584095">toàn văn PMC5584095</a></li>
+<li id="r-11">Nakashima T, Pyykkö I, Arroll MA, et al. Meniere's disease. <i>Nat Rev Dis Primers</i> 2016;2:16028. <a href="https://doi.org/10.1038/nrdp.2016.28">doi:10.1038/nrdp.2016.28</a></li>
+<li id="r-12">What is Menière's disease? A contemporary re-evaluation of endolymphatic hydrops. <i>J Neurol</i> 2016;263(Suppl 1):S71–81. <a href="https://doi.org/10.1007/s00415-015-7930-1">doi:10.1007/s00415-015-7930-1</a></li>
+<li id="r-13">A modern conceptual framework for study and treatment of Meniere's disease. <i>Front Neurol</i> 2025. <a href="https://doi.org/10.3389/fneur.2025.1607435">doi:10.3389/fneur.2025.1607435</a></li>
+<li id="r-14">Merchant SN, Adams JC, Nadol JB. Pathophysiology of Meniere's syndrome: are symptoms caused by endolymphatic hydrops? <i>Otol Neurotol</i> 2005;26:74–81.</li>
+<li id="r-15">Hallpike CS, Cairns H. Observations on the pathology of Ménière's syndrome. <i>J Laryngol Otol</i> 1938;53:625–655.</li>
+</ol>
+<p style="font-size:14px;margin-bottom:4px"><b>Khác</b></p>
+<ol class="refs" start="16" style="font-size:13.5px">
+<li id="r-16">Albera A, Cassandro C, Albera R, Canale A. Hearing loss in Ménière disease. 2020. <a href="https://iris.unito.it/handle/2318/1787003">Hồ sơ Đại học Torino 2318/1787003</a></li>
+<li id="r-17">Bảng phân mức chẩn đoán của AAO-HNS (1995), in lại trong: Menière's disease. <i>BMJ Clin Evid</i> 2015;2015:0505. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4636025/">PMC4636025</a></li>
+</ol>
+<p style="font-size:13.5px"><b>Ghi chú về nguồn:</b> [2] được đọc qua bản toàn văn công khai và bản tóm tắt khuyến cáo trên Bulletin của AAO-HNS; [1] qua tóm tắt bài báo và bảng tiêu chuẩn in lại trong [2]; [5]–[9] qua tóm tắt chính thức; [11], [14], [15] được dẫn qua [10] và danh mục tài liệu của [11], chưa đọc toàn văn; [12], [13] chỉ ghi tên bài vì chưa xác minh được danh sách tác giả.</p>
+
+</main>
+</div>
+
+<div id="hlbtn">Đánh dấu</div>
+
+<script>
+(function(){
+  const content = document.getElementById('content');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const progress = document.getElementById('progress');
+  const readpct = document.getElementById('readpct');
+  const tocEl = document.getElementById('toc');
+  const hlbtn = document.getElementById('hlbtn');
+  const hlcount = document.getElementById('hlcount');
+  const clearHlBtn = document.getElementById('clearHl');
+  const STORAGE_KEY = 'hl-meniere-chan-doan-dieu-tri';
+
+  menuBtn.addEventListener('click', ()=>{ sidebar.classList.add('open'); overlay.classList.add('show'); });
+  overlay.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+
+  const headings = Array.from(content.querySelectorAll('h2, h3, h4'));
+  const links = [];
+  headings.forEach(h=>{
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#'+h.id;
+    a.textContent = h.textContent;
+    a.className = h.tagName === 'H2' ? 'lvl2' : (h.tagName === 'H3' ? 'lvl3' : 'lvl4');
+    a.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+    li.appendChild(a);
+    tocEl.appendChild(li);
+    links.push({id:h.id, el:a});
+  });
+
+  function onScroll(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop/docHeight)*100)) : 0;
+    progress.style.width = pct + '%';
+    readpct.textContent = 'Đã đọc: ' + pct + '%';
+    let currentId = links[0] ? links[0].id : null;
+    for (const h of headings){
+      const rect = h.getBoundingClientRect();
+      if (rect.top - 90 <= 0) currentId = h.id;
+    }
+    links.forEach(l=> l.el.classList.toggle('active', l.id === currentId));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const blocks = Array.from(content.querySelectorAll('p, li, td'));
+  blocks.forEach((el, i)=>{ el.setAttribute('data-hid', 'b'+i); });
+
+  function getTextOffset(container, node, offset){
+    let total = 0; let found = false;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while(n = walker.nextNode()){
+      if (n === node){ total += offset; found = true; break; }
+      total += n.textContent.length;
+    }
+    return found ? total : null;
+  }
+
+  function wrapRange(container, start, end, hlid){
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let pos = 0; let n; const toWrap = [];
+    while(n = walker.nextNode()){
+      const len = n.textContent.length;
+      const nStart = pos, nEnd = pos+len;
+      if (nEnd > start && nStart < end){
+        const wStart = Math.max(0, start-nStart);
+        const wEnd = Math.min(len, end-nStart);
+        toWrap.push({node:n, wStart, wEnd});
+      }
+      pos += len;
+      if (pos >= end) break;
+    }
+    toWrap.reverse().forEach(({node, wStart, wEnd})=>{
+      const range = document.createRange();
+      range.setStart(node, wStart);
+      range.setEnd(node, wEnd);
+      const mark = document.createElement('mark');
+      mark.className = 'hl';
+      mark.setAttribute('data-hlid', hlid);
+      mark.title = 'Bấm để xoá highlight';
+      try{ range.surroundContents(mark); }catch(e){}
+    });
+  }
+
+  function loadHighlights(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list.forEach(item=>{
+      const container = content.querySelector('[data-hid="'+item.bid+'"]');
+      if (container) wrapRange(container, item.start, item.end, item.id);
+    });
+    updateHlCount();
+  }
+
+  function saveHighlight(bid, start, end, text){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    list.push({id, bid, start, end, text});
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateHlCount();
+  }
+
+  function removeHighlight(hlid){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list = list.filter(x=>x.id !== hlid);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    document.querySelectorAll('mark.hl[data-hlid="'+hlid+'"]').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  }
+
+  function updateHlCount(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    hlcount.textContent = list.length + ' đoạn đã highlight';
+  }
+
+  content.addEventListener('click', (e)=>{
+    if (e.target.tagName === 'MARK' && e.target.classList.contains('hl')){
+      const hlid = e.target.getAttribute('data-hlid');
+      if (confirm('Xoá highlight này?')) removeHighlight(hlid);
+    }
+  });
+
+  clearHlBtn.addEventListener('click', ()=>{
+    if (!confirm('Xoá toàn bộ highlight đã lưu?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('mark.hl').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  });
+
+  let pendingSelection = null;
+  document.addEventListener('mouseup', (e)=>{
+    if (e.target === hlbtn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0){ hlbtn.style.display='none'; return; }
+    const range = sel.getRangeAt(0);
+    const container = range.commonAncestorContainer;
+    const el = container.nodeType === 1 ? container : container.parentElement;
+    const block = el.closest ? el.closest('[data-hid]') : null;
+    if (!block || !content.contains(block)){ hlbtn.style.display='none'; return; }
+    const start = getTextOffset(block, range.startContainer, range.startOffset);
+    const end = getTextOffset(block, range.endContainer, range.endOffset);
+    if (start === null || end === null || end <= start){ hlbtn.style.display='none'; return; }
+    pendingSelection = { bid: block.getAttribute('data-hid'), start, end, text: sel.toString() };
+    const rect = range.getBoundingClientRect();
+    hlbtn.style.left = (window.scrollX + rect.left + rect.width/2 - 34) + 'px';
+    hlbtn.style.top = (window.scrollY + rect.top - 38) + 'px';
+    hlbtn.style.display = 'block';
+  });
+
+  hlbtn.addEventListener('mousedown', (e)=> e.preventDefault());
+  hlbtn.addEventListener('click', ()=>{
+    if (!pendingSelection) return;
+    const { bid, start, end } = pendingSelection;
+    const container = content.querySelector('[data-hid="'+bid+'"]');
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    if (container) wrapRange(container, start, end, id);
+    saveHighlight(bid, start, end, pendingSelection.text);
+    window.getSelection().removeAllRanges();
+    hlbtn.style.display = 'none';
+    pendingSelection = null;
+  });
+
+  document.addEventListener('mousedown', (e)=>{
+    if (e.target !== hlbtn) hlbtn.style.display = 'none';
+  });
+
+  loadHighlights();
+})();
+</script>
+</body>
+</html>
