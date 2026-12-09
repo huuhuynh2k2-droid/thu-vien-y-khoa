@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn trắc nghiệm TMH</title>
+<meta name="claude:search" content="App ôn tập trắc nghiệm Tai Mũi Họng gồm 957 câu chia theo 19 bài. Người dùng chọn bài để làm từng câu, thi thử ngẫu nhiên, ôn lại câu sai và câu đánh dấu, nhập đáp án theo bài. Giao diện danh sách gọn, có chế độ tối. Còn gọi là quiz TMH, ngân hàng câu hỏi tai mũi họng.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ôn TMH">
+<meta name="theme-color" content="#0c6b78">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+/* Bố cục: một cột hẹp 720px, danh sách bài gọn, mỗi lần một câu hỏi */
+:root{--bg:#f3f6f7;--card:#fff;--ink:#16252b;--mute:#5d7078;--line:#d6dfe2;--acc:#0c6b78;--acc-bg:#e2f1f3;--ok:#18794e;--ok-bg:#e3f4ea;--bad:#b3261e;--bad-bg:#fbe7e5;--warn-bg:#fff4d6;--warn:#7a5600;--font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f181b;--card:#172328;--ink:#e6eef0;--mute:#93a6ad;--line:#2b3b41;--acc:#5cc4d1;--acc-bg:#16363c;--ok:#5fd39a;--ok-bg:#143526;--bad:#ff8f86;--bad-bg:#421c1a;--warn-bg:#3a2f10;--warn:#f0cf75}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f181b;--card:#172328;--ink:#e6eef0;--mute:#93a6ad;--line:#2b3b41;--acc:#5cc4d1;--acc-bg:#16363c;--ok:#5fd39a;--ok-bg:#143526;--bad:#ff8f86;--bad-bg:#421c1a;--warn-bg:#3a2f10;--warn:#f0cf75}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--font)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:22px;line-height:1.25;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:17px;margin:0;font-weight:600;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mute{color:var(--mute);font-size:14px}
+.num{font-variant-numeric:tabular-nums}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px;font-weight:500;font-size:15px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.note{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:10px 12px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* danh sách bài */
+.list{display:flex;flex-direction:column}
+.ch{display:grid;grid-template-columns:28px 1fr auto;gap:4px 10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.ch:last-child{border-bottom:0}
+.ch .go{grid-column:2;text-align:left;border:0;background:none;padding:0;font-weight:500}
+.ch .go:hover{color:var(--acc)}
+.ch .meta{grid-column:2;font-size:13px;color:var(--mute)}
+.ch .idx{grid-row:span 2;color:var(--mute);font-size:14px}
+.ch .kbtn{grid-row:span 2;grid-column:3;font-size:13px;padding:5px 10px}
+.chip{display:inline-block;border-radius:99px;padding:0 8px;font-size:12px;font-weight:600;background:var(--warn-bg);color:var(--warn)}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;grid-column:2;display:flex}
+.bar i{display:block;background:var(--ok)}.bar b{display:block;background:var(--bad)}
+label.opt{display:flex;gap:8px;align-items:center;font-size:14px}
+/* làm bài */
+.top{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.top h2{flex:1;min-width:0}
+.q{padding:16px;display:flex;flex-direction:column;gap:12px}
+.q .stem{font-weight:500;font-size:17px;line-height:1.5}
+.q .hd{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px}
+.star{border:0;background:none;font-size:14px;color:var(--mute);padding:4px 6px;border-radius:6px}
+.star.on{color:var(--warn);background:var(--warn-bg);font-weight:600}
+.ans{display:flex;flex-direction:column;gap:8px}
+.a{display:flex;gap:10px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px 12px;line-height:1.45}
+.a .l{font-weight:700;color:var(--acc);min-width:1.1em}
+.a:hover:not(.lock){border-color:var(--acc)}
+.a.sel{border-color:var(--acc);background:var(--acc-bg)}
+.a.ok{border-color:var(--ok);background:var(--ok-bg)}.a.ok .l{color:var(--ok)}
+.a.bad{border-color:var(--bad);background:var(--bad-bg)}.a.bad .l{color:var(--bad)}
+.a.lock{cursor:default}
+.fb{font-size:15px;font-weight:600}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}.fb.na{color:var(--mute);font-weight:400}
+.nav{display:flex;gap:8px;justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;padding:12px}
+.g{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:4px 0;font-size:13px;font-variant-numeric:tabular-nums}
+.g.sel{background:var(--acc-bg);border-color:var(--acc)}.g.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.g.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.g.cur{outline:2px solid var(--ink);outline-offset:1px}
+details summary{padding:10px 12px;cursor:pointer;font-size:14px;font-weight:500}
+textarea{width:100%;min-height:180px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px}
+</style>
+</head>
+<body>
+<main id="app">
+  <h1>Ôn trắc nghiệm Tai Mũi Họng</h1>
+  <p class="mute">Đang tải câu hỏi…</p>
+</main>
+<script>
+"use strict";
+// Đáp án gắn sẵn theo bài: mỗi bài một chuỗi chữ A–E theo đúng thứ tự câu trong bài ("-" = chưa có).
+const KEY_BUILTIN = {};
+const LS = "tmh-on-tap-v1";
+let DB = [], Q = {}, V = {name:"home"};
+let S = {ans:{}, key:{}, star:{}, opt:{hide:true, shuffle:false}};
+const L = "ABCDEF";
+
+function loadS(){try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s){S.ans=s.ans||{};S.key=s.key||{};S.star=s.star||{};S.opt=Object.assign(S.opt,s.opt||{})}}catch(e){}}
+function saveS(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function h(tag,attrs,...kids){const e=document.createElement(tag);for(const k in (attrs||{})){const v=attrs[k];if(k==="class")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(v===true)e.setAttribute(k,"");else if(v!==false&&v!=null)e.setAttribute(k,v)}
+  for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(c))}return e}
+function keyOf(q){return (q.id in S.key)?S.key[q.id]:q.bk}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+// Ẩn chú thích trong ngoặc (thường là ghi chú gợi ý đáp án) cho tới khi đã trả lời
+function mask(t,shown){if(shown||!S.opt.hide)return t;
+  return t.replace(/\s*\(([^()]*)\)/g,(m,c)=>(/chọn/i.test(c)||/^[A-ZĐ0-9 .\-]{1,8}$/.test(c.trim()))?m:"").replace(/\s+([:?.,])/g,"$1").trim()}
+function stats(qs){let keyed=0,done=0,ok=0;for(const q of qs){const k=keyOf(q);if(k!=null){keyed++;const a=S.ans[q.id];if(a!=null){done++;if(a===k)ok++}}}return {n:qs.length,keyed,done,ok}}
+function allQ(){return DB.flatMap(c=>c.qs)}
+
+function start(title,qs,exam){if(!qs.length)return;V={name:"quiz",title,list:qs.map(q=>q.id),i:0,a:{},exam:!!exam,done:false,ask:false};render();window.scrollTo(0,0)}
+
+function render(){const app=document.getElementById("app");app.textContent="";
+  (V.name==="quiz"?viewQuiz:V.name==="key"?viewKey:viewHome)(app)}
+
+function viewHome(app){
+  const all=allQ(), st=stats(all);
+  const wrong=all.filter(q=>{const k=keyOf(q),a=S.ans[q.id];return k!=null&&a!=null&&a!==k});
+  const starred=all.filter(q=>S.star[q.id]);
+  const keyed=all.filter(q=>keyOf(q)!=null);
+  app.append(h("h1",null,"Ôn trắc nghiệm Tai Mũi Họng"),
+    h("p",{class:"mute num"},`${st.n} câu · ${DB.length} bài · đã làm ${st.done} · đúng ${st.ok}`));
+  if(st.keyed<st.n)app.append(h("p",{class:"note"},`Còn ${st.n-st.keyed} câu chưa có đáp án. Bấm “Đáp án” ở từng bài để dán đáp án, hoặc khi làm bài lưu lựa chọn làm đáp án đúng.`));
+  app.append(h("div",{class:"row"},
+    h("button",{class:"btn pri",disabled:!keyed.length,onclick:()=>start("Thi thử ngẫu nhiên",shuffle(keyed).slice(0,40),true)},`Thi thử ${Math.min(40,keyed.length)||40} câu`),
+    h("button",{class:"btn",disabled:!wrong.length,onclick:()=>start("Ôn câu sai",wrong)},`Câu sai (${wrong.length})`),
+    h("button",{class:"btn",disabled:!starred.length,onclick:()=>start("Câu đánh dấu",starred)},`Đánh dấu (${starred.length})`)));
+  const list=h("div",{class:"card list"});
+  DB.forEach((c,i)=>{const s=stats(c.qs);
+    list.append(h("div",{class:"ch"},
+      h("span",{class:"idx num"},String(i+1)),
+      h("button",{class:"go",onclick:()=>start(c.name,S.opt.shuffle?shuffle(c.qs):c.qs)},c.name),
+      h("button",{class:"btn kbtn",onclick:()=>{V={name:"key",ch:c};render();window.scrollTo(0,0)}},"Đáp án"),
+      h("div",{class:"meta num"},`${s.n} câu · `,s.keyed===s.n?h("span",{class:"chip ok"},"đủ đáp án"):h("span",{class:"chip"},`đáp án ${s.keyed}/${s.n}`),s.done?` · đúng ${s.ok}/${s.done}`:""),
+      h("div",{class:"bar"},h("i",{style:`width:${100*s.ok/s.n}%`}),h("b",{style:`width:${100*(s.done-s.ok)/s.n}%`}))))});
+  app.append(list);
+  const ck=(id,k,label)=>h("label",{class:"opt",for:id},h("input",{type:"checkbox",id,checked:S.opt[k],onchange:e=>{S.opt[k]=e.target.checked;saveS()}}),label);
+  const rs=h("button",{class:"btn",onclick:()=>{if(rs.dataset.ask){S.ans={};saveS();render()}else{rs.dataset.ask=1;rs.textContent="Bấm lần nữa để xóa kết quả"}}},"Xóa kết quả làm bài");
+  app.append(h("div",{class:"row",style:"flex-direction:column;align-items:flex-start"},
+    ck("opt-shuffle","shuffle","Trộn thứ tự câu khi ôn theo bài"),
+    ck("opt-hide","hide","Ẩn chú thích trong ngoặc cho tới khi trả lời (tránh lộ đáp án)"),rs),
+    h("p",{class:"mute"},"Kết quả và đáp án tự nhập chỉ lưu trên trình duyệt của máy này."));
+}
+
+function viewQuiz(app){
+  const q=Q[V.list[V.i]], k=keyOf(q), ch=V.a[q.id], shown=ch!=null&&(!V.exam||V.done);
+  let ok=0,done=0;for(const id of V.list){const a=V.a[id],kk=keyOf(Q[id]);if(a!=null){done++;if(kk!=null&&a===kk)ok++}}
+  const live=!V.exam||V.done;
+  app.append(h("div",{class:"top"},
+    h("button",{class:"btn",onclick:()=>{V={name:"home"};render()}},"← Danh sách"),
+    h("h2",null,V.title),
+    h("span",{class:"mute num"},live?`đúng ${ok}/${done}`:`đã làm ${done}/${V.list.length}`)));
+  if(V.exam&&V.done)app.append(h("p",{class:"note num"},`Kết quả: ${ok}/${V.list.length} câu đúng (${Math.round(100*ok/V.list.length)}%). Xem lại từng câu bên dưới.`));
+  const ans=h("div",{class:"ans"});
+  q.o.forEach((t,i)=>{let cls="a";
+    if(shown){cls+=" lock";if(k!=null&&i===k)cls+=" ok";else if(i===ch)cls+=k!=null?" bad":" sel"}
+    else if(i===ch)cls+=" sel";
+    ans.append(h("button",{class:cls,onclick:()=>pick(q,i)},h("span",{class:"l"},L[i]+"."),h("span",null,mask(t,shown))))});
+  const card=h("div",{class:"card q"},
+    h("div",{class:"hd"},h("span",{class:"num"},`Câu ${V.i+1}/${V.list.length} · ${q.ch.name} · số ${q.n}`),
+      h("button",{class:"star"+(S.star[q.id]?" on":""),onclick:()=>{if(S.star[q.id])delete S.star[q.id];else S.star[q.id]=1;saveS();render()}},S.star[q.id]?"★ Đã đánh dấu":"☆ Đánh dấu")),
+    h("div",{class:"stem"},mask(q.t,shown)),ans);
+  if(shown){
+    if(k==null)card.append(h("div",{class:"fb na"},"Câu này chưa có đáp án. "),
+      h("div",null,h("button",{class:"btn",onclick:()=>{S.key[q.id]=ch;saveS();render()}},`Lưu ${L[ch]} làm đáp án đúng`)));
+    else{card.append(h("div",{class:"fb "+(ch===k?"ok":"bad")},ch===k?"Đúng.":`Sai. Đáp án đúng: ${L[k]}.`));
+      if(q.id in S.key)card.append(h("div",null,h("button",{class:"btn",style:"font-size:13px",onclick:()=>{delete S.key[q.id];saveS();render()}},"Xóa đáp án tự nhập của câu này")))}
+  }
+  app.append(card);
+  const last=V.i===V.list.length-1;
+  const nav=h("div",{class:"nav"},h("button",{class:"btn",disabled:V.i===0,onclick:()=>go(V.i-1)},"← Trước"));
+  if(V.exam&&!V.done)nav.append(h("button",{class:"btn"+(last?" pri":""),onclick:submit},V.ask?`Còn ${V.list.length-done} câu chưa làm. Bấm lần nữa để nộp`:"Nộp bài"));
+  nav.append(h("button",{class:"btn"+(last?"":" pri"),disabled:last,onclick:()=>go(V.i+1)},"Sau →"));
+  app.append(nav);
+  const grid=h("div",{class:"grid"});
+  V.list.forEach((id,i)=>{const a=V.a[id],kk=keyOf(Q[id]);let c="g";
+    if(a!=null)c+=(live&&kk!=null)?(a===kk?" ok":" bad"):" sel";if(i===V.i)c+=" cur";
+    grid.append(h("button",{class:c,onclick:()=>go(i)},String(i+1)))});
+  app.append(h("details",{class:"card",open:V.list.length<=60},h("summary",null,"Danh sách câu"),grid));
+}
+function go(i){if(i<0||i>=V.list.length)return;V.i=i;V.ask=false;render()}
+function pick(q,i){
+  if(V.exam){if(V.done)return;V.a[q.id]=i;V.ask=false;render();return}
+  if(V.a[q.id]!=null)return;V.a[q.id]=i;S.ans[q.id]=i;saveS();render()}
+function submit(){const left=V.list.filter(id=>V.a[id]==null).length;
+  if(left&&!V.ask){V.ask=true;render();return}
+  V.done=true;V.ask=false;for(const id of V.list)if(V.a[id]!=null)S.ans[id]=V.a[id];saveS();V.i=0;render();window.scrollTo(0,0)}
+
+function keyText(c){return c.qs.map(q=>{const k=keyOf(q);return k==null?null:q.n+L[k]}).filter(Boolean).join(" ")}
+function parseKey(c,txt){const t=txt.toUpperCase(),out={},bad=[];const byN={};c.qs.forEach(q=>byN[q.n.toUpperCase()]=q);
+  if(/^[A-F\s,;.\-]+$/.test(t)&&!/\d/.test(t)){const ls=t.replace(/[^A-F\-]/g,"");c.qs.forEach((q,i)=>{const x=L.indexOf(ls[i]||"-");if(x>=0&&x<q.o.length)out[q.id]=x});return {out,bad}}
+  const re=/(\d+B?)\s*[.\-:)\]]*\s*([A-F])(?![A-ZÀ-Ỹ0-9])/g;let m;
+  while((m=re.exec(t))){const q=byN[m[1]],x=L.indexOf(m[2]);if(q&&x<q.o.length)out[q.id]=x;else bad.push(m[1]+m[2])}
+  return {out,bad}}
+function viewKey(app){const c=V.ch,s=stats(c.qs);
+  const ta=h("textarea",{id:"key-text",spellcheck:"false",placeholder:"Ví dụ: 1A 2B 3C 4D …  hoặc  1.A 2.B …  hoặc dán liền ABCDE… theo đúng thứ tự câu"},keyText(c));
+  const msg=h("p",{class:"mute num"},`Hiện có đáp án ${s.keyed}/${s.n} câu.`);
+  app.append(h("div",{class:"top"},h("button",{class:"btn",onclick:()=>{V={name:"home"};render()}},"← Danh sách"),h("h2",null,"Đáp án: "+c.name)),
+    h("p",{class:"mute"},"Dán đáp án của bài này theo số câu như trong file. Câu Đúng/Sai: A = Đúng, B = Sai. Số câu của bài: "+c.qs[0].n+" đến "+c.qs[c.qs.length-1].n+"."),
+    ta,
+    h("div",{class:"row"},
+      h("button",{class:"btn pri",onclick:()=>{const r=parseKey(c,ta.value);Object.assign(S.key,r.out);saveS();const n=Object.keys(r.out).length;
+        msg.textContent=`Đã lưu ${n} câu. Hiện có đáp án ${stats(c.qs).keyed}/${c.qs.length} câu.`+(r.bad.length?` Không khớp: ${r.bad.slice(0,12).join(", ")}.`:"")}},"Lưu đáp án"),
+      h("button",{class:"btn",onclick:()=>{for(const q of c.qs)delete S.key[q.id];saveS();render()}},"Xóa đáp án tự nhập của bài")),
+    msg);
+}
+
+document.addEventListener("keydown",e=>{if(V.name!=="quiz"||/^(TEXTAREA|INPUT)$/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==="ArrowRight")go(V.i+1);else if(e.key==="ArrowLeft")go(V.i-1);
+  else{const q=Q[V.list[V.i]];let i="abcde".indexOf(e.key.toLowerCase());if(i<0)i="12345".indexOf(e.key);if(i>=0&&i<q.o.length)pick(q,i)}});
+
+loadS();
+fetch("data.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+  DB=d;for(const c of DB){const b=KEY_BUILTIN[c.id]||"";c.qs.forEach((q,i)=>{q.id=c.id+"-"+q.n;q.ch=c;const x=L.indexOf(b[i]||"-");q.bk=(x>=0&&x<q.o.length)?x:null;Q[q.id]=q})}
+  render()}).catch(e=>{document.getElementById("app").append(h("p",{class:"note"},"Không tải được bộ câu hỏi (data.json). Hãy tải lại trang."))});
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+</script>
+</body>
+</html>
