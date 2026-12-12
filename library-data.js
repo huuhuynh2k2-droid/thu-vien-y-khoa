@@ -17,7 +17,7 @@ window.LIBRARY = {
   topicOrder: {
     tk: ["Khám & định khu","Đột quỵ","Động kinh – co giật","Cấp cứu thần kinh","Tuỷ sống – thần kinh cơ","Hình ảnh học","Dược lý thần kinh"],
     tm: ["Bệnh mạch vành","Suy tim","Rối loạn lipid máu"],
-    hh: ["Viêm phổi","Tuần hoàn phổi"],
+    hh: ["Viêm phổi","Tuần hoàn phổi","Hình ảnh học"],
     th: ["Xuất huyết tiêu hoá","Xơ gan"],
     nt: ["Đái tháo đường – ngoại trú","Đái tháo đường – nội viện & cấp cứu","Tuyến giáp","Tuyến thượng thận"],
     hscc: ["Sepsis","Phản vệ"],
@@ -37,6 +37,14 @@ window.LIBRARY = {
   ],
   items: [
     // "topic" mới trong "hh" (Hô hấp): "Nhiễm trùng hô hấp" — chuyên khoa "hh" chưa có bài nào trước đó, tự tạo mới theo hướng dẫn ở trên.
+    // "topic" mới trong "hh" (Hô hấp): "Hình ảnh học" — tự tạo mới theo hướng dẫn ở trên.
+    { id: "hh-phan-thuy-phoi-ct", sp: "hh", topic: "Hình ảnh học", short: "Đọc phân thùy phổi trên CT", ord: 1,
+      title: "Đọc phân thùy phổi trên CT ngực — lần theo cây phế quản từng bước (34 hình từ video bài giảng)",
+      org: "Video bài giảng “Bài giảng Chẩn đoán Hình ảnh” (Facebook, phụ đề Việt) · biên soạn thêm bảng phân thùy Boyden và ứng dụng lâm sàng", year: 2026,
+      doi: "https://www.facebook.com/share/v/1CV6vDtnie/", status: 2,
+      cat: "Hình ảnh học · Hướng dẫn đọc phim có hình · 30 ảnh axial + 4 ảnh coronal",
+      note: "Carina → gốc phải → thùy trên phải (B1 vòng tròn lên đỉnh, B2, B3) → phế quản trung gian → thùy giữa (B4, B5) → thùy dưới phải (B6 không chạm hoành, thân đáy, MALP); gốc trái → thùy trên trái (B1+2, B3, lưỡi B4–B5 xem thêm coronal) → thùy dưới trái (B6, ALP); bảng 18 phân thùy, quy trình 5 bước, viêm phổi hít theo tư thế.",
+      updated: "2026-12-12", url: "docs/doc-phan-thuy-phoi-ct.html" },
     { id: "hh-dieu-tri-viem-phoi-tta", sp: "hh", topic: "Viêm phổi", short: "Điều trị viêm phổi", ord: 2,
       title: "Điều trị Viêm phổi — kháng sinh, PK/PD, steroid, oxy liệu pháp và vi khuẩn đa kháng",
       org: "slide BS Trần Tuấn Anh (147 slide) · bổ sung IDSA/ATS 2019, ATS 2025, IDSA AMR 2024, UpToDate 2026, Harrison 22e, Khuyến cáo HAP/VAP VN 2023, HD CAP BYT 2025", year: 2026,
