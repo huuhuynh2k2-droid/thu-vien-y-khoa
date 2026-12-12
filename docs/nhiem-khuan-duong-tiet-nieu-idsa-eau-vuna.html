@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Điều trị nhiễm khuẩn đường tiết niệu — IDSA 2025, EAU 2026, VUNA 2020</title>
+<style>
+  :root{
+    --bg:#FAFAF7; --surface:#FFFFFF; --ink:#211F1B; --ink-2:#6B6862;
+    --border:#E4E1D8; --accent:#2F4B8A; --accent-ink:#172447; --accent-bg:#E8EDF7;
+    --warn-bg:#FBEFE0; --warn-ink:#6B3E06; --warn-border:#EBCE9C;
+    --hl:#FFE58A;
+    --serif:"Source Serif 4","Iowan Old Style",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --sidebar-w:290px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.7; font-size:16px;}
+  a{color:var(--accent-ink);}
+  #progress{position:fixed; top:0; left:0; height:3px; background:var(--accent); width:0%; z-index:100; transition:width .1s linear;}
+  #topbar{display:none; position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 14px; align-items:center; gap:10px;}
+  #topbar button{background:none; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:14px; color:var(--ink); cursor:pointer;}
+  #topbar .ttl{font-family:var(--serif); font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .layout{display:flex; max-width:1180px; margin:0 auto;}
+  #sidebar{width:var(--sidebar-w); flex-shrink:0; position:sticky; top:0; align-self:flex-start; height:100vh; overflow-y:auto; padding:28px 18px 40px 28px; border-right:1px solid var(--border);}
+  #sidebar .eyebrow{font-size:11px; letter-spacing:.03em; color:var(--accent-ink); font-weight:600; margin-bottom:6px;}
+  #sidebar .doc-title{font-family:var(--serif); font-size:16.5px; font-weight:600; line-height:1.35; margin-bottom:14px;}
+  #readpct{font-size:12px; color:var(--ink-2); margin-bottom:18px;}
+  #toc{list-style:none; margin:0; padding:0; font-size:13.5px;}
+  #toc li{margin:0;}
+  #toc a{display:block; padding:6px 8px; border-radius:6px; color:var(--ink-2); text-decoration:none; border-left:2px solid transparent;}
+  #toc a.lvl2{font-weight:600; color:var(--ink); margin-top:6px;}
+  #toc a.lvl3{padding-left:20px; font-size:13px;}
+  #toc a.lvl4{padding-left:34px; font-size:12.5px; padding-top:3px; padding-bottom:3px;}
+  h4{scroll-margin-top:20px;}
+  #toc a:hover{background:var(--accent-bg);}
+  #toc a.active{border-left:2px solid var(--accent); color:var(--accent-ink); background:var(--accent-bg); font-weight:600;}
+  #sidebar-foot{margin-top:22px; padding-top:14px; border-top:1px solid var(--border);}
+  #sidebar-foot button{width:100%; background:none; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:12.5px; color:var(--ink-2); cursor:pointer;}
+  #sidebar-foot button:hover{border-color:var(--accent); color:var(--accent-ink);}
+  #hlcount{font-size:12px; color:var(--ink-2); margin-bottom:8px;}
+  main{flex:1; min-width:0; padding:44px 48px 120px; max-width:780px;}
+  .kicker{display:inline-block; background:var(--accent); color:#fff; font-size:11.5px; letter-spacing:.06em; font-weight:600; padding:4px 10px; border-radius:4px; margin-bottom:16px;}
+  h1{font-family:var(--serif); font-size:32px; line-height:1.22; font-weight:600; margin:0 0 10px;}
+  .byline{color:var(--ink-2); font-size:14px; margin-bottom:4px;}
+  .cite{color:var(--ink-2); font-size:12.5px; margin-bottom:30px; border-bottom:1px solid var(--border); padding-bottom:26px;}
+  h2{font-family:var(--serif); font-size:23px; font-weight:600; margin:44px 0 14px; scroll-margin-top:20px;}
+  h3{font-family:var(--serif); font-size:18.5px; font-weight:600; margin:30px 0 10px; scroll-margin-top:20px;}
+  p{margin:0 0 16px;}
+  .sup{font-size:11px; vertical-align:super; color:var(--accent-ink);}
+  strong{font-weight:600;}
+  .box{background:var(--accent-bg); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:20px 0;}
+  .box .box-title{font-weight:600; color:var(--accent-ink); font-size:13px; letter-spacing:.02em; margin-bottom:8px;}
+  .box ul{margin:0; padding-left:20px;}
+  .box li{margin-bottom:6px;}
+  .rec{background:#F1EFE6; border-left:3px solid var(--accent); border-radius:6px; padding:12px 16px; margin:14px 0; font-size:14.5px;}
+  .rec .num{font-weight:700; color:var(--accent-ink);}
+  .grade{display:inline-block; font-weight:700; font-size:11.5px; background:var(--accent); color:#fff; border-radius:4px; padding:1px 6px; margin-left:4px;}
+  .warn{background:var(--warn-bg); border:1px solid var(--warn-border); border-radius:10px; padding:16px 20px; margin:20px 0; color:var(--warn-ink); font-size:14.5px;}
+  table{width:100%; border-collapse:collapse; margin:18px 0 26px; font-size:13.5px;}
+  caption{caption-side:top; text-align:left; font-weight:600; font-size:13.5px; margin-bottom:8px; color:var(--ink);}
+  th,td{border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#F1EFE6; font-weight:600;}
+  tr:nth-child(even) td{background:#FCFCFA;}
+  .tbl-wrap{overflow-x:auto;}
+  ul,ol{padding-left:22px;}
+  li{margin-bottom:6px;}
+  .fig-caption{font-size:13px; color:var(--ink-2); font-style:italic; margin-top:8px;}
+  hr.sect{border:none; border-top:1px solid var(--border); margin:36px 0;}
+  mark.hl{background:var(--hl); padding:0 1px; border-radius:2px; cursor:pointer;}
+  #hlbtn{position:absolute; display:none; z-index:80; background:var(--ink); color:#fff; font-size:12.5px; padding:7px 12px; border-radius:6px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); user-select:none;}
+  #hlbtn:hover{background:#000;}
+  @media (max-width:880px){
+    #topbar{display:flex;}
+    .layout{flex-direction:column;}
+    #sidebar{position:fixed; top:0; left:0; height:100%; z-index:70; background:var(--surface); width:82vw; max-width:320px; transform:translateX(-100%); transition:transform .22s ease; box-shadow:8px 0 30px rgba(0,0,0,.12);}
+    #sidebar.open{transform:translateX(0);}
+    #overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:65;}
+    #overlay.show{display:block;}
+    main{padding:28px 20px 100px; max-width:100%;}
+    h1{font-size:25px;}
+  }
+  main{overflow-wrap:break-word;}
+  @media(max-width:700px){.tbl-wrap table{min-width:620px}}
+  .src{display:inline-block;font:600 11px/1.5 Inter,Arial,sans-serif;padding:0 6px;border-radius:4px;vertical-align:1px;white-space:nowrap;letter-spacing:.01em}
+  .s-ilae{background:#E8EDF7;color:#2F4B8A}.s-utd{background:#E3F2EA;color:#14532D}.s-aes{background:#F4E8F6;color:#5B2163}.s-goc{background:#FBEFE0;color:#6B3E06}.s-khac{background:#EFEDE7;color:#4A4741}
+  [data-theme="dark"] .s-ilae,.dark .s-ilae{background:#22304f;color:#c9d6f5}
+
+  .s-a{background:#E8EDF7;color:#2F4B8A}.s-b{background:#E3F2EA;color:#14532D}.s-c{background:#F4E8F6;color:#5B2163}.s-d{background:#FBEFE0;color:#6B3E06}.s-e{background:#EFEDE7;color:#4A4741}.s-f{background:#FDE8E8;color:#8A1C1C}
+  .flow{margin:22px 0;display:flex;flex-direction:column;align-items:stretch}
+  .flow .st{background:var(--surface);border:1.5px solid var(--accent);border-radius:10px;padding:12px 16px;font-size:14.5px}
+  .flow .st b.h{display:block;color:var(--accent-ink);font-size:13px;letter-spacing:.03em;margin-bottom:4px}
+  .flow .st.red{border-color:#B42318;background:#FEF3F2}.flow .st.red b.h{color:#B42318}
+  .flow .st.grn{border-color:#15803D;background:#F0FDF4}.flow .st.grn b.h{color:#15803D}
+  .flow .ar{align-self:center;width:2px;height:26px;background:var(--accent);position:relative;margin:2px 0 8px}
+  .flow .ar:after{content:"";position:absolute;left:-6px;bottom:-8px;border:7px solid transparent;border-top:9px solid var(--accent)}
+  .flow .ar span{position:absolute;left:12px;top:2px;font-size:12px;color:var(--ink-2);white-space:nowrap}
+  .flow .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .order{background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #15803D;border-radius:8px;padding:12px 16px;margin:16px 0;font-size:14.5px}
+  .order .ot{font-weight:700;color:#14532D;font-size:13px;letter-spacing:.03em;margin-bottom:6px}
+  .order ol,.order ul{margin:0}
+  .trap{background:#FEF3F2;border:1px solid #FECDCA;border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14.5px}
+  .trap .tt{font-weight:700;color:#B42318;font-size:13px;margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="topbar"><button id="menuBtn" aria-label="Mục lục">☰ Mục lục</button><div class="ttl">Nhiễm khuẩn tiết niệu (IDSA 2025 · EAU 2026 · VUNA 2020)</div></div>
+<div id="overlay"></div>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="eyebrow">CHUYÊN ĐỀ NHIỄM KHUẨN · 2026</div>
+    <div class="doc-title">Điều trị nhiễm khuẩn đường tiết niệu (IDSA 2025 · EAU 2026 · VUNA 2020)</div>
+    <div id="readpct">Đã đọc: 0%</div>
+    <ul id="toc"></ul>
+    <div id="sidebar-foot">
+      <div id="hlcount">0 đoạn đã highlight</div>
+      <button id="clearHl">Xoá tất cả highlight</button>
+    </div>
+  </aside>
+
+  <main id="content">
+<span class="kicker">CHUYÊN ĐỀ NỘI KHOA · THẬN – NHIỄM KHUẨN</span>
+<h1>Điều trị nhiễm khuẩn đường tiết niệu ở người lớn — viêm bàng quang, viêm thận bể thận, nhiễm khuẩn tiết niệu phức tạp/toàn thân, nhiễm khuẩn huyết nguồn tiết niệu</h1>
+<div class="byline">Biên soạn: BS. Huỳnh Hữu Minh (với hỗ trợ của Claude) · Lấy 3 hướng dẫn làm gốc: <strong>IDSA 2025</strong> về nhiễm khuẩn tiết niệu phức tạp (Trautner, Cortés-Penfield, Gupta và cs., 17/07/2025; Clin Infect Dis tập 82, phụ bản 3) · <strong>EAU 2026</strong> Urological Infections (bản cập nhật giới hạn tháng 3/2026) · <strong>VUNA 2020</strong> Hướng dẫn điều trị nhiễm khuẩn đường tiết niệu (NXB Đại học Huế) · Bổ sung: UpToDate "Acute complicated urinary tract infection (including pyelonephritis) in adults" (Gupta, cập nhật 02/12/2026)</div>
+<div class="cite">Tóm lược và diễn giải bằng lời của người biên soạn, không phải bản dịch nguyên văn. Liều cho người lớn không có thai, chức năng gan thận bình thường. Không áp dụng cho phụ nữ có thai, trẻ em, người ghép thận (chỉ nêu điểm chính), viêm tuyến tiền liệt mạn — các nhóm này có hướng dẫn riêng.</div>
+
+<div class="box"><div class="box-title">CÁCH ĐỌC NHÃN NGUỒN — MỖI Ý ĐỀU GHI RÕ LẤY TỪ ĐÂU</div>
+<ul>
+<li><span class="src s-a">IDSA 2025 · mục</span> = IDSA (Infectious Diseases Society of America — Hiệp hội Bệnh truyền nhiễm Hoa Kỳ), "2025 Guideline on Management and Treatment of Complicated Urinary Tract Infections". Được AMMI Canada (Association of Medical Microbiology and Infectious Disease Canada — Hội Vi sinh y học và Bệnh truyền nhiễm Canada), ASM (American Society for Microbiology — Hội Vi sinh vật học Hoa Kỳ), AUA (American Urological Association — Hội Tiết niệu Hoa Kỳ), ESCMID (European Society of Clinical Microbiology and Infectious Diseases — Hiệp hội Vi sinh lâm sàng và Bệnh truyền nhiễm châu Âu), SAEM (Society for Academic Emergency Medicine — Hội Cấp cứu Hàn lâm Hoa Kỳ), SHM (Society of Hospital Medicine — Hội Y khoa Nội viện Hoa Kỳ), SIDP (Society of Infectious Diseases Pharmacists — Hội Dược sĩ Bệnh truyền nhiễm) đồng thuận. Xếp hạng theo GRADE: <strong>"có điều kiện"</strong> (conditional) hoặc mạnh, kèm độ chắc chắn của bằng chứng.</li>
+<li><span class="src s-b">EAU 2026 · mục 3.x</span> = EAU (European Association of Urology — Hội Tiết niệu châu Âu) Guidelines on Urological Infections, số mục gốc. Xếp <strong>Mạnh / Yếu</strong>.</li>
+<li><span class="src s-d">VUNA 2020 · chương/bảng</span> = Hội Tiết niệu Thận học Việt Nam (Vietnam Urology and Nephrology Association), "Hướng dẫn điều trị nhiễm khuẩn đường tiết niệu", NXB Đại học Huế 2020 (Vũ Lê Chuyên, Hà Phan Hải An, Võ Tam và cs.). Phần lớn khuyến cáo lấy từ EAU 2019–2020; có số liệu vi sinh Việt Nam.</li>
+<li><span class="src s-c">UTD · mục</span> = UpToDate, bài "Acute complicated urinary tract infection (including pyelonephritis) in adults" (Kalpana Gupta — đồng tác giả IDSA 2025), tên mục gốc.</li>
+<li><span class="src s-f">Nguyên lý</span> = giải thích cơ chế vi sinh – dược lý – sinh lý bệnh của người biên soạn (để hiểu <em>vì sao</em>); <span class="src s-e">Khác</span> = tài liệu bổ sung, ghi tên ở cuối câu.</li>
+</ul></div>
+
+<h2 id="h-nguon">0. Độ tin cậy của tài liệu nguồn</h2>
+<p>Hai bản tiếng Việt (IDSA 2025 và EAU 2026) đã được đối chiếu với nguyên bản: trang hướng dẫn trên idsociety.org (IDSA) và toàn văn PDF "EAU Guidelines on Urological Infections — Limited update March 2026" trên uroweb.org. VUNA 2020 là bản gốc tiếng Việt. Bài UpToDate là bản tiếng Anh gốc.</p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 0. Kết quả đối chiếu tài liệu</caption>
+<tr><th>Tài liệu</th><th>Chỗ khớp nguyên bản</th><th>Chỗ thiếu / sai / cần lưu ý</th></tr>
+<tr><td><strong>IDSA 2025 (bản dịch)</strong></td><td>Định nghĩa uUTI/cUTI, khuyến cáo chọn kháng sinh kinh nghiệm (có/không sepsis), <strong>4 bước</strong> (kể cả mốc "dùng fluoroquinolon trong 12 tháng", ngưỡng kháng sinh đồ ≥ 90% khi sốc, ≥ 80% khi sepsis không sốc), xuống thang, chuyển uống, thời gian điều trị, độ mạnh và độ chắc chắn: <strong>khớp nguyên bản</strong></td><td>① Bước 2 bản dịch ghi "đặc biệt các mẫu cấy trong vòng 3–6 tháng": nguyên bản <strong>không đặt mốc cố định</strong>, chỉ nói mẫu cấy càng gần càng có giá trị (trung vị khoảng cách giữa các mẫu cấy trong các nghiên cứu là 3–6 tháng).<br>② Bản dịch bỏ câu nguyên bản nêu TMP-SMX, amoxicillin–clavulanat, cephalosporin thế hệ 1–2 là <strong>lựa chọn ít được nghiên cứu</strong> cho cUTI không sepsis, và bỏ danh sách nhóm bệnh nhân bị loại khỏi các thử nghiệm (đặt sonde lưu, sốc, suy giảm miễn dịch, suy thận nặng, áp xe, tắc nghẽn hoàn toàn) — các ý này đã bổ sung vào chuyên đề.</td></tr>
+<tr><td><strong>EAU 2026 (bản dịch)</strong></td><td>Phân loại mới (khu trú/toàn thân), Bảng 1–2, khuyến cáo và độ mạnh các mục 3.3–3.18, liều trong Bảng 3, 5, 6: <strong>khớp nguyên bản</strong></td><td>① <strong>Sai</strong>: mục 3.9 (Urosepsis) nguyên bản dẫn chiếu Surviving Sepsis Campaign <strong>2021</strong>, bản dịch ghi "2026".<br>② Bảng 3: chú thích "tỷ lệ đề kháng <em>E. coli</em> tại chỗ &lt; 20%" bị dàn trang lệch sang dòng cefpodoxim; theo truyền thống bảng EAU và VUNA, điều kiện này đi với <strong>trimethoprim / TMP-SMX</strong>.<br>③ Bản dịch chỉ dịch khuyến cáo, <strong>bỏ phần văn bản</strong> về thời gian điều trị UTI toàn thân (5–10 ngày; nam giới), CA-UTI (7/14 ngày, levofloxacin 5 ngày, 3 ngày ở nữ ≤ 65 tuổi sau rút sonde, thay sonde đã lưu ≥ 2 tuần) — đã bổ sung từ nguyên bản.</td></tr>
+<tr><td><strong>VUNA 2020</strong></td><td>Bản gốc. Chương 5–7 và 9 bám EAU 2019–2020; chương 8 (ống thông) theo NICE 2018 (National Institute for Health and Care Excellence — Viện Y tế và Chăm sóc Quốc gia Anh); có số liệu vi sinh Việt Nam rất giá trị</td><td>① <strong>Cũ</strong>: dùng phân loại "đơn thuần/phức tạp" theo cơ địa; nhiều chỗ còn ghi điều trị nhiễm khuẩn tiết niệu trên 10–14 ngày.<br>② <strong>Lỗi đơn vị</strong> ở Bảng 9.7: "gentamicin 5 g/ngày", "amikacin 15 g/ngày" — đúng phải là <strong>mg/kg/ngày</strong> (Bảng 6.7 và 8.1 cùng sách ghi 5 mg/kg và 15 mg/kg).<br>③ Mâu thuẫn nội bộ: Bảng 3.1 ghi amoxicillin–clavulanat "được ưu tiên" cho viêm bàng quang, trong khi chương 6 (theo EAU) nói aminopenicillin ± ức chế β-lactamase <strong>không được khuyến cáo</strong>; Bảng 3.2 (theo DiPiro) vẫn liệt kê quinolon 3 ngày cho viêm bàng quang.</td></tr>
+<tr><td><strong>UpToDate</strong></td><td>Bản gốc, cập nhật 02/12/2026; tác giả là đồng tác giả IDSA 2025 và tuyên bố cách tiếp cận của bài đã được IDSA 2025 dùng</td><td>Là bài tổng quan, không phải hướng dẫn hội chuyên ngành; đã có tebipenem pivoxil (FDA phê duyệt 6/2026)</td></tr>
+</table></div>
+<p><strong>Kết luận</strong>: hai bản dịch <strong>đủ tin cậy</strong> làm khung khuyến cáo, với 1 chỗ sai (SSC 2021) và 1 chỗ dàn trang cần sửa. VUNA 2020 nên đọc như <strong>nguồn số liệu vi sinh Việt Nam và thực hành tiết niệu</strong>, còn khuyến cáo chọn thuốc và thời gian điều trị nên theo IDSA 2025/EAU 2026 vì mới hơn. Chuyên đề này dùng VUNA để hiệu chỉnh cho bối cảnh đề kháng ở Việt Nam.</p>
+
+<h2 id="h-pl">1. Phân loại — vì sao các hướng dẫn bỏ chữ "phức tạp theo cơ địa"</h2>
+<p>Ba hướng dẫn chia nhiễm khuẩn tiết niệu theo ba cách khác nhau. Hai hướng dẫn mới (IDSA 2025, EAU 2026) đều chuyển sang chia theo <strong>vị trí nhiễm khuẩn và biểu hiện toàn thân</strong>, thay vì theo cơ địa.</p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 1. Ba hệ thống phân loại</caption>
+<tr><th></th><th>IDSA 2025</th><th>EAU 2026</th><th>VUNA 2020</th></tr>
+<tr><td>Hai nhóm</td><td><strong>uUTI</strong> (không biến chứng) / <strong>cUTI</strong> (phức tạp)</td><td>UTI <strong>khu trú</strong> (viêm bàng quang) / UTI <strong>toàn thân</strong> + đánh giá riêng <strong>yếu tố nguy cơ</strong></td><td>NKĐTN <strong>đơn thuần</strong> / <strong>phức tạp</strong></td></tr>
+<tr><td>Tiêu chí</td><td>cUTI = nhiễm khuẩn <strong>lan ra ngoài bàng quang</strong>: sốt; dấu hiệu toàn thân khác (rét run, ớn lạnh, rối loạn huyết động); đau hông lưng; ấn đau góc sườn sống. Viêm thận bể thận và UTI có triệu chứng toàn thân liên quan ống thông (niệu đạo, trên xương mu, thông ngắt quãng) luôn là cUTI</td><td>Toàn thân = sốt hoặc hạ thân nhiệt, rét run, mê sảng, tụt huyết áp, nhịp nhanh, đau/ấn đau góc sườn sống. Khu trú = tiểu buốt, tiểu gấp, tiểu nhiều lần, tiểu không tự chủ, mủ niệu đạo, tức hạ vị</td><td>Đơn thuần chỉ khi: phụ nữ trẻ, không thai, chưa mãn kinh, không bất thường cấu trúc/chức năng. <strong>Mọi trường hợp khác</strong> (nam, ĐTĐ, suy giảm miễn dịch, sỏi, tắc nghẽn, sonde, vi khuẩn sinh ESBL/đa kháng…) là phức tạp</td></tr>
+<tr><td>Nam giới bị viêm bàng quang không sốt</td><td>uUTI</td><td>UTI khu trú (có yếu tố nguy cơ "nam giới/tuyến tiền liệt")</td><td>Phức tạp</td></tr>
+<tr><td>Không áp dụng cho</td><td>Viêm tuyến tiền liệt, viêm mào tinh hoàn, viêm tinh hoàn</td><td>—</td><td>—</td></tr>
+<tr><td>Nguồn</td><td><span class="src s-a">IDSA 2025 · Hộp 1, 2</span></td><td><span class="src s-b">EAU 2026 · 3.1, Bảng 1–2</span></td><td><span class="src s-d">VUNA 2020 · Ch.7 mục 1</span></td></tr>
+</table></div>
+<p>UpToDate dùng định nghĩa giống IDSA: UTI phức tạp cấp là UTI có sốt (&gt; 37,7 °C, ngưỡng cần cá thể hoá), triệu chứng toàn thân khác (rét run, mệt lả bất thường), đau hông lưng, ấn đau góc sườn sống, hoặc đau vùng chậu/tầng sinh môn ở nam (gợi ý viêm tuyến tiền liệt). Bệnh nhân có bất thường tiết niệu, suy giảm miễn dịch hay ĐTĐ kiểm soát kém nhưng <strong>không</strong> có các dấu hiệu này thì vẫn xem là viêm bàng quang đơn thuần — chỉ cần theo dõi sát hơn và hạ ngưỡng xử trí như UTI phức tạp. <span class="src s-c">UTD · Terminology</span></p>
+<p><em>Vì sao đổi?</em> Quyết định điều trị thật sự phụ thuộc vào câu hỏi <strong>"thuốc cần đạt nồng độ ở đâu"</strong>. Nhiễm khuẩn chỉ ở niêm mạc bàng quang thì thuốc chỉ cần đậm đặc trong <strong>nước tiểu</strong>; nhiễm khuẩn đã vào nhu mô thận, tuyến tiền liệt hay máu thì thuốc phải đạt nồng độ trong <strong>mô và huyết thanh</strong>. Phân loại theo cơ địa gom một phụ nữ ĐTĐ bị tiểu buốt không sốt chung nhóm với một bệnh nhân sốc nhiễm khuẩn do sỏi tắc — hai tình huống cần thuốc và thời gian khác hẳn nhau. <span class="src s-f">Nguyên lý</span> VUNA cũng nêu đúng nguyên tắc này: nồng độ kháng sinh trong máu không quan trọng ở NKĐTN đơn thuần, nhưng rất quan trọng khi có nhiễm khuẩn huyết, sốt, tổn thương nhu mô thận và tuyến tiền liệt (LE 1b, GR A). <span class="src s-d">VUNA 2020 · Ch.3 mục 1</span></p>
+<div class="box"><div class="box-title">EAU 2026 — 14 YẾU TỐ NGUY CƠ CẦN ĐÁNH GIÁ VÀ XỬ TRÍ RIÊNG (BẢNG 2)</div>
+Trẻ nhũ nhi · người cao tuổi/suy yếu · bất thường giải phẫu hoặc chức năng đường tiết niệu · ống thông tiểu lưu · sỏi · suy giảm miễn dịch · nước tiểu tồn lưu sau tiểu đáng kể · bệnh tiết niệu thần kinh · đã dùng kháng sinh trước đó · nhiễm vi sinh vật đa kháng · tắc nghẽn đường tiết niệu · nam giới/có tổn thương tuyến tiền liệt · có thai hoặc sa tạng chậu · thủ thuật tiết niệu gần đây. <span class="src s-b">EAU 2026 · Bảng 2</span><br><em>Ý nghĩa</em>: yếu tố nguy cơ không quyết định "khu trú hay toàn thân", nhưng quyết định <strong>cần xử trí gì thêm</strong> ngoài kháng sinh (giải áp, rút/thay sonde, lấy sỏi) và <strong>nguy cơ vi khuẩn kháng thuốc</strong>.</div>
+
+<h3 id="h-abu">1.1. Vi khuẩn niệu không triệu chứng — không phải nhiễm khuẩn tiết niệu</h3>
+<p>Định nghĩa: cấy nước tiểu giữa dòng &gt; 10<sup>5</sup> cfu/mL ở <strong>hai mẫu liên tiếp ở nữ, một mẫu ở nam</strong>; mẫu lấy qua thông niệu đạo một lần ≥ 10<sup>2</sup> cfu/mL cũng tính. <span class="src s-d">VUNA 2020 · Ch.5 mục 1</span> Có vi khuẩn (kèm hoặc không kèm bạch cầu niệu) mà <strong>không có triệu chứng</strong> quy được cho UTI thì nhìn chung không điều trị ở người không có thai và không sắp phẫu thuật tiết niệu. <span class="src s-c">UTD · Diagnosis</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 2. Vi khuẩn niệu không triệu chứng — khi nào tầm soát và điều trị</caption>
+<tr><th>Không tầm soát, không điều trị</th><th>Có tầm soát và điều trị</th></tr>
+<tr><td>Phụ nữ không yếu tố nguy cơ; ĐTĐ kiểm soát tốt; phụ nữ sau mãn kinh; người cao tuổi ở cơ sở chăm sóc; rối loạn chức năng/tái tạo đường tiết niệu dưới; ghép thận; trước thay khớp; UTI tái phát <span class="grade">MẠNH</span><br>Trước phẫu thuật tim mạch <span class="grade" style="background:#6B6862">YẾU</span><br>Bệnh nhân mang sonde tiểu lưu không triệu chứng: không cấy thường quy <span class="grade">MẠNH</span></td><td>Trước <strong>thủ thuật tiết niệu xâm phạm niêm mạc</strong> (nội soi, TURP…) <span class="grade">MẠNH</span><br>Phụ nữ <strong>mang thai</strong>: phác đồ ngắn chuẩn hoặc fosfomycin trometamol liều duy nhất <span class="grade" style="background:#6B6862">YẾU</span><br>Trước đặt/thay ống dẫn lưu thận hoặc thông niệu quản (VUNA)</td></tr>
+<tr><td colspan="2"><span class="src s-b">EAU 2026 · 3.3, 3.8</span> <span class="src s-d">VUNA 2020 · Bảng 5.1, Ch.5 mục 2.2</span></td></tr>
+</table></div>
+<p><em>Vì sao không điều trị?</em> Vi khuẩn khu trú không gây bệnh có thể <strong>chiếm chỗ và bảo vệ</strong> trước chủng độc lực hơn; điều trị không giảm UTI có triệu chứng, chỉ chọn lọc chủng kháng thuốc. Ở phụ nữ UTI tái diễn, điều trị vi khuẩn niệu không triệu chứng còn <strong>làm tăng</strong> nguy cơ UTI sau đó. <span class="src s-d">VUNA 2020 · Ch.5 mục 1, 2.3</span> Ở người cao tuổi, ngã, suy giảm chức năng hay lú lẫn đơn thuần <strong>không</strong> phải dấu hiệu đáng tin của UTI và điều trị trong bối cảnh này không cải thiện kết cục — chỉ khảo sát UTI khi kèm dấu hiệu toàn thân hoặc viêm thận bể thận. <span class="src s-c">UTD · Evaluation</span></p>
+
+<h2 id="h-sb">2. Sinh lý bệnh — chìa khoá để hiểu từng quyết định điều trị</h2>
+<h3 id="h-sb1">2.1. Đường vào và các "trạm" của vi khuẩn</h3>
+<div class="flow">
+<div class="st"><b class="h">① KHU TRÚ Ở ĐẠI TRÀNG → ĐẦU NIỆU ĐẠO</b>Vi khuẩn từ hệ vi khuẩn phân (chủ yếu <em>E. coli</em>) bám vào tiền đình âm đạo hoặc miệng sáo. <span class="src s-c">UTD · Introduction</span></div>
+<div class="ar"><span>đi ngược niệu đạo</span></div>
+<div class="st"><b class="h">② BÀNG QUANG — VIÊM BÀNG QUANG (UTI KHU TRÚ)</b>Viêm niêm mạc → tiểu buốt, tiểu gấp, tiểu nhiều lần, đau trên xương mu, tiểu máu. Chưa có biểu hiện toàn thân vì niêm mạc bàng quang ít trao đổi với máu. <span class="src s-c">UTD · Clinical manifestations</span></div>
+<div class="ar"><span>đi ngược niệu quản (hoặc gieo từ máu)</span></div>
+<div class="st red"><b class="h">③ NHU MÔ THẬN — VIÊM THẬN BỂ THẬN (UTI TOÀN THÂN / cUTI)</b>Bạch cầu trung tính xâm nhập nhu mô → phù, thiếu máu cục bộ → trên CT có ổ giảm đậm độ hình chêm. Mô thận giàu mạch máu → vi khuẩn và nội độc tố vào máu → sốt, rét run, buồn nôn; ấn đau góc sườn sống do bao thận căng. <span class="src s-c">UTD · Imaging</span> <span class="src s-f">Nguyên lý</span></div>
+<div class="ar"><span>có tắc nghẽn → áp lực bể thận tăng</span></div>
+<div class="st red"><b class="h">④ NHIỄM KHUẨN HUYẾT, SỐC, ÁP XE, VIÊM THẬN BỂ THẬN SINH KHÍ</b>Thường xảy ra khi có tắc nghẽn, thủ thuật tiết niệu gần đây, bất thường đường tiết niệu, người cao tuổi, ĐTĐ. ĐTĐ đặc biệt liên quan viêm thận bể thận sinh khí và hoại tử nhú thận. <span class="src s-c">UTD · Complications</span></div>
+</div>
+
+<h3 id="h-sb2">2.2. Năm hệ quả điều trị suy ra từ sinh lý bệnh</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 3. Từ cơ chế đến quyết định</caption>
+<tr><th>Cơ chế</th><th>Hệ quả điều trị</th><th>Nguồn</th></tr>
+<tr><td><strong>Thuốc "chỉ đậm trong nước tiểu"</strong>: nitrofurantoin, fosfomycin uống, pivmecillinam đạt nồng độ cao trong nước tiểu nhưng thấp trong huyết thanh và nhu mô thận</td><td>Tốt cho viêm bàng quang, <strong>không dùng</strong> cho viêm thận bể thận hay UTI có sốt <span class="grade">MẠNH</span></td><td><span class="src s-b">EAU 2026 · 3.6</span> <span class="src s-a">IDSA 2025 · Bảng 1.1</span> <span class="src s-d">VUNA 2020 · Bảng 6.5</span></td></tr>
+<tr><td><strong>Tắc nghẽn</strong>: nước tiểu ứ đọng phía trên chỗ tắc, áp lực bể thận tăng đẩy vi khuẩn vào máu; kháng sinh thải qua thận <strong>không vào được</strong> hệ thống bị tắc; nước tiểu bàng quang (dưới chỗ tắc hoàn toàn) có thể <strong>vô khuẩn và không có bạch cầu</strong></td><td>Thận ứ nước nhiễm khuẩn hoặc vô niệu = <strong>cấp cứu tiết niệu</strong>, phải giải áp (sonde JJ hoặc mở thận ra da qua da); cấy mủ/dịch trên chỗ tắc khi giải áp</td><td><span class="src s-d">VUNA 2020 · Ch.7 mục 2.2, 4.2</span> <span class="src s-c">UTD · Evaluation</span></td></tr>
+<tr><td><strong>Màng sinh học (biofilm)</strong> trên sonde, stent: hình thành trong 24 giờ; lớp exopolysaccharid ngăn kháng sinh; vi khuẩn trong biofilm sống ở trạng thái chậm phát triển</td><td><strong>Thay hoặc rút sonde trước khi</strong> bắt đầu kháng sinh; lấy mẫu cấy từ sonde mới</td><td><span class="src s-d">VUNA 2020 · Ch.8 mục 1, 2.1</span> <span class="src s-b">EAU 2026 · 3.8</span></td></tr>
+<tr><td><strong>Vi khuẩn sinh urease</strong> (<em>Proteus</em>, <em>Providencia</em>, <em>Morganella</em>, <em>Corynebacterium urealyticum</em>…) phân giải urê thành NH<sub>3</sub>, kiềm hoá nước tiểu → kết tủa sỏi struvite; vi khuẩn nằm trong lòng sỏi</td><td>Còn sỏi thì còn nhiễm khuẩn và sỏi tiếp tục lớn: phải lấy sạch sỏi; nếu không lấy hết, cân nhắc kháng sinh kéo dài</td><td><span class="src s-d">VUNA 2020 · Ch.7 mục 4.1</span></td></tr>
+<tr><td><strong>Tuyến tiền liệt</strong>: biểu mô có hàng rào lipid, pH dịch tuyến khác huyết tương → chỉ thuốc tan trong lipid, ít gắn protein (fluoroquinolon, trimethoprim) thấm tốt; β-lactam thấm kém</td><td>Nam giới có UTI: ưu tiên TMP-SMX hoặc fluoroquinolon (nếu nhạy); điều trị ít nhất 7 ngày; nghi viêm tuyến tiền liệt thì dài hơn</td><td><span class="src s-d">VUNA 2020 · Ch.6 mục 4</span> <span class="src s-c">UTD · Low risk of MDR</span> <span class="src s-f">Nguyên lý</span></td></tr>
+</table></div>
+
+<h3 id="h-sb3">2.3. Từ sinh lý bệnh đến tiêu chuẩn chẩn đoán</h3>
+<p>Chẩn đoán UTI phức tạp cấp dựa trên <strong>ba tình huống</strong>, mỗi tình huống phản ánh một "trạm" ở trên: <span class="src s-c">UTD · Diagnosis</span></p>
+<ol>
+<li><strong>Triệu chứng viêm bàng quang + sốt (&gt; 37,7 °C) hoặc dấu hiệu toàn thân</strong> (rét run, thay đổi ý thức cấp): nhiễm khuẩn đã vượt khỏi niêm mạc bàng quang. Bạch cầu niệu và vi khuẩn niệu ủng hộ chẩn đoán.</li>
+<li><strong>Đau hông lưng và/hoặc ấn đau góc sườn sống + bạch cầu niệu + vi khuẩn niệu</strong>: gợi ý viêm thận bể thận. Không có sốt hay triệu chứng bàng quang <strong>không loại trừ</strong>. CT có vùng giảm đậm độ lan tới bao thận ủng hộ, nhưng CT bình thường không loại trừ thể nhẹ. Ấn đau góc sườn sống gặp ở 89% viêm thận bể thận so với 27% nhồi máu thận — hai bệnh dễ nhầm.</li>
+<li><strong>Sốt hoặc sepsis không rõ ổ + bạch cầu niệu + vi khuẩn niệu</strong>: chỉ quy cho UTI <strong>sau khi đã loại trừ nguyên nhân khác</strong>.</li>
+</ol>
+<p><em>Vì sao bạch cầu niệu quan trọng?</em> Gần như mọi UTI đều có bạch cầu niệu, nên <strong>không có bạch cầu niệu → nghĩ chẩn đoán khác</strong>; trụ bạch cầu gợi ý nguồn gốc từ thận. Ngoại lệ: ổ nhiễm không thông với hệ thống đài bể thận (áp xe) hoặc hệ thống bị tắc. <span class="src s-c">UTD · Evaluation</span> Ngược lại, bạch cầu niệu đơn độc <strong>không đủ</strong> để chẩn đoán CA-UTI, nước tiểu đục hay hôi cũng không. <span class="grade">MẠNH</span> <span class="src s-b">EAU 2026 · 3.8</span></p>
+
+<h2 id="h-vs">3. Vi sinh và đề kháng — đặc biệt ở Việt Nam</h2>
+<p><em>E. coli</em> là tác nhân thường gặp nhất; tiếp theo là các Enterobacterales khác (<em>Klebsiella</em>, <em>Proteus</em>), <em>Pseudomonas</em>, enterococci và tụ cầu (cả MSSA và MRSA). <em>Pseudomonas</em> gặp nhiều hơn khi có tiếp xúc y tế hoặc thủ thuật. Yếu tố nguy cơ vi khuẩn kháng thuốc: <strong>dùng kháng sinh phổ rộng gần đây, tiếp xúc cơ sở y tế, đi tới vùng lưu hành vi khuẩn đa kháng</strong>. Dòng <em>E. coli</em> ST131 là nguyên nhân lớn của <em>E. coli</em> kháng fluoroquinolon và sinh ESBL trên toàn cầu. <span class="src s-c">UTD · Microbiology</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 4. Số liệu vi sinh Việt Nam trong VUNA 2020</caption>
+<tr><th>Bối cảnh</th><th>Kết quả</th></tr>
+<tr><td>NKĐTN phức tạp nội trú, các khoa Tiết niệu TP.HCM</td><td>Gram âm 89,6% (<em>E. coli</em> 56,9%, <em>Klebsiella</em> 14,5%, <em>Pseudomonas</em> 8,3%); Gram dương chủ yếu <em>Enterococcus</em> 5,9%. <strong><em>E. coli</em> sinh ESBL 63,4%, <em>Klebsiella</em> sinh ESBL 50%</strong></td></tr>
+<tr><td>Phòng khám tiết niệu BV Bình Dân 2018 (1.181 ca)</td><td>Gram âm 78,8%; <em>E. coli</em> 33,5%, <em>P. aeruginosa</em> 14,9%, <em>Enterococcus</em> 12,1%</td></tr>
+<tr><td>NKĐTN phức tạp ở bệnh nhân ĐTĐ (234 ca, 2018)</td><td>Gram âm 92,8%; <em>E. coli</em> 65,6%, trong đó <strong>64,6% sinh ESBL</strong>. Còn hiệu quả: nitrofurantoin, fosfomycin, <strong>amikacin, carbapenem</strong>; hiệu quả hạn chế: TMP-SMX, fluoroquinolon</td></tr>
+<tr><td>Ghép thận, BV Chợ Rẫy 2019</td><td>Gram âm nhạy ciprofloxacin 13%, levofloxacin 29%, ceftriaxon/ceftazidim 33%, nitrofurantoin 58%, carbapenem 100%</td></tr>
+<tr><td>Biến chứng NKĐTN phức tạp</td><td>Nhiễm khuẩn huyết 27%, mủ thận 15,3%, sốc nhiễm khuẩn 8,4%, viêm thận bể thận sinh khí 6,5%, áp xe thận/quanh thận 5,9%</td></tr>
+<tr><td colspan="2"><span class="src s-d">VUNA 2020 · Ch.7 mục 1.2, 2.3, 4.4, 4.6</span></td></tr>
+</table></div>
+<div class="warn"><strong>Hệ quả cho Việt Nam.</strong> Các khuyến cáo của IDSA và UpToDate có điều kiện "tỷ lệ vi khuẩn đa kháng trong cộng đồng <strong>đã biết là thấp</strong> (&lt; 10%)" mới dùng phác đồ hẹp cho bệnh nhân nặng, và "tỷ lệ <em>E. coli</em> kháng fluoroquinolon &lt; 10%" mới dùng fluoroquinolon theo kinh nghiệm. <span class="src s-c">UTD · Critical illness; Outpatients</span> <span class="src s-b">EAU 2026 · Bảng 5</span> Với tỷ lệ ESBL 50–65% trong số liệu Việt Nam, hai điều kiện này <strong>thường không thoả</strong> ở bệnh nhân nằm viện. Cách làm đúng là dùng <strong>kháng sinh đồ tích luỹ của chính bệnh viện mình</strong> (bước 4 của IDSA), không suy từ số liệu nước ngoài. <span class="src s-f">Nguyên lý</span></div>
+
+<h2 id="h-cd">4. Xét nghiệm và hình ảnh phục vụ điều trị</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 5. Làm gì trước khi cho kháng sinh</caption>
+<tr><th>Xét nghiệm</th><th>Chỉ định</th><th>Nguồn</th></tr>
+<tr><td>Tổng phân tích nước tiểu (que thử hoặc soi): bạch cầu, hồng cầu, nitrit</td><td>Mọi ca nghi viêm thận bể thận / UTI phức tạp <span class="grade">MẠNH</span></td><td><span class="src s-b">EAU 2026 · 3.6</span> <span class="src s-c">UTD · Evaluation</span></td></tr>
+<tr><td><strong>Cấy nước tiểu + kháng sinh đồ</strong></td><td>Mọi ca viêm thận bể thận <span class="grade">MẠNH</span>. Lấy <strong>trước</strong> kháng sinh — VUNA ghi nhận tỷ lệ phân lập được vi khuẩn ở Việt Nam thấp, một phần vì dùng kháng sinh trước khi cấy</td><td><span class="src s-b">EAU 2026 · 3.6</span> <span class="src s-d">VUNA 2020 · Ch.7 mục 2.2</span></td></tr>
+<tr><td>Nhuộm Gram nước tiểu</td><td>Phân biệt nhanh Gram âm/Gram dương (cầu khuẩn đứng cặp, chuỗi gợi ý <em>Enterococcus</em>) để chọn kháng sinh kinh nghiệm</td><td><span class="src s-d">VUNA 2020 · Ch.7 mục 2.2, Bảng 9.8</span></td></tr>
+<tr><td>Cấy máu</td><td>Sepsis, bệnh nặng, hoặc nước tiểu mọc <em>S. aureus</em> (lấy 2 bộ — 5–20% bệnh nhân có vi khuẩn niệu <em>S. aureus</em> có nhiễm khuẩn huyết kèm theo hoặc sau đó)</td><td><span class="src s-c">UTD · Evaluation; Staphylococcus</span></td></tr>
+<tr><td>Cấy mủ/dịch trên chỗ tắc</td><td>Khi đặt JJ, mở thận ra da, phẫu thuật — giúp tìm tác nhân khi nước tiểu bàng quang âm tính</td><td><span class="src s-d">VUNA 2020 · Ch.7 mục 2.2</span></td></tr>
+<tr><td>Công thức máu, sinh hoá</td><td>Không cần thường quy, trừ khi nhập viện hoặc nghi giảm chức năng thận. Thử thai ở phụ nữ có thể mang thai</td><td><span class="src s-c">UTD · Evaluation</span></td></tr>
+</table></div>
+<p><strong>Chẩn đoán hình ảnh — chỗ các hướng dẫn khác nhau.</strong> EAU khuyến cáo <strong>mạnh</strong> chẩn đoán hình ảnh đường tiết niệu ở viêm thận bể thận để loại trừ cấp cứu tiết niệu (tắc nghẽn, sỏi). <span class="src s-b">EAU 2026 · 3.6</span> VUNA dùng <strong>siêu âm</strong> ban đầu, CT nếu còn sốt sau 72 giờ hoặc diễn tiến xấu nhanh. <span class="src s-d">VUNA 2020 · Ch.6 mục 6.1</span> UpToDate cho rằng phần lớn bệnh nhân không cần hình ảnh, chỉ chụp khi: bệnh nặng, còn triệu chứng sau 48–72 giờ điều trị phù hợp, nghi tắc nghẽn (chức năng thận giảm so với nền, lượng nước tiểu giảm đột ngột), tái phát trong vài tuần; chụp <strong>khẩn</strong> khi sepsis/sốc để tìm ổ cần kiểm soát nguồn. CT bụng chậu có và không cản quang là lựa chọn ưu tiên; siêu âm khi cần tránh cản quang hay tia xạ. Tổn thương trên CT có thể chậm hết tới 3 tháng sau khi đã khỏi lâm sàng. <span class="src s-c">UTD · Imaging</span></p>
+<p><em>Gợi ý thực hành</em>: siêu âm rẻ, sẵn có, không tia xạ và phát hiện được thận ứ nước — đáp ứng mục tiêu "loại trừ tắc nghẽn" của EAU mà không mâu thuẫn với tinh thần tiết kiệm của UpToDate. Dành CT cho bệnh nặng, không đáp ứng sau 48–72 giờ, hoặc nghi áp xe/viêm thận bể thận sinh khí (nhất là ở người ĐTĐ). <span class="src s-f">Nguyên lý</span></p>
+
+<h2 id="h-tc">5. Tiếp cận chung tại giường</h2>
+<div class="flow">
+<div class="st"><b class="h">① KHU TRÚ HAY TOÀN THÂN?</b>Chỉ triệu chứng bàng quang, không sốt, không đau hông lưng → <strong>viêm bàng quang</strong> (mục 6). Có sốt, rét run, đau/ấn đau góc sườn sống, tụt áp, mê sảng → <strong>UTI toàn thân / cUTI</strong>. Nam giới có đau chậu/tầng sinh môn → nghĩ viêm tuyến tiền liệt. <span class="src s-b">EAU 2026 · Bảng 1</span> <span class="src s-a">IDSA 2025 · Hộp 1–2</span></div>
+<div class="ar"><span>nếu toàn thân</span></div>
+<div class="st"><b class="h">② BƯỚC 1 IDSA — MỨC ĐỘ NẶNG</b>Sepsis theo Sepsis-3 (SOFA tăng ≥ 2) hay không? Có sốc không? Đây là yếu tố quyết định phổ kháng sinh. <span class="src s-a">IDSA 2025 · Bước 1</span> Kèm theo: có <strong>nghi tắc nghẽn</strong> không (creatinin tăng so với nền, thiểu niệu, đau quặn, tiền sử sỏi) — UpToDate xếp tắc nghẽn chung nhóm với bệnh nặng vì nguy cơ mất bù rất cao. <span class="src s-c">UTD · Critical illness and/or urinary tract obstruction</span></div>
+<div class="ar"><span>đồng thời</span></div>
+<div class="st"><b class="h">③ BƯỚC 2 — NGUY CƠ KHÁNG THUỐC CỦA RIÊNG BỆNH NHÂN</b>Tránh kháng sinh mà bệnh nhân <strong>từng có mẫu cấy nước tiểu kháng</strong> (mẫu càng gần càng có giá trị). Tránh fluoroquinolon nếu đã <strong>dùng fluoroquinolon trong 12 tháng</strong>. <span class="src s-a">IDSA 2025 · Bước 2</span> EAU: không dùng fluoroquinolon theo kinh nghiệm ở bệnh nhân khoa Tiết niệu hoặc đã dùng trong <strong>6 tháng</strong>. <span class="grade">MẠNH</span> <span class="src s-b">EAU 2026 · 3.7</span></div>
+<div class="ar"></div>
+<div class="st"><b class="h">④ BƯỚC 3 — YẾU TỐ RIÊNG</b>Dị ứng, chống chỉ định (QT dài với fluoroquinolon, suy thận với aminoglycosid), tương tác thuốc (ciprofloxacin làm tăng nồng độ thuốc ức chế calcineurin ở người ghép thận). <span class="src s-a">IDSA 2025 · Bước 3</span> <span class="src s-d">VUNA 2020 · Ch.7 mục 4.6</span></div>
+<div class="ar"></div>
+<div class="st"><b class="h">⑤ BƯỚC 4 — KHÁNG SINH ĐỒ TẠI CHỖ (CHỈ KHI CÓ SEPSIS)</b>Chỉ dùng khi kháng sinh đồ là của <strong>cùng cơ sở</strong>, dữ liệu <strong>trong 12 tháng</strong>, đúng quần thể bệnh nhân. Chọn thuốc có tỷ lệ nhạy <strong>≥ 90% nếu sốc</strong>, <strong>≥ 80% nếu sepsis không sốc</strong>. Không sepsis: IDSA không khuyến cáo dựa vào kháng sinh đồ (tử vong ≤ 5%, tránh đẩy phổ rộng). <span class="src s-a">IDSA 2025 · Bước 4</span></div>
+<div class="ar"><span>cấy trước, cho kháng sinh ngay</span></div>
+<div class="st red"><b class="h">⑥ KIỂM SOÁT NGUỒN</b>Tắc nghẽn → giải áp khẩn (JJ hoặc mở thận ra da qua da); sonde → thay/rút; áp xe → dẫn lưu. Kháng sinh đơn thuần có thể thất bại nếu không xử lý bất thường đường tiết niệu. <span class="grade">MẠNH</span> <span class="src s-b">EAU 2026 · 3.7</span> <span class="src s-c">UTD · Addressing underlying urinary tract abnormalities</span></div>
+<div class="ar"><span>48–72 giờ</span></div>
+<div class="st grn"><b class="h">⑦ XUỐNG THANG → CHUYỂN UỐNG → DỪNG ĐÚNG HẠN</b>Có kháng sinh đồ: chuyển sang thuốc phổ hẹp hiệu quả, không giữ phổ rộng hết liệu trình. Cải thiện, uống được, có thuốc uống hiệu quả: chuyển uống. Tổng <strong>5–7 ngày</strong> fluoroquinolon hoặc <strong>7 ngày</strong> thuốc khác; nhiễm khuẩn huyết Gram âm 7 ngày. Không cải thiện: tìm thuốc không trúng vi khuẩn, ổ chưa kiểm soát, xem lại chẩn đoán. <span class="src s-a">IDSA 2025 · C; IV→PO; Thời gian</span></div>
+</div>
+
+<h2 id="h-vbq">6. Viêm bàng quang (UTI khu trú)</h2>
+<div class="rec"><span class="num">EAU 2026</span> Kê <strong>fosfomycin trometamol, pivmecillinam, nitrofurantoin hoặc nitroxolin</strong> là lựa chọn đầu tay cho viêm bàng quang ở nữ <span class="grade">MẠNH</span>. <strong>Không dùng aminopenicillin hoặc fluoroquinolon</strong> để điều trị viêm bàng quang <span class="grade">MẠNH</span>. Có thể dùng lựa chọn không kháng sinh ở người không cao tuổi, qua ra quyết định chung với bệnh nhân <span class="grade">MẠNH</span>. Cấy nước tiểu khi: nghi UTI toàn thân, không cải thiện hoặc tái phát trong 4 tuần, triệu chứng không điển hình, nguy cơ vi khuẩn kháng thuốc, có thai <span class="grade">MẠNH</span>. <span class="src s-b">EAU 2026 · 3.4</span></div>
+<div class="tbl-wrap"><table>
+<caption>Bảng 6. Phác đồ viêm bàng quang (EAU 2026, Bảng 3)</caption>
+<tr><th>Thuốc</th><th>Liều</th><th>Thời gian</th><th>Ghi chú</th></tr>
+<tr><td colspan="4"><strong>Đầu tay ở nữ</strong></td></tr>
+<tr><td>Fosfomycin trometamol</td><td>3 g</td><td>Liều duy nhất</td><td></td></tr>
+<tr><td>Nitrofurantoin vi tinh thể</td><td>50–100 mg × 4 lần/ngày</td><td>5 ngày</td><td rowspan="3">VUNA (Bảng 8.1, theo NICE): chỉ dùng khi eGFR &gt; 45 mL/phút. Tránh khi thiếu men G6PD và cuối thai kỳ</td></tr>
+<tr><td>Nitrofurantoin monohydrat/tinh thể lớn</td><td>100 mg × 2 lần/ngày</td><td>5 ngày</td></tr>
+<tr><td>Nitrofurantoin tinh thể lớn phóng thích kéo dài</td><td>100 mg × 2 lần/ngày</td><td>5 ngày</td></tr>
+<tr><td>Pivmecillinam</td><td>400 mg × 3 lần/ngày</td><td>3–5 ngày</td><td></td></tr>
+<tr><td>Nitroxolin</td><td>250 mg × 3 lần/ngày</td><td>5 ngày</td><td>Mới so với VUNA 2020</td></tr>
+<tr><td colspan="4"><strong>Thay thế</strong></td></tr>
+<tr><td>Cefadroxil</td><td>500 mg × 2 lần/ngày</td><td>3 ngày</td><td></td></tr>
+<tr><td>Cefpodoxim</td><td>100 mg × 2 lần/ngày</td><td>3 ngày</td><td></td></tr>
+<tr><td>Trimethoprim</td><td>200 mg × 2 lần/ngày</td><td>5 ngày</td><td rowspan="2">Chỉ khi tỷ lệ <em>E. coli</em> kháng tại chỗ &lt; 20%. Trimethoprim: không dùng 3 tháng đầu thai kỳ; TMP-SMX: không dùng 3 tháng cuối</td></tr>
+<tr><td>TMP-SMX</td><td>160/800 mg × 2 lần/ngày</td><td>3 ngày</td></tr>
+<tr><td colspan="4"><strong>Nam giới</strong></td></tr>
+<tr><td>TMP-SMX</td><td>160/800 mg × 2 lần/ngày</td><td>7 ngày</td><td>Nitrofurantoin chỉ dùng ở nam trẻ khi chắc tuyến tiền liệt không bị ảnh hưởng (chưa có dữ liệu về thời gian)</td></tr>
+<tr><td colspan="4"><span class="src s-b">EAU 2026 · Bảng 3</span> <span class="src s-d">VUNA 2020 · Ch.6 mục 1.2, 4; Bảng 8.1</span></td></tr>
+</table></div>
+<p><em>Vì sao không dùng fluoroquinolon và aminopenicillin cho viêm bàng quang?</em> Aminopenicillin: <em>E. coli</em> kháng cao trên toàn thế giới và thúc đẩy chọn lọc vi khuẩn sinh β-lactamase phổ rộng. Fluoroquinolon: còn hiệu quả nhưng gây <strong>"tổn hại phụ cận"</strong> (collateral damage) — tác động mạnh lên hệ vi khuẩn ruột, chọn lọc vi khuẩn kháng thuốc, nên <strong>để dành</strong> cho viêm thận bể thận, nơi chúng thật sự cần. Nitrofurantoin và fosfomycin ít ảnh hưởng hệ vi khuẩn ruột và <em>E. coli</em> vẫn còn nhạy cao. <span class="src s-d">VUNA 2020 · Ch.3 mục 2.5; Ch.6 mục 1.2</span></p>
+<p><strong>Nam giới</strong>: viêm bàng quang đơn thuần không liên quan tuyến tiền liệt ít gặp, nên cần thuốc thấm vào mô tuyến tiền liệt (TMP-SMX hoặc fluoroquinolon theo kháng sinh đồ), ít nhất <strong>7 ngày</strong>. <span class="src s-d">VUNA 2020 · Ch.6 mục 4</span> IDSA 2025 xếp viêm bàng quang không sốt ở nam vào uUTI — tức là không mặc định điều trị như cUTI, nhưng luôn phải nghĩ tới viêm tuyến tiền liệt. <span class="src s-a">IDSA 2025 · Hộp 2</span> <span class="src s-c">UTD · Terminology</span></p>
+
+<h3 id="h-tp">6.1. Viêm bàng quang tái phát ở nữ — dự phòng theo thứ tự</h3>
+<p>Định nghĩa: ≥ 3 lần/năm hoặc ≥ 2 lần trong 6 tháng; chẩn đoán bằng cấy nước tiểu. <span class="src s-d">VUNA 2020 · Ch.6 mục 5</span> Thứ tự: <strong>tư vấn và thay đổi hành vi → biện pháp không kháng sinh → kháng sinh dự phòng</strong>. <span class="src s-d">VUNA 2020 · Ch.6 mục 5</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 7. Dự phòng viêm bàng quang tái phát (EAU 2026, mục 3.5)</caption>
+<tr><th>Biện pháp</th><th>Độ mạnh</th></tr>
+<tr><td>Estrogen đặt âm đạo ở phụ nữ sau mãn kinh</td><td><span class="grade">MẠNH</span></td></tr>
+<tr><td>Methenamin hippurat (nữ không có bất thường đường tiết niệu)</td><td><span class="grade">MẠNH</span></td></tr>
+<tr><td>Chế phẩm nam việt quất (cranberry) — giải thích bằng chứng thấp, kết quả trái ngược</td><td><span class="grade">MẠNH</span> (về việc tư vấn)</td></tr>
+<tr><td>Kháng sinh dự phòng liên tục hoặc sau giao hợp, khi biện pháp không kháng sinh thất bại</td><td><span class="grade">MẠNH</span></td></tr>
+<tr><td>Bệnh nhân tự khởi trị đợt ngắn (người tuân thủ tốt)</td><td><span class="grade">MẠNH</span></td></tr>
+<tr><td>Uống nhiều nước (tiền mãn kinh); điều hoà miễn dịch (trong thử nghiệm lâm sàng); men vi sinh; D-mannose; xyloglucan + hibiscus + keo ong; thảo dược; bơm acid hyaluronic ± chondroitin sulfat vào bàng quang</td><td><span class="grade" style="background:#6B6862">YẾU</span></td></tr>
+<tr><td>Không thăm dò mở rộng thường quy (soi bàng quang, siêu âm) ở phụ nữ &lt; 40 tuổi không yếu tố nguy cơ</td><td><span class="grade" style="background:#6B6862">YẾU</span></td></tr>
+<tr><td colspan="2">Liều dự phòng (VUNA, theo EAU 2020): nitrofurantoin 50–100 mg/ngày; fosfomycin trometamol 3 g mỗi 10 ngày; trimethoprim 100 mg/ngày; khi có thai: cephalexin 125–250 mg hoặc cefaclor 250 mg/ngày. Thời gian 3–6 tháng. <span class="src s-d">VUNA 2020 · Ch.6 mục 5</span> <span class="src s-b">EAU 2026 · 3.5</span></td></tr>
+</table></div>
+<p style="font-size:14px">Lưu ý: bản VUNA ghi "phụ nữ &gt; 40 tuổi" ở khuyến cáo không thăm dò mở rộng; nguyên bản EAU là <strong>dưới 40 tuổi</strong> (người trẻ ít có nguyên nhân cấu trúc). <span class="src s-d">VUNA 2020 · Bảng 6.3</span> <span class="src s-b">EAU 2026 · 3.5</span></p>
+
+<h2 id="h-vtbt">7. Viêm thận bể thận / cUTI không sepsis</h2>
+<h3 id="h-nv">7.1. Ngoại trú hay nhập viện</h3>
+<p>Nhập viện khi: sepsis hoặc bệnh nặng; sốt cao kéo dài (&gt; 38,4 °C) hoặc đau nhiều; suy kiệt rõ; không uống được nước hay thuốc; <strong>nghi tắc nghẽn</strong>; lo ngại tuân thủ. Còn lại có thể điều trị ngoại trú, kể cả sau khi bù dịch và cho kháng sinh tại cấp cứu — trong một nghiên cứu, theo dõi 12 giờ ở cấp cứu với kháng sinh tĩnh mạch rồi về uống thành công ở 97% bệnh nhân. <span class="src s-c">UTD · Indications for hospitalization</span> VUNA bổ sung: viêm thận bể thận trên cơ địa suy giảm miễn dịch, HIV, ung thư, suy thận nên nhập viện. <span class="src s-d">VUNA 2020 · Ch.3 mục 2.5</span></p>
+
+<h3 id="h-ngt">7.2. Ngoại trú</h3>
+<div class="rec"><span class="num">EAU 2026</span> Viêm thận bể thận không cần nhập viện: <strong>fluoroquinolon ngắn ngày</strong> là đầu tay <span class="grade">MẠNH</span>. Không dùng nitrofurantoin, fosfomycin uống, pivmecillinam <span class="grade">MẠNH</span>. <span class="src s-b">EAU 2026 · 3.6</span></div>
+<div class="rec"><span class="num">IDSA 2025</span> Đường uống, không sepsis: ưu tiên <strong>fluoroquinolon hoặc TMP-SMX</strong>; thay thế: amoxicillin–clavulanat hoặc cephalosporin uống (có điều kiện). <span class="src s-a">IDSA 2025 · Bảng 1.1</span></div>
+<div class="tbl-wrap"><table>
+<caption>Bảng 8. Kháng sinh uống cho viêm thận bể thận — đặt cạnh nhau</caption>
+<tr><th>Thuốc</th><th>EAU 2026 (Bảng 5)</th><th>UpToDate / IDSA 2025</th><th>Sinh khả dụng / thải qua nước tiểu (IDSA Bảng 1.2)</th></tr>
+<tr><td>Ciprofloxacin</td><td>500–750 mg × 2/ngày, 7 ngày; chỉ khi kháng fluoroquinolon tại chỗ &lt; 10%</td><td>500–750 mg × 2/ngày (hoặc 1.000 mg phóng thích kéo dài × 1/ngày), 5–7 ngày</td><td>70% / 40–50%</td></tr>
+<tr><td>Levofloxacin</td><td>Chuẩn 500 mg × 1/ngày; liều cao 500 mg × 2/ngày; 5 ngày</td><td>500–750 mg × 1/ngày, 5–7 ngày</td><td>99% / 64–100%</td></tr>
+<tr><td>TMP-SMX</td><td>160/800 mg × 2/ngày, <strong>14 ngày</strong>; nếu dùng kinh nghiệm phải tiêm trước 1 liều kháng sinh tác dụng kéo dài (vd ceftriaxon)</td><td>160/800 mg × 2/ngày, <strong>7 ngày</strong></td><td>70–90% / SMX 84%, TMP 66%</td></tr>
+<tr><td>Cefpodoxim</td><td>200 mg × 2/ngày, 10 ngày (kèm liều tiêm đầu)</td><td>200–400 mg × 2/ngày, 7 ngày</td><td>50% / 80%</td></tr>
+<tr><td>Ceftibuten</td><td>400 mg × 1/ngày, 10 ngày (kèm liều tiêm đầu)</td><td>400 mg/ngày hoặc 200 mg × 2/ngày</td><td>75–90% / 73%</td></tr>
+<tr><td>Cefixim</td><td>—</td><td>400 mg × 1/ngày, 7 ngày</td><td>50% / 50%</td></tr>
+<tr><td>Cefuroxim</td><td>—</td><td>500 mg × 2/ngày, 7 ngày</td><td>52% / 90%</td></tr>
+<tr><td>Cefadroxil</td><td>—</td><td>1 g × 2/ngày, 7 ngày</td><td>—</td></tr>
+<tr><td>Amoxicillin–clavulanat</td><td>—</td><td>875 mg × 2–3 lần/ngày, 7 ngày</td><td>amox 80% / 50–70%</td></tr>
+<tr><td>Cephalexin</td><td>—</td><td>500–1.000 mg mỗi 6 giờ (IDSA)</td><td>90% / 90%</td></tr>
+<tr><td colspan="4"><span class="src s-b">EAU 2026 · Bảng 5</span> <span class="src s-c">UTD · Low risk of MDR infection</span> <span class="src s-a">IDSA 2025 · Bảng 1.2</span></td></tr>
+</table></div>
+<p><strong>Không dùng</strong>: moxifloxacin (nồng độ trong nước tiểu thấp) <span class="src s-c">UTD · Outpatients</span> <span class="src s-d">VUNA 2020 · Bảng 3.1</span>; cefdinir (sinh khả dụng thấp, chỉ 10–20% vào nước tiểu) <span class="src s-c">UTD · Low risk of MDR infection</span>. IDSA xếp amoxicillin, cefadroxil, cefaclor, cefdinir vào nhóm dữ liệu hạn chế; nếu không còn lựa chọn khác nên hội chẩn dược sĩ lâm sàng. <span class="src s-a">IDSA 2025 · Bảng 1.2</span></p>
+<p><em>Vì sao β-lactam uống cần "liều tiêm mồi"?</em> Cephalosporin uống đạt nồng độ máu và nước tiểu <strong>thấp hơn nhiều</strong> cephalosporin tiêm <span class="src s-d">VUNA 2020 · Ch.6 mục 6.2</span>, và β-lactam là thuốc phụ thuộc thời gian (cần T &gt; MIC). Một liều ceftriaxon (thời gian bán thải dài) giúp bảo đảm có thuốc hiệu quả trong 24 giờ đầu khi chưa biết kháng sinh đồ. UpToDate dùng liều tiêm mồi khi: dùng thuốc uống <strong>không phải</strong> fluoroquinolon, hoặc tỷ lệ <em>E. coli</em> kháng fluoroquinolon trong cộng đồng &gt; 10%. Thuốc chọn: <strong>ceftriaxon 1–2 g TM/TB</strong>; ertapenem 1 g nếu dị ứng hoặc dự đoán kháng ceftriaxon; gentamicin/tobramycin 5–7 mg/kg khi không dùng được hai thuốc trên. Một thử nghiệm ở phụ nữ khoẻ mạnh: ceftriaxon 1 liều rồi cefixim uống hiệu quả tương đương ceftriaxon suốt đợt. <span class="src s-c">UTD · Additional considerations</span></p>
+<div class="box"><div class="box-title">NGOẠI TRÚ CÓ NGUY CƠ VI KHUẨN ĐA KHÁNG</div>
+Liều đầu <strong>ertapenem 1 g TM hoặc TB</strong> (plazomicin là lựa chọn khác, ít kinh nghiệm). Sau đó: nếu không chống chỉ định và không dùng/không có mẫu kháng fluoroquinolon trong 3 tháng → ciprofloxacin hoặc levofloxacin uống 5–7 ngày; nếu không → <strong>tiếp tục ertapenem 1 g/ngày</strong> (TM/TB ngoại trú) đến khi có kháng sinh đồ. <span class="src s-c">UTD · High risk of MDR infection</span><br>Ghi chú Việt Nam: ở nơi ESBL &gt; 50%, nhóm "nguy cơ đa kháng" chiếm tỷ lệ lớn bệnh nhân từng nằm viện hoặc dùng kháng sinh gần đây. <span class="src s-f">Nguyên lý</span></div>
+<p><strong>Theo dõi</strong>: bệnh nhân viêm thận bể thận điều trị ngoại trú cần được liên lạc (gặp hoặc gọi điện) trong <strong>48–72 giờ</strong>. Xấu đi, không đỡ sau 48–72 giờ, hoặc tái phát trong vài tuần → cấy lại, chụp CT tìm tắc nghẽn, áp xe, sỏi nhiễm khuẩn, viêm thận bể thận sinh khí hoặc u hạt vàng. Có tiểu máu lúc đầu → làm lại tổng phân tích nước tiểu sau vài tuần. <span class="src s-c">UTD · Follow-up</span></p>
+
+<h3 id="h-nt">7.3. Nội trú, không sepsis, không tắc nghẽn</h3>
+<div class="rec"><span class="num">IDSA 2025 · khuyến cáo b</span> cUTI <strong>không</strong> nhiễm khuẩn huyết/sepsis: gợi ý khởi trị bằng <strong>cephalosporin thế hệ 3 hoặc 4, piperacillin–tazobactam, hoặc fluoroquinolon</strong>, theo tiếp cận 4 bước, <strong>thay vì carbapenem</strong>, thuốc thế hệ mới hay aminoglycosid cổ điển (có điều kiện; chắc chắn rất thấp đến trung bình). <span class="src s-a">IDSA 2025 · A(b)</span></div>
+<div class="tbl-wrap"><table>
+<caption>Bảng 9. Phác đồ tĩnh mạch kinh nghiệm theo nguy cơ đa kháng (UpToDate, thống nhất với IDSA)</caption>
+<tr><th>Tình huống</th><th>Phác đồ</th></tr>
+<tr><td><strong>Không</strong> yếu tố nguy cơ đa kháng</td><td><strong>Ceftriaxon 1–2 g TM × 1 lần/ngày</strong> (an toàn, phổ hẹp). Fluoroquinolon uống/TM là lựa chọn hợp lý nếu không có mẫu kháng fluoroquinolon trong 3 tháng và tỷ lệ <em>E. coli</em> kháng fluoroquinolon cộng đồng không vượt 10%</td></tr>
+<tr><td>Nghi <em>Enterococcus</em> (mẫu cấy cũ, Gram dương cầu đôi/chuỗi)</td><td>Piperacillin–tazobactam (ceftriaxon không có tác dụng trên enterococci)</td></tr>
+<tr><td>Nghi MRSA / VRE</td><td>Thêm vancomycin (MRSA) hoặc linezolid/daptomycin (VRE) vào thuốc chống Gram âm</td></tr>
+<tr><td>Nguy cơ <em>P. aeruginosa</em> (mẫu cấy cũ, sốt giảm bạch cầu)</td><td>Piperacillin–tazobactam, cefepim hoặc fluoroquinolon</td></tr>
+<tr><td><strong>Có ≥ 1</strong> yếu tố nguy cơ đa kháng</td><td><strong>Piperacillin–tazobactam</strong> 3,375 g TM mỗi 6 giờ hoặc 4,5 g mỗi 8 giờ; hoặc <strong>cefepim</strong> 1–2 g mỗi 12 giờ; hoặc carbapenem (imipenem 500 mg mỗi 6 giờ / 1 g mỗi 8 giờ, meropenem 1 g mỗi 8 giờ). Dành carbapenem khi không dùng được thuốc khác. Tiền sử vi khuẩn kháng nhiều nhóm: cefepim 2 g mỗi 8 giờ hoặc meropenem 2 g mỗi 8 giờ. Ceftazidim 2 g mỗi 8 giờ là thuốc chống <em>Pseudomonas</em> khác</td></tr>
+<tr><td>Nhiễm ESBL trong <strong>3 tháng</strong> gần đây</td><td>Chọn theo kháng sinh đồ cũ (còn nhạy piperacillin–tazobactam hoặc cefepim thì dùng); bệnh nhân nặng hơn → ưu tiên carbapenem đến khi có kết quả mới</td></tr>
+<tr><td>Nghi kháng carbapenem</td><td>Thuốc thế hệ mới (vd cefepim–enmetazobactam, plazomicin, fosfomycin TM) + <strong>hội chẩn Truyền nhiễm</strong>. Xem <a href="gram-am-da-khang-idsa-2026-escmid.html">chuyên đề Gram âm đa kháng</a></td></tr>
+<tr><td colspan="2"><span class="src s-c">UTD · Other hospitalized patients</span></td></tr>
+</table></div>
+<div class="tbl-wrap"><table>
+<caption>Bảng 10. EAU 2026 — phác đồ tĩnh mạch cho viêm thận bể thận (Bảng 6), so với VUNA 2020 (Bảng 6.7)</caption>
+<tr><th>Bậc</th><th>Thuốc</th><th>EAU 2026</th><th>VUNA 2020 (theo EAU 2020)</th></tr>
+<tr><td rowspan="4">Đầu tay</td><td>Ciprofloxacin</td><td>400 mg × 2/ngày</td><td>400 mg × 2/ngày</td></tr>
+<tr><td>Levofloxacin</td><td>Chuẩn 500 mg × 1/ngày; cao 500 mg × 2/ngày</td><td>750 mg × 1/ngày</td></tr>
+<tr><td>Cefotaxim</td><td>2 g × 3/ngày (chưa nghiên cứu đơn trị)</td><td>2 g × 3/ngày</td></tr>
+<tr><td>Ceftriaxon</td><td><strong>2 g</strong> × 1/ngày; cao 2 g × 2/ngày</td><td>1–2 g × 1/ngày</td></tr>
+<tr><td rowspan="4">Hàng hai</td><td>Cefepim</td><td>1 g × 3/ngày hoặc 2 g × 2/ngày; cao 2 g × 3/ngày</td><td>1–2 g × 2/ngày</td></tr>
+<tr><td>Piperacillin–tazobactam</td><td>4,5 g × 3/ngày; cao 4,5 g × 4/ngày, ưu tiên truyền kéo dài</td><td>2,5–4,5 g × 3/ngày</td></tr>
+<tr><td>Gentamicin</td><td><strong>6–7 mg/kg</strong> × 1/ngày, theo dõi chức năng thận và nồng độ</td><td>5 mg/kg/ngày</td></tr>
+<tr><td>Amikacin</td><td><strong>25–30 mg/kg</strong> × 1/ngày, theo dõi chức năng thận và nồng độ</td><td>15 mg/kg/ngày</td></tr>
+<tr><td rowspan="2">Hàng cuối (nghi đa kháng)</td><td>Imipenem–cilastatin; meropenem</td><td>0,5–1 g × 4/ngày; meropenem 1 g × 3/ngày</td><td>0,5 g × 3/ngày; 1 g × 3/ngày — chỉ khi cấy ra vi khuẩn đa kháng</td></tr>
+<tr><td>Ceftolozane–tazobactam; ceftazidime–avibactam; cefiderocol; meropenem–vaborbactam; plazomicin</td><td>1,5 g × 3; 2,5 g × 3; 2 g × 3; 2 g × 3; 15 mg/kg × 1</td><td>Hai thuốc đầu xếp hàng hai</td></tr>
+<tr><td colspan="4"><span class="src s-b">EAU 2026 · Bảng 6</span> <span class="src s-d">VUNA 2020 · Bảng 6.7</span></td></tr>
+</table></div>
+<p><em>Vì sao EAU 2026 tăng liều?</em> EAU 2026 ghi rõ có "rà soát và cập nhật liều kháng sinh". Cách ghi "liều chuẩn / liều cao" và các con số (gentamicin 6–7 mg/kg, amikacin 25–30 mg/kg, ceftriaxon 2 g) trùng với bảng liều của EUCAST (European Committee on Antimicrobial Susceptibility Testing — Uỷ ban châu Âu về thử nghiệm tính nhạy cảm kháng sinh), tức là liều mà điểm gãy nhạy cảm được xây dựng dựa trên. Kháng sinh đồ báo "nhạy" chỉ có nghĩa khi dùng đúng liều đó. <span class="src s-b">EAU 2026 · 1.4.1</span> <span class="src s-f">Nguyên lý</span> Aminoglycosid dùng 1 lần/ngày vì tác dụng phụ thuộc <strong>nồng độ đỉnh</strong> (C<sub>max</sub>/MIC) và có hiệu ứng hậu kháng sinh, còn độc thận phụ thuộc thời gian nồng độ đáy cao. <span class="src s-f">Nguyên lý</span></p>
+
+<h2 id="h-sep">8. UTI toàn thân nặng: sepsis, sốc nhiễm khuẩn, tắc nghẽn (nhiễm khuẩn huyết nguồn tiết niệu)</h2>
+<div class="rec"><span class="num">IDSA 2025 · khuyến cáo a</span> cUTI <strong>có</strong> sepsis (có hoặc không sốc): gợi ý khởi trị bằng <strong>cephalosporin thế hệ 3 hoặc 4, carbapenem, piperacillin–tazobactam, hoặc fluoroquinolon</strong>, chọn theo 4 bước, thay vì β-lactam/ức chế β-lactamase mới, cefiderocol, plazomicin hay aminoglycosid cổ điển (có điều kiện; rất thấp đến trung bình). Ở bệnh nhân sepsis <strong>chưa chắc nguồn tiết niệu</strong> hoặc nghi <em>P. aeruginosa</em>, <em>Enterococcus</em>, MRSA: cân nhắc phủ rộng hơn. <span class="src s-a">IDSA 2025 · A(a)</span></div>
+<div class="rec"><span class="num">EAU 2026 · mục 3.7</span> Kháng sinh TM kinh nghiệm cho UTI toàn thân: <strong>amoxicillin + aminoglycosid</strong>; <strong>cephalosporin thế hệ 2 + aminoglycosid</strong>; hoặc <strong>cephalosporin thế hệ 3</strong> <span class="grade">MẠNH</span>. Ciprofloxacin chỉ khi kháng tại chỗ &lt; 10% và (chống chỉ định cephalosporin thế hệ 3/aminoglycosid hoặc quá mẫn β-lactam) <span class="grade">MẠNH</span>. Không dùng fluoroquinolon kinh nghiệm ở bệnh nhân khoa Tiết niệu hoặc đã dùng trong 6 tháng <span class="grade">MẠNH</span>. Xử trí triệt để bất thường tiết niệu/yếu tố nguy cơ <span class="grade">MẠNH</span>. Mục 3.9 (Urosepsis) đang được viết lại cho bản 2027; tạm thời dẫn chiếu Surviving Sepsis Campaign 2021. <span class="src s-b">EAU 2026 · 3.7, 3.9</span></div>
+<div class="rec"><span class="num">UpToDate</span> Bệnh nặng (sepsis nặng, cần ICU), xấu đi khi đang điều trị, hoặc <strong>nghi tắc nghẽn</strong>: nếu tỷ lệ vi khuẩn đa kháng (nhất là ESBL) trong cộng đồng <strong>không được biết là thấp</strong> (&lt; 10%) → <strong>carbapenem chống Pseudomonas + vancomycin</strong>: imipenem 500 mg TM mỗi 6 giờ hoặc 1 g mỗi 8 giờ, hoặc meropenem 1 g mỗi 8 giờ (<strong>2 g mỗi 8 giờ</strong> nếu từng nhiễm ESBL hoặc vi khuẩn kháng cao); vancomycin để phủ MRSA (daptomycin, linezolid là thay thế). Nơi tỷ lệ đa kháng thấp → phác đồ hẹp theo nguy cơ cá nhân. IDSA đề xuất ngưỡng kháng &lt; 10% nếu sốc, &lt; 20% nếu sepsis không sốc. <span class="src s-c">UTD · Critical illness and/or urinary tract obstruction</span></div>
+<p><em>Vì sao ba hướng dẫn khác nhau, và áp dụng thế nào ở Việt Nam?</em></p>
+<ul>
+<li><strong>Logic chung</strong>: ở bệnh nhân sốc, cái giá của một liều kháng sinh không trúng vi khuẩn là tử vong, nên chấp nhận phổ rộng <strong>trong 48–72 giờ</strong> rồi xuống thang; ở bệnh nhân không sepsis (tử vong ≤ 5%), cái giá đó thấp, nên ưu tiên phổ hẹp để bảo vệ hệ sinh thái. <span class="src s-a">IDSA 2025 · Bước 4</span> <span class="src s-c">UTD · Critical illness</span></li>
+<li><strong>EAU</strong> vẫn giữ phác đồ "β-lactam + aminoglycosid" và cephalosporin thế hệ 3 — phù hợp châu Âu, nơi tỷ lệ ESBL thấp hơn. Aminoglycosid đậm đặc ở vỏ thận và nước tiểu, thường còn tác dụng trên <em>E. coli</em> sinh ESBL, nên phối hợp này "mở rộng phổ" mà không cần carbapenem. <span class="src s-f">Nguyên lý</span></li>
+<li><strong>Việt Nam</strong> (ESBL 50–65%, Bảng 4): ceftriaxon đơn độc khó đạt ngưỡng nhạy ≥ 90% (sốc) hay ≥ 80% (sepsis) của IDSA. Hai cách hợp lý, chọn theo kháng sinh đồ bệnh viện: (1) <strong>carbapenem</strong> (meropenem/imipenem) cho sốc hoặc tắc nghẽn; (2) <strong>cephalosporin thế hệ 3 + amikacin</strong> khi amikacin còn nhạy cao tại chỗ (VUNA ghi amikacin còn hiệu quả ở <em>E. coli</em> phân lập từ bệnh nhân ĐTĐ) và chức năng thận cho phép. Aminoglycosid <strong>không dùng đơn độc</strong> trong nhiễm khuẩn huyết nguồn tiết niệu. <span class="src s-d">VUNA 2020 · Ch.7 mục 4.4; Bảng 9.7</span> <span class="src s-f">Nguyên lý</span></li>
+<li><strong>Ertapenem</strong> không phủ <em>Pseudomonas</em> và <em>Enterococcus</em> <span class="src s-d">VUNA 2020 · Bảng 3.1</span>; với bệnh nhân sốc, UpToDate chọn carbapenem <strong>chống Pseudomonas</strong> (meropenem, imipenem). <span class="src s-c">UTD · Critical illness</span></li>
+</ul>
+<div class="tbl-wrap"><table>
+<caption>Bảng 11. Liều tĩnh mạch đã dùng trong thử nghiệm cUTI (IDSA 2025, Bảng 2.1 — chức năng thận bình thường)</caption>
+<tr><th>Thuốc</th><th>Liều</th><th>Thuốc</th><th>Liều</th></tr>
+<tr><td>Ceftriaxon</td><td>1–2 g mỗi ngày</td><td>Ertapenem</td><td>1 g mỗi ngày</td></tr>
+<tr><td>Cefotaxim</td><td>1–2 g mỗi 8 giờ</td><td>Meropenem</td><td>1 g mỗi 8 giờ</td></tr>
+<tr><td>Ceftazidim</td><td>1–2 g mỗi 8 giờ</td><td>Imipenem–cilastatin</td><td>500 mg mỗi 6 giờ hoặc 1 g mỗi 8 giờ</td></tr>
+<tr><td>Cefepim</td><td>1–2 g mỗi 8–12 giờ</td><td>Imipenem–cilastatin–relebactam</td><td>500/125 mg mỗi 6 giờ</td></tr>
+<tr><td>Piperacillin–tazobactam</td><td>4,5 g mỗi 8 giờ</td><td>Meropenem–vaborbactam</td><td>2 g/2 g mỗi 8 giờ (truyền 3 giờ)</td></tr>
+<tr><td>Cefepime–enmetazobactam</td><td>2 g/0,5 g mỗi 8 giờ (truyền 2 giờ)</td><td>Ceftazidime–avibactam</td><td>2,5 g mỗi 8 giờ (truyền 2 giờ)</td></tr>
+<tr><td>Ceftolozane–tazobactam</td><td>1,5 g mỗi 8 giờ</td><td>Cefiderocol</td><td>2 g mỗi 8 giờ (truyền 3 giờ)</td></tr>
+<tr><td>Fosfomycin TM</td><td>6 g mỗi 8 giờ</td><td>Plazomicin</td><td>10–15 mg/kg mỗi ngày</td></tr>
+<tr><td colspan="4"><span class="src s-a">IDSA 2025 · Bảng 2.1</span> — liều cho aminoglycosid cổ điển: xem Bảng 10 (EAU)</td></tr>
+</table></div>
+
+<h3 id="h-ksn">8.1. Kiểm soát nguồn và hồi sức</h3>
+<ul>
+<li>Kháng sinh trong <strong>vòng 1 giờ</strong> kể từ khi nghĩ tới nhiễm khuẩn huyết nguồn tiết niệu, liều cao, hiệu chỉnh theo mức lọc cầu thận; cấy nước tiểu, máu (và dịch dẫn lưu) trước nhưng không được làm chậm kháng sinh. <span class="src s-d">VUNA 2020 · Ch.9 mục 4.2, 7.1</span></li>
+<li><strong>Dẫn lưu áp xe, giải phóng tắc nghẽn, loại bỏ dị vật nhiễm khuẩn là chiến lược quan trọng nhất</strong>, phải làm ngay. <span class="src s-d">VUNA 2020 · Ch.9 mục 7.2</span> Hai cách giải áp khẩn: <strong>đặt stent niệu quản (JJ)</strong> hoặc <strong>mở thận ra da qua da</strong>; điều trị triệt để (lấy sỏi) làm thì hai, sau khi bệnh nhân ổn và hết đợt kháng sinh. Sau giải áp phải gửi cấy nước tiểu và máu. <span class="src s-d">VUNA 2020 · Ch.7 mục 4.2</span></li>
+<li>Bệnh nhân nặng có nghi tắc nghẽn cần <strong>chụp hình ảnh khẩn</strong>. <span class="src s-c">UTD · Imaging</span></li>
+<li>Hồi sức: dịch tinh thể, noradrenalin, hydrocortison khi dịch và vận mạch không đạt HA trung bình 65 mmHg… theo Surviving Sepsis Campaign. Xem <a href="sepsis-soc-nhiem-khuan-ssc-2026.html">chuyên đề Sepsis (SSC 2026)</a> trong thư viện. <span class="src s-d">VUNA 2020 · Ch.9 mục 8</span> <span class="src s-e">SSC 2026</span></li>
+</ul>
+<div class="warn"><strong>Đọc VUNA Bảng 9.7 cho đúng.</strong> Bảng ghi "Gentamicin 5 g/ngày", "Amikacin 15 g/ngày" — là <strong>lỗi đơn vị</strong>, đúng phải là <strong>mg/kg/ngày</strong> (chú thích cùng bảng: không dùng đơn độc). Liều hiện hành của EAU 2026 cao hơn: gentamicin 6–7 mg/kg, amikacin 25–30 mg/kg × 1 lần/ngày, có theo dõi nồng độ. <span class="src s-d">VUNA 2020 · Bảng 9.7</span> <span class="src s-b">EAU 2026 · Bảng 6</span></div>
+
+<h2 id="h-dich">9. Điều trị đích theo tác nhân (khi có kháng sinh đồ)</h2>
+<div class="rec"><span class="num">IDSA 2025 · C</span> Khi đã có kết quả cấy và kháng sinh đồ, gợi ý chuyển sang <strong>kháng sinh đích phổ hẹp có hiệu quả</strong>, thay vì tiếp tục phác đồ kinh nghiệm phổ rộng hết liệu trình (có điều kiện; thấp). <span class="src s-a">IDSA 2025 · C</span></div>
+<div class="tbl-wrap"><table>
+<caption>Bảng 12. Chọn thuốc theo tác nhân</caption>
+<tr><th>Tác nhân</th><th>Lựa chọn</th><th>Nguồn</th></tr>
+<tr><td><strong>Enterobacterales nhạy</strong> (<em>E. coli</em>, <em>K. pneumoniae</em>, <em>P. mirabilis</em>)</td><td>Uống: levofloxacin 500–750 mg/ngày, ciprofloxacin 500–750 mg × 2/ngày, TMP-SMX 160/800 mg × 2/ngày. β-lactam uống (amoxicillin–clavulanat, cefpodoxim, cefixim, cefuroxim, cefadroxil) khi đã có kháng sinh đồ nhạy và không dùng được các thuốc trên. Chuyển uống được kể cả khi có nhiễm khuẩn huyết Gram âm từ nguồn tiết niệu</td><td><span class="src s-c">UTD · Regimen selection</span></td></tr>
+<tr><td><strong>Sinh ESBL</strong></td><td>Còn nhạy fluoroquinolon hoặc TMP-SMX → dùng uống. Kháng hết thuốc uống thường dùng → <strong>tebipenem pivoxil 600 mg uống mỗi 6 giờ</strong> (nếu có; dành cho người không còn lựa chọn uống nào khác và nếu không sẽ phải đặt catheter hoặc nằm viện kéo dài) hoặc thuốc tiêm phổ hẹp nhất còn hiệu quả, thường là carbapenem. Đã đỡ với piperacillin–tazobactam/cefepim rồi mới biết ESBL, <strong>không có nhiễm khuẩn huyết</strong>: UpToDate cho phép không đổi sang carbapenem</td><td><span class="src s-c">UTD · Resistant isolates</span></td></tr>
+<tr><td><em>P. aeruginosa</em></td><td>Theo kháng sinh đồ; ciprofloxacin/levofloxacin là thuốc uống duy nhất có tác dụng. DTR-<em>Pseudomonas</em>: xem <a href="gram-am-da-khang-idsa-2026-escmid.html">chuyên đề Gram âm đa kháng</a></td><td><span class="src s-c">UTD · Directed therapy</span></td></tr>
+<tr><td><em>Staphylococcus</em></td><td>TMP-SMX 160/800 mg × 2/ngày, hoặc cefadroxil 1 g × 2/ngày nếu nhạy methicillin. <em>S. aureus</em> trong nước tiểu → <strong>cấy máu 2 bộ</strong> (đường tiết niệu có thể là nguồn hoặc là nơi bị gieo từ máu)</td><td><span class="src s-c">UTD · Staphylococcus</span></td></tr>
+<tr><td><em>Enterococcus</em></td><td><strong>Amoxicillin</strong> 500 mg mỗi 8 giờ hoặc 875 mg × 2/ngày nếu nhạy (một số tác giả dùng liều cao hơn). Cephalosporin không có tác dụng</td><td><span class="src s-c">UTD · Enterococcus</span> <span class="src s-d">VUNA 2020 · Bảng 3.1</span></td></tr>
+<tr><td><em>Aerococcus</em></td><td>Thường nhạy amoxicillin; kháng fluoroquinolon và TMP-SMX cao, chỉ dùng khi có kháng sinh đồ</td><td><span class="src s-c">UTD · Aerococcus</span></td></tr>
+<tr><td><em>Candida</em></td><td>UTI khu trú: fluconazol uống <strong>2 tuần</strong> <span class="grade">MẠNH</span>; có thể ngắn hơn nếu không yếu tố nguy cơ. Thay sonde/stent. Kháng fluconazol: amphotericin B deoxycholat (bơm bàng quang hoặc TM), flucytosin, caspofungin. Cấy định danh loài và làm kháng nấm đồ</td><td><span class="src s-b">EAU 2026 · 3.17</span></td></tr>
+</table></div>
+<div class="warn"><strong>Hai chỗ chưa thống nhất với ESBL.</strong> ① UpToDate chấp nhận giữ piperacillin–tazobactam/cefepim cho ESBL đường tiết niệu khi đã đỡ và không nhiễm khuẩn huyết, trong khi hướng dẫn IDSA 2026 về vi khuẩn kháng thuốc gợi ý <strong>không dùng cefepim</strong> cho cUTI do ESBL-E (xem <a href="gram-am-da-khang-idsa-2026-escmid.html">chuyên đề Gram âm đa kháng</a> trong thư viện). ② <strong>Fosfomycin uống làm thuốc xuống thang</strong>: hai RCT gần đây thấy không thua kém sau 3–7 ngày TM, nhưng định nghĩa cUTI rộng và có báo cáo tái phát cao hơn; UpToDate chỉ dùng khi là thuốc uống duy nhất còn nhạy và bệnh nhân đủ khoẻ để ra viện. <span class="src s-c">UTD · Resistant isolates</span> <span class="src s-e">IDSA AMR 2026 · Q1.5</span></div>
+<p><em>Vì sao tebipenem phải "để dành"?</em> Đây là carbapenem uống đầu tiên: trong thử nghiệm ADAPT-PO (868 người lớn nhập viện vì cUTI), tỷ lệ khỏi lâm sàng ngày 19 là 93% so với 94% của ertapenem TM; PIVOT-PO so với imipenem: 93,5% so với 95,2%. Dùng rộng rãi ngoài cộng đồng sẽ chọn lọc vi khuẩn kháng carbapenem — loại vi khuẩn gần như không còn thuốc uống. <span class="src s-c">UTD · Resistant isolates</span> <span class="src s-f">Nguyên lý</span></p>
+
+<h2 id="h-tg">10. Chuyển uống và thời gian điều trị</h2>
+<div class="rec"><span class="num">IDSA 2025 · Chuyển uống</span> (I) cUTI không nhiễm khuẩn huyết, đang cải thiện, uống được, có thuốc uống hiệu quả → chuyển uống (có điều kiện; thấp). (II) cUTI có nhiễm khuẩn huyết Gram âm: chuyển uống khi đã cải thiện — <strong>hết sốt, huyết động ổn, đã giải quyết tắc nghẽn/kiểm soát ổ</strong>, uống được, có thuốc uống đạt nồng độ trong máu, nước tiểu và mô (có điều kiện; rất thấp). <span class="src s-a">IDSA 2025 · IV→PO</span></div>
+<div class="rec"><span class="num">IDSA 2025 · Thời gian</span> cUTI cải thiện lâm sàng: <strong>5–7 ngày fluoroquinolon</strong> (có điều kiện; trung bình) hoặc <strong>7 ngày thuốc khác</strong> (có điều kiện; rất thấp), thay vì 10–14 ngày. Nhiễm khuẩn huyết Gram âm: <strong>7 ngày thay vì 14</strong> (có điều kiện; thấp). Tính từ <strong>ngày đầu tiên dùng thuốc có hiệu lực</strong>. Nam giới sốt nghi viêm tuyến tiền liệt cấp có thể cần 10–14 ngày. <span class="src s-a">IDSA 2025 · Thời gian</span></div>
+<div class="tbl-wrap"><table>
+<caption>Bảng 13. Thời gian điều trị — ba hướng dẫn và UpToDate</caption>
+<tr><th>Tình huống</th><th>IDSA 2025 / UpToDate</th><th>EAU 2026</th><th>VUNA 2020</th></tr>
+<tr><td>Viêm thận bể thận / cUTI đáp ứng trong 48–72 giờ</td><td>Fluoroquinolon 5–7 ngày; TMP-SMX 7 ngày; β-lactam 7 ngày</td><td>Chung 5–10 ngày: fluoroquinolon 5–7 ngày; TMP-SMX và β-lactam 7–10 ngày. Bảng 5 vẫn ghi TMP-SMX 14 ngày, cefpodoxim/ceftibuten 10 ngày</td><td>7–14 ngày; nguyên tắc chung chương 3 còn ghi "10 ngày đến 2 tuần"</td></tr>
+<tr><td>Nhiễm khuẩn huyết Gram âm nguồn tiết niệu</td><td>7 ngày nếu không có yếu tố phức tạp khác (trừ <em>S. aureus</em>)</td><td>—</td><td>7–10 ngày (Bảng 9.7), kéo dài nếu đáp ứng chậm</td></tr>
+<tr><td>Nam giới</td><td>Nghi viêm tuyến tiền liệt: 10–14 ngày</td><td>7 ngày <strong>kém hơn</strong> 14 ngày ở nam có UTI toàn thân; nam có UTI sốt/viêm thận bể thận ≥ 14 ngày, ưu tiên fluoroquinolon</td><td>14 ngày khi không loại trừ được viêm tuyến tiền liệt</td></tr>
+<tr><td>CA-UTI</td><td>—</td><td>7 ngày nếu đỡ nhanh; 14 ngày nếu đáp ứng chậm (dù còn hay đã rút sonde); levofloxacin 5 ngày nếu không nặng; nữ ≤ 65 tuổi không triệu chứng đường tiểu trên, sau rút sonde: 3 ngày</td><td>Như EAU (chương 3)</td></tr>
+<tr><td>Đáp ứng chậm / còn ổ (sỏi không lấy được)</td><td>Tìm biến chứng, bất thường giải phẫu; kéo dài khi còn ổ không loại bỏ được</td><td>—</td><td>Kháng sinh kéo dài nếu không lấy hết sỏi</td></tr>
+<tr><td colspan="4"><span class="src s-a">IDSA 2025 · Thời gian</span> <span class="src s-c">UTD · Duration</span> <span class="src s-b">EAU 2026 · 3.6, 3.7, 3.8</span> <span class="src s-d">VUNA 2020 · Ch.3, Ch.7 mục 3.2, Bảng 9.7</span></td></tr>
+</table></div>
+<p><strong>Bằng chứng cho liệu trình ngắn</strong> <span class="src s-c">UTD · Duration</span>:</p>
+<ul>
+<li>Nhiều tổng quan hệ thống: ≤ 7 ngày cho tỷ lệ khỏi lâm sàng tương đương liệu trình dài; phần lớn dữ liệu từ fluoroquinolon (ciprofloxacin 7 so với 14 ngày ở phụ nữ viêm thận bể thận; levofloxacin 750 mg 5 ngày so với ciprofloxacin 10 ngày).</li>
+<li>Nhiễm khuẩn huyết Gram âm (đa số nguồn tiết niệu): 7 so với 14 ngày không khác về tử vong hay biến chứng (phân tích gộp 2025).</li>
+<li>Nam giới: một RCT (fluoroquinolon 7 so với 14 ngày) cho đáp ứng <strong>vi sinh</strong> thấp hơn ở nhóm 7 ngày, nhưng đáp ứng <strong>lâm sàng</strong> tương đương — đây là gốc của sự khác nhau giữa IDSA (7 ngày, trừ khi nghi viêm tuyến tiền liệt) và EAU (14 ngày cho nam).</li>
+<li>β-lactam: ít dữ liệu hơn, nhưng không thấy lợi ích khi điều trị trên 10 ngày; IDSA lưu ý có thể cần liều cao hơn khi dùng β-lactam uống ngắn ngày. <span class="src s-a">IDSA 2025 · Thời gian</span></li>
+</ul>
+<p><em>Vì sao fluoroquinolon được ngắn hơn β-lactam?</em> Fluoroquinolon diệt khuẩn phụ thuộc nồng độ, sinh khả dụng uống gần 100% (levofloxacin 99%), thấm tốt vào nhu mô thận và tuyến tiền liệt. β-lactam uống hấp thu 50–90%, phụ thuộc thời gian, thấm mô kém hơn — nên cần thời gian dài hơn hoặc liều cao hơn để đạt cùng hiệu quả. <span class="src s-a">IDSA 2025 · Bảng 1.2</span> <span class="src s-f">Nguyên lý</span></p>
+<div class="flow">
+<div class="st"><b class="h">ĐÁNH GIÁ LẠI Ở 48–72 GIỜ</b>Đang dùng kháng sinh TM cho cUTI. <span class="src s-a">IDSA 2025 · Hình 1.2</span></div>
+<div class="ar"></div>
+<div class="flow"><div class="row">
+<div class="st grn"><b class="h">CẢI THIỆN</b>Tìm thuốc uống phù hợp theo kháng sinh đồ → chuyển uống → tổng 7 ngày (5–7 ngày nếu fluoroquinolon).</div>
+<div class="st red"><b class="h">KHÔNG CẢI THIỆN</b>① Thuốc không trúng vi khuẩn? ② Ổ chưa kiểm soát (tắc nghẽn, áp xe)? → cấy lại, CT ③ Chẩn đoán cUTI có đúng không? ④ Lập kế hoạch liệu trình dài hơn.</div>
+</div></div>
+</div>
+
+<h2 id="h-db">11. Tình huống đặc biệt</h2>
+<h3 id="h-cauti">11.1. Nhiễm khuẩn tiết niệu liên quan ống thông (CA-UTI)</h3>
+<ul>
+<li>Không cấy thường quy khi không triệu chứng; không chẩn đoán CA-UTI chỉ bằng bạch cầu niệu hay nước tiểu đục/hôi <span class="grade">MẠNH</span>. <span class="src s-b">EAU 2026 · 3.8</span></li>
+<li><strong>Thay hoặc rút sonde trước khi bắt đầu kháng sinh</strong> <span class="grade">MẠNH</span>; lấy mẫu cấy từ sonde mới (nếu đã rút: nước tiểu giữa dòng) <span class="grade">MẠNH</span>. <span class="src s-b">EAU 2026 · 3.8</span> <span class="src s-d">VUNA 2020 · Ch.8 mục 2.1</span> Bằng chứng: ở người cao tuổi mang sonde dài ngày, thay sonde trước kháng sinh tăng tỷ lệ khỏi/cải thiện ở 72 giờ (92,6% so với 40,7%). <span class="src s-d">VUNA 2020 · Ch.8 mục 6</span></li>
+<li><em>Vì sao?</em> Sonde cũ mang biofilm — kho vi khuẩn mà kháng sinh không xuyên qua; mẫu cấy từ sonde cũ phản ánh vi khuẩn khu trú trên biofilm chứ không phải vi khuẩn gây bệnh trong bàng quang. <span class="src s-f">Nguyên lý</span></li>
+<li>Điều trị theo khuyến cáo UTI khu trú/toàn thân <span class="grade">MẠNH</span>; thời gian: xem Bảng 13. Sonde đã lưu ≥ 2 tuần mà còn cần thì thay; sonde dài hạn không thay định kỳ. Không dùng kháng sinh dự phòng CA-UTI <span class="grade">MẠNH</span>; không bôi sát khuẩn/kháng sinh lên sonde, niệu đạo <span class="grade">MẠNH</span>; rút sonde sớm nhất có thể <span class="grade">MẠNH</span>; dùng sonde phủ lớp ưa nước <span class="grade">MẠNH</span>. <span class="src s-b">EAU 2026 · 3.8</span></li>
+<li>IDSA xếp mọi UTI có triệu chứng toàn thân liên quan sonde (niệu đạo, trên xương mu, thông ngắt quãng) vào cUTI, nhưng lưu ý các thử nghiệm nền tảng hầu như loại trừ bệnh nhân mang sonde lưu — cần cá thể hoá. <span class="src s-a">IDSA 2025 · Hộp 1; nhóm bị loại trừ</span></li>
+</ul>
+<h3 id="h-nam">11.2. Nam giới — viêm tuyến tiền liệt</h3>
+<ul>
+<li>Viêm tuyến tiền liệt cấp do vi khuẩn: <strong>điều trị như UTI toàn thân</strong> <span class="grade">MẠNH</span>; <strong>không xoa bóp tuyến tiền liệt</strong> <span class="grade">MẠNH</span>; cấy máu, công thức máu, cấy nước tiểu giữa dòng; siêu âm qua trực tràng ở ca chọn lọc để loại trừ áp xe. <span class="src s-b">EAU 2026 · 3.11</span></li>
+<li>Viêm tuyến tiền liệt mạn do vi khuẩn: fluoroquinolon 4–6 tuần là đầu tay <span class="grade">MẠNH</span>. <span class="src s-b">EAU 2026 · 3.11</span></li>
+<li>Nghĩ tới viêm tuyến tiền liệt khi triệu chứng bàng quang tái phát hoặc kèm đau vùng chậu/tầng sinh môn; thăm trực tràng nhẹ nhàng khi có triệu chứng này. <span class="src s-c">UTD · Typical presentation; Evaluation</span></li>
+</ul>
+<h3 id="h-dtd">11.3. Đái tháo đường, suy thận, ghép thận</h3>
+<ul>
+<li><strong>ĐTĐ</strong>: tăng nguy cơ viêm thận bể thận (đặc biệt <em>Klebsiella</em>: 25% so với 12%), hoại tử nhú thận, viêm thận bể thận sinh khí. Có dấu hiệu nhiễm khuẩn huyết → nhập viện, cấy máu và nước tiểu trước điều trị. ĐTĐ kiểm soát tốt không tầm soát/điều trị vi khuẩn niệu không triệu chứng. <span class="src s-d">VUNA 2020 · Ch.7 mục 4.4; Ch.5</span></li>
+<li><strong>Suy thận</strong>: kháng sinh thải chủ yếu qua thận phải chỉnh liều; thận suy cô đặc kháng sinh kém vào nước tiểu. Nitrofurantoin chống chỉ định khi suy thận (VUNA/NICE: chỉ dùng khi eGFR &gt; 45 mL/phút); thuốc bị lọc qua thận nhân tạo nên cho sau lọc; phối hợp furosemid với cephalosporin tăng độc thận. <span class="src s-d">VUNA 2020 · Ch.3 mục 2.3; Ch.7 mục 4.5; Bảng 8.1</span></li>
+<li><strong>Ghép thận</strong>: sốt có thể bị che lấp, thận ghép mất thần kinh nên không đau; ciprofloxacin làm tăng nồng độ thuốc ức chế calcineurin (levofloxacin thường không); aminoglycosid hiệp đồng độc thận với thuốc ức chế calcineurin; rút sớm sonde và stent. <span class="src s-d">VUNA 2020 · Ch.7 mục 4.6</span></li>
+</ul>
+<h3 id="h-bc">11.4. Biến chứng cần nghĩ tới khi không đáp ứng</h3>
+<p>Vi khuẩn kháng thuốc đang dùng, tắc nghẽn, áp xe thận/quanh thận, sỏi nhiễm khuẩn, viêm thận bể thận u hạt vàng (thận bị phá huỷ, thường do sỏi nhiễm khuẩn gây tắc, diễn tiến âm ỉ hàng tuần–tháng), viêm thận bể thận sinh khí. <span class="src s-c">UTD · Complications; Follow-up</span> Ở bệnh nhân vẫn sốt hoặc nhiễm độc dù kháng sinh phù hợp, tìm áp xe quanh thận hoặc áp xe vỏ thận. <span class="src s-d">VUNA 2020 · Ch.3 mục 2.3</span></p>
+
+<h2 id="h-ss">12. IDSA 2025, EAU 2026, VUNA 2020 — khác nhau ở đâu</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 14. So sánh ba hướng dẫn</caption>
+<tr><th>Vấn đề</th><th>IDSA 2025</th><th>EAU 2026</th><th>VUNA 2020</th><th>Vì sao khác</th></tr>
+<tr><td>Phân loại</td><td>uUTI / cUTI theo lan ra ngoài bàng quang</td><td>Khu trú / toàn thân + yếu tố nguy cơ</td><td>Đơn thuần / phức tạp theo cơ địa</td><td>Hai hướng dẫn mới chia theo vị trí thuốc cần đạt; VUNA theo EAU 2020</td></tr>
+<tr><td>Phạm vi</td><td>Chỉ cUTI (không có viêm bàng quang, viêm tuyến tiền liệt)</td><td>Toàn bộ nhiễm khuẩn tiết niệu – sinh dục, cả lây qua đường tình dục, lao, nấm, dự phòng thủ thuật</td><td>Toàn bộ, có chương lao niệu sinh dục, suy giảm miễn dịch</td><td>—</td></tr>
+<tr><td>Kinh nghiệm cho sepsis</td><td>Cephalosporin 3–4, carbapenem, pip-tazo, fluoroquinolon; 4 bước + kháng sinh đồ ngưỡng 90/80%</td><td>Amoxicillin + aminoglycosid; cephalosporin 2 + aminoglycosid; cephalosporin 3</td><td>Như EAU 2020; Bảng 9.7 liệt kê cả carbapenem, thuốc mới</td><td>IDSA dựa trên dữ liệu nhạy cảm tại chỗ; EAU dựa trên dịch tễ châu Âu</td></tr>
+<tr><td>Carbapenem</td><td>Ưu tiên khi sepsis; tránh khi không sepsis</td><td>Hàng cuối, chỉ khi nghi đa kháng</td><td>Chỉ khi cấy ra vi khuẩn đa kháng</td><td>Quản lý kháng sinh</td></tr>
+<tr><td>Fluoroquinolon</td><td>Tránh nếu đã dùng trong 12 tháng</td><td>Chỉ khi kháng &lt; 10%; tránh ở khoa Tiết niệu hoặc đã dùng trong 6 tháng</td><td>Như EAU 2020</td><td>Mốc thời gian khác nhau; ý tưởng chung: phơi nhiễm gần đây dự báo kháng</td></tr>
+<tr><td>Aminoglycosid</td><td>"Cổ điển" xếp thay thế</td><td>Phối hợp đầu tay cho UTI toàn thân; liều cao (gentamicin 6–7, amikacin 25–30 mg/kg)</td><td>Phối hợp; amikacin ưu tiên cho đa kháng</td><td>IDSA cân nhắc độc thận, ít dữ liệu đơn trị</td></tr>
+<tr><td>Thời gian</td><td>5–7 ngày fluoroquinolon, 7 ngày thuốc khác, nhiễm khuẩn huyết 7 ngày</td><td>5–10 ngày; nam ≥ 14 ngày</td><td>7–14 ngày</td><td>IDSA dựa trên RCT mới; EAU thận trọng hơn với nam</td></tr>
+<tr><td>Xếp hạng</td><td>GRADE (có điều kiện/mạnh + độ chắc chắn)</td><td>Mạnh/Yếu</td><td>Theo EAU (LE/GR)</td><td>—</td></tr>
+</table></div>
+
+<h2 id="h-yl">13. Y lệnh mẫu</h2>
+<div class="order"><div class="ot">Y LỆNH 1 — NỮ 32 TUỔI, VIÊM THẬN BỂ THẬN, ĐIỀU TRỊ NGOẠI TRÚ</div>
+<p style="margin:0 0 6px">Sốt 38,9 °C, đau hông phải, ấn đau góc sườn sống phải, tiểu buốt. HA 118/72, mạch 96, tỉnh, uống được. Không có thai (test âm). Không dùng kháng sinh và không nằm viện trong 12 tháng. Que thử: bạch cầu (+++), nitrit (+).</p>
+<ol>
+<li>Cấy nước tiểu giữa dòng + kháng sinh đồ <strong>trước</strong> kháng sinh. <span class="src s-b">EAU 2026 · 3.6</span></li>
+<li>Siêu âm thận – bàng quang tại chỗ: loại trừ ứ nước/sỏi. <span class="src s-b">EAU 2026 · 3.6</span></li>
+<li><strong>Ceftriaxon 1 g TM (hoặc TB) 1 liều</strong> tại phòng khám — vì sẽ dùng thuốc uống không phải fluoroquinolon và tỷ lệ <em>E. coli</em> kháng fluoroquinolon tại Việt Nam được dự đoán &gt; 10%. <span class="src s-c">UTD · Additional considerations</span></li>
+<li>Sau đó <strong>cefpodoxim 200 mg uống × 2 lần/ngày</strong>. Chỉnh theo kháng sinh đồ (nhạy TMP-SMX → TMP-SMX 160/800 mg × 2 lần/ngày; nhạy ciprofloxacin → có thể đổi sang ciprofloxacin 500 mg × 2 lần/ngày). <span class="src s-c">UTD · Low risk of MDR infection</span></li>
+<li>Tổng <strong>7 ngày</strong> nếu hết sốt trong 48–72 giờ (IDSA 2025; 5–7 ngày nếu chuyển fluoroquinolon). EAU ghi 10 ngày cho cefpodoxim — chọn 10 ngày nếu đáp ứng chậm. <span class="src s-a">IDSA 2025 · Thời gian</span> <span class="src s-b">EAU 2026 · Bảng 5</span></li>
+<li>Hẹn/gọi lại sau <strong>48–72 giờ</strong>. Còn sốt, nôn, đau tăng → nhập viện, CT bụng chậu. <span class="src s-c">UTD · Follow-up</span></li>
+</ol></div>
+
+<div class="order"><div class="ot">Y LỆNH 2 — NAM 65 TUỔI, ĐTĐ, SỎI NIỆU QUẢN PHẢI GÂY THẬN Ứ NƯỚC, SỐC NHIỄM KHUẨN</div>
+<p style="margin:0 0 6px">Sốt 39,5 °C, rét run, HA 82/50 sau 30 mL/kg dịch tinh thể, lactat 4,1 mmol/L, creatinin 2,1 mg/dL (nền 1,0). Siêu âm: sỏi niệu quản phải 1/3 trên 9 mm, thận phải ứ nước độ II. Nằm viện 2 tháng trước, đã dùng ceftriaxon. Nhuộm Gram nước tiểu: trực khuẩn Gram âm.</p>
+<ol>
+<li>Cấy máu 2 bộ + cấy nước tiểu — không để chậm kháng sinh quá 1 giờ. <span class="src s-d">VUNA 2020 · Ch.9 mục 7.1</span></li>
+<li><strong>Meropenem 1 g TM mỗi 8 giờ</strong> (2 g mỗi 8 giờ nếu từng có ESBL/vi khuẩn kháng cao), chỉnh theo mức lọc cầu thận. Lý do: sốc + tắc nghẽn + vừa nằm viện, dùng cephalosporin; dữ liệu ESBL ở Việt Nam 50–65% không đạt ngưỡng ≥ 90% nhạy cho ceftriaxon. <span class="src s-c">UTD · Critical illness</span> <span class="src s-a">IDSA 2025 · Bước 4</span></li>
+<li>Thêm vancomycin chỉ khi có lý do (Gram dương trên nhuộm, tiền sử MRSA/<em>Enterococcus</em>, chưa chắc nguồn tiết niệu) — ở đây Gram âm nên có thể không thêm; UpToDate thường thêm thường quy cho bệnh nhân nguy kịch, IDSA chỉ khi nghi ngờ. <span class="src s-a">IDSA 2025 · A(a) lưu ý</span> <span class="src s-c">UTD · Critical illness</span></li>
+<li><strong>Hội chẩn Tiết niệu giải áp khẩn</strong>: đặt JJ hoặc mở thận ra da qua da; <strong>cấy nước tiểu bể thận</strong> khi giải áp. Không tán/lấy sỏi lúc này. <span class="src s-d">VUNA 2020 · Ch.7 mục 4.2</span> <span class="src s-b">EAU 2026 · 3.7</span></li>
+<li>Noradrenalin đích HA trung bình ≥ 65 mmHg; hồi sức theo SSC. Kiểm soát đường huyết. <span class="src s-d">VUNA 2020 · Ch.9 mục 8</span></li>
+<li><strong>Ngày 3</strong>: máu và nước tiểu bể thận mọc <em>E. coli</em> ESBL; nhạy ertapenem, meropenem, amikacin; kháng ciprofloxacin, TMP-SMX. Đã giải áp, hết sốt 24 giờ, cai vận mạch → <strong>xuống thang sang ertapenem 1 g TM × 1 lần/ngày</strong>. <span class="src s-a">IDSA 2025 · C</span> Không có thuốc uống phù hợp → hoàn tất bằng ertapenem (hoặc tebipenem pivoxil 600 mg uống mỗi 6 giờ nếu có). <span class="src s-c">UTD · Resistant isolates</span></li>
+<li>Tổng <strong>7 ngày</strong> tính từ ngày đầu dùng meropenem (nhiễm khuẩn huyết Gram âm, đã kiểm soát nguồn, đáp ứng nhanh). Kéo dài 10–14 ngày nếu đáp ứng chậm hoặc nghi viêm tuyến tiền liệt (EAU nghiêng về 14 ngày ở nam). <span class="src s-a">IDSA 2025 · Thời gian</span> <span class="src s-b">EAU 2026 · 3.7</span></li>
+<li>Lấy sỏi triệt để <strong>thì hai</strong>, sau khi ổn định và hết đợt kháng sinh. <span class="src s-d">VUNA 2020 · Ch.7 mục 4.2</span></li>
+</ol></div>
+
+<div class="order"><div class="ot">Y LỆNH 3 — NỮ 80 TUỔI, SAU ĐỘT QUỴ, SONDE TIỂU LƯU 3 TUẦN, SỐT</div>
+<p style="margin:0 0 6px">Sốt 38,5 °C, lú lẫn hơn hôm qua, HA 128/70, nhịp thở 20, SpO<sub>2</sub> 97%. Phổi trong, X-quang không thâm nhiễm, không tiêu chảy, vết loét cùng cụt sạch. Nước tiểu trong túi đục. Đã dùng amoxicillin–clavulanat 1 tháng trước.</p>
+<ol>
+<li>Tìm nguồn khác trước khi kết luận CA-UTI: lú lẫn và nước tiểu đục đơn thuần không đủ để chẩn đoán. <span class="src s-c">UTD · Evaluation</span> <span class="src s-b">EAU 2026 · 3.8</span></li>
+<li><strong>Thay sonde mới trước khi cho kháng sinh</strong>; lấy nước tiểu cấy <strong>từ sonde mới</strong> (không lấy từ túi). Cấy máu 2 bộ. <span class="src s-b">EAU 2026 · 3.8</span> <span class="src s-d">VUNA 2020 · Ch.8 mục 2.1</span></li>
+<li>Không sepsis, có nguy cơ đa kháng (nằm viện, dùng kháng sinh gần đây) → <strong>piperacillin–tazobactam 4,5 g TM mỗi 8 giờ</strong> (chỉnh theo độ thanh thải creatinin). Không dùng carbapenem khi không sepsis. <span class="src s-a">IDSA 2025 · A(b)</span> <span class="src s-c">UTD · Other hospitalized patients</span></li>
+<li><strong>Ngày 3</strong>: <em>K. pneumoniae</em> nhạy ceftriaxon, ciprofloxacin; hết sốt, tỉnh hơn → <strong>chuyển ciprofloxacin 500 mg uống × 2 lần/ngày</strong> (kiểm tra QT, tương tác). <span class="src s-a">IDSA 2025 · IV→PO</span></li>
+<li>Tổng <strong>7 ngày</strong> (đáp ứng nhanh); 14 ngày nếu đáp ứng chậm. <span class="src s-b">EAU 2026 · 3.8</span></li>
+<li>Đánh giá lại chỉ định sonde mỗi ngày; rút sớm nhất có thể (thông ngắt quãng nếu cần). Không dùng kháng sinh dự phòng khi rút. <span class="src s-b">EAU 2026 · 3.8</span></li>
+</ol></div>
+
+<h2 id="h-bay">14. Bẫy hay gặp</h2>
+<div class="trap"><div class="tt">14 SAI LẦM KHI ĐIỀU TRỊ NHIỄM KHUẨN TIẾT NIỆU</div>
+<ol style="margin:0">
+<li>Điều trị vi khuẩn niệu không triệu chứng ở người cao tuổi, người mang sonde, người ĐTĐ kiểm soát tốt, trước thay khớp. <span class="src s-b">EAU 2026 · 3.3</span></li>
+<li>Gán ngã, lú lẫn ở người già cho UTI chỉ vì cấy nước tiểu dương tính. <span class="src s-c">UTD · Evaluation</span></li>
+<li>Dùng nitrofurantoin, fosfomycin uống, pivmecillinam cho viêm thận bể thận hoặc UTI có sốt. <span class="src s-b">EAU 2026 · 3.6</span></li>
+<li>Dùng fluoroquinolon hoặc amoxicillin cho viêm bàng quang đơn thuần. <span class="src s-b">EAU 2026 · 3.4</span></li>
+<li>Dùng fluoroquinolon theo kinh nghiệm cho bệnh nhân khoa Tiết niệu hoặc đã dùng fluoroquinolon trong 6–12 tháng. <span class="src s-b">EAU 2026 · 3.7</span> <span class="src s-a">IDSA 2025 · Bước 2</span></li>
+<li>Dùng moxifloxacin (nồng độ nước tiểu thấp) hoặc cefdinir (10–20% vào nước tiểu) cho UTI phức tạp. <span class="src s-c">UTD · Outpatients</span></li>
+<li>Cho β-lactam uống theo kinh nghiệm mà không có liều tiêm mồi (ceftriaxon) ở nơi đề kháng cao. <span class="src s-b">EAU 2026 · Bảng 5</span> <span class="src s-c">UTD</span></li>
+<li>Chỉ tăng kháng sinh khi bệnh nhân sốt kéo dài mà không tìm tắc nghẽn/áp xe — kháng sinh không thay được giải áp. <span class="src s-d">VUNA 2020 · Ch.7 mục 4.2</span></li>
+<li>Cấy nước tiểu từ túi chứa hoặc từ sonde cũ; điều trị CA-UTI mà không thay/rút sonde. <span class="src s-b">EAU 2026 · 3.8</span></li>
+<li>Đọc VUNA Bảng 9.7 "gentamicin 5 g/ngày, amikacin 15 g/ngày" — đúng là mg/kg; dùng aminoglycosid đơn độc cho nhiễm khuẩn huyết. <span class="src s-d">VUNA 2020 · Bảng 9.7</span></li>
+<li>Dùng ceftriaxon đơn độc cho sốc nhiễm khuẩn nguồn tiết niệu ở nơi tỷ lệ ESBL cao, không dựa vào kháng sinh đồ tại chỗ. <span class="src s-a">IDSA 2025 · Bước 4</span></li>
+<li>Giữ carbapenem hết liệu trình dù kháng sinh đồ cho phép xuống thang hoặc chuyển uống. <span class="src s-a">IDSA 2025 · C</span></li>
+<li>Kéo dài 10–14 ngày theo thói quen ở bệnh nhân đáp ứng tốt; hoặc ngược lại, rút ngắn ở nam giới có thể có viêm tuyến tiền liệt. <span class="src s-a">IDSA 2025 · Thời gian</span></li>
+<li>Thấy <em>S. aureus</em> trong nước tiểu mà không cấy máu; xoa bóp tuyến tiền liệt khi nghi viêm tuyến tiền liệt cấp. <span class="src s-c">UTD · Staphylococcus</span> <span class="src s-b">EAU 2026 · 3.11</span></li>
+</ol></div>
+
+<h2 id="h-tl">15. Tài liệu</h2>
+<ul style="font-size:14px">
+<li><strong>IDSA 2025</strong> — Infectious Diseases Society of America (Hiệp hội Bệnh truyền nhiễm Hoa Kỳ). Trautner BW, Cortés-Penfield NW, Gupta K và cs. <em>Clinical Practice Guideline by the Infectious Diseases Society of America: 2025 Guideline on Management and Treatment of Complicated Urinary Tract Infections</em>. Đăng 17/07/2025; Clin Infect Dis 2025;82(Suppl 3). doi:10.1093/cid/ciaf460. idsociety.org/practice-guideline/complicated-urinary-tract-infections. (Bản tiếng Việt đã đối chiếu.)</li>
+<li><strong>EAU 2026</strong> — European Association of Urology (Hội Tiết niệu châu Âu). EAU Guidelines Panel on Urological Infections. <em>EAU Guidelines on Urological Infections</em>, Limited update March 2026. uroweb.org/guidelines/urological-infections. Tóm tắt: Eur Urol 2026, doi:10.1016/j.eururo.2026.04.011. (Bản tiếng Việt đã đối chiếu.)</li>
+<li><strong>VUNA 2020</strong> — Hội Tiết niệu Thận học Việt Nam (Vietnam Urology and Nephrology Association). Vũ Lê Chuyên, Hà Phan Hải An, Võ Tam, Lê Đình Khánh, Phạm Hùng Vân, Nguyễn Phúc Cẩm Hoàng, Ngô Xuân Thái, Đặng Nguyễn Đoan Trang, Đỗ Trường Thành, Đỗ Gia Tuyển, Phạm Hữu Đoàn. <em>Hướng dẫn điều trị nhiễm khuẩn đường tiết niệu</em>. Huế: NXB Đại học Huế; 2020. 343 tr.</li>
+<li><strong>UpToDate</strong> — Gupta K. <em>Acute complicated urinary tract infection (including pyelonephritis) in adults</em>. Bloom A, Ghanem KG (biên tập). Cập nhật 02/12/2026.</li>
+<li>Surviving Sepsis Campaign (Chiến dịch Sống sót qua Nhiễm khuẩn huyết, do SCCM — Society of Critical Care Medicine, Hội Hồi sức Hoa Kỳ và ESICM — European Society of Intensive Care Medicine, Hội Hồi sức châu Âu chủ trì): hướng dẫn 2021 (EAU dẫn chiếu) và 2026 — xem <a href="sepsis-soc-nhiem-khuan-ssc-2026.html">chuyên đề Sepsis (SSC 2026)</a>.</li>
+<li>IDSA 2026 Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections (Tamma và cs.) — xem <a href="gram-am-da-khang-idsa-2026-escmid.html">chuyên đề Gram âm đa kháng</a> trong thư viện.</li>
+<li>Thử nghiệm được nhắc trong bài (qua UpToDate): Sandberg T và cs., Lancet 2012 (ciprofloxacin 7 so với 14 ngày); Peterson J và cs., Urology 2008 (levofloxacin 750 mg 5 ngày); van Nieuwkoop C và cs., BMC Med 2017; Lafaurie M và cs., Clin Infect Dis 2023 (nam giới 7 so với 14 ngày); Lee TC và cs., JAMA Netw Open 2025 (nhiễm khuẩn huyết Gram âm 7 so với 14 ngày); Eckburg PB và cs., N Engl J Med 2022 (tebipenem pivoxil); Sanchez M và cs., Emerg Med J 2002 (ceftriaxon 1 liều).</li>
+</ul>
+
+</main>
+</div>
+
+<div id="hlbtn">Đánh dấu</div>
+
+<script>
+(function(){
+  const content = document.getElementById('content');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const progress = document.getElementById('progress');
+  const readpct = document.getElementById('readpct');
+  const tocEl = document.getElementById('toc');
+  const hlbtn = document.getElementById('hlbtn');
+  const hlcount = document.getElementById('hlcount');
+  const clearHlBtn = document.getElementById('clearHl');
+  const STORAGE_KEY = 'hl-nhiem-khuan-tiet-nieu-2026';
+
+  menuBtn.addEventListener('click', ()=>{ sidebar.classList.add('open'); overlay.classList.add('show'); });
+  overlay.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+
+  const headings = Array.from(content.querySelectorAll('h2, h3, h4'));
+  const links = [];
+  headings.forEach(h=>{
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#'+h.id;
+    a.textContent = h.textContent;
+    a.className = h.tagName === 'H2' ? 'lvl2' : (h.tagName === 'H3' ? 'lvl3' : 'lvl4');
+    a.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+    li.appendChild(a);
+    tocEl.appendChild(li);
+    links.push({id:h.id, el:a});
+  });
+
+  function onScroll(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop/docHeight)*100)) : 0;
+    progress.style.width = pct + '%';
+    readpct.textContent = 'Đã đọc: ' + pct + '%';
+    let currentId = links[0] ? links[0].id : null;
+    for (const h of headings){
+      const rect = h.getBoundingClientRect();
+      if (rect.top - 90 <= 0) currentId = h.id;
+    }
+    links.forEach(l=> l.el.classList.toggle('active', l.id === currentId));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const blocks = Array.from(content.querySelectorAll('p, li, td'));
+  blocks.forEach((el, i)=>{ el.setAttribute('data-hid', 'b'+i); });
+
+  function getTextOffset(container, node, offset){
+    let total = 0; let found = false;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while(n = walker.nextNode()){
+      if (n === node){ total += offset; found = true; break; }
+      total += n.textContent.length;
+    }
+    return found ? total : null;
+  }
+
+  function wrapRange(container, start, end, hlid){
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let pos = 0; let n; const toWrap = [];
+    while(n = walker.nextNode()){
+      const len = n.textContent.length;
+      const nStart = pos, nEnd = pos+len;
+      if (nEnd > start && nStart < end){
+        const wStart = Math.max(0, start-nStart);
+        const wEnd = Math.min(len, end-nStart);
+        toWrap.push({node:n, wStart, wEnd});
+      }
+      pos += len;
+      if (pos >= end) break;
+    }
+    toWrap.reverse().forEach(({node, wStart, wEnd})=>{
+      const range = document.createRange();
+      range.setStart(node, wStart);
+      range.setEnd(node, wEnd);
+      const mark = document.createElement('mark');
+      mark.className = 'hl';
+      mark.setAttribute('data-hlid', hlid);
+      mark.title = 'Bấm để xoá highlight';
+      try{ range.surroundContents(mark); }catch(e){}
+    });
+  }
+
+  function loadHighlights(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list.forEach(item=>{
+      const container = content.querySelector('[data-hid="'+item.bid+'"]');
+      if (container) wrapRange(container, item.start, item.end, item.id);
+    });
+    updateHlCount();
+  }
+
+  function saveHighlight(bid, start, end, text){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    list.push({id, bid, start, end, text});
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateHlCount();
+  }
+
+  function removeHighlight(hlid){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list = list.filter(x=>x.id !== hlid);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    document.querySelectorAll('mark.hl[data-hlid="'+hlid+'"]').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  }
+
+  function updateHlCount(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    hlcount.textContent = list.length + ' đoạn đã highlight';
+  }
+
+  content.addEventListener('click', (e)=>{
+    if (e.target.tagName === 'MARK' && e.target.classList.contains('hl')){
+      const hlid = e.target.getAttribute('data-hlid');
+      if (confirm('Xoá highlight này?')) removeHighlight(hlid);
+    }
+  });
+
+  clearHlBtn.addEventListener('click', ()=>{
+    if (!confirm('Xoá toàn bộ highlight đã lưu?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('mark.hl').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  });
+
+  let pendingSelection = null;
+  document.addEventListener('mouseup', (e)=>{
+    if (e.target === hlbtn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0){ hlbtn.style.display='none'; return; }
+    const range = sel.getRangeAt(0);
+    const container = range.commonAncestorContainer;
+    const el = container.nodeType === 1 ? container : container.parentElement;
+    const block = el.closest ? el.closest('[data-hid]') : null;
+    if (!block || !content.contains(block)){ hlbtn.style.display='none'; return; }
+    const start = getTextOffset(block, range.startContainer, range.startOffset);
+    const end = getTextOffset(block, range.endContainer, range.endOffset);
+    if (start === null || end === null || end <= start){ hlbtn.style.display='none'; return; }
+    pendingSelection = { bid: block.getAttribute('data-hid'), start, end, text: sel.toString() };
+    const rect = range.getBoundingClientRect();
+    hlbtn.style.left = (window.scrollX + rect.left + rect.width/2 - 34) + 'px';
+    hlbtn.style.top = (window.scrollY + rect.top - 38) + 'px';
+    hlbtn.style.display = 'block';
+  });
+
+  hlbtn.addEventListener('mousedown', (e)=> e.preventDefault());
+  hlbtn.addEventListener('click', ()=>{
+    if (!pendingSelection) return;
+    const { bid, start, end } = pendingSelection;
+    const container = content.querySelector('[data-hid="'+bid+'"]');
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    if (container) wrapRange(container, start, end, id);
+    saveHighlight(bid, start, end, pendingSelection.text);
+    window.getSelection().removeAllRanges();
+    hlbtn.style.display = 'none';
+    pendingSelection = null;
+  });
+
+  document.addEventListener('mousedown', (e)=>{
+    if (e.target !== hlbtn) hlbtn.style.display = 'none';
+  });
+
+  loadHighlights();
+})();
+</script>
+</body>
+</html>

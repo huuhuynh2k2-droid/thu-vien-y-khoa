@@ -21,7 +21,8 @@ window.LIBRARY = {
     th: ["Xuất huyết tiêu hoá","Xơ gan"],
     nt: ["Đái tháo đường – ngoại trú","Đái tháo đường – nội viện & cấp cứu","Tuyến giáp","Tuyến thượng thận"],
     hscc: ["Sepsis","Kháng sinh – vi khuẩn đa kháng","Phản vệ"],
-    tq: ["Rối loạn điện giải","Giảm đau"]
+    tq: ["Rối loạn điện giải","Giảm đau"],
+    than: ["Nhiễm khuẩn đường tiết niệu"]
   },
   specialties: [
     { id: "tm",  name: "Tim mạch",             en: "Cardiology" },
@@ -36,6 +37,14 @@ window.LIBRARY = {
     { id: "cls", name: "Cận lâm sàng",         en: "Laboratory & Diagnostics" }
   ],
   items: [
+    // "topic" mới trong "than" (Thận): "Nhiễm khuẩn đường tiết niệu" — chuyên khoa "than" chưa có bài nào trước đó, tự tạo mới theo hướng dẫn ở trên.
+    { id: "than-nktn-idsa-eau-vuna", sp: "than", topic: "Nhiễm khuẩn đường tiết niệu", short: "Điều trị NK tiết niệu · IDSA 2025 + EAU 2026", ord: 1,
+      title: "Điều trị nhiễm khuẩn đường tiết niệu ở người lớn — viêm bàng quang, viêm thận bể thận, cUTI/UTI toàn thân, nhiễm khuẩn huyết nguồn tiết niệu",
+      org: "IDSA 2025 cUTI (Trautner và cs.) · EAU 2026 Urological Infections · VUNA 2020 (Hội Tiết niệu Thận học Việt Nam) · UpToDate: Acute complicated UTI in adults (2026)", year: 2026,
+      doi: "https://doi.org/10.1093/cid/ciaf460", status: 2,
+      cat: "Nhiễm khuẩn – Thận · Nhãn nguồn từng ý · 14 bảng · 3 y lệnh mẫu · 14 bẫy",
+      note: "Đối chiếu bản dịch IDSA/EAU (lỗi SSC 2021, chú thích <20%, phần thời gian bị bỏ); 3 hệ phân loại (uUTI/cUTI, khu trú/toàn thân, đơn thuần/phức tạp); vi khuẩn niệu không triệu chứng; sinh lý bệnh → quyết định (thuốc chỉ đậm nước tiểu, tắc nghẽn, biofilm, urease, tuyến tiền liệt); vi sinh Việt Nam (ESBL 50–65%); hình ảnh; 4 bước IDSA; viêm bàng quang EAU; dự phòng tái phát; viêm thận bể thận ngoại trú/nội trú, liều tiêm mồi; sepsis/sốc/tắc nghẽn, giải áp; điều trị đích (ESBL, tebipenem, Enterococcus, S. aureus, Candida); chuyển uống, thời gian 5–7/7 ngày, nam giới; CA-UTI; ĐTĐ, suy thận, ghép thận; so sánh 3 hướng dẫn.",
+      updated: "2026-12-12", url: "docs/nhiem-khuan-duong-tiet-nieu-idsa-eau-vuna.html" },
     // "topic" mới trong "hh" (Hô hấp): "Nhiễm trùng hô hấp" — chuyên khoa "hh" chưa có bài nào trước đó, tự tạo mới theo hướng dẫn ở trên.
     // "topic" mới trong "hh" (Hô hấp): "Hình ảnh học" — tự tạo mới theo hướng dẫn ở trên.
     { id: "hh-phan-thuy-phoi-ct", sp: "hh", topic: "Hình ảnh học", short: "Đọc phân thùy phổi trên CT", ord: 1,
