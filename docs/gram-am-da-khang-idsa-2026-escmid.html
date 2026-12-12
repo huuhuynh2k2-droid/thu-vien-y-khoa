@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Điều trị nhiễm khuẩn Gram âm đa kháng — IDSA 2026, ESCMID 2022, UpToDate</title>
+<style>
+  :root{
+    --bg:#FAFAF7; --surface:#FFFFFF; --ink:#211F1B; --ink-2:#6B6862;
+    --border:#E4E1D8; --accent:#2F4B8A; --accent-ink:#172447; --accent-bg:#E8EDF7;
+    --warn-bg:#FBEFE0; --warn-ink:#6B3E06; --warn-border:#EBCE9C;
+    --hl:#FFE58A;
+    --serif:"Source Serif 4","Iowan Old Style",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --sidebar-w:290px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.7; font-size:16px;}
+  a{color:var(--accent-ink);}
+  #progress{position:fixed; top:0; left:0; height:3px; background:var(--accent); width:0%; z-index:100; transition:width .1s linear;}
+  #topbar{display:none; position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 14px; align-items:center; gap:10px;}
+  #topbar button{background:none; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:14px; color:var(--ink); cursor:pointer;}
+  #topbar .ttl{font-family:var(--serif); font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .layout{display:flex; max-width:1180px; margin:0 auto;}
+  #sidebar{width:var(--sidebar-w); flex-shrink:0; position:sticky; top:0; align-self:flex-start; height:100vh; overflow-y:auto; padding:28px 18px 40px 28px; border-right:1px solid var(--border);}
+  #sidebar .eyebrow{font-size:11px; letter-spacing:.03em; color:var(--accent-ink); font-weight:600; margin-bottom:6px;}
+  #sidebar .doc-title{font-family:var(--serif); font-size:16.5px; font-weight:600; line-height:1.35; margin-bottom:14px;}
+  #readpct{font-size:12px; color:var(--ink-2); margin-bottom:18px;}
+  #toc{list-style:none; margin:0; padding:0; font-size:13.5px;}
+  #toc li{margin:0;}
+  #toc a{display:block; padding:6px 8px; border-radius:6px; color:var(--ink-2); text-decoration:none; border-left:2px solid transparent;}
+  #toc a.lvl2{font-weight:600; color:var(--ink); margin-top:6px;}
+  #toc a.lvl3{padding-left:20px; font-size:13px;}
+  #toc a.lvl4{padding-left:34px; font-size:12.5px; padding-top:3px; padding-bottom:3px;}
+  h4{scroll-margin-top:20px;}
+  #toc a:hover{background:var(--accent-bg);}
+  #toc a.active{border-left:2px solid var(--accent); color:var(--accent-ink); background:var(--accent-bg); font-weight:600;}
+  #sidebar-foot{margin-top:22px; padding-top:14px; border-top:1px solid var(--border);}
+  #sidebar-foot button{width:100%; background:none; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:12.5px; color:var(--ink-2); cursor:pointer;}
+  #sidebar-foot button:hover{border-color:var(--accent); color:var(--accent-ink);}
+  #hlcount{font-size:12px; color:var(--ink-2); margin-bottom:8px;}
+  main{flex:1; min-width:0; padding:44px 48px 120px; max-width:780px;}
+  .kicker{display:inline-block; background:var(--accent); color:#fff; font-size:11.5px; letter-spacing:.06em; font-weight:600; padding:4px 10px; border-radius:4px; margin-bottom:16px;}
+  h1{font-family:var(--serif); font-size:32px; line-height:1.22; font-weight:600; margin:0 0 10px;}
+  .byline{color:var(--ink-2); font-size:14px; margin-bottom:4px;}
+  .cite{color:var(--ink-2); font-size:12.5px; margin-bottom:30px; border-bottom:1px solid var(--border); padding-bottom:26px;}
+  h2{font-family:var(--serif); font-size:23px; font-weight:600; margin:44px 0 14px; scroll-margin-top:20px;}
+  h3{font-family:var(--serif); font-size:18.5px; font-weight:600; margin:30px 0 10px; scroll-margin-top:20px;}
+  p{margin:0 0 16px;}
+  .sup{font-size:11px; vertical-align:super; color:var(--accent-ink);}
+  strong{font-weight:600;}
+  .box{background:var(--accent-bg); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:20px 0;}
+  .box .box-title{font-weight:600; color:var(--accent-ink); font-size:13px; letter-spacing:.02em; margin-bottom:8px;}
+  .box ul{margin:0; padding-left:20px;}
+  .box li{margin-bottom:6px;}
+  .rec{background:#F1EFE6; border-left:3px solid var(--accent); border-radius:6px; padding:12px 16px; margin:14px 0; font-size:14.5px;}
+  .rec .num{font-weight:700; color:var(--accent-ink);}
+  .grade{display:inline-block; font-weight:700; font-size:11.5px; background:var(--accent); color:#fff; border-radius:4px; padding:1px 6px; margin-left:4px;}
+  .warn{background:var(--warn-bg); border:1px solid var(--warn-border); border-radius:10px; padding:16px 20px; margin:20px 0; color:var(--warn-ink); font-size:14.5px;}
+  table{width:100%; border-collapse:collapse; margin:18px 0 26px; font-size:13.5px;}
+  caption{caption-side:top; text-align:left; font-weight:600; font-size:13.5px; margin-bottom:8px; color:var(--ink);}
+  th,td{border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#F1EFE6; font-weight:600;}
+  tr:nth-child(even) td{background:#FCFCFA;}
+  .tbl-wrap{overflow-x:auto;}
+  ul,ol{padding-left:22px;}
+  li{margin-bottom:6px;}
+  .fig-caption{font-size:13px; color:var(--ink-2); font-style:italic; margin-top:8px;}
+  hr.sect{border:none; border-top:1px solid var(--border); margin:36px 0;}
+  mark.hl{background:var(--hl); padding:0 1px; border-radius:2px; cursor:pointer;}
+  #hlbtn{position:absolute; display:none; z-index:80; background:var(--ink); color:#fff; font-size:12.5px; padding:7px 12px; border-radius:6px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); user-select:none;}
+  #hlbtn:hover{background:#000;}
+  @media (max-width:880px){
+    #topbar{display:flex;}
+    .layout{flex-direction:column;}
+    #sidebar{position:fixed; top:0; left:0; height:100%; z-index:70; background:var(--surface); width:82vw; max-width:320px; transform:translateX(-100%); transition:transform .22s ease; box-shadow:8px 0 30px rgba(0,0,0,.12);}
+    #sidebar.open{transform:translateX(0);}
+    #overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:65;}
+    #overlay.show{display:block;}
+    main{padding:28px 20px 100px; max-width:100%;}
+    h1{font-size:25px;}
+  }
+  main{overflow-wrap:break-word;}
+  @media(max-width:700px){.tbl-wrap table{min-width:620px}}
+  .src{display:inline-block;font:600 11px/1.5 Inter,Arial,sans-serif;padding:0 6px;border-radius:4px;vertical-align:1px;white-space:nowrap;letter-spacing:.01em}
+  .s-ilae{background:#E8EDF7;color:#2F4B8A}.s-utd{background:#E3F2EA;color:#14532D}.s-aes{background:#F4E8F6;color:#5B2163}.s-goc{background:#FBEFE0;color:#6B3E06}.s-khac{background:#EFEDE7;color:#4A4741}
+  [data-theme="dark"] .s-ilae,.dark .s-ilae{background:#22304f;color:#c9d6f5}
+
+  .s-a{background:#E8EDF7;color:#2F4B8A}.s-b{background:#E3F2EA;color:#14532D}.s-c{background:#F4E8F6;color:#5B2163}.s-d{background:#FBEFE0;color:#6B3E06}.s-e{background:#EFEDE7;color:#4A4741}.s-f{background:#FDE8E8;color:#8A1C1C}
+  .flow{margin:22px 0;display:flex;flex-direction:column;align-items:stretch}
+  .flow .st{background:var(--surface);border:1.5px solid var(--accent);border-radius:10px;padding:12px 16px;font-size:14.5px}
+  .flow .st b.h{display:block;color:var(--accent-ink);font-size:13px;letter-spacing:.03em;margin-bottom:4px}
+  .flow .st.red{border-color:#B42318;background:#FEF3F2}.flow .st.red b.h{color:#B42318}
+  .flow .st.grn{border-color:#15803D;background:#F0FDF4}.flow .st.grn b.h{color:#15803D}
+  .flow .ar{align-self:center;width:2px;height:26px;background:var(--accent);position:relative;margin:2px 0 8px}
+  .flow .ar:after{content:"";position:absolute;left:-6px;bottom:-8px;border:7px solid transparent;border-top:9px solid var(--accent)}
+  .flow .ar span{position:absolute;left:12px;top:2px;font-size:12px;color:var(--ink-2);white-space:nowrap}
+  .flow .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .order{background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #15803D;border-radius:8px;padding:12px 16px;margin:16px 0;font-size:14.5px}
+  .order .ot{font-weight:700;color:#14532D;font-size:13px;letter-spacing:.03em;margin-bottom:6px}
+  .order ol,.order ul{margin:0}
+  .trap{background:#FEF3F2;border:1px solid #FECDCA;border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14.5px}
+  .trap .tt{font-weight:700;color:#B42318;font-size:13px;margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="topbar"><button id="menuBtn" aria-label="Mục lục">☰ Mục lục</button><div class="ttl">Gram âm đa kháng (IDSA 2026 · ESCMID 2022)</div></div>
+<div id="overlay"></div>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="eyebrow">CHUYÊN ĐỀ NHIỄM KHUẨN · 2026</div>
+    <div class="doc-title">Điều trị Gram âm đa kháng (IDSA 2026 · ESCMID 2022)</div>
+    <div id="readpct">Đã đọc: 0%</div>
+    <ul id="toc"></ul>
+    <div id="sidebar-foot">
+      <div id="hlcount">0 đoạn đã highlight</div>
+      <button id="clearHl">Xoá tất cả highlight</button>
+    </div>
+  </aside>
+
+  <main id="content">
+<span class="kicker">CHUYÊN ĐỀ NỘI KHOA · NHIỄM KHUẨN – HỒI SỨC</span>
+<h1>Điều trị nhiễm khuẩn do trực khuẩn Gram âm đa kháng — ESBL, AmpC, CRE, Pseudomonas khó điều trị, Acinetobacter kháng carbapenem, Stenotrophomonas</h1>
+<div class="byline">Biên soạn: BS. Huỳnh Hữu Minh (với hỗ trợ của Claude) · Bám theo 4 tài liệu: IDSA 2026 AMR Guidance (Tamma và cs., 30/07/2026) · ESCMID 2022 (Paul và cs., Clin Microbiol Infect 2022;28:521–547) · UpToDate "Principles of antimicrobial therapy of <em>P. aeruginosa</em> infections" (Kanj, cập nhật 17/08/2026) · UpToDate "Gram-negative bacillary bacteremia in adults" (Moehring, Anderson, cập nhật 23/04/2026)</div>
+<div class="cite">Tóm lược và diễn giải bằng lời của người biên soạn, không phải bản dịch nguyên văn. Liều cho người lớn, chức năng gan thận bình thường. Nhiễm khuẩn đa kháng nên được xử trí cùng chuyên gia Truyền nhiễm/Vi sinh lâm sàng — cả IDSA lẫn UpToDate đều khuyên như vậy.</div>
+
+<div class="box"><div class="box-title">CÁCH ĐỌC NHÃN NGUỒN — MỖI Ý ĐỀU GHI RÕ LẤY TỪ ĐÂU</div>
+<ul>
+<li><span class="src s-a">IDSA 2026 · Q3.5</span> = IDSA (Infectious Diseases Society of America — Hiệp hội Bệnh truyền nhiễm Hoa Kỳ) 2026 Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections, câu hỏi 3.5. IDSA chỉ dùng chữ <strong>"gợi ý" (suggest)</strong>, không xếp mức GRADE.</li>
+<li><span class="src s-b">ESCMID 2022 · CRE</span> = ESCMID (European Society of Clinical Microbiology and Infectious Diseases — Hiệp hội Vi sinh lâm sàng và Bệnh truyền nhiễm châu Âu), được ESICM (Hiệp hội Hồi sức châu Âu) chấp thuận; Bảng 1, mục tác nhân. Có xếp <strong>độ mạnh</strong> (mạnh/có điều kiện) và <strong>mức chứng cứ</strong> GRADE.</li>
+<li><span class="src s-c">UTD-PA · mục</span> = UpToDate, bài "Principles of antimicrobial therapy of <em>Pseudomonas aeruginosa</em> infections", tên mục gốc.</li>
+<li><span class="src s-d">UTD-GNB · mục</span> = UpToDate, bài "Gram-negative bacillary bacteremia in adults", tên mục gốc.</li>
+<li><span class="src s-f">Nguyên lý</span> = giải thích cơ chế vi sinh – dược lý của người biên soạn (để hiểu <em>vì sao</em>); <span class="src s-e">Khác</span> = tài liệu bổ sung, ghi tên ở cuối câu.</li>
+</ul></div>
+
+<h2 id="h-nguon">0. Độ tin cậy của tài liệu nguồn</h2>
+<p>Hai bản tiếng Việt (IDSA 2026 và ESCMID 2022) đã được đối chiếu với nguyên bản: toàn văn IDSA trên trang idsociety.org và bản toàn văn ESCMID (Clin Microbiol Infect 2022). Hai bài UpToDate là bản tiếng Anh gốc, cập nhật 2026.</p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 0. Kết quả đối chiếu hai bản dịch</caption>
+<tr><th>Bản dịch</th><th>Chỗ khớp nguyên bản</th><th>Chỗ thiếu / cần lưu ý</th></tr>
+<tr><td><strong>ESCMID 2022</strong></td><td>Toàn bộ khuyến cáo Bảng 1 (3GCephRE, CRE, CRPA, CRAB, toàn kháng), độ mạnh và mức chứng cứ, định nghĩa INCREMENT và DTR <strong>khớp nguyên bản</strong></td><td>Chỉ dịch phần khuyến cáo, không có phần lý giải. Hướng dẫn ra năm 2022 nên <strong>chưa có</strong> sulbactam–durlobactam, aztreonam–avibactam, cefepime–enmetazobactam</td></tr>
+<tr><td><strong>IDSA 2026</strong></td><td>Toàn bộ 41 câu "Hướng tiếp cận gợi ý" về <strong>thuốc ưu tiên / thay thế khớp nguyên bản</strong> (ngày 30/07/2026, nhóm tác giả đúng)</td><td>① Chỉ dịch "Suggested approach", <strong>bỏ toàn bộ phần lý giải</strong> và một số ý phụ quan trọng (xếp thứ tự trong KPC; không dùng meropenem–vaborbactam/imipenem–relebactam cho OXA-48 dù kháng sinh đồ báo nhạy; tránh ceftolozane–tazobactam với <em>P. aeruginosa</em> sinh KPC; xử trí CRAB kháng sulbactam–durlobactam; điều kiện dùng khí dung) — các ý này đã bổ sung vào chuyên đề từ nguyên bản.<br>② <strong>Liều amikacin "15 mg/kg cho cUTI"</strong>: bản 2024 ghi 20 mg/kg cho mọi nhiễm khuẩn ngoài viêm bàng quang; bảng liều 2026 trên trang IDSA là ảnh nên chưa đối chiếu được — <strong>kiểm tra lại trước khi dùng</strong>.</td></tr>
+</table></div>
+<p><strong>Kết luận</strong>: cả hai bản dịch <strong>đủ tin cậy</strong> để làm khung khuyến cáo. Tuy vậy, không nên dùng riêng bản dịch, vì đã mất phần lý giải. Chuyên đề này lấy khuyến cáo từ bản dịch, lấy lý giải từ nguyên bản IDSA và hai bài UpToDate.</p>
+
+<h2 id="h-dn">1. Định nghĩa và thuật ngữ</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 1. Thuật ngữ dùng trong chuyên đề</caption>
+<tr><th>Thuật ngữ</th><th>Nghĩa</th><th>Nguồn</th></tr>
+<tr><td><strong>MDR</strong> (đa kháng)</td><td>Không nhạy với ≥ 1 thuốc trong <strong>≥ 3 nhóm</strong> kháng sinh</td><td><span class="src s-c">UTD-PA · Definitions</span></td></tr>
+<tr><td><strong>XDR</strong> (kháng mở rộng)</td><td>Không nhạy với ≥ 1 thuốc ở mọi nhóm, <strong>chỉ còn ≤ 2 nhóm</strong> nhạy</td><td><span class="src s-c">UTD-PA · Definitions</span></td></tr>
+<tr><td><strong>PDR</strong> (toàn kháng)</td><td>Không nhạy với <strong>tất cả</strong> thuốc</td><td><span class="src s-c">UTD-PA · Definitions</span></td></tr>
+<tr><td><strong>DTR</strong> (đề kháng khó điều trị)</td><td>Kháng (hoặc trung gian) <strong>tất cả</strong> carbapenem, β-lactam (kể cả phối hợp ức chế β-lactamase cũ) <strong>và</strong> fluoroquinolon — tức là mất hết thuốc "hàng một"</td><td><span class="src s-b">ESCMID 2022 · Định nghĩa</span> <span class="src s-c">UTD-PA · Definitions</span></td></tr>
+<tr><td><strong>ESBL-E</strong></td><td>Enterobacterales (<em>E. coli</em>, <em>Klebsiella</em>…) sinh β-lactamase phổ rộng → kháng cephalosporin thế hệ 3. ESCMID gọi rộng hơn là <strong>3GCephRE</strong> (Enterobacterales kháng cephalosporin thế hệ 3)</td><td><span class="src s-a">IDSA 2026 · Phần 1</span> <span class="src s-b">ESCMID 2022</span></td></tr>
+<tr><td><strong>AmpC-E</strong></td><td>Enterobacterales mang gen <em>ampC</em> nhiễm sắc thể <strong>cảm ứng được</strong>, nguy cơ trung bình: <em>Enterobacter cloacae</em> complex, <em>Klebsiella aerogenes</em>, <em>Citrobacter freundii</em>, <em>Hafnia alvei</em></td><td><span class="src s-a">IDSA 2026 · Q2.1</span></td></tr>
+<tr><td><strong>CRE</strong></td><td>Enterobacterales kháng carbapenem. Chia <strong>có sinh carbapenemase</strong> (KPC, NDM, OXA-48-like…) và <strong>không sinh carbapenemase</strong> (mất kênh porin + tăng β-lactamase)</td><td><span class="src s-a">IDSA 2026 · Q3.3–3.6</span></td></tr>
+<tr><td><strong>CRPA / DTR-PA</strong></td><td><em>P. aeruginosa</em> kháng carbapenem / kiểu DTR</td><td><span class="src s-a">IDSA 2026 · Phần 4</span> <span class="src s-b">ESCMID 2022</span></td></tr>
+<tr><td><strong>CRAB</strong></td><td><em>Acinetobacter baumannii</em> kháng carbapenem</td><td><span class="src s-a">IDSA 2026 · Phần 5</span></td></tr>
+<tr><td><strong>Nhiễm khuẩn nặng</strong></td><td>Có sepsis hoặc sốc nhiễm khuẩn theo Sepsis-3</td><td><span class="src s-b">ESCMID 2022 · Định nghĩa</span></td></tr>
+<tr><td><strong>Nguy cơ thấp / cao</strong> (thang INCREMENT)</td><td><strong>Nguy cơ thấp</strong>: nhiễm khuẩn (kể cả nhiễm khuẩn huyết) có ổ từ <strong>đường tiết niệu</strong>, hoặc <strong>đường mật đã kiểm soát ổ</strong>. Mọi ổ khác là <strong>nguy cơ cao</strong></td><td><span class="src s-b">ESCMID 2022 · Định nghĩa</span></td></tr>
+<tr><td><strong>"Thuốc mới"</strong></td><td>Kháng sinh được phê duyệt sau năm 2010 (ceftazidime–avibactam, ceftolozane–tazobactam, meropenem–vaborbactam, imipenem–relebactam, cefiderocol…)</td><td><span class="src s-b">ESCMID 2022 · Định nghĩa</span></td></tr>
+</table></div>
+
+<h2 id="h-cc">2. Cơ chế kháng thuốc — nền tảng để hiểu mọi lựa chọn</h2>
+<p><strong>Nguyên tắc cốt lõi</strong>: muốn chọn đúng thuốc cho vi khuẩn đa kháng, phải biết <em>enzyme nào đang phá thuốc</em> và <em>chất ức chế nào khoá được enzyme đó</em>. Khuyến cáo IDSA 2026 vì thế được sắp xếp <strong>theo cơ chế đề kháng</strong>, không theo tên vi khuẩn. <span class="src s-a">IDSA 2026</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 2. β-lactamase theo phân loại Ambler và thuốc còn tác dụng</caption>
+<tr><th>Lớp</th><th>Enzyme điển hình</th><th>Phá huỷ</th><th>Còn bền / bị khoá bởi</th></tr>
+<tr><td><strong>A</strong> (serin)</td><td>ESBL (CTX-M, chiếm đa số), <strong>KPC</strong></td><td>ESBL: penicillin, cephalosporin, aztreonam. KPC: <strong>cả carbapenem</strong></td><td>ESBL: carbapenem bền. KPC: bị <strong>avibactam, vaborbactam, relebactam</strong> khoá; tazobactam/clavulanat <em>không</em> khoá KPC</td></tr>
+<tr><td><strong>B</strong> (kim loại – kẽm, MBL)</td><td><strong>NDM</strong>, VIM, IMP</td><td>Gần như <strong>mọi β-lactam, kể cả carbapenem</strong></td><td><strong>Không chất ức chế nào hiện có khoá được</strong>. Riêng <strong>aztreonam bền với MBL</strong> — nhưng hay bị ESBL/AmpC đi kèm phá, nên cần avibactam che chắn → aztreonam–avibactam. Cefiderocol cũng bền</td></tr>
+<tr><td><strong>C</strong> (serin)</td><td>AmpC (nhiễm sắc thể, cảm ứng được); PDC của <em>P. aeruginosa</em></td><td>Penicillin, cephalosporin thế hệ 1–3, cephamycin</td><td><strong>Cefepime</strong> tương đối bền; carbapenem bền; avibactam, relebactam, vaborbactam khoá được</td></tr>
+<tr><td><strong>D</strong> (serin, oxacillinase)</td><td><strong>OXA-48-like</strong> (Enterobacterales); OXA-23/-24 (Acinetobacter)</td><td>OXA-48: carbapenem (yếu), penicillin; <strong>ít phá ceftazidim</strong></td><td>OXA-48: <strong>chỉ avibactam khoá được</strong> — vaborbactam và relebactam không khoá. OXA của Acinetobacter: <strong>durlobactam</strong> khoá được</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-a">IDSA 2026 · Q3.5–3.6, lý giải</span> (NDM phá gần hết β-lactam trừ aztreonam; avibactam che aztreonam khỏi enzyme serin đi kèm; avibactam ức chế OXA-48 còn vaborbactam và relebactam thì không) <span class="src s-f">Nguyên lý</span> (phân loại Ambler)</p>
+
+<p><strong>Cơ chế không do enzyme</strong> cũng quan trọng:</p>
+<ul>
+<li><strong>Mất kênh porin + tăng enzyme</strong>: hầu hết chủng CRE kháng ertapenem nhưng còn nhạy meropenem/imipenem <strong>không</strong> sinh carbapenemase (&lt; 3%). Chúng kháng nhờ khuếch đại gen β-lactamase cộng với hỏng porin → vẫn dùng được meropenem truyền kéo dài, nhưng phải theo dõi sát. <span class="src s-a">IDSA 2026 · Q3.3, lý giải</span></li>
+<li><strong>Mất porin OprD ở <em>P. aeruginosa</em></strong>: carbapenem vào tế bào chủ yếu qua OprD. Mất OprD làm vi khuẩn kháng carbapenem, trong khi cefepim, ceftazidim, piperacillin–tazobactam <strong>vẫn còn tác dụng</strong>. Vì vậy IDSA vẫn dùng β-lactam truyền thống liều cao cho các chủng này. <span class="src s-a">IDSA 2026 · Q4.1, lý giải</span></li>
+<li><strong>Bơm tống thuốc, đột biến đích</strong> (PBP3 chèn đoạn YRIN/YRIK làm giảm tác dụng của aztreonam, ceftazidim, cefiderocol): đây là lý do có thể <strong>kháng ngay cả với thuốc mới</strong>. <span class="src s-a">IDSA 2026 · Q3.5, lý giải</span> <span class="src s-c">UTD-PA · Antimicrobial resistance</span></li>
+</ul>
+
+<h3 id="h-pkpd">2.1. Dược động học – dược lực học giải thích các "luật" dùng thuốc</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 3. Luật dùng thuốc và lý do</caption>
+<tr><th>Luật</th><th>Vì sao</th><th>Nguồn</th></tr>
+<tr><td><strong>β-lactam truyền kéo dài</strong> (3–4 giờ), sau liều nạp</td><td>β-lactam diệt khuẩn <strong>phụ thuộc thời gian</strong>: hiệu quả tuỳ vào khoảng thời gian nồng độ thuốc nằm trên MIC. Vi khuẩn đa kháng có MIC cao, nên truyền kéo dài giữ nồng độ trên MIC được lâu hơn</td><td><span class="src s-c">UTD-PA · Dosing strategies</span> <span class="src s-d">UTD-GNB · Strategies to improve efficacy</span></td></tr>
+<tr><td><strong>Aminoglycosid không đơn trị</strong> (trừ viêm bàng quang)</td><td>Kém tác dụng trong môi trường acid ở phổi. Đơn trị nhiễm khuẩn huyết do <em>P. aeruginosa</em> có tử vong cao. Thuốc cô đặc rất mạnh trong nước tiểu nên đủ cho viêm bàng quang</td><td><span class="src s-c">UTD-PA · Role of aminoglycosides</span> <span class="src s-d">UTD-GNB · Agents to avoid</span></td></tr>
+<tr><td><strong>Tigecyclin, eravacyclin không dùng cho nhiễm khuẩn huyết và tiết niệu</strong></td><td>Nồng độ trong huyết thanh và nước tiểu thấp. Tigecyclin làm tăng tử vong chung (cảnh báo của FDA) và dễ xuất hiện kháng trong khi điều trị. Thuốc hợp với nhiễm khuẩn mô (ổ bụng, da, xương, phổi)</td><td><span class="src s-a">IDSA 2026 · Q3.7</span> <span class="src s-d">UTD-GNB · Agents to avoid</span> <span class="src s-b">ESCMID 2022 · CRE</span></td></tr>
+<tr><td><strong>Ertapenem tránh dùng ở BN nguy kịch / giảm albumin máu</strong></td><td>Ertapenem gắn protein rất mạnh. Khi albumin thấp, phần thuốc tự do tăng và bị thải nhanh nên nồng độ tụt dưới MIC; dữ liệu quan sát cho thấy tử vong cao hơn so với meropenem</td><td><span class="src s-a">IDSA 2026 · Q1.3</span> <span class="src s-d">UTD-GNB · Regimen choice</span></td></tr>
+<tr><td><strong>Colistin cho nhiễm khuẩn tiết niệu, polymyxin B cho nơi khác</strong></td><td>Colistin dùng dạng tiền chất, được hoạt hoá trong nước tiểu. Polymyxin B không thải qua thận dạng hoạt tính nên nồng độ niệu thấp</td><td><span class="src s-a">IDSA 2026 · Q4.2, Q4.6</span> <span class="src s-c">UTD-PA · Other agents</span></td></tr>
+<tr><td><strong>Fosfomycin không đơn trị</strong> (trừ viêm bàng quang do <em>E. coli</em>)</td><td>Vi khuẩn kháng sẵn nhiều và rất nhanh kháng thêm trong khi điều trị</td><td><span class="src s-c">UTD-PA · Oral antibiotics</span></td></tr>
+</table></div>
+
+<h2 id="h-tc">3. Tiếp cận chung tại giường</h2>
+<div class="flow">
+<div class="st"><b class="h">① NHẬN DIỆN NGUY CƠ ĐA KHÁNG — QUYẾT ĐỊNH PHÁC ĐỒ KINH NGHIỆM</b>UpToDate chỉ phủ vi khuẩn đa kháng (ESBL, CRE, Acinetobacter) theo kinh nghiệm trong <strong>3 tình huống</strong>:<br>• <strong>Đã từng nhiễm</strong> vi khuẩn Gram âm đa kháng<br>• Nhiễm khuẩn huyết <strong>khởi phát trong bệnh viện</strong> ở nơi vi khuẩn đa kháng lưu hành cao<br>• <strong>Nhiễm khuẩn huyết "xuyên thủng"</strong> kèm sepsis/sốc khi đang dùng kháng sinh chống Gram âm<br>Ngay khi có kết quả cấy thì thu hẹp phổ. <span class="src s-d">UTD-GNB · Coverage of multidrug-resistant organisms</span></div>
+<div class="ar"></div>
+<div class="st"><b class="h">② KHI NÀO PHỐI HỢP 2 THUỐC THEO KINH NGHIỆM</b>Có <strong>sepsis hoặc sốc</strong> kèm một trong các yếu tố: suy giảm miễn dịch (đặc biệt giảm bạch cầu hạt), nguy cơ <em>P. aeruginosa</em> kháng thuốc, bỏng nặng, hoặc <strong>tỉ lệ kháng thuốc đang chọn tại bệnh viện &gt; 10–20%</strong> → β-lactam chống <em>Pseudomonas</em> <strong>+ tobramycin</strong> (độ 2C). Nếu không có các yếu tố này → đơn trị.<br><em>Vì sao?</em> Mục đích là <strong>tăng khả năng có ít nhất một thuốc trúng</strong> vi khuẩn ngay từ đầu, vì điều trị ban đầu không phù hợp làm tăng tử vong. Phối hợp <strong>không</strong> có lợi nhờ "hiệp đồng" và tăng độc thận. Fluoroquinolon thêm vào gần như không mở rộng phổ so với β-lactam. <span class="src s-c">UTD-PA · Empiric combination therapy</span> <span class="src s-d">UTD-GNB · Indications and rationale for combination therapy</span></div>
+<div class="ar"></div>
+<div class="st"><b class="h">③ CẤY + XÁC ĐỊNH CƠ CHẾ ĐỀ KHÁNG CÀNG SỚM CÀNG TỐT</b>Cấy máu, bệnh phẩm tại ổ trước kháng sinh. Xét nghiệm nhanh (MALDI-TOF, PCR đa mồi trên chai cấy dương tính như BCID) rút ngắn thời gian đến điều trị đích, nhất là khi đi kèm can thiệp của nhóm quản lý kháng sinh. Với CRE: <strong>yêu cầu xác định loại carbapenemase</strong> (KPC, NDM, OXA-48) — loại enzyme quyết định thuốc. <span class="src s-d">UTD-GNB · Rapid pathogen identification</span> <span class="src s-a">IDSA 2026 · Phần 3</span></div>
+<div class="ar"></div>
+<div class="st"><b class="h">④ ĐIỀU TRỊ ĐÍCH: ĐƠN TRỊ KHI ĐÃ CÓ THUỐC β-LACTAM CÒN NHẠY</b>Khi đã khẳng định có một β-lactam còn tác dụng thì <strong>không duy trì thuốc thứ hai</strong>: phối hợp không cải thiện sống còn mà tăng tác dụng phụ. Ngoại lệ: giảm bạch cầu hạt kèm nhiễm khuẩn huyết, viêm nội tâm mạc, không đáp ứng, hoặc chỉ còn thuốc "cũ" (polymyxin, aminoglycosid, tigecyclin, fosfomycin). <span class="src s-a">IDSA 2026 · Q3.8, Q4.6</span> <span class="src s-b">ESCMID 2022 · CRE, CRPA</span> <span class="src s-c">UTD-PA · Directed combination therapy</span></div>
+<div class="ar"></div>
+<div class="st"><b class="h">⑤ KIỂM SOÁT Ổ NHIỄM</b>Rút catheter, dẫn lưu áp xe, giải tắc. Với catheter dài hạn: <strong>rút</strong> khi có sốc, viêm tắc tĩnh mạch nhiễm khuẩn, viêm nội tâm mạc, cấy máu còn dương tính sau &gt; 72 giờ điều trị phù hợp, hoặc khi tác nhân là <strong><em>P. aeruginosa</em></strong>. <span class="src s-c">UTD-PA · General principles</span> <span class="src s-d">UTD-GNB · Catheter removal</span></div>
+<div class="ar"></div>
+<div class="st"><b class="h">⑥ THỜI GIAN – CHUYỂN UỐNG – CẤY LẠI</b>Thời gian điều trị vi khuẩn đa kháng <strong>không cần dài hơn</strong> vi khuẩn nhạy (xem mục 9). <span class="src s-a">IDSA 2026 · Thời gian điều trị</span></div>
+</div>
+
+<h2 id="h-esbl">4. Enterobacterales sinh ESBL (ESBL-E / 3GCephRE)</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 4. Chọn thuốc cho ESBL-E theo vị trí nhiễm khuẩn</caption>
+<tr><th>Tình huống</th><th>Ưu tiên</th><th>Thay thế</th><th>Nguồn</th></tr>
+<tr><td>Viêm bàng quang (uUTI)</td><td>Aminoglycosid liều duy nhất, gepotidacin, nitrofurantoin, pivmecillinam, sulopenem, TMP-SMX</td><td>Fosfomycin uống (chỉ <em>E. coli</em>); nếu không dùng được các thuốc trên: fluoroquinolon, cefepime–enmetazobactam, carbapenem</td><td><span class="src s-a">IDSA 2026 · Q1.1</span></td></tr>
+<tr><td>Nhiễm khuẩn tiết niệu phức tạp (cUTI), kể cả viêm thận – bể thận</td><td><strong>TMP-SMX, ciprofloxacin, levofloxacin</strong> (nếu nhạy). Không dùng được → cefepime–enmetazobactam hoặc carbapenem</td><td>Fosfomycin TM, aminoglycosid, <strong>piperacillin–tazobactam</strong> (chỉ khi không nguy kịch và không có nhiễm khuẩn huyết)</td><td><span class="src s-a">IDSA 2026 · Q1.2, Q1.4</span></td></tr>
+<tr><td><strong>Ngoài đường tiết niệu</strong> (nhiễm khuẩn huyết, viêm phổi, ổ bụng…)</td><td><strong>Meropenem, imipenem</strong>, ertapenem. BN nguy kịch hoặc giảm albumin → meropenem/imipenem</td><td>Cefepime–enmetazobactam</td><td><span class="src s-a">IDSA 2026 · Q1.3</span></td></tr>
+<tr><td>Nhiễm khuẩn huyết / nặng</td><td>Carbapenem (imipenem hoặc meropenem) <span class="grade">MẠNH</span> chứng cứ trung bình. Nhiễm khuẩn huyết không sốc: có thể dùng ertapenem (có điều kiện)</td><td>—</td><td><span class="src s-b">ESCMID 2022 · 3GCephRE</span></td></tr>
+<tr><td>Nhiễm khuẩn nguy cơ thấp, không nặng</td><td>Piperacillin–tazobactam, amoxicillin–clavulanat hoặc quinolon (có điều kiện, chứng cứ trung bình); cUTI không nặng: cân nhắc TMP-SMX</td><td>cUTI không sốc: aminoglycosid ngắn ngày hoặc fosfomycin TM</td><td><span class="src s-b">ESCMID 2022 · 3GCephRE</span></td></tr>
+<tr><td>Đổi sang uống / xuống thang</td><td>Khi đáp ứng lâm sàng: ciprofloxacin, levofloxacin, TMP-SMX (nếu nhạy). ESCMID: xuống thang từ carbapenem khi ổn định là thực hành tốt</td><td>—</td><td><span class="src s-a">IDSA 2026 · Q1.3</span> <span class="src s-b">ESCMID 2022</span></td></tr>
+</table></div>
+<div class="warn"><strong>Những thuốc KHÔNG dùng dù kháng sinh đồ báo "nhạy"</strong>
+<ul style="margin:6px 0 0">
+<li><strong>Piperacillin–tazobactam</strong> cho nhiễm khuẩn ESBL-E ngoài đường tiết niệu. <span class="src s-a">IDSA 2026 · Q1.4</span> Bằng chứng: thử nghiệm <strong>MERINO</strong> — nhiễm khuẩn huyết do <em>E. coli</em>/<em>K. pneumoniae</em> kháng ceftriaxon, nhóm piperacillin–tazobactam có tử vong cao hơn nhóm meropenem. <span class="src s-d">UTD-GNB · Regimen choice</span></li>
+<li><strong>Cefepim</strong> cho cUTI và nhiễm khuẩn ngoài tiết niệu. <span class="src s-a">IDSA 2026 · Q1.5</span> ESCMID cũng gợi ý không dùng cefepim (có điều kiện, chứng cứ rất thấp). <span class="src s-b">ESCMID 2022</span></li>
+<li><strong>Cephamycin</strong> (cefoxitin, cefotetan) — chưa đủ dữ liệu kết cục và chưa rõ liều tối ưu. <span class="src s-a">IDSA 2026 · Q1.6</span> <span class="src s-b">ESCMID 2022</span></li>
+<li><strong>Tigecyclin</strong> — <span class="grade">MẠNH</span> không dùng cho 3GCephRE. <span class="src s-b">ESCMID 2022</span></li>
+<li><strong>Thuốc mới chống CRE</strong> (ceftazidime–avibactam, meropenem–vaborbactam, imipenem–relebactam, ceftolozane–tazobactam, cefiderocol, aztreonam–avibactam): để dành cho vi khuẩn kháng carbapenem, theo nguyên tắc quản lý kháng sinh. <span class="src s-a">IDSA 2026 · Q1.7</span> <span class="src s-b">ESCMID 2022</span></li>
+</ul></div>
+<p><em>Vì sao piperacillin–tazobactam và cefepim thất bại dù kháng sinh đồ báo nhạy?</em> Kháng sinh đồ đo trên một lượng vi khuẩn chuẩn, nhỏ. Ổ nhiễm thật (máu, áp xe, phổi) chứa rất nhiều vi khuẩn, mỗi con lại tiết nhiều ESBL. Khi đó tazobactam không đủ để khoá hết enzyme và MIC tăng vọt — gọi là <strong>"hiệu ứng mật độ vi khuẩn" (inoculum effect)</strong>. Carbapenem bền với ESBL nên không bị ảnh hưởng. Ở nước tiểu, nồng độ thuốc rất cao nên vượt được MIC; vì thế IDSA vẫn cho dùng piperacillin–tazobactam ở cUTI không nặng. <span class="src s-f">Nguyên lý</span></p>
+<p style="font-size:14px">Cụ thể hơn, IDSA 2026 coi MIC ceftriaxon ≥ 4 µg/mL là dấu hiệu gợi ý ESBL khi phòng xét nghiệm không làm test ESBL. <span class="src s-e">Guideline Central — tóm tắt thay đổi IDSA 2026</span> Bệnh nhân đã khởi trị piperacillin–tazobactam hoặc cefepim cho viêm bàng quang, sau đó mới biết là ESBL-E mà lâm sàng đã cải thiện → <strong>không cần đổi thuốc</strong>. <span class="src s-a">IDSA 2026 · Q1.4, Q1.5</span></p>
+
+<h2 id="h-ampc">5. Enterobacterales sinh AmpC cảm ứng (AmpC-E)</h2>
+<p><strong>Nguyên lý</strong>: <em>E. cloacae</em>, <em>K. aerogenes</em>, <em>C. freundii</em>, <em>H. alvei</em> có sẵn gen <em>ampC</em> đang "ngủ". Khi chọn thuốc phải cân nhắc đồng thời hai điều: (1) thuốc có <strong>kích hoạt</strong> gen <em>ampC</em> không, và (2) thuốc có <strong>bền</strong> trước AmpC không. <span class="src s-a">IDSA 2026 · Q2.2</span> Ceftriaxon, ceftazidim, piperacillin–tazobactam tuy kích hoạt yếu nhưng <strong>bị AmpC phá</strong>. Dùng các thuốc này, vi khuẩn đột biến "mở khoá vĩnh viễn" gen <em>ampC</em> (derepression) sẽ được chọn lọc và trở thành chủng trội → kết quả ban đầu "nhạy" nhưng điều trị thất bại giữa chừng. Cefepim bền với AmpC, còn carbapenem bền nhưng lại là <strong>chất kích hoạt mạnh</strong> và phổ quá rộng. <span class="src s-d">UTD-GNB · Regimen choice</span> <span class="src s-f">Nguyên lý</span></p>
+<ul>
+<li><strong>Ưu tiên cefepim</strong> khi MIC cefepim ≤ 8 µg/mL (nhạy hoặc nhạy phụ thuộc liều). <span class="src s-a">IDSA 2026 · Q2.3</span> MIC cefepim ≥ 4 gợi ý có thêm ESBL. <span class="src s-d">UTD-GNB · Regimen choice</span></li>
+<li><strong>Không dùng ceftriaxon, cefotaxim, ceftazidim</strong> cho nhiễm khuẩn xâm lấn. Ngoại lệ: nhiễm khuẩn không nặng, đã khởi trị ceftriaxon, lâm sàng cải thiện, ổ được kiểm soát → có thể dùng tiếp ceftriaxon. <span class="src s-a">IDSA 2026 · Q2.4</span></li>
+<li><strong>Không dùng piperacillin–tazobactam</strong> cho nhiễm khuẩn xâm lấn (thử nghiệm MERINO-2 nhỏ, kết quả lẫn lộn nhưng nghiêng về bất lợi). <span class="src s-a">IDSA 2026 · Q2.5</span> <span class="src s-d">UTD-GNB · Regimen choice</span></li>
+<li><strong>Thuốc không phải β-lactam</strong> (fluoroquinolon, TMP-SMX, aminoglycosid) không bị AmpC tác động → là lựa chọn tốt khi nhạy. Fluoroquinolon còn có sinh khả dụng đường uống cao. <span class="src s-a">IDSA 2026 · Q2.7</span> <span class="src s-d">UTD-GNB · Regimen choice</span></li>
+<li>Ceftolozane–tazobactam <strong>không</strong> dùng cho AmpC-E. Các thuốc mới chống CRE khác để dành. <span class="src s-a">IDSA 2026 · Q2.6</span></li>
+</ul>
+
+<h2 id="h-cre">6. Enterobacterales kháng carbapenem (CRE)</h2>
+<p><strong>Dịch tễ Việt Nam — vì sao phải biết loại enzyme</strong>: trong một khảo sát cắt ngang năm 2022 tại Việt Nam, <strong>NDM</strong> chiếm đa số các chủng sinh carbapenemase phân lập được (78/90). <span class="src s-e">Khảo sát người mang CPE, Việt Nam 2022 (PMC, pmid 38863560)</span> Ở 8 bệnh viện TP. Hồ Chí Minh năm 2023, các chủng <em>K. pneumoniae</em> mang <strong>OXA-48</strong> nhiều nhất (31,3%), tiếp đến NDM-1 (24,8%) rồi KPC (9,1%). <span class="src s-e">Mol Biol Rep 2025</span> Ý nghĩa thực hành: ceftazidime–avibactam đơn độc <strong>không đủ</strong> cho NDM, và meropenem–vaborbactam hay imipenem–relebactam <strong>không có tác dụng</strong> với OXA-48. Không biết loại enzyme thì rất dễ chọn sai thuốc.</p>
+
+<div class="tbl-wrap"><table>
+<caption>Bảng 5. CRE nhiễm khuẩn xâm lấn — chọn thuốc theo cơ chế (IDSA 2026)</caption>
+<tr><th>Cơ chế</th><th>Ưu tiên</th><th>Thay thế</th><th>Lý do then chốt</th></tr>
+<tr><td><strong>Không sinh carbapenemase</strong>, còn nhạy meropenem <em>và</em> imipenem (MIC ≤ 1), kháng ertapenem</td><td><strong>Meropenem hoặc imipenem truyền kéo dài</strong></td><td>Chỉ nhạy 1 carbapenem: dùng carbapenem đó truyền kéo dài nếu không nguy kịch và đã kiểm soát ổ</td><td>Kháng do porin + tăng enzyme, không phải carbapenemase</td></tr>
+<tr><td><strong>Không sinh carbapenemase</strong>, kháng mọi carbapenem</td><td>Aztreonam–avibactam, ceftazidime–avibactam, imipenem–relebactam, meropenem–vaborbactam (hơi nghiêng về <strong>ceftazidime–avibactam, imipenem–relebactam</strong>)</td><td>Cefiderocol, eravacyclin, tigecyclin</td><td>Avibactam, relebactam mạnh hơn vaborbactam ở nhóm này</td></tr>
+<tr><td><strong>KPC</strong></td><td>Ceftazidime–avibactam, imipenem–relebactam, meropenem–vaborbactam. Thứ tự hơi nghiêng: <strong>meropenem–vaborbactam &gt; ceftazidime–avibactam &gt; imipenem–relebactam</strong></td><td>Aztreonam–avibactam, cefiderocol, eravacyclin, tigecyclin</td><td>Kháng xuất hiện trong điều trị: <strong>~10%</strong> với ceftazidime–avibactam (đột biến quanh vòng Ω của KPC) so với <strong>&lt; 3%</strong> với 2 thuốc kia</td></tr>
+<tr><td><strong>NDM</strong> (MBL)</td><td><strong>Aztreonam–avibactam</strong> hoặc <strong>cefiderocol</strong></td><td>Không có aztreonam–avibactam → <strong>ceftazidime–avibactam + aztreonam</strong>. Eravacyclin, tigecyclin cho nhiễm khuẩn ngoài máu và tiết niệu</td><td>&gt; 95% chủng NDM nhạy aztreonam–avibactam; dạng phối sẵn đồng bộ nồng độ tốt hơn hai thuốc rời</td></tr>
+<tr><td><strong>OXA-48-like</strong></td><td><strong>Ceftazidime–avibactam</strong></td><td>Aztreonam–avibactam, cefiderocol, eravacyclin, tigecyclin</td><td>&gt; 95% nhạy ceftazidime–avibactam. <strong>Không dùng meropenem–vaborbactam, imipenem–relebactam dù báo nhạy</strong></td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-a">IDSA 2026 · Q3.3–3.6, phần "Suggested approach" và lý giải</span>. Khi chủng kháng cả aztreonam–avibactam lẫn cefiderocol (thường do đột biến PBP3) → phối hợp cá thể hoá với fosfomycin TM, polymyxin B hoặc tigecyclin, cùng chuyên gia. <span class="src s-a">IDSA 2026 · Q3.5, Q3.8</span></p>
+
+<div class="tbl-wrap"><table>
+<caption>Bảng 6. CRE nhiễm khuẩn tiết niệu và các khuyến cáo khác</caption>
+<tr><th>Tình huống</th><th>Khuyến cáo</th><th>Nguồn</th></tr>
+<tr><td>Viêm bàng quang do CRE</td><td>Ưu tiên: aminoglycosid liều duy nhất, ciprofloxacin, levofloxacin, nitrofurantoin, TMP-SMX (nếu nhạy). Thuốc mới đường TM để dành khi không còn lựa chọn khác</td><td><span class="src s-a">IDSA 2026 · Q3.1</span></td></tr>
+<tr><td>cUTI do CRE</td><td>Ưu tiên: ciprofloxacin, levofloxacin, TMP-SMX (nếu nhạy) hoặc thuốc mới đường TM — nhất là khi BN không ổn định. Thay thế: fosfomycin TM, aminoglycosid 1 lần/ngày (gồm plazomicin)</td><td><span class="src s-a">IDSA 2026 · Q3.2</span> <span class="src s-b">ESCMID 2022 · CRE</span></td></tr>
+<tr><td>CRE nặng (ESCMID)</td><td>Meropenem–vaborbactam hoặc ceftazidime–avibactam nếu nhạy (có điều kiện, chứng cứ trung bình). Có MBL hoặc kháng mọi thuốc khác: cefiderocol (có điều kiện, thấp), hoặc <strong>aztreonam + ceftazidime–avibactam</strong> (có điều kiện, trung bình)</td><td><span class="src s-b">ESCMID 2022 · CRE</span></td></tr>
+<tr><td>Phối hợp khi đã dùng thuốc mới còn nhạy</td><td><span class="grade">MẠNH</span> <strong>không phối hợp</strong> (ESCMID, chứng cứ thấp). IDSA: không gợi ý phối hợp thường quy</td><td><span class="src s-b">ESCMID 2022</span> <span class="src s-a">IDSA 2026 · Q3.8</span></td></tr>
+<tr><td><strong>Khi KHÔNG có thuốc mới</strong> (thực tế nhiều nơi)</td><td>CRE nặng chỉ còn nhạy polymyxin, aminoglycosid, tigecyclin hoặc fosfomycin → <strong>phối hợp &gt; 1 thuốc còn nhạy</strong> (có điều kiện, chứng cứ trung bình; không chỉ định cặp cụ thể). Tránh phối hợp có carbapenem, <strong>trừ khi MIC meropenem ≤ 8 mg/L</strong> → meropenem liều cao truyền kéo dài trong phác đồ phối hợp</td><td><span class="src s-b">ESCMID 2022 · CRE phối hợp</span></td></tr>
+<tr><td>Tigecyclin</td><td>Không dùng cho nhiễm khuẩn huyết, viêm phổi bệnh viện/thở máy; nếu buộc phải dùng cho viêm phổi → liều cao. cUTI: aminoglycosid tốt hơn tigecyclin</td><td><span class="src s-b">ESCMID 2022 · CRE</span></td></tr>
+<tr><td>CRE không nặng / nguy cơ thấp</td><td>Đơn trị một thuốc "cũ" còn nhạy, chọn theo ổ nhiễm (thực hành tốt)</td><td><span class="src s-b">ESCMID 2022</span></td></tr>
+</table></div>
+<p><em>Vì sao IDSA và ESCMID khác nhau về phối hợp?</em> Hai khuyến cáo nói về hai hoàn cảnh khác nhau. Khi đã có một <strong>β-lactam mới còn nhạy</strong>, thêm thuốc thứ hai không tăng sống còn mà tăng độc tính, nên cả hai hướng dẫn đều khuyên đơn trị. Khi chỉ còn <strong>thuốc cũ yếu</strong> (polymyxin độc thận, tigecyclin có nồng độ máu thấp), một thuốc thường không đủ diệt khuẩn và dễ làm xuất hiện kháng, nên ESCMID gợi ý dùng hai thuốc. <span class="src s-f">Nguyên lý</span> <span class="src s-d">UTD-GNB · Regimen choice</span> (polymyxin thường được phối hợp vì có thể kháng colistin trong khi điều trị)</p>
+
+<h2 id="h-pa">7. <em>Pseudomonas aeruginosa</em> đa kháng và khó điều trị (DTR-PA)</h2>
+<p><strong>Đặc điểm sinh học</strong>: <em>P. aeruginosa</em> kháng tự nhiên với nhiều kháng sinh và <strong>có thể kháng thêm ngay trong lúc điều trị</strong>. Trong một nghiên cứu, 10,2% ca xuất hiện kháng với 4 thuốc chống <em>Pseudomonas</em> — ít nhất với ceftazidim, nhiều nhất với imipenem. Yếu tố nguy cơ nhiễm chủng kháng: nằm ICU, nằm liệt giường, có dụng cụ xâm lấn, dùng kháng sinh phổ rộng trước đó (kể cả <strong>ertapenem</strong> dù thuốc này không diệt <em>Pseudomonas</em>), đái tháo đường, phẫu thuật, đặt thông tiểu &gt; 7 ngày. <span class="src s-c">UTD-PA · Antimicrobial resistance</span></p>
+
+<h3 id="h-pa-1">7.1. Thuốc hàng một và nguyên tắc dùng</h3>
+<ul>
+<li><strong>Thuốc hàng một</strong> (đơn trị nếu nhạy): piperacillin–tazobactam, ceftazidim, cefepim, aztreonam, ciprofloxacin, meropenem/imipenem. <strong>Ertapenem không có tác dụng</strong> trên <em>Pseudomonas</em>. Carbapenem để dành cho chủng kháng thuốc khác hoặc nhiễm nhiều vi khuẩn, vì mọi carbapenem đều dễ làm xuất hiện kháng. <span class="src s-c">UTD-PA · First-line agents</span></li>
+<li><strong>Ciprofloxacin hơn levofloxacin</strong> khi chỉ có <em>Pseudomonas</em>: phổ thêm của levofloxacin không cần thiết, và <em>P. aeruginosa</em> kháng levofloxacin nhanh hơn. Fluoroquinolon là nhóm <strong>uống duy nhất</strong> tin cậy được với <em>Pseudomonas</em>. Không dùng moxifloxacin. <span class="src s-c">UTD-PA · Oral antibiotics</span></li>
+<li>Khi phải dùng aminoglycosid → ưu tiên <strong>tobramycin</strong> vì hoạt tính nội tại trên <em>Pseudomonas</em> mạnh nhất. <span class="src s-c">UTD-PA · Role of aminoglycosides</span></li>
+<li><strong>Chủng đa kháng nhưng còn nhạy β-lactam truyền thống</strong> (aztreonam, cefepim, ceftazidim, piperacillin–tazobactam): <strong>ưu tiên các thuốc này hơn carbapenem</strong>, liều cao truyền kéo dài (ví dụ cefepim 2 g mỗi 8 giờ, truyền ≥ 3 giờ). Áp dụng cả khi chủng đã kháng carbapenem, vì kiểu kháng này thường do mất OprD. Nếu BN nguy kịch hoặc ổ chưa kiểm soát được, dùng β-lactam mới còn nhạy cũng hợp lý. <span class="src s-a">IDSA 2026 · Q4.1</span></li>
+</ul>
+
+<h3 id="h-pa-2">7.2. DTR-PA — chọn thuốc mới</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 7. DTR-PA theo vị trí và cơ chế</caption>
+<tr><th>Tình huống</th><th>Ưu tiên</th><th>Thay thế / lưu ý</th><th>Nguồn</th></tr>
+<tr><td>cUTI</td><td>Cefiderocol, ceftazidime–avibactam, ceftolozane–tazobactam, imipenem–relebactam (không xếp thứ tự)</td><td>Amikacin hoặc tobramycin 1 lần/ngày. Nên để dành cefiderocol cho NDM và vi khuẩn không lên men khác</td><td><span class="src s-a">IDSA 2026 · Q4.2</span></td></tr>
+<tr><td><strong>Ngoài đường tiết niệu</strong></td><td>Ceftazidime–avibactam, ceftolozane–tazobactam, imipenem–relebactam. <strong>Viêm phổi: ưu tiên ceftolozane–tazobactam</strong></td><td>Cefiderocol</td><td><span class="src s-a">IDSA 2026 · Q4.3</span></td></tr>
+<tr><td>Nhiễm khuẩn nặng (ESCMID)</td><td><strong>Ceftolozane–tazobactam</strong> nếu nhạy (có điều kiện, chứng cứ rất thấp) — thuốc ưu tiên <em>duy nhất</em> của ESCMID</td><td>Chưa đủ bằng chứng cho imipenem–relebactam, cefiderocol, ceftazidime–avibactam</td><td><span class="src s-b">ESCMID 2022 · CRPA</span></td></tr>
+<tr><td><em>P. aeruginosa</em> sinh <strong>KPC</strong></td><td>Cefiderocol, ceftazidime–avibactam, imipenem–relebactam</td><td><strong>Tránh ceftolozane–tazobactam</strong> (không có tác dụng trên KPC). Vẫn phải làm kháng sinh đồ: một nghiên cứu ghi nhận 48% kháng ceftazidime–avibactam, 75% kháng imipenem–relebactam</td><td><span class="src s-a">IDSA 2026 · Q4.4</span> <span class="src s-c">UTD-PA · Preferred agents</span></td></tr>
+<tr><td><em>P. aeruginosa</em> sinh <strong>MBL</strong> (NDM, VIM, IMP)</td><td><strong>Cefiderocol</strong></td><td>Không dùng ceftazidime–avibactam, ceftolozane–tazobactam, imipenem–relebactam, aztreonam–avibactam. Ceftazidime–avibactam + aztreonam chỉ khi kháng cefiderocol. UpToDate dùng thêm aztreonam–avibactam</td><td><span class="src s-a">IDSA 2026 · Q4.4</span> <span class="src s-c">UTD-PA · Preferred agents</span></td></tr>
+</table></div>
+<p><em>Vì sao ceftolozane–tazobactam mạnh trên <em>Pseudomonas</em>?</em> Ceftolozane bền trước AmpC (PDC) của <em>Pseudomonas</em> và gần như không bị ảnh hưởng bởi mất OprD hay bơm tống thuốc — tức là ba cơ chế kháng chính của vi khuẩn này. Trong viêm phổi, dữ liệu quan sát cho thấy tỉ lệ thành công thấp hơn và tái phát nhiều hơn khi dùng ceftazidime–avibactam, có thể do hai thuốc thấm vào phổi khác nhau. <span class="src s-a">IDSA 2026 · Q4.3, lý giải</span> <span class="src s-f">Nguyên lý</span> Tuy vậy, tỉ lệ nhạy với từng thuốc <strong>khác nhau theo vùng</strong>: ở Hàn Quốc ceftolozane–tazobactam nhạy hơn, còn ở Trung Đông, nơi nhiều chủng sinh enzyme lớp A, C, D (bị avibactam khoá nhưng tazobactam thì không), ceftazidime–avibactam nhạy hơn một chút. Vì vậy phải chọn theo kháng sinh đồ. <span class="src s-c">UTD-PA · Preferred agents</span></p>
+
+<h3 id="h-pa-3">7.3. Kháng thuốc mới trong khi điều trị — rất đáng lo</h3>
+<ul>
+<li>Khoảng <strong>20%</strong> chủng xuất hiện kháng trong khi điều trị bằng β-lactam mới (ceftazidime–avibactam và ceftolozane–tazobactam ~24%; imipenem–relebactam ~24% trong dữ liệu quan sát; cefiderocol &lt; 10%). <span class="src s-a">IDSA 2026 · Q4.5</span></li>
+<li><strong>Kháng chéo</strong> giữa ceftolozane–tazobactam và ceftazidime–avibactam: một nghiên cứu thấy 86% chủng kháng ceftazidime–avibactam sau khi đã dùng ceftolozane–tazobactam. → BN vừa dùng một thuốc mới mà nay lại có bệnh cảnh sepsis: <strong>chọn thuốc mới khác</strong> cho đến khi có kháng sinh đồ; nếu trước đó đã dùng ceftolozane–tazobactam thì tránh cả ceftazidime–avibactam. <strong>Làm lại kháng sinh đồ</strong> với các thuốc mới. <span class="src s-c">UTD-PA · Emergence of resistance to novel agents; Preferred agents; Susceptibility testing</span></li>
+</ul>
+
+<h3 id="h-pa-4">7.4. Phối hợp, khí dung, chủng toàn kháng</h3>
+<ul>
+<li>Đã có β-lactam mới còn nhạy → <strong>không phối hợp</strong>. <span class="src s-a">IDSA 2026 · Q4.6</span> ESCMID: không đủ bằng chứng để khuyên hay phản đối. <span class="src s-b">ESCMID 2022 · CRPA</span></li>
+<li><strong>Không còn β-lactam nào nhạy</strong> → tobramycin (nếu nhạy) + β-lactam mới có MIC gần ngưỡng nhạy nhất (ví dụ imipenem–relebactam + tobramycin). Nếu tobramycin không nhạy → polymyxin B + β-lactam mới; ngoài đường tiết niệu, polymyxin B được ưu tiên hơn colistin. <span class="src s-a">IDSA 2026 · Q4.6</span> Khi phải dùng polymyxin, aminoglycosid hoặc fosfomycin cho nhiễm khuẩn nặng → phối hợp 2 thuốc còn nhạy (có điều kiện, chứng cứ rất thấp). <span class="src s-b">ESCMID 2022 · CRPA</span></li>
+<li><strong>Khí dung</strong> (tobramycin, amikacin, colistin): không thường quy khi đã có β-lactam toàn thân còn nhạy, vì các thử nghiệm không cho thấy lợi ích sống còn. Có thể dùng chọn lọc khi không còn β-lactam mới nào nhạy và đáp ứng kém. Cần theo dõi co thắt phế quản. <span class="src s-a">IDSA 2026 · Q4.7</span></li>
+<li><strong>Chủng toàn kháng</strong>: phối hợp thuốc có MIC thấp nhất với aminoglycosid hoặc polymyxin B còn nhạy, cùng chuyên gia. <span class="src s-c">UTD-PA · Pandrug-resistant isolates</span> Dùng kháng sinh "ít đề kháng nhất" dựa trên MIC so với ngưỡng nhạy. <span class="src s-b">ESCMID 2022 · Toàn kháng</span></li>
+<li><strong>Không dùng</strong> cho <em>Pseudomonas</em>: fosfomycin, tigecyclin, eravacyclin, meropenem–vaborbactam (vaborbactam không thêm tác dụng gì so với meropenem đơn độc trên <em>Pseudomonas</em>). <span class="src s-c">UTD-PA · Antibiotics that should not be used</span></li>
+</ul>
+
+<h2 id="h-crab">8. <em>Acinetobacter baumannii</em> kháng carbapenem (CRAB)</h2>
+<p><strong>Nguyên lý</strong>: <strong>sulbactam</strong> ngoài vai trò chất ức chế còn <strong>tự diệt <em>Acinetobacter</em></strong> nhờ gắn vào PBP1 và PBP3 của vi khuẩn này. Các enzyme OXA (lớp D) của Acinetobacter phá sulbactam, và <strong>durlobactam</strong> khoá được nhóm enzyme này → phối hợp sulbactam–durlobactam phục hồi tác dụng của sulbactam. Thêm carbapenem để tận dụng hiệp đồng trong ống nghiệm. Ampicillin trong ampicillin–sulbactam chỉ là "vỏ", không diệt CRAB, nên liều được tính theo <strong>sulbactam</strong>. <span class="src s-f">Nguyên lý</span> <span class="src s-a">IDSA 2026 · Q5.1, lý giải</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 8. CRAB nhiễm khuẩn xâm lấn — IDSA 2026 và ESCMID 2022</caption>
+<tr><th>Lựa chọn</th><th>IDSA 2026</th><th>ESCMID 2022</th></tr>
+<tr><td><strong>Sulbactam–durlobactam + imipenem hoặc meropenem</strong></td><td><strong>Ưu tiên hàng đầu</strong>. Thử nghiệm ATTACK: sống còn ngày 28 là 81% so với 68% ở nhóm colistin + imipenem; độc thận ít hơn nhiều. Nếu MIC sulbactam ≥ 16/4 µg/mL hoặc có gen MBL → dùng phác đồ không chứa sulbactam <span class="src s-a">Q5.1</span></td><td>Chưa có (ra trước khi thuốc được duyệt)</td></tr>
+<tr><td><strong>Ampicillin–sulbactam liều cao</strong> (tổng 9 g sulbactam/ngày, truyền kéo dài)</td><td>Chỉ là <strong>điều trị bắc cầu</strong> cho đến khi có sulbactam–durlobactam, và luôn kèm ≥ 1 thuốc khác (cefiderocol, minocyclin hoặc polymyxin B). Dùng liều cao kể cả khi kháng sinh đồ báo nhạy, vì kết quả có thể không chính xác; chỉ khoảng 10% CRAB nhạy sulbactam <span class="src s-a">Q5.2</span></td><td><strong>Viêm phổi bệnh viện / thở máy còn nhạy sulbactam</strong> → ampicillin–sulbactam (có điều kiện, chứng cứ thấp)</td></tr>
+<tr><td>Cefiderocol</td><td>Thay thế, <strong>luôn phối hợp</strong> (ampicillin–sulbactam liều cao, minocyclin hoặc polymyxin B). Kết quả thử nghiệm lẫn lộn. Chủng NDM-CRAB chỉ nhạy khoảng 60% <span class="src s-a">Q5.3</span></td><td><strong>Gợi ý KHÔNG dùng</strong> cho CRAB (có điều kiện, chứng cứ thấp)</td></tr>
+<tr><td>Minocyclin</td><td>Thay thế, phối hợp. &lt; 50% chủng nhạy theo ngưỡng 2025. Ưu tiên hơn tigecyclin <span class="src s-a">Q5.4</span></td><td>—</td></tr>
+<tr><td>Polymyxin B / tigecyclin liều cao</td><td>Polymyxin B: thay thế, phối hợp; sống còn thấp và độc thận <span class="src s-a">Q5.5</span></td><td>CRAB kháng sulbactam: dùng polymyxin hoặc tigecyclin liều cao nếu nhạy (không xếp ưu tiên)</td></tr>
+<tr><td><strong>Polymyxin + meropenem; polymyxin + rifampicin</strong></td><td>(Đã bỏ câu hỏi về rifamycin)</td><td><span class="grade">MẠNH</span> <strong>không dùng</strong> (chứng cứ cao/trung bình)</td></tr>
+<tr><td>Phối hợp nói chung</td><td>Mọi phác đồ thay thế đều phối hợp</td><td>CRAB nặng, nguy cơ cao → <strong>2 thuốc còn nhạy</strong> (polymyxin, aminoglycosid, tigecyclin, phác đồ có sulbactam) (có điều kiện, rất thấp). MIC meropenem ≤ 8 → có thể phối hợp carbapenem liều cao truyền kéo dài (thực hành tốt)</td></tr>
+<tr><td>Kháng sulbactam–durlobactam</td><td>2 thuốc không phải sulbactam, hoặc thêm sulbactam–durlobactam vào cefiderocol <span class="src s-e">Contagion Live, tóm tắt IDSA 2026</span></td><td>—</td></tr>
+<tr><td>Khí dung</td><td>Không thường quy; dùng chọn lọc khi kháng sulbactam–durlobactam hoặc đáp ứng toàn thân kém <span class="src s-a">Q5.6</span></td><td>—</td></tr>
+</table></div>
+<div class="warn"><strong>Thực tế ở Việt Nam</strong>: nhiều bệnh viện chưa có sulbactam–durlobactam, aztreonam–avibactam hay cefiderocol. Phác đồ "thay thế" của IDSA — <strong>ampicillin–sulbactam liều cao + polymyxin B hoặc minocyclin</strong> — lại khớp với hướng "2 thuốc còn nhạy" của ESCMID. <strong>Không dùng</strong> polymyxin + meropenem đơn thuần như một phác đồ chuẩn (khuyến cáo mạnh của ESCMID). Kiểm tra danh mục thuốc của bệnh viện và hội chẩn Truyền nhiễm. <span class="src s-b">ESCMID 2022</span> <span class="src s-a">IDSA 2026</span></div>
+
+<h2 id="h-steno">9. <em>Stenotrophomonas maltophilia</em></h2>
+<ul>
+<li><strong>Ưu tiên: cefiderocol đơn trị</strong> cho nhiễm khuẩn xâm lấn. Lưu ý: khuyến cáo này dựa chủ yếu vào dữ liệu ống nghiệm và mô hình động vật giảm bạch cầu, chưa có thử nghiệm lâm sàng. <span class="src s-a">IDSA 2026 · Q6.1</span></li>
+<li><strong>Thay thế</strong> (đều nên dùng trong <strong>phác đồ phối hợp</strong>): aztreonam–avibactam (hoặc ceftazidime–avibactam + aztreonam), levofloxacin, minocyclin, TMP-SMX. Chỉ chuyển sang đơn trị khi đã <strong>cải thiện lâm sàng bền vững</strong> và có kháng sinh đồ nhạy. <span class="src s-a">IDSA 2026 · Q6.2–6.5</span></li>
+<li><em>Vì sao phải phối hợp các thuốc "quen thuộc"?</em> Khoảng 90% chủng tại Mỹ nhạy với TMP-SMX, levofloxacin và minocyclin. Tuy vậy, TMP-SMX chỉ <strong>kìm khuẩn</strong>, không diệt khuẩn. Khoảng 20% BN xuất hiện kháng levofloxacin khi điều trị. Minocyclin có nồng độ huyết thanh thấp, kém tin cậy khi đơn trị nhiễm khuẩn huyết. Cả ba đều có dạng uống với sinh khả dụng gần tương đương đường TM. <span class="src s-a">IDSA 2026 · Q6.3–6.5, lý giải</span></li>
+<li><strong>Không dùng ceftazidim</strong>: vi khuẩn có sẵn hai enzyme L1 (một MBL) và L2 phá thuốc. CLSI và FDA đều không có ngưỡng nhạy của ceftazidim cho vi khuẩn này. <span class="src s-a">IDSA 2026 · Q6.6</span></li>
+</ul>
+
+<h2 id="h-lieu">10. Liều người lớn (IDSA 2026, Bảng 1)</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 9. Liều gợi ý — chức năng gan thận bình thường, tối ưu theo dược động học – dược lực học</caption>
+<tr><th>Thuốc</th><th>Liều</th></tr>
+<tr><td>Meropenem</td><td>1–2 g mỗi 8 giờ, truyền 3 giờ; dùng 2 g khi béo phì, nhiễm khuẩn thần kinh trung ương, ECMO hoặc CrCl ≥ 130 (viêm bàng quang: 1 g mỗi 8 giờ, truyền 30 phút)</td></tr>
+<tr><td>Imipenem–cilastatin</td><td>500 mg mỗi 6 giờ, truyền 3 giờ, hoặc 1 g mỗi 8 giờ, truyền 1 giờ</td></tr>
+<tr><td>Ertapenem</td><td>1 g mỗi 24 giờ</td></tr>
+<tr><td>Cefepim</td><td>Nạp 2 g truyền 30 phút, sau đó 2 g mỗi 8 giờ, truyền 3 giờ</td></tr>
+<tr><td>Cefepime–enmetazobactam</td><td>2,5 g mỗi 8 giờ, truyền 2 giờ (CrCl ≥ 130: truyền 4 giờ)</td></tr>
+<tr><td>Ceftazidime–avibactam</td><td>2,5 g mỗi 8 giờ, truyền 3 giờ</td></tr>
+<tr><td>Ceftazidime–avibactam + aztreonam</td><td>Ceftazidime–avibactam 2,5 g mỗi 8 giờ, truyền 3 giờ, <strong>cùng lúc</strong> với aztreonam 2 g mỗi 8 giờ, truyền 3 giờ (qua chạc chữ Y nếu được)</td></tr>
+<tr><td>Aztreonam–avibactam</td><td>Nạp 2,67 g truyền 3 giờ, sau đó 2 g mỗi 6 giờ, truyền 3 giờ</td></tr>
+<tr><td>Ceftolozane–tazobactam</td><td><strong>3 g mỗi 8 giờ, truyền 3 giờ</strong> (gấp đôi liều nhãn cho cUTI)</td></tr>
+<tr><td>Meropenem–vaborbactam</td><td>4 g mỗi 8 giờ, truyền 3 giờ</td></tr>
+<tr><td>Imipenem–relebactam</td><td>1,25 g mỗi 6 giờ, truyền 30 phút</td></tr>
+<tr><td>Cefiderocol</td><td>2 g mỗi 8 giờ, truyền 3 giờ (CrCl ≥ 120: mỗi 6 giờ)</td></tr>
+<tr><td>Sulbactam–durlobactam</td><td>2 g (1 g + 1 g) mỗi 6 giờ, truyền 3 giờ (CrCl ≥ 130: mỗi 4 giờ)</td></tr>
+<tr><td>Ampicillin–sulbactam (CRAB)</td><td><strong>9 g mỗi 8 giờ truyền 4 giờ</strong>, hoặc 27 g truyền liên tục 24 giờ (= 9 g sulbactam/ngày)</td></tr>
+<tr><td>Tigecyclin</td><td>Nạp 200 mg, sau đó 100 mg mỗi 12 giờ</td></tr>
+<tr><td>Minocyclin</td><td>200 mg TM/uống mỗi 12 giờ</td></tr>
+<tr><td>Eravacyclin</td><td>1 mg/kg mỗi 12 giờ</td></tr>
+<tr><td>Gentamicin / tobramycin</td><td>Viêm bàng quang: 5 mg/kg liều duy nhất; cUTI và nhiễm khuẩn khác: 7 mg/kg liều đầu, các liều sau theo nồng độ thuốc</td></tr>
+<tr><td>Amikacin</td><td>Viêm bàng quang: 15 mg/kg liều duy nhất. Nhiễm khuẩn khác: bản dịch 2026 ghi 15 mg/kg liều đầu; <strong>IDSA 2024 ghi 20 mg/kg</strong> — liều sau theo nồng độ thuốc. ⚠ Đối chiếu bảng gốc 2026</td></tr>
+<tr><td>Ciprofloxacin / levofloxacin</td><td>Cipro 400 mg TM mỗi 8 giờ hoặc 750 mg uống mỗi 12 giờ; levo 750 mg mỗi 24 giờ</td></tr>
+<tr><td>TMP-SMX</td><td>8–15 mg/kg/ngày (tính theo trimethoprim), chia mỗi 8–12 giờ</td></tr>
+<tr><td>Fosfomycin TM</td><td>6 g mỗi 8 giờ, truyền 1 giờ (cUTI)</td></tr>
+<tr><td>Colistin / polymyxin B</td><td>Theo đồng thuận quốc tế về polymyxin (Tsuji và cs. 2019)</td></tr>
+</table></div>
+<p style="font-size:14px"><span class="src s-a">IDSA 2026 · Bảng 1</span> (theo bản dịch; dòng amikacin đối chiếu với <span class="src s-e">IDSA 2024, Bảng 1</span>). Chỉnh liều theo chức năng thận cho liều duy trì.</p>
+
+<h2 id="h-tg">11. Thời gian điều trị, chuyển uống, cấy máu lại</h2>
+<ul>
+<li>Thời gian điều trị nhiễm khuẩn do vi khuẩn kháng thuốc <strong>nhìn chung không khác</strong> vi khuẩn nhạy. Với cUTI, tính thời gian từ ngày bắt đầu thuốc <em>có tác dụng</em>. <span class="src s-a">IDSA 2026 · Thời gian điều trị</span></li>
+<li>Nhiễm khuẩn huyết Gram âm: thường <strong>7–14 ngày</strong>. Nhiễm khuẩn huyết do Enterobacterales <strong>không biến chứng</strong> (không có ổ nội mạch, xương, khớp hay thần kinh trung ương; ổ đã kiểm soát; không suy giảm miễn dịch nặng; cải thiện trong 48–72 giờ) → <strong>7 ngày</strong> thay vì 14 (độ 2B). Bằng chứng: thử nghiệm của Yahav (n = 604), BALANCE (&gt; 3600 BN) và một phân tích gộp 4 thử nghiệm đều không thấy khác biệt về tử vong. <span class="src s-d">UTD-GNB · Duration and route of therapy</span></li>
+<li><strong>Chuyển uống</strong> khi đã hết sốt 48 giờ, dùng thuốc có <strong>sinh khả dụng cao</strong> (fluoroquinolon, TMP-SMX) nếu nhạy. β-lactam uống (sinh khả dụng thấp) có tỉ lệ tái phát cao hơn trong một phân tích gộp. <span class="src s-d">UTD-GNB · Duration and route of therapy</span> IDSA: cân nhắc chuyển uống khi vi khuẩn nhạy, huyết động ổn, thuốc uống đạt nồng độ tốt tại ổ và hấp thu được. <span class="src s-a">IDSA 2026</span></li>
+<li><strong>Cấy máu lại</strong>: không cần thường quy nếu BN cải thiện. Cấy lại sau 48 giờ khi BN còn sốt, còn nặng, tái phát, hoặc ổ chưa kiểm soát được; nguy cơ cấy còn dương tính cao ở BN chạy thận nhân tạo và BN có catheter tĩnh mạch trung tâm. <span class="src s-d">UTD-GNB · Follow-up blood cultures</span></li>
+<li>CRP không dùng thường quy để quyết định thời gian điều trị. <span class="src s-d">UTD-GNB · Duration and route of therapy</span></li>
+</ul>
+
+<h2 id="h-ss">12. IDSA 2026 và ESCMID 2022 — khác nhau ở đâu</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 10. So sánh hai hướng dẫn</caption>
+<tr><th>Vấn đề</th><th>IDSA 2026</th><th>ESCMID 2022</th><th>Vì sao khác</th></tr>
+<tr><td>Phương pháp</td><td>"Gợi ý" của 6 chuyên gia, không xếp GRADE, cập nhật 1–2 năm/lần</td><td>GRADE (độ mạnh + mức chứng cứ), tổng quan hệ thống đến 2021</td><td>IDSA cập nhật nhanh hơn nên có thuốc mới</td></tr>
+<tr><td>ESBL-E nguy cơ thấp</td><td>Piperacillin–tazobactam chỉ cho cUTI không nặng, không có nhiễm khuẩn huyết</td><td>Piperacillin–tazobactam, amoxicillin–clavulanat, quinolon cho nhiễm khuẩn nguy cơ thấp (gồm cả ổ đường mật đã kiểm soát)</td><td>ESCMID nghiêng về tiết kiệm carbapenem</td></tr>
+<tr><td>CRE</td><td>Chọn theo <strong>loại carbapenemase</strong>; có aztreonam–avibactam</td><td>Chọn theo mức độ nặng ± MBL</td><td>Dữ liệu mới, thuốc mới</td></tr>
+<tr><td>DTR-PA</td><td>3 thuốc ưu tiên (ceftolozane–tazobactam cho viêm phổi); cefiderocol thay thế</td><td>Chỉ ceftolozane–tazobactam</td><td>Mức chứng cứ cho các thuốc khác lúc đó quá thấp</td></tr>
+<tr><td>CRAB</td><td>Sulbactam–durlobactam + carbapenem; cefiderocol thay thế (phối hợp)</td><td>Ampicillin–sulbactam; <strong>không dùng cefiderocol</strong></td><td>Thử nghiệm ATTACK (2023) ra sau ESCMID</td></tr>
+<tr><td>Thuốc cũ khi không có thuốc mới</td><td>Gần như không đề cập (bối cảnh Mỹ)</td><td>Có khuyến cáo cụ thể (phối hợp ≥ 2 thuốc; meropenem liều cao khi MIC ≤ 8)</td><td>ESCMID hữu ích hơn cho nơi thiếu thuốc mới</td></tr>
+</table></div>
+
+<h2 id="h-yl">13. Y lệnh mẫu</h2>
+<div class="order"><div class="ot">CA 1 — NHIỄM KHUẨN HUYẾT DO <em>E. coli</em> SINH ESBL TỪ VIÊM ĐƯỜNG MẬT, ĐÃ ERCP DẪN LƯU, HUYẾT ĐỘNG ỔN, ALBUMIN 2,4 g/dL, CrCl 80</div>
+<ol>
+<li><strong>Meropenem 1 g TM mỗi 8 giờ, truyền 3 giờ</strong> (không chọn ertapenem vì albumin thấp; không chọn piperacillin–tazobactam vì là nhiễm khuẩn huyết ngoài tiết niệu). <span class="src s-a">Q1.3, Q1.4</span></li>
+<li>Khi hết sốt 48 giờ, ăn uống được, kháng sinh đồ nhạy → <strong>ciprofloxacin 750 mg uống mỗi 12 giờ</strong> (hoặc TMP-SMX). <span class="src s-a">Q1.3</span> <span class="src s-d">UTD-GNB</span></li>
+<li>Tổng <strong>7 ngày</strong> (ổ đã kiểm soát, đáp ứng tốt). Không cần cấy máu lại nếu lâm sàng cải thiện. <span class="src s-d">UTD-GNB</span></li>
+</ol></div>
+<div class="order"><div class="ot">CA 2 — VIÊM PHỔI THỞ MÁY, SỐC, <em>K. pneumoniae</em> KHÁNG CARBAPENEM; TEST NHANH: NDM (+)</div>
+<ol>
+<li><strong>Ceftazidime–avibactam 2,5 g TM mỗi 8 giờ truyền 3 giờ + aztreonam 2 g TM mỗi 8 giờ truyền 3 giờ, truyền cùng lúc</strong> (nếu có aztreonam–avibactam hoặc cefiderocol thì dùng thay). <span class="src s-a">Q3.5</span> <span class="src s-b">ESCMID 2022</span></li>
+<li><strong>Không</strong> dùng ceftazidime–avibactam đơn độc (NDM là MBL, avibactam không khoá được); không dùng tigecyclin đơn độc cho viêm phổi thở máy hay nhiễm khuẩn huyết. <span class="src s-b">ESCMID 2022</span></li>
+<li>Nếu cả hai thuốc trên đều không có: phối hợp ≥ 2 thuốc còn nhạy (ví dụ polymyxin B + tigecyclin liều cao / fosfomycin TM theo kháng sinh đồ), hội chẩn Truyền nhiễm. <span class="src s-b">ESCMID 2022 · CRE</span></li>
+<li>Theo dõi chức năng thận, chỉnh liều duy trì; đánh giá lại hằng ngày.</li>
+</ol></div>
+<div class="order"><div class="ot">CA 3 — VIÊM PHỔI THỞ MÁY DO CRAB, CHƯA CÓ SULBACTAM–DURLOBACTAM, CrCl 90</div>
+<ol>
+<li><strong>Ampicillin–sulbactam 9 g TM mỗi 8 giờ, truyền 4 giờ</strong> (9 g sulbactam/ngày) <strong>+ polymyxin B</strong> (liều theo đồng thuận quốc tế) hoặc <strong>minocyclin 200 mg TM mỗi 12 giờ</strong>. <span class="src s-a">Q5.2, Q5.4, Q5.5</span> <span class="src s-b">ESCMID 2022 · CRAB</span></li>
+<li><strong>Không</strong> chọn polymyxin + meropenem hay polymyxin + rifampicin. <span class="src s-b">ESCMID 2022 — khuyến cáo mạnh</span></li>
+<li>Khi có sulbactam–durlobactam: chuyển sang <strong>sulbactam–durlobactam 2 g mỗi 6 giờ (truyền 3 giờ) + meropenem hoặc imipenem</strong>. <span class="src s-a">Q5.1</span></li>
+</ol></div>
+
+<h2 id="h-bay">14. Bẫy hay gặp</h2>
+<div class="trap"><div class="tt">12 SAI LẦM VỚI VI KHUẨN GRAM ÂM ĐA KHÁNG</div>
+<ol style="margin:0">
+<li>Tin kháng sinh đồ "nhạy piperacillin–tazobactam / cefepim" với ESBL-E trong máu.</li>
+<li>Dùng ertapenem cho BN sốc hoặc giảm albumin máu.</li>
+<li>Dùng ceftriaxon hoặc piperacillin–tazobactam cho nhiễm khuẩn huyết do <em>Enterobacter cloacae</em>.</li>
+<li>Thấy CRE là dùng ngay ceftazidime–avibactam mà không biết loại carbapenemase (thất bại với NDM).</li>
+<li>Dùng meropenem–vaborbactam hoặc imipenem–relebactam cho chủng OXA-48 vì kháng sinh đồ báo nhạy.</li>
+<li>Dùng tigecyclin hoặc eravacyclin đơn độc cho nhiễm khuẩn huyết hay nhiễm khuẩn tiết niệu.</li>
+<li>Dùng aminoglycosid đơn độc cho viêm phổi hoặc nhiễm khuẩn huyết.</li>
+<li>Duy trì phối hợp 2 thuốc dù đã có một β-lactam mới còn nhạy.</li>
+<li>Dùng lại ceftazidime–avibactam cho BN vừa thất bại với ceftolozane–tazobactam (kháng chéo).</li>
+<li>Dùng ceftolozane–tazobactam cho <em>Pseudomonas</em> sinh KPC hoặc MBL.</li>
+<li>Dùng ampicillin–sulbactam liều thường (3 g mỗi 6 giờ) cho CRAB nặng; phối hợp polymyxin + meropenem.</li>
+<li>Dùng ceftazidim cho <em>S. maltophilia</em>; kéo dài kháng sinh vì "vi khuẩn đa kháng nên điều trị lâu hơn".</li>
+</ol></div>
+
+<h2 id="h-tl">15. Tài liệu</h2>
+<ul style="font-size:14px">
+<li>Tamma PD, Bonomo RA, Heil EL, Justo JA, Satlin MJ, Mathers AJ. Infectious Diseases Society of America 2026 Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections. Clin Infect Dis 2026 (đăng ngày 30/07/2026). idsociety.org/practice-guideline/amr-guidance — kèm bản dịch tiếng Việt của người dùng (07-IDSA-2026-AMR-Gram-Negative-vi).</li>
+<li>Paul M, Carrara E, Retamar P, et al. ESCMID guidelines for the treatment of infections caused by multidrug-resistant Gram-negative bacilli (endorsed by ESICM). Clin Microbiol Infect 2022;28:521–547. doi:10.1016/j.cmi.2021.11.025 — kèm bản dịch tiếng Việt (08-ESCMID-2022-MDR-GNB-vi).</li>
+<li>Kanj SS. Principles of antimicrobial therapy of <em>Pseudomonas aeruginosa</em> infections. UpToDate, topic 3135 v61.0 (cập nhật 17/08/2026).</li>
+<li>Moehring R, Anderson DJ. Gram-negative bacillary bacteremia in adults. UpToDate, topic 3149 v60.0 (cập nhật 23/04/2026).</li>
+<li>Tamma PD, et al. IDSA 2024 Guidance on the Treatment of AMR Gram-Negative Infections. Clin Infect Dis 2024; doi:10.1093/cid/ciae403 (đối chiếu liều amikacin).</li>
+<li>Harris PNA, et al. MERINO. JAMA 2018;320:984–94. · Stewart AG, et al. MERINO-2. Open Forum Infect Dis 2021;8:ofab387. · BALANCE Investigators. N Engl J Med 2025;392:1065. · Yahav D, et al. Clin Infect Dis 2019;69:1091.</li>
+<li>Kaye KS, et al. Sulbactam–durlobactam versus colistin (ATTACK). Lancet Infect Dis 2023. · Paul M, et al. Colistin alone vs colistin + meropenem (AIDA). Lancet Infect Dis 2018;18:391–400.</li>
+<li>Dịch tễ Việt Nam: Khảo sát cắt ngang người mang Enterobacterales sinh carbapenemase, Việt Nam 2022 (PMC, pmid 38863560). · <em>K. pneumoniae</em> tại 8 bệnh viện TP.HCM 2023, Mol Biol Rep 2025 (doi:10.1007/s11033-025-10493-4).</li>
+</ul>
+
+</main>
+</div>
+
+<div id="hlbtn">Đánh dấu</div>
+
+<script>
+(function(){
+  const content = document.getElementById('content');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const progress = document.getElementById('progress');
+  const readpct = document.getElementById('readpct');
+  const tocEl = document.getElementById('toc');
+  const hlbtn = document.getElementById('hlbtn');
+  const hlcount = document.getElementById('hlcount');
+  const clearHlBtn = document.getElementById('clearHl');
+  const STORAGE_KEY = 'hl-gram-am-da-khang-idsa-2026';
+
+  menuBtn.addEventListener('click', ()=>{ sidebar.classList.add('open'); overlay.classList.add('show'); });
+  overlay.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+
+  const headings = Array.from(content.querySelectorAll('h2, h3, h4'));
+  const links = [];
+  headings.forEach(h=>{
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#'+h.id;
+    a.textContent = h.textContent;
+    a.className = h.tagName === 'H2' ? 'lvl2' : (h.tagName === 'H3' ? 'lvl3' : 'lvl4');
+    a.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+    li.appendChild(a);
+    tocEl.appendChild(li);
+    links.push({id:h.id, el:a});
+  });
+
+  function onScroll(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop/docHeight)*100)) : 0;
+    progress.style.width = pct + '%';
+    readpct.textContent = 'Đã đọc: ' + pct + '%';
+    let currentId = links[0] ? links[0].id : null;
+    for (const h of headings){
+      const rect = h.getBoundingClientRect();
+      if (rect.top - 90 <= 0) currentId = h.id;
+    }
+    links.forEach(l=> l.el.classList.toggle('active', l.id === currentId));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const blocks = Array.from(content.querySelectorAll('p, li, td'));
+  blocks.forEach((el, i)=>{ el.setAttribute('data-hid', 'b'+i); });
+
+  function getTextOffset(container, node, offset){
+    let total = 0; let found = false;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while(n = walker.nextNode()){
+      if (n === node){ total += offset; found = true; break; }
+      total += n.textContent.length;
+    }
+    return found ? total : null;
+  }
+
+  function wrapRange(container, start, end, hlid){
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let pos = 0; let n; const toWrap = [];
+    while(n = walker.nextNode()){
+      const len = n.textContent.length;
+      const nStart = pos, nEnd = pos+len;
+      if (nEnd > start && nStart < end){
+        const wStart = Math.max(0, start-nStart);
+        const wEnd = Math.min(len, end-nStart);
+        toWrap.push({node:n, wStart, wEnd});
+      }
+      pos += len;
+      if (pos >= end) break;
+    }
+    toWrap.reverse().forEach(({node, wStart, wEnd})=>{
+      const range = document.createRange();
+      range.setStart(node, wStart);
+      range.setEnd(node, wEnd);
+      const mark = document.createElement('mark');
+      mark.className = 'hl';
+      mark.setAttribute('data-hlid', hlid);
+      mark.title = 'Bấm để xoá highlight';
+      try{ range.surroundContents(mark); }catch(e){}
+    });
+  }
+
+  function loadHighlights(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list.forEach(item=>{
+      const container = content.querySelector('[data-hid="'+item.bid+'"]');
+      if (container) wrapRange(container, item.start, item.end, item.id);
+    });
+    updateHlCount();
+  }
+
+  function saveHighlight(bid, start, end, text){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    list.push({id, bid, start, end, text});
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateHlCount();
+  }
+
+  function removeHighlight(hlid){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list = list.filter(x=>x.id !== hlid);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    document.querySelectorAll('mark.hl[data-hlid="'+hlid+'"]').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  }
+
+  function updateHlCount(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    hlcount.textContent = list.length + ' đoạn đã highlight';
+  }
+
+  content.addEventListener('click', (e)=>{
+    if (e.target.tagName === 'MARK' && e.target.classList.contains('hl')){
+      const hlid = e.target.getAttribute('data-hlid');
+      if (confirm('Xoá highlight này?')) removeHighlight(hlid);
+    }
+  });
+
+  clearHlBtn.addEventListener('click', ()=>{
+    if (!confirm('Xoá toàn bộ highlight đã lưu?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('mark.hl').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  });
+
+  let pendingSelection = null;
+  document.addEventListener('mouseup', (e)=>{
+    if (e.target === hlbtn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0){ hlbtn.style.display='none'; return; }
+    const range = sel.getRangeAt(0);
+    const container = range.commonAncestorContainer;
+    const el = container.nodeType === 1 ? container : container.parentElement;
+    const block = el.closest ? el.closest('[data-hid]') : null;
+    if (!block || !content.contains(block)){ hlbtn.style.display='none'; return; }
+    const start = getTextOffset(block, range.startContainer, range.startOffset);
+    const end = getTextOffset(block, range.endContainer, range.endOffset);
+    if (start === null || end === null || end <= start){ hlbtn.style.display='none'; return; }
+    pendingSelection = { bid: block.getAttribute('data-hid'), start, end, text: sel.toString() };
+    const rect = range.getBoundingClientRect();
+    hlbtn.style.left = (window.scrollX + rect.left + rect.width/2 - 34) + 'px';
+    hlbtn.style.top = (window.scrollY + rect.top - 38) + 'px';
+    hlbtn.style.display = 'block';
+  });
+
+  hlbtn.addEventListener('mousedown', (e)=> e.preventDefault());
+  hlbtn.addEventListener('click', ()=>{
+    if (!pendingSelection) return;
+    const { bid, start, end } = pendingSelection;
+    const container = content.querySelector('[data-hid="'+bid+'"]');
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    if (container) wrapRange(container, start, end, id);
+    saveHighlight(bid, start, end, pendingSelection.text);
+    window.getSelection().removeAllRanges();
+    hlbtn.style.display = 'none';
+    pendingSelection = null;
+  });
+
+  document.addEventListener('mousedown', (e)=>{
+    if (e.target !== hlbtn) hlbtn.style.display = 'none';
+  });
+
+  loadHighlights();
+})();
+</script>
+</body>
+</html>
