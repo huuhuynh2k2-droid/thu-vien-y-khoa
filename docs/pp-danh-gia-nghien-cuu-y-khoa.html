@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phương pháp đánh giá nghiên cứu y khoa — đọc, thẩm định và áp dụng bằng chứng tại giường bệnh</title>
+<style>
+  :root{
+    --bg:#FAFAF7; --surface:#FFFFFF; --ink:#211F1B; --ink-2:#6B6862;
+    --border:#E4E1D8; --accent:#2F4B8A; --accent-ink:#172447; --accent-bg:#E8EDF7;
+    --warn-bg:#FBEFE0; --warn-ink:#6B3E06; --warn-border:#EBCE9C;
+    --hl:#FFE58A;
+    --serif:"Source Serif 4","Iowan Old Style",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --sidebar-w:290px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.7; font-size:16px;}
+  a{color:var(--accent-ink);}
+  #progress{position:fixed; top:0; left:0; height:3px; background:var(--accent); width:0%; z-index:100; transition:width .1s linear;}
+  #topbar{display:none; position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 14px; align-items:center; gap:10px;}
+  #topbar button{background:none; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:14px; color:var(--ink); cursor:pointer;}
+  #topbar .ttl{font-family:var(--serif); font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .layout{display:flex; max-width:1180px; margin:0 auto;}
+  #sidebar{width:var(--sidebar-w); flex-shrink:0; position:sticky; top:0; align-self:flex-start; height:100vh; overflow-y:auto; padding:28px 18px 40px 28px; border-right:1px solid var(--border);}
+  #sidebar .eyebrow{font-size:11px; letter-spacing:.03em; color:var(--accent-ink); font-weight:600; margin-bottom:6px;}
+  #sidebar .doc-title{font-family:var(--serif); font-size:16.5px; font-weight:600; line-height:1.35; margin-bottom:14px;}
+  #readpct{font-size:12px; color:var(--ink-2); margin-bottom:18px;}
+  #toc{list-style:none; margin:0; padding:0; font-size:13.5px;}
+  #toc li{margin:0;}
+  #toc a{display:block; padding:6px 8px; border-radius:6px; color:var(--ink-2); text-decoration:none; border-left:2px solid transparent;}
+  #toc a.lvl2{font-weight:600; color:var(--ink); margin-top:6px;}
+  #toc a.lvl3{padding-left:20px; font-size:13px;}
+  #toc a.lvl4{padding-left:34px; font-size:12.5px; padding-top:3px; padding-bottom:3px;}
+  h4{scroll-margin-top:20px;}
+  #toc a:hover{background:var(--accent-bg);}
+  #toc a.active{border-left:2px solid var(--accent); color:var(--accent-ink); background:var(--accent-bg); font-weight:600;}
+  #sidebar-foot{margin-top:22px; padding-top:14px; border-top:1px solid var(--border);}
+  #sidebar-foot button{width:100%; background:none; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:12.5px; color:var(--ink-2); cursor:pointer;}
+  #sidebar-foot button:hover{border-color:var(--accent); color:var(--accent-ink);}
+  #hlcount{font-size:12px; color:var(--ink-2); margin-bottom:8px;}
+  main{flex:1; min-width:0; padding:44px 48px 120px; max-width:780px;}
+  .kicker{display:inline-block; background:var(--accent); color:#fff; font-size:11.5px; letter-spacing:.06em; font-weight:600; padding:4px 10px; border-radius:4px; margin-bottom:16px;}
+  h1{font-family:var(--serif); font-size:32px; line-height:1.22; font-weight:600; margin:0 0 10px;}
+  .byline{color:var(--ink-2); font-size:14px; margin-bottom:4px;}
+  .cite{color:var(--ink-2); font-size:12.5px; margin-bottom:30px; border-bottom:1px solid var(--border); padding-bottom:26px;}
+  h2{font-family:var(--serif); font-size:23px; font-weight:600; margin:44px 0 14px; scroll-margin-top:20px;}
+  h3{font-family:var(--serif); font-size:18.5px; font-weight:600; margin:30px 0 10px; scroll-margin-top:20px;}
+  p{margin:0 0 16px;}
+  .sup{font-size:11px; vertical-align:super; color:var(--accent-ink);}
+  strong{font-weight:600;}
+  .box{background:var(--accent-bg); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:20px 0;}
+  .box .box-title{font-weight:600; color:var(--accent-ink); font-size:13px; letter-spacing:.02em; margin-bottom:8px;}
+  .box ul{margin:0; padding-left:20px;}
+  .box li{margin-bottom:6px;}
+  .rec{background:#F1EFE6; border-left:3px solid var(--accent); border-radius:6px; padding:12px 16px; margin:14px 0; font-size:14.5px;}
+  .rec .num{font-weight:700; color:var(--accent-ink);}
+  .grade{display:inline-block; font-weight:700; font-size:11.5px; background:var(--accent); color:#fff; border-radius:4px; padding:1px 6px; margin-left:4px;}
+  .warn{background:var(--warn-bg); border:1px solid var(--warn-border); border-radius:10px; padding:16px 20px; margin:20px 0; color:var(--warn-ink); font-size:14.5px;}
+  table{width:100%; border-collapse:collapse; margin:18px 0 26px; font-size:13.5px;}
+  caption{caption-side:top; text-align:left; font-weight:600; font-size:13.5px; margin-bottom:8px; color:var(--ink);}
+  th,td{border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#F1EFE6; font-weight:600;}
+  tr:nth-child(even) td{background:#FCFCFA;}
+  .tbl-wrap{overflow-x:auto;}
+  ul,ol{padding-left:22px;}
+  li{margin-bottom:6px;}
+  .fig-caption{font-size:13px; color:var(--ink-2); font-style:italic; margin-top:8px;}
+  hr.sect{border:none; border-top:1px solid var(--border); margin:36px 0;}
+  mark.hl{background:var(--hl); padding:0 1px; border-radius:2px; cursor:pointer;}
+  #hlbtn{position:absolute; display:none; z-index:80; background:var(--ink); color:#fff; font-size:12.5px; padding:7px 12px; border-radius:6px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); user-select:none;}
+  #hlbtn:hover{background:#000;}
+  @media (max-width:880px){
+    #topbar{display:flex;}
+    .layout{flex-direction:column;}
+    #sidebar{position:fixed; top:0; left:0; height:100%; z-index:70; background:var(--surface); width:82vw; max-width:320px; transform:translateX(-100%); transition:transform .22s ease; box-shadow:8px 0 30px rgba(0,0,0,.12);}
+    #sidebar.open{transform:translateX(0);}
+    #overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:65;}
+    #overlay.show{display:block;}
+    main{padding:28px 20px 100px; max-width:100%;}
+    h1{font-size:25px;}
+  }
+  main{overflow-wrap:break-word;}
+  @media(max-width:700px){.tbl-wrap table{min-width:620px}}
+  .src{display:inline-block;font:600 11px/1.5 Inter,Arial,sans-serif;padding:0 6px;border-radius:4px;vertical-align:1px;white-space:nowrap;letter-spacing:.01em}
+  .s-ilae{background:#E8EDF7;color:#2F4B8A}.s-utd{background:#E3F2EA;color:#14532D}.s-aes{background:#F4E8F6;color:#5B2163}.s-goc{background:#FBEFE0;color:#6B3E06}.s-khac{background:#EFEDE7;color:#4A4741}
+  [data-theme="dark"] .s-ilae,.dark .s-ilae{background:#22304f;color:#c9d6f5}
+
+  .s-a{background:#E8EDF7;color:#2F4B8A}.s-b{background:#E3F2EA;color:#14532D}.s-c{background:#F4E8F6;color:#5B2163}.s-d{background:#FBEFE0;color:#6B3E06}.s-e{background:#EFEDE7;color:#4A4741}.s-f{background:#FDE8E8;color:#8A1C1C}
+  .flow{margin:22px 0;display:flex;flex-direction:column;align-items:stretch}
+  .flow .st{background:var(--surface);border:1.5px solid var(--accent);border-radius:10px;padding:12px 16px;font-size:14.5px}
+  .flow .st b.h{display:block;color:var(--accent-ink);font-size:13px;letter-spacing:.03em;margin-bottom:4px}
+  .flow .st.red{border-color:#B42318;background:#FEF3F2}.flow .st.red b.h{color:#B42318}
+  .flow .st.grn{border-color:#15803D;background:#F0FDF4}.flow .st.grn b.h{color:#15803D}
+  .flow .ar{align-self:center;width:2px;height:26px;background:var(--accent);position:relative;margin:2px 0 8px}
+  .flow .ar:after{content:"";position:absolute;left:-6px;bottom:-8px;border:7px solid transparent;border-top:9px solid var(--accent)}
+  .flow .ar span{position:absolute;left:12px;top:2px;font-size:12px;color:var(--ink-2);white-space:nowrap}
+  .flow .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .order{background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #15803D;border-radius:8px;padding:12px 16px;margin:16px 0;font-size:14.5px}
+  .order .ot{font-weight:700;color:#14532D;font-size:13px;letter-spacing:.03em;margin-bottom:6px}
+  .order ol,.order ul{margin:0}
+  .trap{background:#FEF3F2;border:1px solid #FECDCA;border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14.5px}
+  .trap .tt{font-weight:700;color:#B42318;font-size:13px;margin-bottom:6px}
+
+  .s-a{background:#E8EDF7;color:#2F4B8A}.s-b{background:#E3F2EA;color:#14532D}.s-c{background:#F4E8F6;color:#5B2163}.s-d{background:#FBEFE0;color:#6B3E06}
+  figure.svg{margin:22px 0 26px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 12px 10px}
+  figure.svg svg{width:100%;height:auto;display:block}
+  figure.svg figcaption{font-size:13px;color:var(--ink-2);font-style:italic;margin-top:8px;padding:0 6px}
+  svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .calc{background:var(--surface);border:1.5px solid var(--accent);border-radius:12px;padding:16px 18px;margin:18px 0}
+  .calc .ct{font-weight:700;color:var(--accent-ink);font-size:14px;margin-bottom:10px}
+  .calc label{display:inline-flex;flex-direction:column;font-size:12.5px;color:var(--ink-2);margin:0 12px 10px 0}
+  .calc input{font-size:15px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;width:120px;margin-top:3px}
+  .calc .out{background:var(--accent-bg);border-radius:8px;padding:10px 12px;font-size:14.5px;margin-top:4px}
+  .chk{list-style:none;padding-left:0}
+  .chk li{padding-left:28px;position:relative}
+  .chk li:before{content:"☐";position:absolute;left:4px;top:-1px;color:var(--accent);font-size:17px}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px 0}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:14.5px}
+  .card b.h{display:block;color:var(--accent-ink);font-size:13px;margin-bottom:4px}
+  .fix{background:#FFF8E6;border-left:3px solid #C98A04;border-radius:6px;padding:10px 14px;margin:14px 0;font-size:14px}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="topbar"><button id="menuBtn" aria-label="Mục lục">☰ Mục lục</button><div class="ttl">Phương pháp đánh giá nghiên cứu y khoa</div></div>
+<div id="overlay"></div>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="eyebrow">CHUYÊN ĐỀ NGHIÊN CỨU KHOA HỌC · 2026</div>
+    <div class="doc-title">Phương pháp đánh giá nghiên cứu y khoa</div>
+    <div id="readpct">Đã đọc: 0%</div>
+    <ul id="toc"></ul>
+    <div id="sidebar-foot">
+      <div id="hlcount">0 đoạn đã highlight</div>
+      <button id="clearHl">Xoá tất cả highlight</button>
+    </div>
+  </aside>
+
+  <main id="content">
+<span class="kicker">CHUYÊN ĐỀ NGHIÊN CỨU KHOA HỌC · ĐỌC VÀ THẨM ĐỊNH Y VĂN</span>
+<h1>Phương pháp đánh giá nghiên cứu y khoa — đọc, thẩm định và áp dụng bằng chứng tại giường bệnh</h1>
+<div class="byline">Biên soạn: BS. Huỳnh Hữu Minh (với hỗ trợ của Claude) · Nền: tài liệu khoá tập huấn “Phương pháp đánh giá nghiên cứu y khoa” — GS.TS. Nguyễn Văn Tuấn (University of Technology Sydney, UNSW Sydney), Bệnh viện Thống Nhất, 10–12/8/2026 · Bổ sung: các công cụ chuẩn quốc tế (CONSORT 2025, RoB 2, ROBINS-I, QUADAS-2, STARD 2015, TRIPOD+AI, PROBAST, GRADE, CHEERS 2022) và các nghiên cứu gốc được dẫn trong bài giảng</div>
+<div class="cite">Bản tổng hợp – biên soạn lại bằng lời của người biên soạn, sắp xếp theo trình tự một lần đọc bài báo. Số liệu các ví dụ lấy từ slide và đối chiếu với bài gốc; các phép tính và diễn giải thêm được đánh dấu riêng. Mỗi chương kết thúc bằng một bảng kiểm (checklist) dùng ngay được.</div>
+
+<div class="box">
+<div class="box-title">ĐỌC NHÃN NGUỒN</div>
+<p style="margin:0"><span class="src s-a">GS Tuấn 2026</span> slide khoá tập huấn (Phương Nam – BV Thống Nhất) · <span class="src s-b">Công cụ chuẩn</span> bảng kiểm/chuẩn báo cáo quốc tế (ghi tên cụ thể) · <span class="src s-c">Bài gốc</span> nghiên cứu được dẫn làm ví dụ · <span class="src s-d">Claude</span> phép tính, suy luận hoặc phần bổ sung của người biên soạn — không có trong tài liệu gốc, nên tự kiểm tra lại.</p>
+</div>
+
+<div class="box">
+<div class="box-title">MỘT MÀN HÌNH: THẨM ĐỊNH MỘT BÀI BÁO TRONG 10 PHÚT</div>
+<ol style="margin:0;padding-left:20px">
+<li><strong>Viết PICOT</strong> của bài (bệnh nhân – can thiệp/phơi nhiễm – so sánh – kết cục – thời gian). Không viết được → chưa hiểu bài. <span class="src s-a">GS Tuấn 2026</span></li>
+<li><strong>Gọi tên thiết kế</strong> và hỏi: thiết kế này có trả lời được câu hỏi không? (nhân quả cần RCT hoặc mô phỏng thử nghiệm; chẩn đoán cần mẫu “ca bất định” liên tiếp; tiên lượng cần predictor đo trước kết cục).</li>
+<li><strong>Câu 1 — Tin được không?</strong> Tìm thiên lệch (chọn mẫu, thông tin, thời gian bất tử, thời gian dẫn), nhiễu (nhất là nhiễu do chỉ định), cỡ mẫu, cách phân tích. Dùng bảng kiểm theo thiết kế (mục 3.4).</li>
+<li><strong>Câu 2 — Có đổi thực hành không?</strong> Đọc <em>độ lớn hiệu quả</em> và <em>khoảng tin cậy 95%</em>, không đọc trị số P trước; quy về nguy cơ tuyệt đối, NNT/NNH; kết cục là “cứng” hay thay thế (surrogate)?</li>
+<li><strong>Câu 3 — Áp dụng cho bệnh nhân của tôi?</strong> So Table 1 với bệnh nhân trước mặt; tính lại NNT theo nguy cơ nền của họ; chi phí, mong muốn, tuổi thọ còn lại.</li>
+<li><strong>Đối chiếu</strong>: kết quả có nhất quán với các RCT/tổng quan hệ thống khác? Một nghiên cứu đơn lẻ hiếm khi đủ để đổi thực hành. <span class="src s-a">GS Tuấn 2026</span></li>
+</ol>
+</div>
+
+<h2 id="h1">1. Ba câu hỏi cốt lõi — khung VIA</h2>
+<p>Toàn bộ khoá học xoay quanh ba câu hỏi đặt ra cho <em>mọi</em> bài báo, bất kể thiết kế: <strong>“Tôi có tin kết quả này? — Nếu tin, tôi có thay đổi nhận thức/thực hành? — Tôi có nên áp dụng cho bệnh nhân của tôi?”</strong> <span class="src s-a">GS Tuấn 2026</span>. Ba câu hỏi này tương ứng với khung <strong>VIA</strong>: <em>Validity</em> (tính đúng), <em>Importance</em> (tầm quan trọng), <em>Applicability</em> (khả năng áp dụng) — cùng tinh thần với bộ “Users' Guides to the Medical Literature” của tạp chí JAMA (Journal of the American Medical Association). <span class="src s-b">Công cụ chuẩn</span></p>
+
+<figure class="svg">
+<svg viewBox="0 0 760 330" role="img" aria-label="Khung VIA ba câu hỏi">
+<defs><marker id="a1" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2F4B8A"/></marker></defs>
+<g font-size="13">
+<rect x="10" y="20" width="220" height="230" rx="12" fill="#E8EDF7" stroke="#2F4B8A" stroke-width="1.5"/>
+<text x="120" y="46" text-anchor="middle" font-weight="700" fill="#172447" font-size="15">① TIN ĐƯỢC KHÔNG?</text>
+<text x="120" y="66" text-anchor="middle" fill="#2F4B8A" font-style="italic">Validity — hợp lí nội tại</text>
+<text x="24" y="96">• Thiết kế đúng câu hỏi?</text>
+<text x="24" y="120">• Thiên lệch (bias)</text>
+<text x="24" y="144">• Nhiễu (confounding)</text>
+<text x="24" y="168">• Ngẫu nhiên hoá, mù, bỏ cuộc</text>
+<text x="24" y="192">• Cỡ mẫu, phân tích</text>
+<text x="24" y="226" fill="#5B2163" font-weight="600">RoB 2 · ROBINS-I · QUADAS-2</text>
+<text x="24" y="242" fill="#5B2163" font-weight="600">· PROBAST</text>
+<rect x="270" y="20" width="220" height="230" rx="12" fill="#E3F2EA" stroke="#15803D" stroke-width="1.5"/>
+<text x="380" y="46" text-anchor="middle" font-weight="700" fill="#14532D" font-size="15">② ĐỔI THỰC HÀNH?</text>
+<text x="380" y="66" text-anchor="middle" fill="#15803D" font-style="italic">Importance — độ lớn, độ chắc</text>
+<text x="284" y="96">• Độ lớn hiệu quả (RR, HR, ARR)</text>
+<text x="284" y="120">• Khoảng tin cậy 95%</text>
+<text x="284" y="144">• Kết cục cứng hay thay thế</text>
+<text x="284" y="168">• Kết cục gộp: xem từng phần</text>
+<text x="284" y="192">• Nhất quán với y văn</text>
+<text x="284" y="226" fill="#5B2163" font-weight="600">NNT/NNH · LR · AUC +</text>
+<text x="284" y="242" fill="#5B2163" font-weight="600">calibration · GRADE</text>
+<rect x="530" y="20" width="220" height="230" rx="12" fill="#FBEFE0" stroke="#B45309" stroke-width="1.5"/>
+<text x="640" y="46" text-anchor="middle" font-weight="700" fill="#6B3E06" font-size="15">③ ÁP DỤNG CHO BN?</text>
+<text x="640" y="66" text-anchor="middle" fill="#B45309" font-style="italic">Applicability — hợp lí ngoại tại</text>
+<text x="544" y="96">• BN giống quần thể NC?</text>
+<text x="544" y="120">• Nguy cơ nền → NNT riêng</text>
+<text x="544" y="144">• Lợi ích &gt; tác hại?</text>
+<text x="544" y="168">• Chi phí, BHYT, nguồn lực</text>
+<text x="544" y="192">• Mong muốn, tuổi thọ còn lại</text>
+<text x="544" y="226" fill="#5B2163" font-weight="600">Ngoại kiểm · ngưỡng điều trị</text>
+<text x="544" y="242" fill="#5B2163" font-weight="600">· chia sẻ quyết định</text>
+<line x1="232" y1="135" x2="266" y2="135" stroke="#2F4B8A" stroke-width="2" marker-end="url(#a1)"/>
+<line x1="492" y1="135" x2="526" y2="135" stroke="#2F4B8A" stroke-width="2" marker-end="url(#a1)"/>
+<text x="250" y="124" text-anchor="middle" font-size="11" fill="#6B6862">có</text>
+<text x="509" y="126" text-anchor="middle" font-size="11" fill="#6B6862">có</text>
+<line x1="380" y1="252" x2="380" y2="282" stroke="#2F4B8A" stroke-width="2" marker-end="url(#a1)"/>
+<rect x="180" y="286" width="400" height="36" rx="8" fill="#172447"/>
+<text x="380" y="309" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">QUYẾT ĐỊNH TẠI GIƯỜNG BỆNH</text>
+<text x="120" y="275" text-anchor="middle" font-size="11.5" fill="#B42318">“không” → dừng, không cần đọc tiếp</text>
+</g>
+</svg>
+<figcaption>Hình 1. Khung VIA: chỉ đi sang câu sau khi câu trước trả lời “có”. Dòng cuối mỗi cột là công cụ dùng cho câu hỏi đó. Vẽ lại theo khung của GS Tuấn 2026, phần công cụ do người biên soạn gắn thêm.</figcaption>
+</figure>
+
+<h3 id="h1-1">1.1. Ba tình huống dẫn nhập — và câu hỏi nào “gãy”</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 1. Ba tình huống mở đầu khoá học <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th>Tình huống</th><th>Bằng chứng được quảng bá</th><th>Câu hỏi then chốt</th><th>Vì sao chưa đủ</th></tr>
+<tr><td><strong>Metformin và sa sút trí tuệ</strong> — có nên khởi động RCT?</td><td>Nhiều nghiên cứu quan sát: người dùng metformin ít sa sút trí tuệ hơn; đăng trên tập san lớn, cơ chế hợp lí (giảm viêm, cải thiện chuyển hoá não)</td><td>Câu 1: tin được không?</td><td>Phải kiểm tra <strong>thời gian bất tử</strong> và <strong>nhiễu do chỉ định</strong> (người dùng metformin vốn khoẻ hơn, thận tốt hơn) — xem mục 8.3</td></tr>
+<tr><td><strong>Biến thể gen SLCO1B1*5 và đau cơ do statin</strong> — có nên chỉ định xét nghiệm gen?</td><td>Tỉ lệ đau cơ 19% (0 alen, n = 325) → 27% (1 alen, n = 115) → 50% (2 alen, n = 8); p xu hướng một phía = 0,01; quần thể người da trắng</td><td>Câu 2: đổi thực hành?</td><td>Nhóm 2 alen chỉ 8 người, khoảng tin cậy 95% của 50% trải từ 16% đến 84%; xem độ lớn hiệu quả trước khi chỉ định đại trà</td></tr>
+<tr><td><strong>Mô hình AI tiên lượng tử vong nội viện</strong> — có nên triển khai?</td><td>AUC 0,95 trong nghiên cứu phát triển; được quảng bá “sẵn sàng triển khai lâm sàng”</td><td>Câu 3: áp dụng cho BN của tôi?</td><td>Cần ngoại kiểm ở người Việt, calibration, chi phí – bối cảnh; AUC cao trong mẫu phát triển thường do quá khớp (overfitting) — xem mục 9</td></tr>
+</table></div>
+<p>Thông điệp của GS Tuấn: không thể trả lời ba câu hỏi này nếu chỉ đọc phần tóm tắt; y văn tăng theo cấp số nhân nên cần biết chọn lọc và thẩm định nhanh; guideline không phủ hết mọi tình huống; và “đọc y văn là kĩ năng lâm sàng, không phải học thuật suông”. <span class="src s-a">GS Tuấn 2026</span></p>
+
+<h2 id="h2">2. Trước khi đọc: chọn nguồn, đặt câu hỏi, thứ tự đọc</h2>
+<h3 id="h2-1">2.1. Chọn tập san</h3>
+<div class="grid2">
+<div class="card"><b class="h">DẤU HIỆU TẬP SAN ĐÁNG ĐỌC</b>Tập san khoa học (journal), không phải tạp chí phổ thông (magazine); thuộc hiệp hội y khoa; có bình duyệt độc lập thật sự; có trong PubMed/MEDLINE, Clarivate; ban biên tập là chuyên gia có uy tín. Impact factor chỉ để tham khảo — “đừng quá quan tâm đến Q1 hay Q4”. <span class="src s-a">GS Tuấn 2026</span></div>
+<div class="card" style="border-color:#FECDCA;background:#FEF3F2"><b class="h" style="color:#B42318">DẤU HIỆU TẬP SAN “LÁ CẢI” / SĂN MỒI (PREDATORY)</b>Mời viết bài ồ ạt qua email, thu phí nhanh; không bình duyệt thật, công bố rất nhanh; ban biên tập mơ hồ, khó kiểm chứng; tiếng Anh kém chuyên nghiệp. <span class="src s-a">GS Tuấn 2026</span></div>
+</div>
+
+<h3 id="h2-2">2.2. Guideline cũng phải đọc bằng tư duy phản biện</h3>
+<p>Ban soạn thảo là chuyên gia đầu ngành nhưng vẫn có giới hạn và có thể có xung đột lợi ích (tài trợ từ hãng dược, hãng thiết bị). Thay đổi ngưỡng chẩn đoán làm thay đổi số người “cần điều trị”. <span class="src s-a">GS Tuấn 2026</span></p>
+<div class="rec"><span class="num">Ví dụ: ngưỡng chẩn đoán tăng huyết áp.</span> JNC7 (Joint National Committee, 2003): ≥ 140/90 mmHg. ACC/AHA (American College of Cardiology / American Heart Association, 2017): hạ xuống ≥ 130/80 mmHg → tỉ lệ người trưởng thành Mỹ mắc tăng huyết áp tăng từ khoảng 32% lên 46%. Trưởng ban soạn thảo từng dẫn dắt thử nghiệm SPRINT — nền tảng của thay đổi này; Hội Bác sĩ Gia đình Mỹ (AAFP — American Academy of Family Physicians) từ chối thông qua guideline. <span class="src s-a">GS Tuấn 2026</span></div>
+
+<h3 id="h2-3">2.3. Câu hỏi nghiên cứu — PICOT</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 2. PICOT và ví dụ gen SLCO1B1 – đau cơ do statin <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th>Thành tố</th><th>Ý nghĩa</th><th>Ví dụ</th></tr>
+<tr><td><strong>P</strong> — Patient/Problem</td><td>Bệnh nhân là ai, bệnh gì</td><td>Bệnh nhân điều trị statin</td></tr>
+<tr><td><strong>I</strong> — Intervention/Exposure</td><td>Can thiệp hoặc phơi nhiễm</td><td>Mang biến thể SLCO1B1*5</td></tr>
+<tr><td><strong>C</strong> — Comparison</td><td>So với ai/cái gì</td><td>Không mang biến thể</td></tr>
+<tr><td><strong>O</strong> — Outcome</td><td>Kết cục đo lường</td><td>Đau cơ / bệnh cơ (myopathy)</td></tr>
+<tr><td><strong>T</strong> — Time</td><td>Theo dõi bao lâu</td><td>Bài báo không nói rõ — cần làm rõ</td></tr>
+</table></div>
+
+<h3 id="h2-4">2.4. Thứ tự đọc bài báo và sáu vùng cần thẩm định</h3>
+<div class="flow">
+<div class="row">
+<div class="st"><b class="h">① ABSTRACT</b>Tổng quan nhanh, định hướng câu hỏi.</div>
+<div class="st"><b class="h">② RESULTS</b>Đọc kĩ số liệu thật (bảng, biểu đồ), không chỉ đọc chữ.</div>
+<div class="st"><b class="h">③ METHODS</b>Hiểu thiết kế trước khi tin số liệu: thiết kế, bias, nhiễu, cỡ mẫu, phân tích.</div>
+<div class="st"><b class="h">④ DISCUSSION</b>Diễn giải, hạn chế, có “spin” (thổi phồng) không?</div>
+</div>
+</div>
+<p>Thứ tự trên là thói quen cá nhân của GS Tuấn <span class="src s-a">GS Tuấn 2026</span>. Sáu vùng của khung đánh giá và “tín hiệu” mỗi vùng nói lên:</p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 3. Khung đánh giá 6 vùng <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th>Vùng</th><th>Nói lên điều gì</th><th>Câu hỏi kiểm tra</th></tr>
+<tr><td>Câu hỏi nghiên cứu (PICOT)</td><td>Bài có trọng tâm không</td><td>Viết được PICOT không?</td></tr>
+<tr><td>Thiết kế</td><td>“Giá trị của nghiên cứu”</td><td>RCT, đoàn hệ, bệnh chứng, cắt ngang — phù hợp câu hỏi?</td></tr>
+<tr><td>Cỡ mẫu</td><td>Nghiên cứu nghiêm túc hay “tuỳ tiện, bài tập thống kê”</td><td>Có tính cỡ mẫu trước (a priori)? Power ≥ 80%? Độ lớn hiệu quả giả định có hợp lí? Mẫu nhỏ dễ dương tính giả lẫn âm tính giả.</td></tr>
+<tr><td>Bias và nhiễu</td><td>Có suy nghĩ cẩn thận không</td><td>Đã kiểm soát nhiễu bằng cách nào? Còn nhiễu tồn dư?</td></tr>
+<tr><td>Phân tích dữ liệu</td><td>Trình độ, có kế hoạch, hay “software-driven exercise”</td><td>Phương pháp chọn theo câu hỏi hay theo phần mềm có sẵn? Giả định mô hình? Xử lí dữ liệu trống? P-hacking, hiệu chỉnh đa so sánh?</td></tr>
+<tr><td>Trình bày và bàn luận</td><td>Tính chuyên nghiệp, trình độ chuyên môn</td><td>Số liệu nhất quán giữa phần chữ, bảng, tóm tắt? Theo chuẩn báo cáo (CONSORT, STROBE, TRIPOD+AI)? Bàn hạn chế trung thực? Xung đột lợi ích?</td></tr>
+</table></div>
+<div class="trap"><div class="tt">CẢNH GIÁC MỚI: DẤU HIỆU BÀI BÁO DO AI VIẾT <span class="src s-a">GS Tuấn 2026</span></div>Trích dẫn không tồn tại hoặc sai (kiểm tra lại tài liệu tham khảo) · văn phong khuôn mẫu, lặp lại, thiếu lập trường phản biện · số liệu không khớp giữa tóm tắt, kết quả và bảng · thiếu chi tiết cụ thể, khó tái lập.</div>
+
+<h2 id="h3">3. Thiết kế nghiên cứu — nói lên giá trị của nghiên cứu</h2>
+<figure class="svg">
+<svg viewBox="0 0 760 330" role="img" aria-label="Tháp bằng chứng">
+<g font-size="13.5" text-anchor="middle">
+<polygon points="210,20 470,20 490,60 190,60" fill="#172447"/><text x="340" y="45" fill="#fff" font-weight="700">Tổng hợp RCT (phân tích gộp)</text>
+<polygon points="185,64 495,64 515,104 165,104" fill="#2F4B8A"/><text x="340" y="89" fill="#fff" font-weight="700">Thử nghiệm lâm sàng ngẫu nhiên (RCT)</text>
+<polygon points="160,108 520,108 540,148 140,148" fill="#3D63A8"/><text x="340" y="133" fill="#fff">Nghiên cứu đoàn hệ (cohort)</text>
+<polygon points="135,152 545,152 565,192 115,192" fill="#5B80BF"/><text x="340" y="177" fill="#fff">Nghiên cứu bệnh chứng (case-control)</text>
+<polygon points="110,196 570,196 590,236 90,236" fill="#86A3D4"/><text x="340" y="221" fill="#172447">Nghiên cứu cắt ngang</text>
+<polygon points="85,240 595,240 615,280 65,280" fill="#B5C7E8"/><text x="340" y="265" fill="#172447">Nghiên cứu cơ bản (động vật, tế bào)</text>
+<polygon points="60,284 620,284 640,324 40,324" fill="#DDE6F5"/><text x="340" y="309" fill="#172447">Báo cáo ca, ý kiến chuyên gia</text>
+</g><g font-size="12.5"><line x1="690" y1="300" x2="690" y2="40" stroke="#2F4B8A" stroke-width="2" marker-end="url(#a1)"/>
+<text x="690" y="26" text-anchor="middle" fill="#172447" font-weight="700">cao nhất</text><text x="690" y="318" text-anchor="middle" fill="#6B6862">thấp nhất</text></g></svg>
+<figcaption>Hình 2. Tháp bằng chứng (giá trị khoa học từ thấp đến cao) theo bài giảng “Các mô hình nghiên cứu” (GS Tuấn 2026). Lưu ý của người biên soạn: tháp này đúng cho câu hỏi <em>hiệu quả điều trị</em>; theo hệ GRADE (Grading of Recommendations Assessment, Development and Evaluation), một RCT kém chất lượng bị hạ bậc và có thể thua một đoàn hệ làm tốt.</figcaption>
+</figure>
+
+<div class="tbl-wrap"><table>
+<caption>Bảng 4. Bốn thiết kế chính: mục tiêu, chỉ số, điểm yếu <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th>Thiết kế</th><th>Mục tiêu</th><th>Chỉ số chính</th><th>Mạnh</th><th>Yếu</th></tr>
+<tr><td><strong>RCT</strong></td><td>Hiệu quả và an toàn của can thiệp; thiết lập quan hệ nhân quả; “phản nghiệm” giả thuyết vô hiệu</td><td>RR, RRR, ARR, NNT, HR</td><td>Ngẫu nhiên hoá cân bằng cả nhiễu đã biết và chưa biết</td><td>Tốn kém; tiêu chuẩn chọn chặt → kém giống thực tế</td></tr>
+<tr><td><strong>Đoàn hệ</strong></td><td>Tỉ lệ mới mắc (incidence); yếu tố nguy cơ; mô hình tiên lượng; diễn tiến tự nhiên</td><td>Nguy cơ, RR, HR</td><td>Rõ trình tự thời gian</td><td>Tốn kém, mất dấu; nhiễu</td></tr>
+<tr><td><strong>Bệnh chứng</strong></td><td>Yếu tố nguy cơ; đánh giá chẩn đoán; khi đoàn hệ không khả thi (bệnh hiếm)</td><td>OR</td><td>Nhanh, hợp bệnh hiếm</td><td>Sai lệch nhớ lại; chọn nhóm chứng; không xây được mô hình tiên lượng</td></tr>
+<tr><td><strong>Cắt ngang (survey)</strong></td><td>Mô tả tại một thời điểm; tỉ lệ hiện mắc (prevalence); dữ liệu nền</td><td>Tỉ lệ, OR</td><td>Nhanh, rẻ</td><td>Không rõ cái nào trước cái nào</td></tr>
+</table></div>
+
+<h3 id="h3-1">3.1. Tính tay ba chỉ số cơ bản</h3>
+<div class="grid2">
+<div class="card"><b class="h">ĐOÀN HỆ → NGUY CƠ TƯƠNG ĐỐI (RR)</b>1.287 phụ nữ ≥ 60 tuổi đo DXA, theo dõi gãy xương (Nguyen và cs., JBMR 2005): loãng xương 137/345 = 0,40; không loãng xương 191/942 = 0,20 → <strong>RR = 0,40/0,20 = 2,0</strong>. <span class="src s-a">GS Tuấn 2026</span></div>
+<div class="card"><b class="h">BỆNH CHỨNG → TỈ SỐ CHÊNH (OR)</b>Doll &amp; Hill, BMJ 1950: hút thuốc ở 647/649 ca ung thư phổi và 622/649 chứng. Odds nhóm bệnh = 647/2 = 323,5; nhóm chứng = 622/27 = 23,04 → <strong>OR = 14,04</strong>. Bệnh chứng chỉ tính được OR, không tính được nguy cơ. <span class="src s-a">GS Tuấn 2026</span></div>
+<div class="card"><b class="h">CẮT NGANG → TỈ LỆ HIỆN MẮC</b>2.142 người 30–72 tuổi ở TP.HCM làm nghiệm pháp dung nạp glucose (Ta và cs., Diabetologia 2010): đái tháo đường type 2 khoảng 11% ở nam, 12% ở nữ; yếu tố liên quan mạnh nhất là tỉ số eo–mông (OR 2,54 mỗi +0,07 ở nam). <span class="src s-a">GS Tuấn 2026</span></div>
+</div>
+
+<h3 id="h3-2">3.2. Quần thể – mẫu và hai loại hợp lí</h3>
+<p>Quần thể đích (bệnh nhân suy thận mạn) → quần thể nghiên cứu được (bệnh nhân nhập viện) → mẫu (người đồng ý tham gia). Mỗi bước thu hẹp làm giảm khả năng khái quát. <span class="src s-a">GS Tuấn 2026</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 5. Hợp lí nội tại và ngoại tại <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th></th><th>Hợp lí nội tại (internal validity)</th><th>Hợp lí ngoại tại (external validity)</th></tr>
+<tr><td>Nghĩa</td><td>Kết quả và kết luận có đúng trong chính mẫu nghiên cứu</td><td>Kết quả có khái quát cho quần thể/bệnh nhân khác</td></tr>
+<tr><td>Phụ thuộc</td><td>Thiết kế, nhóm chứng, phương pháp đo</td><td>Cách chọn mẫu, tiêu chuẩn chọn – loại</td></tr>
+<tr><td>Đe doạ chính</td><td>Nhiễu</td><td>Thiên lệch chọn mẫu</td></tr>
+</table></div>
+<div class="rec"><span class="num">Quy tắc chuyển giao.</span> Nội tại yếu → vô dụng, bất kể ngoại tại. Nội tại mạnh + ngoại tại yếu → vẫn vô dụng cho bệnh nhân của mình. Chỉ khi cả hai mạnh mới áp dụng được. Trong y học thực chứng, <strong>hợp lí nội tại quan trọng hơn</strong> — không tin được thì không cần bàn chuyện áp dụng. <span class="src s-a">GS Tuấn 2026</span></div>
+
+<h3 id="h3-3">3.3. Năm cách giải thích một mối liên quan quan sát được</h3>
+<p>Mối liên quan trong mẫu được dùng để suy ra mối liên quan thật trong cộng đồng, nhưng có thể sai. Trước khi kết luận “nguyên nhân → kết cục”, lần lượt loại trừ bốn khả năng đầu: <span class="src s-a">GS Tuấn 2026</span></p>
+<div class="flow">
+<div class="row">
+<div class="st"><b class="h">① DAO ĐỘNG NGẪU NHIÊN</b>Mẫu nhỏ, nhiều so sánh. Xem khoảng tin cậy, cỡ mẫu.</div>
+<div class="st"><b class="h">② SAI LỆCH (BIAS)</b>Sai số hệ thống do chọn mẫu, đo lường. Không sửa được bằng thống kê.</div>
+<div class="st"><b class="h">③ NHIỄU</b>Biến thứ ba ảnh hưởng cả phơi nhiễm và kết cục.</div>
+<div class="st"><b class="h">④ NHÂN QUẢ NGƯỢC</b>Kết cục (hoặc giai đoạn tiền triệu) dẫn đến phơi nhiễm.</div>
+</div>
+<div class="ar"><span>loại trừ được cả 4</span></div>
+<div class="st grn"><b class="h">⑤ NGUYÊN NHÂN → KẾT CỤC</b>Củng cố bằng tiêu chuẩn Bradford Hill (mục 8.1) và RCT nếu khả thi.</div>
+</div>
+<p>Bài “Lies, Damned Lies, and Medical Science” về John Ioannidis (The Atlantic, 2010) và nhận xét trên Wall Street Journal (12/2011) rằng phần lớn kết quả nghiên cứu, kể cả ở tập san hàng đầu, không tái lập được — được GS Tuấn dùng để nhắc rằng năm khả năng này không phải lí thuyết. <span class="src s-a">GS Tuấn 2026</span></p>
+
+<h3 id="h3-4">3.4. Bản đồ: loại câu hỏi → thiết kế → chuẩn báo cáo → công cụ thẩm định</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 6. Chọn đúng bảng kiểm trước khi đọc <span class="src s-b">Công cụ chuẩn</span> <span class="src s-d">Claude</span></caption>
+<tr><th>Câu hỏi</th><th>Thiết kế tốt nhất</th><th>Chuẩn báo cáo (tác giả phải tuân theo)</th><th>Công cụ đánh giá nguy cơ sai lệch (người đọc dùng)</th></tr>
+<tr><td>Can thiệp có hiệu quả?</td><td>RCT</td><td>CONSORT 2025 (Consolidated Standards of Reporting Trials)</td><td>RoB 2 (Cochrane Risk of Bias tool 2)</td></tr>
+<tr><td>Phơi nhiễm/thuốc có liên quan kết cục? (dữ liệu quan sát)</td><td>Đoàn hệ, bệnh chứng; mô phỏng thử nghiệm đích</td><td>STROBE (Strengthening the Reporting of Observational Studies in Epidemiology)</td><td>ROBINS-I (Risk Of Bias In Non-randomised Studies – of Interventions); ROBINS-E cho phơi nhiễm; thang Newcastle–Ottawa (cũ, đơn giản)</td></tr>
+<tr><td>Xét nghiệm có chính xác?</td><td>Cắt ngang trên ca bất định, lấy liên tiếp</td><td>STARD 2015 (Standards for Reporting of Diagnostic Accuracy Studies)</td><td>QUADAS-2 (Quality Assessment of Diagnostic Accuracy Studies)</td></tr>
+<tr><td>Dự đoán biến cố tương lai?</td><td>Đoàn hệ tiến cứu, ngoại kiểm</td><td>TRIPOD+AI 2024 (Transparent Reporting of a multivariable prediction model for Individual Prognosis Or Diagnosis)</td><td>PROBAST (Prediction model Risk Of Bias ASsessment Tool); PROBAST+AI 2025</td></tr>
+<tr><td>Tổng hợp nhiều nghiên cứu</td><td>Tổng quan hệ thống ± phân tích gộp</td><td>PRISMA 2020 (Preferred Reporting Items for Systematic reviews and Meta-Analyses)</td><td>AMSTAR 2 (A MeaSurement Tool to Assess systematic Reviews)</td></tr>
+<tr><td>Có đáng tiền?</td><td>Phân tích chi phí – thoả dụng (QALY)</td><td>CHEERS 2022 (Consolidated Health Economic Evaluation Reporting Standards)</td><td>Bảng kiểm QALY ở mục 11.5</td></tr>
+<tr><td>Mức chắc chắn của cả khối bằng chứng</td><td>—</td><td>—</td><td>GRADE: cao / trung bình / thấp / rất thấp</td></tr>
+</table></div>
+<p style="font-size:14px;color:var(--ink-2)">Bảng 6 do người biên soạn tổng hợp; GS Tuấn trình bày CONSORT, STROBE, TRIPOD+AI, PROBAST(+AI), CHARMS, RoB 2, QUADAS-2 và STARD trong từng bài; ROBINS-I/E, PRISMA, AMSTAR 2, CHEERS và GRADE là bổ sung.</p>
+
+<h2 id="h4">4. Thiên lệch (bias) trong nghiên cứu quan sát</h2>
+<p><strong>Định nghĩa</strong>: sai lệch của kết quả hay suy luận khỏi sự thật, hoặc quy trình dẫn đến sai lệch đó — ở bất kì khâu nào: thu thập, phân tích, diễn giải, công bố, bình duyệt (Last, A Dictionary of Epidemiology). Viết dưới dạng công thức: <strong>giá trị quan sát = giá trị thật + sai lệch (sai số hệ thống)</strong>. Ví dụ OR quan sát 1,5 trong khi OR thật trong cộng đồng 1,0. <span class="src s-a">GS Tuấn 2026</span></p>
+<div class="warn"><strong>Nguyên tắc vàng:</strong> sai lệch <strong>không thể xử lí bằng thống kê</strong> — phải xử lí ở giai đoạn thiết kế. Khi đọc bài, nếu thấy sai lệch lớn ở khâu chọn mẫu hay đo lường, phân tích đa biến tinh vi đến đâu cũng không cứu được. <span class="src s-a">GS Tuấn 2026</span></div>
+
+<h3 id="h4-1">4.1. Sai lệch chọn mẫu (selection bias) và các biến thể</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 7. Các dạng sai lệch chọn mẫu kèm ví dụ trong bài giảng <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th>Dạng</th><th>Cơ chế</th><th>Ví dụ</th><th>Hướng sai lệch</th></tr>
+<tr><td><strong>Chọn nhóm chứng sai</strong></td><td>Nhóm chứng không đại diện cộng đồng</td><td>Cà phê – ung thư tuỵ (MacMahon, NEJM 1981): RR 1,8 với 1–2 tách/ngày, 2,7 với ≥ 3 tách. Feinstein (1981) chỉ ra nhóm chứng lấy từ khoa tiêu hoá — những người được khuyên bỏ cà phê (khoa tiêu hoá ~20% uống so với ~70% ngoài cộng đồng, số minh hoạ)</td><td>Phóng đại liên quan</td></tr>
+<tr><td><strong>Berkson / thiên lệch nhập viện</strong></td><td>Cả nhóm bệnh và chứng đều là bệnh nhân nằm viện; bệnh đồng mắc tạo liên kết giả</td><td>Hút thuốc – bệnh tim mạch: cộng đồng 20% hút thuốc, nhóm chứng nằm viện vì bệnh hô hấp có thể 40% → hai nhóm gần nhau</td><td>Thường làm yếu liên quan (có thể theo cả hai chiều)</td></tr>
+<tr><td><strong>Người lao động khoẻ (healthy worker)</strong></td><td>Nhóm phơi nhiễm là công nhân — phải đủ sức khoẻ mới đi làm</td><td>Hoá chất nhà máy – bệnh hô hấp mạn: công nhân có thể ít bệnh hơn cộng đồng (gồm cả người không đi làm vì bệnh)</td><td>Che giấu tác hại</td></tr>
+<tr><td><strong>Người dùng khoẻ (healthy user)</strong></td><td>Người chủ động dùng thuốc dự phòng thường khoẻ, có lối sống tốt hơn</td><td>Liệu pháp hormone thay thế (HRT) – bệnh mạch vành: xem hộp dưới</td><td>Phóng đại lợi ích</td></tr>
+<tr><td><strong>Sống sót (survivorship)</strong></td><td>Chỉ quan sát được những ca “còn lại”</td><td>“Bill Gates, Steve Jobs bỏ học và thành công” — không thấy những người bỏ học thất bại; nghiên cứu hút thuốc chỉ trên ca còn sống</td><td>Thay đổi tuỳ tình huống</td></tr>
+</table></div>
+
+<div class="box">
+<div class="box-title">BÀI HỌC KINH ĐIỂN: HRT VÀ BỆNH MẠCH VÀNH — QUAN SÁT ĐẢO CHIỀU KHI LÀM RCT</div>
+<div class="tbl-wrap"><table style="margin:6px 0 4px">
+<tr><th>Nghiên cứu</th><th>Thiết kế</th><th>Kết quả với bệnh mạch vành</th></tr>
+<tr><td>Nurses' Health Study — Stampfer, NEJM 1985</td><td>Quan sát, 121.964 nữ y tá 30–55 tuổi, bảng hỏi qua bưu điện từ 1976</td><td>Đang dùng HRT: RR 0,3 (0,2–0,6); đã từng dùng: RR 0,5 (0,3–0,8) → “estrogen giảm nguy cơ”</td></tr>
+<tr><td>HERS — Hulley, JAMA 1998</td><td>RCT mù đôi, dự phòng thứ phát, theo dõi trung bình 4 năm</td><td>172 vs 176 biến cố; RR 0,99 (0,80–1,22); tăng huyết khối, bệnh túi mật</td></tr>
+<tr><td>WHI — Rossouw, JAMA 2002</td><td>RCT mù đôi, estrogen + progestin, 16.608 phụ nữ</td><td>Bệnh mạch vành HR 1,29 (1,02–1,63); đột quỵ 1,41; huyết khối tĩnh mạch 2,11; ung thư vú 1,26; giảm gãy cổ xương đùi, ung thư đại trực tràng</td></tr>
+</table></div>
+<p style="margin:6px 0 0">Nguồn: <span class="src s-a">GS Tuấn 2026</span> <span class="src s-c">Bài gốc</span>.</p>
+</div>
+<div class="fix"><strong>Đính chính khi đối chiếu bài gốc</strong> <span class="src s-d">Claude</span>: slide ghi Nurses' Health Study là “nghiên cứu cắt ngang” — thực chất là <strong>đoàn hệ tiến cứu</strong>; slide ghi “Helley S, JAMA 1988” — đúng là <strong>Hulley S, JAMA 1998;280:605–613</strong> (thử nghiệm HERS). Kết luận của slide không đổi.</div>
+
+<h3 id="h4-2">4.2. Sai lệch thông tin (information bias)</h3>
+<ul>
+<li><strong>Sai lệch nhớ lại (recall bias)</strong>: bệnh nhân nhớ tiền sử không chính xác — người sa sút trí tuệ khó nhớ chính xác tiền sử dùng thuốc; người bị bệnh thường “cố nhớ” phơi nhiễm hơn người khoẻ.</li>
+<li><strong>Phân loại sai (misclassification)</strong>: phơi nhiễm hoặc kết cục bị xếp sai nhóm (ví dụ chẩn đoán sa sút trí tuệ lấy từ mã ICD trong dữ liệu bảo hiểm). <span class="src s-a">GS Tuấn 2026</span></li>
+</ul>
+
+<h3 id="h4-3">4.3. Sai lệch do thời gian bất tử (immortal time bias)</h3>
+<p><strong>Thời gian bất tử</strong> là khoảng thời gian người tham gia “không thể” gặp biến cố trong lúc được quan sát — điển hình khi <strong>phơi nhiễm được xác định sau thời điểm bắt đầu theo dõi</strong>: muốn được xếp vào nhóm “dùng thuốc” thì phải sống đủ lâu để được kê thuốc. Nếu khoảng thời gian này bị tính cho nhóm điều trị, thuốc sẽ trông như có lợi một cách giả tạo. <span class="src s-a">GS Tuấn 2026</span></p>
+<figure class="svg">
+<svg viewBox="0 0 760 250" role="img" aria-label="Sai lệch do thời gian bất tử">
+<defs><marker id="a2" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#211F1B"/></marker></defs>
+<g font-size="13">
+<text x="20" y="28" font-weight="700" fill="#B42318">SAI — phân tích cố định theo thời gian (naive time-fixed)</text>
+<line x1="60" y1="62" x2="700" y2="62" stroke="#211F1B" stroke-width="1.5" marker-end="url(#a2)"/>
+<rect x="80" y="50" width="250" height="24" fill="#FECDCA" stroke="#B42318"/>
+<rect x="330" y="50" width="330" height="24" fill="#BBF7D0" stroke="#15803D"/>
+<text x="205" y="67" text-anchor="middle" fill="#B42318" font-weight="600">thời gian bất tử</text>
+<text x="495" y="67" text-anchor="middle" fill="#14532D" font-weight="600">thực sự đang dùng thuốc</text>
+<text x="80" y="94" text-anchor="middle">vào đoàn hệ</text><text x="330" y="94" text-anchor="middle">lần kê đơn đầu</text><text x="660" y="94" text-anchor="middle">biến cố</text>
+<text x="370" y="114" text-anchor="middle" fill="#B42318">→ toàn bộ thời gian (đỏ + xanh) bị tính là “nhóm dùng thuốc”</text>
+<text x="20" y="152" font-weight="700" fill="#15803D">ĐÚNG — phân tích phụ thuộc thời gian (time-dependent)</text>
+<line x1="60" y1="186" x2="700" y2="186" stroke="#211F1B" stroke-width="1.5" marker-end="url(#a2)"/>
+<rect x="80" y="174" width="250" height="24" fill="#E4E1D8" stroke="#6B6862"/>
+<rect x="330" y="174" width="330" height="24" fill="#BBF7D0" stroke="#15803D"/>
+<text x="205" y="191" text-anchor="middle" fill="#4A4741" font-weight="600">tính cho nhóm KHÔNG dùng</text>
+<text x="495" y="191" text-anchor="middle" fill="#14532D" font-weight="600">tính cho nhóm dùng thuốc</text>
+<text x="370" y="226" text-anchor="middle">hoặc: bắt đầu đồng hồ từ lúc kê đơn / ghép tạng (t₁), không phải từ lúc vào nghiên cứu (t₀)</text>
+</g>
+</svg>
+<figcaption>Hình 3. Thời gian bất tử. Vẽ lại theo sơ đồ catalogofbias.org được dùng trong bài giảng (GS Tuấn 2026).</figcaption>
+</figure>
+<div class="grid2">
+<div class="card"><b class="h">VÍ DỤ 1 — GHÉP TIM</b>Nhóm ghép tim “sống lâu hơn” nhóm chứng nếu tính từ lúc vào danh sách (t₀). Đúng phải tính từ thời điểm ghép (t₁) — người chết trong lúc chờ không bao giờ vào được nhóm ghép. <span class="src s-a">GS Tuấn 2026</span></div>
+<div class="card"><b class="h">VÍ DỤ 2 — STATIN VÀ TIẾN TRIỂN ĐÁI THÁO ĐƯỜNG</b>Lévesque và cs., BMJ 2010: phân tích cố định thời gian cho HR 0,74 (0,58–0,95) — “statin có lợi”; phân tích phụ thuộc thời gian cho HR <strong>1,97</strong> (1,53–2,52). Kết luận đảo ngược hoàn toàn. <span class="src s-a">GS Tuấn 2026</span> <span class="src s-c">Bài gốc</span></div>
+</div>
+
+<h3 id="h4-4">4.4. Sai lệch thời gian dẫn và thời gian kéo dài (lead-time, length-time)</h3>
+<figure class="svg">
+<svg viewBox="0 0 760 215" role="img" aria-label="Sai lệch thời gian dẫn">
+<g font-size="13">
+<line x1="100" y1="40" x2="700" y2="40" stroke="#B5C7E8" stroke-width="1"/>
+<text x="20" y="44" font-weight="600">Tuổi</text>
+<text x="160" y="34" text-anchor="middle">55</text><text x="310" y="34" text-anchor="middle">60</text><text x="460" y="34" text-anchor="middle">65</text><text x="610" y="34" text-anchor="middle">70</text>
+<text x="20" y="84" font-weight="600">Không tầm soát</text>
+<line x1="160" y1="80" x2="610" y2="80" stroke="#6B6862" stroke-width="3"/>
+<circle cx="160" cy="80" r="6" fill="#6B6862"/><circle cx="460" cy="80" r="7" fill="#2F4B8A"/><circle cx="610" cy="80" r="7" fill="#B42318"/>
+<text x="460" y="104" text-anchor="middle" fill="#2F4B8A">chẩn đoán vì triệu chứng</text>
+<text x="535" y="72" text-anchor="middle" font-weight="700" fill="#2F4B8A">“sống” 5 năm</text>
+<text x="20" y="150" font-weight="600">Có tầm soát</text>
+<line x1="160" y1="146" x2="610" y2="146" stroke="#6B6862" stroke-width="3"/>
+<circle cx="160" cy="146" r="6" fill="#6B6862"/><circle cx="310" cy="146" r="7" fill="#15803D"/><circle cx="610" cy="146" r="7" fill="#B42318"/>
+<text x="310" y="170" text-anchor="middle" fill="#15803D">phát hiện sớm nhờ tầm soát</text>
+<text x="460" y="138" text-anchor="middle" font-weight="700" fill="#15803D">“sống” 10 năm</text>
+<rect x="310" y="182" width="150" height="20" fill="#FBEFE0" stroke="#B45309"/>
+<text x="385" y="197" text-anchor="middle" fill="#6B3E06" font-weight="600">thời gian dẫn</text>
+<text x="160" y="124" text-anchor="middle" fill="#6B6862" font-size="12">ung thư bắt đầu</text>
+<text x="610" y="124" text-anchor="middle" fill="#B42318" font-size="12">tử vong (như nhau)</text>
+</g>
+</svg>
+<figcaption>Hình 4. Thời gian dẫn: cùng một diễn tiến, tử vong cùng lúc 70 tuổi, nhưng “thời gian sống từ khi chẩn đoán” tăng gấp đôi chỉ vì phát hiện sớm. Thời gian sống quan sát = thời gian thật + sai lệch. Dựng lại theo ví dụ ung thư trong bài giảng (GS Tuấn 2026); mốc 55 tuổi là minh hoạ.</figcaption>
+</figure>
+<ul>
+<li><strong>Thời gian dẫn</strong>: phát hiện sớm → có vẻ sống lâu hơn dù bệnh không đổi. <strong>Thời gian kéo dài</strong>: tầm soát định kì dễ “bắt” được thể bệnh tiến triển chậm (có thời gian tiền lâm sàng dài) → nhóm tầm soát chứa nhiều ca tiên lượng tốt.</li>
+<li>Thường gặp trong nghiên cứu tầm soát và công cụ tiên lượng — mô hình AI tiên lượng tử vong cần kiểm tra cả hai. <span class="src s-a">GS Tuấn 2026</span></li>
+<li><strong>Cách đọc đúng</strong> <span class="src s-d">Claude</span>: với nghiên cứu tầm soát, kết cục đáng tin là <em>tỉ lệ tử vong do bệnh trên toàn bộ dân số được mời</em> (RCT tầm soát), không phải “thời gian sống sau chẩn đoán” hay “tỉ lệ sống 5 năm”.</li>
+</ul>
+
+<h2 id="h5">5. Nhiễu (confounding)</h2>
+<p><strong>Nhiễu</strong> (gốc Latin <em>confundere</em> = trộn lẫn) là biến số có liên quan với cả phơi nhiễm và kết cục, và <strong>không nằm trên đường nhân quả</strong> giữa hai biến đó. Nếu không kiểm soát, nhiễu có thể “tạo ra” hoặc “che giấu” mối liên quan (Rothman 2002). Ví dụ: tuổi, mức độ nặng, kinh tế, động lực, hành vi. <span class="src s-a">GS Tuấn 2026</span></p>
+
+<figure class="svg">
+<svg viewBox="0 0 760 250" role="img" aria-label="Confounder, collider, mediator">
+<defs><marker id="a3" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#211F1B"/></marker></defs>
+<g font-size="13" text-anchor="middle">
+<text x="125" y="22" font-weight="700" fill="#2F4B8A">NHIỄU (confounder)</text>
+<rect x="85" y="36" width="80" height="30" rx="6" fill="#FBEFE0" stroke="#B45309"/><text x="125" y="56">C</text>
+<rect x="15" y="140" width="80" height="30" rx="6" fill="#E8EDF7" stroke="#2F4B8A"/><text x="55" y="160">Phơi nhiễm</text>
+<rect x="155" y="140" width="80" height="30" rx="6" fill="#E8EDF7" stroke="#2F4B8A"/><text x="195" y="160">Kết cục</text>
+<line x1="110" y1="68" x2="66" y2="136" stroke="#211F1B" stroke-width="1.6" marker-end="url(#a3)"/>
+<line x1="140" y1="68" x2="184" y2="136" stroke="#211F1B" stroke-width="1.6" marker-end="url(#a3)"/>
+<line x1="97" y1="155" x2="151" y2="155" stroke="#211F1B" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a3)"/>
+<text x="125" y="196" fill="#B42318">KHÔNG hiệu chỉnh C</text><text x="125" y="212" fill="#B42318">→ liên quan sai</text>
+<text x="380" y="22" font-weight="700" fill="#2F4B8A">SAI LỆCH ĐỒNG CĂN (collider)</text>
+<rect x="270" y="36" width="80" height="30" rx="6" fill="#E8EDF7" stroke="#2F4B8A"/><text x="310" y="56">Phơi nhiễm</text>
+<rect x="410" y="36" width="80" height="30" rx="6" fill="#E8EDF7" stroke="#2F4B8A"/><text x="450" y="56">Kết cục</text>
+<rect x="340" y="140" width="80" height="30" rx="6" fill="#FBEFE0" stroke="#B45309"/><text x="380" y="160">C</text>
+<line x1="318" y1="68" x2="364" y2="136" stroke="#211F1B" stroke-width="1.6" marker-end="url(#a3)"/>
+<line x1="442" y1="68" x2="396" y2="136" stroke="#211F1B" stroke-width="1.6" marker-end="url(#a3)"/>
+<text x="380" y="196" fill="#B42318">CÓ hiệu chỉnh / chọn mẫu theo C</text><text x="380" y="212" fill="#B42318">→ liên quan giả (thường nghịch chiều)</text>
+<text x="635" y="22" font-weight="700" fill="#2F4B8A">TRUNG GIAN (mediator)</text>
+<rect x="525" y="90" width="80" height="30" rx="6" fill="#E8EDF7" stroke="#2F4B8A"/><text x="565" y="110">Phơi nhiễm</text>
+<rect x="595" y="36" width="80" height="30" rx="6" fill="#FBEFE0" stroke="#B45309"/><text x="635" y="56">M</text>
+<rect x="665" y="90" width="80" height="30" rx="6" fill="#E8EDF7" stroke="#2F4B8A"/><text x="705" y="110">Kết cục</text>
+<line x1="578" y1="88" x2="612" y2="70" stroke="#211F1B" stroke-width="1.6" marker-end="url(#a3)"/>
+<line x1="658" y1="70" x2="692" y2="88" stroke="#211F1B" stroke-width="1.6" marker-end="url(#a3)"/>
+<text x="635" y="196" fill="#B42318">Hiệu chỉnh M → mất phần hiệu quả</text><text x="635" y="212" fill="#B42318">đi qua M (over-adjustment)</text>
+</g>
+</svg>
+<figcaption>Hình 5. Ba vai trò của “biến thứ ba” — phân biệt trước khi quyết định đưa biến vào mô hình. Dựng lại theo slide “Phân biệt confounder, collider, mediator” (GS Tuấn 2026).</figcaption>
+</figure>
+
+<div class="grid2">
+<div class="card"><b class="h">MINH HOẠ 1 — CHIỀU CAO VÀ TỈ TRỌNG MỠ</b>200 người: chiều cao tương quan âm mạnh với tỉ trọng mỡ (r ≈ −0,88). Nhưng nam cao hơn nữ và có tỉ trọng mỡ thấp hơn nữ; phân tầng theo giới → trong mỗi giới tương quan gần bằng 0. Giới là nhiễu. <span class="src s-a">GS Tuấn 2026</span></div>
+<div class="card"><b class="h">MINH HOẠ 2 — BÁC SĨ DA ĐEN VÀ TỬ VONG SƠ SINH</b>Greenwood và cs., PNAS 2020 (1,8 triệu ca sinh ở Florida 1992–2015): trẻ da đen do bác sĩ da trắng chăm sóc tử vong 0,9% so với 0,4% khi bác sĩ da đen chăm sóc; trích dẫn hơn 500 lần, ảnh hưởng chính sách. Mô hình chỉ kiểm soát 65 bệnh đồng mắc phổ biến nhất — <strong>bỏ sót cân nặng rất thấp lúc sinh (&lt; 1.500 g)</strong>: chiếm ~2% ca sinh nhưng 66–81% ca tử vong; trẻ da đen có tỉ lệ cao hơn (~3,3% so với 1,2%), ~90% ca này do bác sĩ da trắng chăm sóc. Borjas &amp; VerBruggen, PNAS 2024: cùng dữ liệu, chỉ thêm biến này → hiệu ứng giảm từ −0,13 xuống −0,033 điểm %, mất ý nghĩa thống kê. <span class="src s-a">GS Tuấn 2026</span> <span class="src s-c">Bài gốc</span></div>
+</div>
+
+<h3 id="h5-1">5.1. Nhiễu do chỉ định (confounding by indication) — loại hay gặp nhất khi đọc nghiên cứu thuốc</h3>
+<p>Xảy ra khi lí do bác sĩ chọn điều trị cũng liên quan đến tiên lượng: bệnh nặng hơn → được chỉ định thuốc → kết cục xấu hơn → thuốc “trông như có hại”. <span class="src s-a">GS Tuấn 2026</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 8. Nhiễu do chỉ định thường gặp <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th>Quan sát</th><th>Thực chất</th></tr>
+<tr><td>Thuốc đồng vận beta (salbutamol) “làm tăng” nhập viện, tử vong do hen</td><td>Hen nặng mới được chỉ định thuốc; hen nhẹ không cần thuốc và ít nhập viện</td></tr>
+<tr><td>Aspirin liều thấp “tăng” nguy cơ nhồi máu cơ tim</td><td>Người dùng aspirin già hơn, béo hơn, có tiền sử tim mạch — chính là lí do được kê</td></tr>
+<tr><td>PPI (omeprazol) “tăng” ung thư thực quản</td><td>Trào ngược nặng vừa là lí do dùng PPI vừa là yếu tố nguy cơ ung thư</td></tr>
+<tr><td>Đặt nội khí quản “tử vong cao hơn” bóp bóng qua mặt nạ</td><td>Mức độ nguy kịch quyết định cả việc đặt nội khí quản lẫn tử vong</td></tr>
+<tr><td>Vaccin cúm “kém hiệu quả” ở người bệnh mạn tính</td><td>Người bệnh mạn tính ít được tiêm (lo phản ứng) và bản thân có nguy cơ kết cục xấu</td></tr>
+<tr><td>Metformin “giảm” sa sút trí tuệ, “giảm” nhập viện so với insulin (Powell và cs., JAMA Netw Open 2022: OR 0,60)</td><td>Suy thận nặng thì không dùng metformin; insulin dành cho bệnh tiến triển — “sức khoẻ nền” không đo đủ bằng dữ liệu hành chính</td></tr>
+</table></div>
+<div class="order"><div class="ot">CÁCH NGƯỜI ĐỌC KIỂM TRA TÁC GIẢ ĐÃ XỬ LÍ NHIỄU DO CHỈ ĐỊNH CHƯA</div>
+<ol>
+<li><strong>So sánh với thuốc hoạt tính cùng chỉ định</strong> (active comparator: thuốc A so với thuốc B) thay vì “dùng so với không dùng”. <span class="src s-a">GS Tuấn 2026</span></li>
+<li><strong>Điểm xu hướng (propensity score)</strong>: ước tính xác suất được điều trị từ mọi biến đo được rồi ghép cặp/trọng số; kiểm tra bảng cân bằng — chênh lệch chuẩn hoá (SMD) &lt; 0,1. Chỉ cân bằng được nhiễu <em>đã đo</em>. <span class="src s-a">GS Tuấn 2026</span></li>
+<li><strong>RCT</strong> cắt đứt hoàn toàn liên kết giữa chỉ định và điều trị — lí do RCT vẫn là tiêu chuẩn vàng. <span class="src s-a">GS Tuấn 2026</span></li>
+<li><strong>Bổ sung</strong> <span class="src s-d">Claude</span>: thiết kế “người dùng mới” (new-user) với mốc thời gian 0 rõ ràng theo khung <em>mô phỏng thử nghiệm đích</em> (target trial emulation — Hernán &amp; Robins, Am J Epidemiol 2016), như nghiên cứu GLP-1 RA/DPP-4i/sulfonylurê và sa sút trí tuệ của Tang và cs. (eClinicalMedicine 2024) trong danh mục tài liệu khoá học; và <strong>E-value</strong> (VanderWeele &amp; Ding, Ann Intern Med 2017) — độ mạnh tối thiểu một nhiễu chưa đo cần có để xoá kết quả.</li>
+</ol></div>
+
+<h3 id="h5-2">5.2. Nhiễu phụ thuộc thời gian, nhiễu tồn dư</h3>
+<div class="grid2">
+<div class="card"><b class="h">NHIỄU PHỤ THUỘC THỜI GIAN</b>Biến thay đổi theo thời gian vừa là nhiễu vừa bị chính điều trị trước đó tác động ngược (vòng phản hồi). Kinh điển: CD4 thấp → dùng zidovudin (AZT) → CD4 tăng → ngưng AZT. Hiệu chỉnh CD4 = hiệu chỉnh biến trung gian (sai); không hiệu chỉnh = bỏ sót nhiễu (sai). Hồi quy thông thường cho AZT “có hại”; mô hình cấu trúc biên (MSM) với trọng số nghịch đảo xác suất (IPW) cho thấy AZT giảm tử vong (Hernán, Epidemiology 2000). Cần nhóm “phương pháp G”: IPW-MSM, g-formula, g-estimation. <span class="src s-a">GS Tuấn 2026</span></div>
+<div class="card"><b class="h">NHIỄU TỒN DƯ (RESIDUAL)</b>Đã cố kiểm soát nhưng chưa đủ: nhiễu đo sai, đo thô, hoặc mô hình hoá sai. Ví dụ rượu – ung thư thanh quản: hiệu chỉnh hút thuốc bằng biến có/không → OR của rượu sai lệch; chia 5 nhóm hoặc dùng spline → ổn định. <strong>Nhị phân hoá biến liên tục (tuổi “&gt;65/&lt;65”) gần như luôn gây nhiễu tồn dư.</strong> Chỉ cần 2–4 nhiễu đo sai hoặc bị bỏ sót đã có thể tạo hiệu ứng “có ý nghĩa thống kê” hoàn toàn giả (ví dụ vaccin cúm ở 20.000 người cao tuổi). <span class="src s-a">GS Tuấn 2026</span></div>
+</div>
+
+<h3 id="h5-3">5.3. Nghịch lí Simpson và ngụy biện sinh thái</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 9. Nghịch lí Simpson — số liệu từ Baker &amp; Kramer, J Womens Health 2001 (số sống/tổng) <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th></th><th>Nam</th><th>Nữ</th><th>Gộp chung</th></tr>
+<tr><td>A</td><td>120/200 = <strong>60%</strong></td><td>95/100 = <strong>95%</strong></td><td>215/300 = 72%</td></tr>
+<tr><td>B</td><td>20/40 = 50%</td><td>221/260 = 85%</td><td>241/300 = <strong>80%</strong></td></tr>
+<tr><td>Kết luận</td><td>A tốt hơn</td><td>A tốt hơn</td><td>B “tốt hơn” — vì A tập trung ở nam (tiên lượng xấu hơn)</td></tr>
+</table></div>
+<ul>
+<li>Nghịch lí Simpson xảy ra khi phân bố phơi nhiễm không đều giữa các nhóm nhỏ; xử lí được bằng phân tầng/hiệu chỉnh. Luôn xem kết quả theo nhóm nền quan trọng trước khi tin số gộp. <span class="src s-a">GS Tuấn 2026</span></li>
+<li><strong>Ngụy biện sinh thái (ecological fallacy)</strong>: suy từ dữ liệu mức nhóm sang cá nhân. Durkheim (1897): tỉnh Phổ có tỉ lệ người Tin Lành cao thì tỉ lệ tự tử cao — không có nghĩa người Tin Lành tự tử nhiều hơn. Tương quan mức nhóm không tự động đúng ở mức cá nhân. <span class="src s-a">GS Tuấn 2026</span></li>
+</ul>
+
+<h3 id="h5-4">5.4. Sai lệch đồng căn (collider) — khi “hiệu chỉnh thêm” lại làm sai</h3>
+<p>Collider là <strong>hệ quả chung</strong> của cả phơi nhiễm và kết cục. Hiệu chỉnh, phân tầng hoặc chỉ chọn mẫu theo collider sẽ tạo liên quan giả, thường nghịch chiều. <span class="src s-a">GS Tuấn 2026</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 10. Ví dụ collider <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th>Ví dụ</th><th>Collider</th><th>Kết quả giả</th></tr>
+<tr><td>Hút thuốc – viêm khớp, chỉ phân tích bệnh nhân nằm viện</td><td>Nhập viện (do cả hai gây ra)</td><td>Hút thuốc “liên quan” viêm khớp</td></tr>
+<tr><td>“Nghịch lí béo phì” (NHANES III)</td><td>Bệnh tim mạch</td><td>Không hiệu chỉnh: RR 1,24 (có hại); hiệu chỉnh trong nhóm có bệnh tim mạch: RR 0,79 (“bảo vệ”)</td></tr>
+<tr><td>Béo phì – tử vong ở người đái tháo đường type 2</td><td>Đái tháo đường (béo phì và yếu tố khác đều gây ra)</td><td>Người béo phì trong mẫu có ít yếu tố nguy cơ khác → “tử vong thấp hơn”</td></tr>
+<tr><td>Vaccin COVID-19 chỉ đánh giá trên người đã nhiễm</td><td>Nhiễm bệnh</td><td>Vaccin “không hiệu quả/có hại” — người được tiêm mà vẫn nhiễm là người rất dễ mắc</td></tr>
+<tr><td>IQ và “duyên dáng” (Bergstrom &amp; West)</td><td>Trở thành người nổi tiếng</td><td>Trong nhóm người nổi tiếng, IQ và duyên dáng tương quan âm</td></tr>
+</table></div>
+
+<h3 id="h5-5">5.5. Kiểm soát nhiễu — tổng hợp</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 11. Các cách kiểm soát nhiễu <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th>Giai đoạn</th><th>Phương pháp</th><th>Ghi chú khi đọc bài</th></tr>
+<tr><td rowspan="3">Thiết kế</td><td>Ngẫu nhiên hoá</td><td>Cân bằng cả nhiễu đã biết và chưa biết — tốt nhất</td></tr>
+<tr><td>Giới hạn đối tượng (restriction)</td><td>Chỉ một giới/độ tuổi → giảm khả năng khái quát</td></tr>
+<tr><td>Ghép cặp (matching)</td><td>Bệnh chứng ghép theo tuổi, giới, BMI; không phân tích được biến đã ghép</td></tr>
+<tr><td rowspan="4">Phân tích</td><td>Phân tầng</td><td>Phân tích trong từng mức của nhiễu</td></tr>
+<tr><td>Hồi quy đa biến (logistic, Cox, tuyến tính)</td><td>Chỉ hiệu chỉnh biến đo được; số biến phải tương xứng số biến cố</td></tr>
+<tr><td>Chuẩn hoá</td><td>Ví dụ tỉ lệ chuẩn hoá theo tuổi</td></tr>
+<tr><td>Điểm xu hướng: ghép cặp, trọng số (IPTW), phân tầng</td><td>Hữu ích cho điều trị không ngẫu nhiên; “không phải phép màu” — nhiễu tồn dư luôn có thể còn</td></tr>
+</table></div>
+
+<h2 id="h6">6. Đọc kết quả: trị số P, khoảng tin cậy, độ lớn hiệu quả, kết cục</h2>
+<h3 id="h6-1">6.1. Trị số P — diễn giải đúng</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 12. Logic kiểm định giả thuyết: khoa học – phiên toà – thử nghiệm – chẩn đoán <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th></th><th>Khoa học</th><th>Phiên toà</th><th>Thử nghiệm lâm sàng</th><th>Chẩn đoán</th></tr>
+<tr><td>Giả định ban đầu</td><td>H0: giả thuyết vô hiệu</td><td>Suy đoán vô tội</td><td>Can thiệp không hiệu quả</td><td>Không bệnh</td></tr>
+<tr><td>Bác bỏ H0</td><td>Có hiệu ứng</td><td>Kết tội</td><td>Phát hiện hiệu quả</td><td>Phát hiện bệnh</td></tr>
+<tr><td>Sai lầm loại I (α)</td><td>Dương tính giả</td><td>Kết tội người vô tội</td><td>Kết luận sai thuốc có hiệu quả</td><td>Chẩn đoán nhầm</td></tr>
+<tr><td>Sai lầm loại II (β)</td><td>Âm tính giả</td><td>Tha bổng kẻ có tội</td><td>Bỏ sót thuốc có hiệu quả</td><td>Bỏ sót bệnh</td></tr>
+</table></div>
+<ul>
+<li><strong>Định nghĩa</strong>: P = xác suất quan sát được dữ liệu này (hoặc cực đoan hơn) <em>nếu H0 đúng</em> — P(dữ liệu | H0). <strong>P không phải xác suất giả thuyết đúng hay sai.</strong> <span class="src s-a">GS Tuấn 2026</span></li>
+<li><strong>Ví dụ RV144</strong> (vaccin HIV, Thái Lan, 2009): 51/8.197 nhiễm ở nhóm vaccin so với 75/8.198 ở nhóm chứng, P = 0,04. Mô phỏng 15.000 “nghiên cứu” với vaccin vô hiệu: 4% cho chênh lệch ≥ 23 ca — đúng bằng P. Nhưng phân tích Bayes (Gilbert và cs., J Infect Dis 2011) cho xác suất vaccin <em>thật sự</em> có hiệu quả chỉ khoảng <strong>22%</strong>. <span class="src s-a">GS Tuấn 2026</span></li>
+<li><strong>Ý nghĩa thống kê ≠ ý nghĩa lâm sàng</strong>: hiệu quả rất nhỏ vẫn có thể P &lt; 0,05 nếu mẫu lớn. Trong RV144, nguy cơ tuyệt đối giảm khoảng 0,29% → NNT ≈ 340 người tiêm để ngừa 1 ca trong thời gian nghiên cứu. <span class="src s-d">Claude</span> tính từ số liệu slide.</li>
+</ul>
+
+<h3 id="h6-2">6.2. Khoảng tin cậy 95% — đọc trước trị số P</h3>
+<ul>
+<li>Cách hiểu đơn giản: lặp lại nghiên cứu 100 lần, khoảng 95 khoảng tin cậy chứa hiệu quả thật. CI hẹp = ước tính ổn định; CI rộng = kém chắc chắn. <span class="src s-a">GS Tuấn 2026</span></li>
+<li><strong>CI có chứa giá trị vô hiệu?</strong> OR/RR/HR = 1, hiệu số = 0, AUC = 0,5 → chưa chứng minh có hiệu quả.</li>
+<li>HR 1,5 (95% CI 1,4–1,6) đáng tin hơn hẳn HR 1,5 (95% CI 1,1–7,0), dù cả hai đều “có ý nghĩa”. <span class="src s-a">GS Tuấn 2026</span></li>
+<li><strong>Đọc cả hai đầu CI</strong> <span class="src s-d">Claude</span>: đầu gần giá trị vô hiệu cho biết “trường hợp xấu nhất” còn tương thích dữ liệu; nếu ngay cả đầu đó cũng đủ lớn về lâm sàng → kết quả mạnh. Ví dụ CLEAR SYNERGY HR 0,99 (0,85–1,16): loại trừ được lợi ích lớn hơn 15%.</li>
+</ul>
+
+<h3 id="h6-3">6.3. Chỉ số hiệu quả — tính lại từ số thô</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 13. Từ bảng 2×2 đến NNT, ví dụ RECOVERY — dexamethason trong COVID-19 nằm viện (NEJM 2021) <span class="src s-a">GS Tuấn 2026</span> <span class="src s-d">Claude</span></caption>
+<tr><th>Chỉ số</th><th>Công thức</th><th>RECOVERY</th></tr>
+<tr><td>Nguy cơ nhóm chứng (CER)</td><td>biến cố/tổng</td><td>1.110/4.321 = 25,7%</td></tr>
+<tr><td>Nguy cơ nhóm can thiệp (EER)</td><td>biến cố/tổng</td><td>482/2.104 = 22,9%</td></tr>
+<tr><td>Nguy cơ tương đối (RR)</td><td>EER/CER</td><td>0,89 (thô); 0,83 sau hiệu chỉnh tuổi như bài báo công bố</td></tr>
+<tr><td>Giảm nguy cơ tương đối (RRR)</td><td>1 − RR</td><td>17% (theo RR hiệu chỉnh 0,83)</td></tr>
+<tr><td>Giảm nguy cơ tuyệt đối (ARR)</td><td>CER − EER</td><td>2,8%</td></tr>
+<tr><td>Số cần điều trị (NNT)</td><td>1/ARR</td><td>≈ 36 bệnh nhân để cứu 1 người trong 28 ngày</td></tr>
+</table></div>
+<p style="font-size:14px;color:var(--ink-2)">Slide trình bày RR = 0,83 và RRR = 17%. RR thô tính từ số tuyệt đối là 0,89 — khác biệt do bài báo công bố tỉ số nguy cơ hiệu chỉnh theo tuổi; ARR và NNT do người biên soạn tính.</p>
+<div class="rec"><span class="num">Hiệu quả rất lớn — vaccin mRNA Moderna</span> (Baden và cs., NEJM 2021): 185/14.073 ca COVID-19 ở nhóm giả dược (1,3%) so với 11/14.134 (0,08%) ở nhóm vaccin; RR 0,06 (0,03–0,11). <span class="src s-a">GS Tuấn 2026</span> Lưu ý <span class="src s-d">Claude</span>: dù RRR ≈ 94%, ARR chỉ ≈ 1,2% trong thời gian theo dõi ngắn của thử nghiệm (NNT ≈ 81) — RRR lớn không đồng nghĩa ARR lớn khi nguy cơ nền thấp.</div>
+
+<h3 id="h6-4">6.4. Kết cục: cứng, thay thế, gộp</h3>
+<div class="grid2">
+<div class="card"><b class="h">KẾT CỤC CỨNG VÀ KẾT CỤC THAY THẾ</b>Kết cục cứng: tử vong, đột quỵ, nhồi máu cơ tim, nhập viện. Kết cục thay thế (surrogate): BMD, HbA1c, LDL, huyết áp, kích thước khối u. Càng gần điều bệnh nhân quan tâm càng đáng tin. <strong>CAST</strong>: thuốc chống loạn nhịp giảm ngoại tâm thu (kết cục thay thế) nhưng tăng tử vong gần gấp đôi. <span class="src s-a">GS Tuấn 2026</span></div>
+<div class="card"><b class="h">KẾT CỤC GỘP (COMPOSITE)</b>Ví dụ tử vong + nhồi máu + đột quỵ + tái thông mạch. Thành phần “mềm”, chủ quan (tái thông mạch) có thể chi phối kết quả. <strong>Luôn xem từng thành phần riêng.</strong> <span class="src s-a">GS Tuấn 2026</span></div>
+<div class="card"><b class="h">VƯỢT TRỘI VÀ KHÔNG KÉM HƠN</b>Thử nghiệm vượt trội (superiority) cho P &gt; 0,05 nghĩa là “không chứng minh được khác biệt”, <strong>không phải “hai nhóm tương đương”</strong>. Muốn kết luận “không kém hơn” (non-inferiority) phải có thiết kế, biên (margin) và cỡ mẫu riêng. <span class="src s-a">GS Tuấn 2026</span></div>
+<div class="card"><b class="h">CỠ MẪU, ĐA SO SÁNH</b>Nghiên cứu thiếu power (underpowered) → kết quả khó tin cả khi dương tính (dễ phóng đại hiệu quả). Nhiều phân tích nhóm nhỏ, nhiều kết cục mà không hiệu chỉnh → “p-hacking”. Đối chiếu kết cục công bố với đăng kí trước trên ClinicalTrials.gov. <span class="src s-a">GS Tuấn 2026</span></div>
+</div>
+
+<h3 id="h6-5">6.5. Table 1 và phần bàn luận</h3>
+<ul>
+<li><strong>Table 1</strong>: tuổi, giới, bệnh nền, mức nặng của quần thể — trả lời “bệnh nhân là ai?”; đặc điểm nền có cân bằng giữa các nhóm; còn bao nhiêu người mỗi nhóm đến cuối nghiên cứu; và “bệnh nhân của tôi có giống nhóm này?” <span class="src s-a">GS Tuấn 2026</span></li>
+<li><strong>Bàn luận</strong>: tác giả có bàn hạn chế trung thực? Kết luận có thổi phồng (“spin”) so với kết quả? Khái quát cho ai? Tài trợ, quan hệ với hãng dược/công ty AI? <span class="src s-a">GS Tuấn 2026</span></li>
+<li><strong>Dấu hiệu spin hay gặp</strong> <span class="src s-d">Claude</span> (theo Boutron và cs., JAMA 2010): kết cục chính không có ý nghĩa nhưng tóm tắt nhấn mạnh kết cục phụ hoặc nhóm nhỏ; dùng “có xu hướng” cho P = 0,08; kết luận khuyến cáo điều trị từ nghiên cứu quan sát.</li>
+</ul>
+
+<h2 id="h7">7. Thẩm định thử nghiệm lâm sàng ngẫu nhiên (RCT)</h2>
+<h3 id="h7-1">7.1. Các giai đoạn phát triển thuốc</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 14. Các pha thử nghiệm <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th>Pha</th><th>Đối tượng</th><th>Mục tiêu</th><th>Tỉ lệ qua</th></tr>
+<tr><td>Tiền lâm sàng</td><td>Động vật, dòng tế bào người</td><td>Sàng lọc phân tử</td><td>~0,1% phân tử qua được</td></tr>
+<tr><td>I</td><td>20–100 người khoẻ, 1–2 năm</td><td>Dược động học, tác dụng phụ theo liều</td><td>~70%</td></tr>
+<tr><td>II</td><td>Hàng trăm bệnh nhân</td><td>Hiệu quả, an toàn, liều, số lần dùng</td><td>~50%</td></tr>
+<tr><td>III</td><td>Hàng trăm – hàng nghìn bệnh nhân</td><td>Khẳng định hiệu quả; chi phí cao</td><td>70–90% được phê chuẩn</td></tr>
+<tr><td>IV</td><td>Cộng đồng</td><td>So với thuốc hiện hành; hiệu quả lâm sàng – kinh tế; an toàn quy mô lớn</td><td>—</td></tr>
+</table></div>
+
+<h3 id="h7-2">7.2. Câu 1 — Tin được không?</h3>
+<p>Khi hai nhóm khác nhau, có bốn lời giải thích: <strong>sai lệch</strong> (cần loại trừ), <strong>ngẫu nhiên</strong> (may rủi), <strong>hiệu ứng giả dược</strong> (tâm lí), và <strong>hiệu quả thật</strong> — điều ta muốn tìm. Năm khâu quyết định: chọn bệnh nhân (ngoại tại) · ngẫu nhiên hoá · thời gian theo dõi · kết cục · phân tích (nội tại). <span class="src s-a">GS Tuấn 2026</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 15. Năm domain của RoB 2 (Cochrane) và câu hỏi thực hành <span class="src s-a">GS Tuấn 2026</span> <span class="src s-b">Công cụ chuẩn</span></caption>
+<tr><th>Domain RoB 2</th><th>Hỏi gì</th><th>Tìm ở đâu trong bài</th></tr>
+<tr><td>1. Quá trình ngẫu nhiên hoá</td><td>Chuỗi ngẫu nhiên do máy tính? <strong>Che giấu phân bổ</strong> (allocation concealment — người tuyển bệnh không biết người tiếp theo vào nhóm nào)? Table 1 cân bằng?</td><td>Methods – Randomization; Table 1</td></tr>
+<tr><td>2. Lệch khỏi can thiệp dự định</td><td>Mù bệnh nhân và người điều trị? Có dùng thêm điều trị khác không cân bằng? (performance bias)</td><td>Methods; bảng điều trị kèm theo</td></tr>
+<tr><td>3. Thiếu dữ liệu kết cục</td><td>Mất theo dõi bao nhiêu, có cân bằng, có liên quan can thiệp (tác dụng phụ, thất bại)? (attrition bias)</td><td>Sơ đồ CONSORT</td></tr>
+<tr><td>4. Đo lường kết cục</td><td>Người đánh giá kết cục có biết nhóm không? Cách đo có giống nhau giữa hai nhóm? (measurement bias)</td><td>Methods – Outcomes; hội đồng phân xử</td></tr>
+<tr><td>5. Chọn lọc kết quả báo cáo</td><td>Kết cục, phân tích có khớp đề cương đăng kí trước?</td><td>So bài với ClinicalTrials.gov, đề cương</td></tr>
+</table></div>
+<div class="grid2">
+<div class="card"><b class="h">VÍ DỤ NGẪU NHIÊN HOÁ TỐT</b>Vuong và cs., NEJM 2018 (chuyển phôi tươi hay trữ đông): phân bổ 1:1 theo khối, bằng danh sách ngẫu nhiên do máy tính tạo, do một điều phối viên độc lập thực hiện. <span class="src s-a">GS Tuấn 2026</span></div>
+<div class="card"><b class="h">VÍ DỤ MÙ HOÁ TỐT</b>Black và cs., NEJM 2007: người đánh giá kết cục không biết nhóm của bệnh nhân; kế hoạch phân tích được lập <strong>trước khi</strong> mở mù. <span class="src s-a">GS Tuấn 2026</span></div>
+</div>
+<div class="rec"><span class="num">Bỏ cuộc.</span> Mất theo dõi gần như luôn xảy ra và có thể không ngẫu nhiên. Ngưỡng cảnh báo: <strong>&gt; 20% → nguy cơ sai lệch cao</strong>. Khi biến cố hiếm, cùng một tỉ lệ bỏ cuộc 3% có thể làm RR dao động rất mạnh tuỳ cách xử lí người bỏ cuộc. <span class="src s-a">GS Tuấn 2026</span></div>
+<div class="tbl-wrap"><table>
+<caption>Bảng 16. Phân tích độ nhạy “trường hợp tốt nhất – xấu nhất” với 30/1.000 bỏ cuộc mỗi nhóm <span class="src s-d">Claude</span></caption>
+<tr><th>Kịch bản</th><th>Biến cố thường (20% vs 40%)</th><th>Biến cố hiếm (3% vs 6%)</th></tr>
+<tr><td>Bỏ qua người bỏ cuộc</td><td>200/1.000 vs 400/1.000 → RR 0,50</td><td>30/1.000 vs 60/1.000 → RR 0,50</td></tr>
+<tr><td>Xấu nhất: mọi người bỏ cuộc nhóm điều trị đều có biến cố, nhóm chứng không ai</td><td>230 vs 400 → RR 0,58</td><td>60 vs 60 → RR 1,00 (mất hết lợi ích)</td></tr>
+<tr><td>Tốt nhất: ngược lại</td><td>200 vs 430 → RR 0,47</td><td>30 vs 90 → RR 0,33</td></tr>
+</table></div>
+<p style="font-size:14px;color:var(--ink-2)">Bảng 16 do người biên soạn dựng để minh hoạ ý của slide “cùng % bỏ cuộc — RR đổi khác nhau”: khi biến cố hiếm, số người bỏ cuộc tương đương số biến cố, nên kết luận rất mong manh. Cùng tinh thần với “chỉ số mong manh” (fragility index — Walsh và cs., J Clin Epidemiol 2014).</p>
+<p><strong>Phân tích theo ý định điều trị (ITT)</strong>: phân tích mọi bệnh nhân theo nhóm được phân bổ ban đầu, bất kể có tuân thủ hay không — giữ được lợi ích của ngẫu nhiên hoá. Phân tích theo đề cương (per-protocol) dễ thiên lệch khi người bỏ thuốc khác người tiếp tục. <span class="src s-a">GS Tuấn 2026</span> <span class="src s-d">Claude</span> (phần giải thích)</p>
+
+<h3 id="h7-3">7.3. Câu 2 và 3 — Đổi thực hành? Áp dụng cho bệnh nhân?</h3>
+<ul>
+<li><strong>Tầm quan trọng gồm hai phần</strong>: độ lớn hiệu quả (RR, HR, hiệu số tuyệt đối) và độ tin cậy của ước tính (CI 95%, P). Con số trung bình chỉ là một <em>ước số</em>, không phải giá trị thật tuyệt đối. <span class="src s-a">GS Tuấn 2026</span></li>
+<li><strong>Bốn câu hỏi trước khi áp dụng</strong>: bệnh nhân trong nghiên cứu có giống người tôi thường gặp? Mọi kết cục quan trọng đã được đánh giá? Lợi ích có vượt tác hại? Chi phí có xứng đáng? <span class="src s-a">GS Tuấn 2026</span></li>
+<li><strong>Ngoại tại</strong>: tuyển một hay nhiều trung tâm? Tiêu chuẩn chọn/loại càng chặt càng ít giống thực tế; bao nhiêu người được sàng lọc mới có một người đủ tiêu chuẩn? <span class="src s-a">GS Tuấn 2026</span></li>
+<li><strong>Minh bạch</strong>: báo cáo theo CONSORT (có sơ đồ số bệnh nhân qua từng bước); đăng kí trước; ai tài trợ, có ảnh hưởng thiết kế/phân tích không. <span class="src s-a">GS Tuấn 2026</span></li>
+</ul>
+<div class="order"><div class="ot">TÍNH NNT CHO CHÍNH BỆNH NHÂN TRƯỚC MẶT</div>
+<p style="margin:0 0 8px">Giả định: RRR tương đối ổn định giữa các nhóm nguy cơ, còn nguy cơ nền thì khác nhau. Do đó <strong>ARR của bệnh nhân = nguy cơ nền của họ × RRR</strong>; NNT = 1/ARR.</p>
+<p style="margin:0 0 8px"><strong>Ví dụ trong bài giảng</strong>: nam 40 tuổi, nhồi máu cơ tim cấp thành dưới, HA 110/70 mmHg, mạch 92 lần/phút; nguy cơ tử vong 30 ngày ước tính 2%. Streptokinase có RRR 25% → ARR = 2% × 0,25 = 0,5% → <strong>NNT = 200</strong>. <span class="src s-a">GS Tuấn 2026</span></p>
+<p style="margin:0"><strong>Ngưỡng điều trị</strong>: slide đưa công thức T = NNT/NNH, ví dụ 13/200 = 0,065 → nếu nguy cơ của bệnh nhân &gt; 6,5% thì lợi ích vượt tác hại. Diễn giải của người biên soạn <span class="src s-d">Claude</span>: đây là dạng gần đúng của ngưỡng điều trị Pauker–Kassirer, T = tác hại/(tác hại + lợi ích) = (1/NNH)/((1/NNH) + (1/NNT)) = NNT/(NNT + NNH) ≈ NNT/NNH khi NNH lớn hơn nhiều NNT (13/213 = 6,1%). Máy tính ở mục 12 tính sẵn.</p>
+</div>
+
+<h3 id="h7-4">7.4. Ca thẩm định: colchicine sau nhồi máu cơ tim — ba thử nghiệm, ba kết quả</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 17. COLCOT, LoDoCo2, CLEAR SYNERGY (OASIS 9) <span class="src s-a">GS Tuấn 2026</span> <span class="src s-c">Bài gốc</span></caption>
+<tr><th></th><th>COLCOT (NEJM 2019)</th><th>LoDoCo2 (NEJM 2020)</th><th>CLEAR SYNERGY (NEJM 2025)</th></tr>
+<tr><td>Quần thể</td><td>Nhồi máu cơ tim gần đây (&lt; 30 ngày), n = 4.745</td><td>Bệnh mạch vành mạn ổn định, n = 5.522</td><td>Sau nhồi máu, &lt; 72 giờ sau can thiệp mạch vành qua da, 95% là STEMI, n = 7.062</td></tr>
+<tr><td>Can thiệp</td><td>Colchicin 0,5 mg/ngày</td><td>Colchicin 0,5 mg/ngày</td><td>Colchicin 0,5 mg/ngày vs giả dược; thiết kế giai thừa 2×2 kèm spironolacton; mù đôi</td></tr>
+<tr><td>Kết cục chính</td><td colspan="3">Kết cục gộp gần giống nhau (tử vong tim mạch, nhồi máu, đột quỵ, tái thông mạch do thiếu máu)</td></tr>
+<tr><td>Kết quả</td><td>HR 0,77 (giảm 23%)</td><td>HR 0,69 (giảm 31%)</td><td>9,1% vs 9,3%; <strong>HR 0,99 (0,85–1,16), P = 0,93</strong></td></tr>
+<tr><td>Tác hại</td><td></td><td></td><td>Tiêu chảy 10,2% vs 6,6% (P &lt; 0,001; NNH ≈ 28 — <span class="src s-d">Claude</span> tính); nhiễm trùng nặng không khác</td></tr>
+</table></div>
+<div class="fix"><strong>Đính chính khi đối chiếu bài gốc</strong> <span class="src s-d">Claude</span>: slide ghi COLCOT “giảm 28% (HR 0,77)” và LoDoCo2 “n = 8.522”. HR 0,77 tương ứng giảm 23%; LoDoCo2 (Nidorf, NEJM 2020;383:1838) ngẫu nhiên hoá <strong>5.522</strong> bệnh nhân. Các con số khác giữ nguyên.</div>
+<div class="tbl-wrap"><table>
+<caption>Bảng 18. Vì sao trái ngược — và trả lời 3 câu hỏi <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th>Yếu tố</th><th>Giải thích</th></tr>
+<tr><td>Thời điểm dùng thuốc</td><td>CLEAR SYNERGY rất sớm (&lt; 72 giờ), COLCOT trong 30 ngày: viêm cấp giai đoạn sớm có thể lấn át tác dụng kháng viêm của colchicin</td></tr>
+<tr><td>Quần thể</td><td>95% STEMI cấp so với bệnh mạch vành ổn định (LoDoCo2) — sinh lí bệnh khác hẳn</td></tr>
+<tr><td>Bối cảnh</td><td>Hơn 50% bệnh nhân CLEAR SYNERGY tuyển trong giai đoạn COVID-19, ảnh hưởng theo dõi và chăm sóc</td></tr>
+<tr><td>Kết cục</td><td>Ba thử nghiệm dùng kết cục gộp gần giống nhau → không phải nguyên nhân khác biệt</td></tr>
+<tr><td><strong>Tin được?</strong></td><td><strong>Có</strong> — đa trung tâm, mù đôi, ITT, cỡ mẫu lớn, theo dõi đầy đủ</td></tr>
+<tr><td><strong>Đổi thực hành?</strong></td><td><strong>Không</strong> — HR gần 1, không đủ bằng chứng để dùng thường quy sớm sau STEMI/can thiệp</td></tr>
+<tr><td><strong>Áp dụng?</strong></td><td><strong>Tuỳ bối cảnh</strong> — bệnh mạch vành ổn định lâu dài có thể theo LoDoCo2; không áp dụng cho giai đoạn cấp/sớm sau nhồi máu</td></tr>
+</table></div>
+
+<h3 id="h7-5">7.5. Bảng kiểm nhanh — RCT</h3>
+<ul class="chk">
+<li>Câu hỏi nghiên cứu rõ ràng, quan trọng? Viết được PICOT?</li>
+<li>Ngẫu nhiên hoá và che giấu phân bổ đúng? Table 1 cân bằng?</li>
+<li>Mù đôi (bệnh nhân, người điều trị, người đánh giá kết cục)?</li>
+<li>Bỏ cuộc &lt; 20%, cân bằng giữa hai nhóm?</li>
+<li>Phân tích theo ITT?</li>
+<li>Báo cáo độ lớn hiệu quả + CI 95%, không chỉ trị số P?</li>
+<li>Kết cục gộp — đã kiểm tra từng thành phần?</li>
+<li>Bệnh nhân trong nghiên cứu giống bệnh nhân của tôi?</li>
+<li>NNT/NNH và ngưỡng điều trị hợp lí?</li>
+<li>Có đăng kí trước? Ai tài trợ?</li>
+</ul>
+<p style="font-size:14px;color:var(--ink-2)">Nguồn: <span class="src s-a">GS Tuấn 2026</span>. Thông điệp: một RCT dương tính chưa đủ — cần nhất quán qua nhiều thử nghiệm trước khi đổi thực hành; bối cảnh và thời điểm quan trọng (cùng một thuốc, ba thử nghiệm, ba kết quả).</p>
+
+<h2 id="h8">8. Nghiên cứu liên quan (nghiên cứu quan sát về phơi nhiễm – kết cục)</h2>
+<p>Nghiên cứu liên quan (association study) tìm mối liên quan giữa phơi nhiễm (gen, lối sống, dấu ấn sinh học, thuốc) và kết cục. Nhấn mạnh: <strong>liên quan không phải là nhân quả</strong>. Ba thiết kế thường gặp: cắt ngang (nhanh, rẻ – không rõ trước sau), bệnh chứng (hợp bệnh hiếm – sai lệch nhớ lại), đoàn hệ (rõ trình tự – tốn kém, mất dấu). <span class="src s-a">GS Tuấn 2026</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 19. Ba câu hỏi áp vào nghiên cứu liên quan <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th>Câu hỏi</th><th>Kiểm tra</th></tr>
+<tr><td><strong>1. Tin được?</strong> (nội tại)</td><td>Thiết kế phù hợp câu hỏi, có sai lệch chọn mẫu? Đo lường khách quan hay tự khai báo? Nhiễu đã kiểm soát, còn tồn dư? Phân tích đúng, nhìn CI? Đủ power? Có liều – đáp ứng?</td></tr>
+<tr><td><strong>2. Đổi thực hành?</strong></td><td>Độ lớn hiệu quả đủ lớn về lâm sàng? Kết cục cứng hay thay thế? Đã có tổng quan hệ thống? Tiêu chuẩn Bradford Hill? Nhớ: liên quan ≠ nhân quả</td></tr>
+<tr><td><strong>3. Áp dụng?</strong> (ngoại tại)</td><td>Dân số giống bệnh nhân? Nguồn lực tương đồng? Bệnh nhân rơi vào nhóm nhỏ nào? Quy RR/OR về nguy cơ tuyệt đối → NNT; ưu tiên của bệnh nhân</td></tr>
+</table></div>
+<div class="tbl-wrap"><table>
+<caption>Bảng 20. Sai lệch “bẻ gãy” nghiên cứu quan sát — ví dụ quen thuộc <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th>Sai lệch</th><th>Ví dụ</th></tr>
+<tr><td>Chọn mẫu</td><td>Ca bệnh chọn từ bệnh viện chuyên khoa</td></tr>
+<tr><td>Nhớ lại</td><td>Nhớ sai chế độ ăn trong quá khứ</td></tr>
+<tr><td>Thời gian bất tử</td><td>Thời gian chờ đơn thuốc bị tính nhầm là “đã điều trị”</td></tr>
+<tr><td>Nhiễu do chỉ định</td><td>Suy thận nặng → không dùng metformin</td></tr>
+<tr><td>Nhân quả ngược (protopathic)</td><td>Suy giảm nhận thức giai đoạn sớm → ngưng thuốc trước khi được chẩn đoán sa sút trí tuệ</td></tr>
+</table></div>
+
+<h3 id="h8-1">8.1. Tiêu chuẩn Bradford Hill (rút gọn)</h3>
+<p><strong>Độ mạnh</strong> (hiệu quả lớn) · <strong>nhất quán</strong> (nhiều nghiên cứu cùng kết quả) · <strong>trình tự</strong> (phơi nhiễm trước kết cục — tiêu chuẩn bắt buộc duy nhất) · <strong>liều – đáp ứng</strong> (một chiều rõ ràng) · <strong>hợp lí sinh học</strong> (có cơ chế khả dĩ). <span class="src s-a">GS Tuấn 2026</span> Bản gốc của Bradford Hill (Proc R Soc Med 1965) có 9 điểm, thêm tính đặc hiệu, mạch lạc, bằng chứng thực nghiệm, tương tự. <span class="src s-d">Claude</span></p>
+
+<h3 id="h8-2">8.2. Ca 1 — Nirmatrelvir/ritonavir (Paxlovid) ngoại trú</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 21. Aggarwal, Molina và cs., Lancet Infect Dis 2023 <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th>PICO</th><th>Nội dung</th></tr>
+<tr><td>Population</td><td>21.493 bệnh nhân COVID-19 ngoại trú, giai đoạn omicron BA.2/BA.5, Colorado</td></tr>
+<tr><td>Exposure / Comparator</td><td>Paxlovid trong 5 ngày (n = 9.881) / không kháng virus (n = 11.612)</td></tr>
+<tr><td>Outcome</td><td>Nhập viện 28 ngày (chính)</td></tr>
+<tr><td>Design</td><td>Đoàn hệ hồi cứu, ghép cặp điểm xu hướng</td></tr>
+<tr><td>Kết quả</td><td>Nhập viện OR 0,45 (0,33–0,62); tử vong OR 0,15 (0,03–0,50); khám cấp cứu OR 0,74 (0,63–0,87)</td></tr>
+<tr><td>Thẩm định</td><td>Trình tự rõ, đủ power. Nhiễu do chỉ định (nhóm điều trị lớn tuổi, nhiều bệnh nền hơn). ~70% ngày xét nghiệm dương tính phải suy luận. Điểm xu hướng chi tiết (tuổi, giới, BMI, vaccin…), SMD hầu hết &lt; 0,1; nhiễu tồn dư (mức nặng triệu chứng, khả năng tiếp cận y tế); phân tích độ nhạy ổn định</td></tr>
+<tr><td>3 câu hỏi</td><td><strong>Tin được: có</strong> · <strong>Đổi thực hành: củng cố</strong> (bổ sung cho RCT EPIC-HR, không tạo khuyến cáo mới) · <strong>Áp dụng: tuỳ nguy cơ</strong> — lợi ích nhỏ hơn ở người trẻ, đã tiêm đủ vaccin</td></tr>
+</table></div>
+
+<h3 id="h8-3">8.3. Ca 2 — Metformin và sa sút trí tuệ</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 22. Tseng CH, Aging and Disease 2019 <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th>Mục</th><th>Nội dung</th></tr>
+<tr><td>PICO</td><td>Đái tháo đường type 2 mới chẩn đoán, Đài Loan 1999–2005; từng dùng metformin so với chưa từng dùng (ghép cặp điểm xu hướng, 15.676 mỗi nhóm); kết cục: chẩn đoán sa sút trí tuệ theo mã ICD; Cox + IPTW</td></tr>
+<tr><td>Kết quả</td><td>Từng dùng vs chưa dùng: HR 0,71 (0,63–0,79). Tam phân vị thời gian dùng ngắn nhất: HR <strong>1,28</strong> (tăng nguy cơ); dài nhất: HR 0,39 (0,32–0,47)</td></tr>
+<tr><td>Đầu mối</td><td><strong>Nghịch lí: dùng càng ngắn nguy cơ càng cao</strong> — dấu hiệu của sai lệch</td></tr>
+<tr><td>Ba sai số kinh điển</td><td>(1) Nhân quả ngược: triệu chứng sớm → ngưng thuốc sớm. (2) Nhiễu do chỉ định: người dùng metformin vốn khoẻ hơn, thận tốt hơn. (3) Thời gian bất tử: dùng lâu thì phải “sống đủ lâu”</td></tr>
+<tr><td>Đối chiếu y văn</td><td>Hsu 2011 giảm (HR 0,76); Kuan 2017 tăng (HR 1,66); Imfeld 2012 (Anh) tăng (OR 1,71); Tseng 2019 giảm (HR 0,71) → trái ngược, chưa đồng thuận</td></tr>
+<tr><td>3 câu hỏi</td><td><strong>Tin được: thận trọng</strong> · <strong>Đổi thực hành: chưa</strong> — không kê metformin “để phòng sa sút trí tuệ” · <strong>Áp dụng: gián tiếp</strong> — chỉ là lí do phụ. Có nên làm RCT? Cơ chế hợp lí, thuốc rẻ và an toàn, nhưng cần theo dõi nhiều năm, bằng chứng trái chiều → phân tích gộp trước, rồi RCT thí điểm</td></tr>
+</table></div>
+<h3 id="h8-4">8.4. Bảng kiểm nhanh — nghiên cứu liên quan</h3>
+<ul class="chk">
+<li>Thiết kế? Trình tự thời gian rõ?</li>
+<li>Sai lệch chọn mẫu?</li>
+<li>Đo lường khách quan hay tự khai báo?</li>
+<li>Nhiễu nào đã / chưa kiểm soát? Có bảng cân bằng sau ghép cặp?</li>
+<li>Nhân quả ngược? Thời gian bất tử?</li>
+<li>Kết cục cứng hay thay thế?</li>
+<li>Nhất quán với y văn / RCT?</li>
+<li>Độ lớn hiệu quả đủ lớn? Có nghịch lí ở nhóm nhỏ (đầu mối phát hiện sai lệch)?</li>
+<li>Dân số giống bệnh nhân của tôi?</li>
+</ul>
+<p style="font-size:14px;color:var(--ink-2)">Nguồn: <span class="src s-a">GS Tuấn 2026</span>. Thông điệp: nhiễu là quy luật, không phải ngoại lệ; điểm xu hướng không phải phép màu; kết cục quan trọng với bệnh nhân hơn ý nghĩa thống kê; một nghiên cứu đơn lẻ hiếm khi đủ.</p>
+
+<h2 id="h9">9. Thẩm định nghiên cứu tiên lượng (prediction studies) và mô hình AI</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 23. Ba loại nghiên cứu dễ lẫn <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th></th><th>Liên quan (association)</th><th>Chẩn đoán (diagnostic)</th><th>Tiên lượng (prognostic)</th></tr>
+<tr><td>Hỏi</td><td>“Vì sao?” — X có liên quan Y?</td><td>“Đang có bệnh?” — tình trạng hiện tại</td><td>“Sẽ ra sao?” — biến cố tương lai</td></tr>
+<tr><td>Mục đích</td><td>Hiểu cơ chế, nguyên nhân</td><td>Chẩn đoán tại một thời điểm</td><td>Tiên lượng, phân tầng nguy cơ</td></tr>
+<tr><td>Nhiễu</td><td>Phải kiểm soát</td><td colspan="2">Không phải vấn đề chính — mục tiêu là dự đoán chính xác, không phải giải thích nhân quả <span class="src s-d">Claude</span></td></tr>
+</table></div>
+<p><strong>PICOT cho nghiên cứu tiên lượng</strong>: P = dân số đích áp dụng mô hình · I = mô hình/predictor được đánh giá · C = công cụ hiện có hoặc không dùng mô hình · O = biến cố cần tiên lượng · <strong>T = thời điểm đo predictor và thời hạn tiên lượng</strong> — điểm khác lớn nhất so với PICO thường. <span class="src s-a">GS Tuấn 2026</span></p>
+
+<h3 id="h9-1">9.1. Câu 1 — PROBAST: 4 domain sai lệch</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 24. PROBAST và các lỗi hay gặp <span class="src s-a">GS Tuấn 2026</span> <span class="src s-b">Công cụ chuẩn</span></caption>
+<tr><th>Domain</th><th>Câu hỏi</th><th>Lỗi hay gặp</th></tr>
+<tr><td>Participants</td><td>Mẫu đại diện dân số đích?</td><td>Bệnh chứng; mẫu một trung tâm chọn lọc</td></tr>
+<tr><td>Predictors</td><td>Đo <strong>trước</strong> kết cục, đúng lúc ra quyết định? Định nghĩa rõ, đo thường quy?</td><td>Predictor chỉ có ở trung tâm nghiên cứu; quá nhiều predictor so với cỡ mẫu</td></tr>
+<tr><td>Outcome</td><td>Đo chuẩn hoá, khách quan; người đánh giá không biết predictor; thời hạn đủ dài?</td><td>Dùng kết cục thay thế (viêm phổi thay cho COVID-19 xác nhận)</td></tr>
+<tr><td>Analysis</td><td>Cỡ mẫu đủ? Xử lí biến đúng? Đánh giá hiệu năng đủ?</td><td>Cắt ngưỡng biến liên tục tuỳ tiện; bỏ bệnh nhân thiếu dữ liệu (complete-case) thay vì quy nạp đa trị (multiple imputation); không báo cáo calibration</td></tr>
+</table></div>
+
+<figure class="svg">
+<svg viewBox="0 0 760 175" role="img" aria-label="Thời điểm đo predictor">
+<defs><marker id="a4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2F4B8A"/></marker></defs>
+<g font-size="13">
+<line x1="60" y1="70" x2="710" y2="70" stroke="#2F4B8A" stroke-width="2.5" marker-end="url(#a4)"/>
+<circle cx="150" cy="70" r="9" fill="#15803D"/><circle cx="600" cy="70" r="9" fill="#B42318"/>
+<text x="150" y="40" text-anchor="middle" font-weight="700" fill="#15803D">T0 — đo predictor</text>
+<text x="150" y="100" text-anchor="middle">lúc cần ra quyết định</text>
+<text x="375" y="58" text-anchor="middle" font-weight="700" fill="#2F4B8A">thời hạn tiên lượng (T)</text>
+<text x="600" y="40" text-anchor="middle" font-weight="700" fill="#B42318">Kết cục</text>
+<text x="600" y="100" text-anchor="middle">(tương lai)</text>
+<rect x="330" y="118" width="420" height="48" rx="8" fill="#FEF3F2" stroke="#B42318"/>
+<text x="540" y="137" text-anchor="middle" fill="#B42318" font-weight="700">Lookahead bias / rò rỉ dữ liệu</text>
+<text x="540" y="156" text-anchor="middle" fill="#B42318" font-size="12">predictor đo SAU kết cục hoặc SAU quyết định điều trị</text>
+<line x1="470" y1="116" x2="450" y2="84" stroke="#B42318" stroke-width="1.5" stroke-dasharray="4 3"/>
+</g>
+</svg>
+<figcaption>Hình 6. Predictor phải đo trước kết cục, tại thời điểm thực sự cần quyết định; nếu không mô hình “ăn gian” và không dùng được ngoài thực tế. Dựng lại theo slide (GS Tuấn 2026).</figcaption>
+</figure>
+
+<div class="grid2">
+<div class="card"><b class="h">CỠ MẪU VÀ QUÁ KHỚP (OVERFITTING)</b>Số biến cố trên mỗi biến (EPV): &gt; 20 là tối thiểu theo kinh nghiệm; &lt; 10 nguy cơ quá khớp cao (thường gặp ở mô hình COVID-19 vội vàng); AI/ML cần mẫu lớn hơn nữa. Mẫu nhỏ + nhiều biến → mô hình “học thuộc lòng”, thất bại nơi khác. <span class="src s-a">GS Tuấn 2026</span></div>
+<div class="card"><b class="h">RÒ RỈ DỮ LIỆU (DATA LEAKAGE) Ở MÔ HÌNH AI</b>Dự đoán ung thư bằng “số lần đã chỉ định CT/MRI”; dự đoán nhiễm khuẩn huyết bằng “loại kháng sinh đã dùng”; chọn 10 biến tốt nhất trên <em>toàn bộ</em> mẫu rồi mới chia tập huấn luyện/kiểm tra; nhiều phim X-quang của cùng một bệnh nhân rải ở cả hai tập. <span class="src s-a">GS Tuấn 2026</span></div>
+</div>
+<div class="tbl-wrap"><table>
+<caption>Bảng 25. Hồi quy cổ điển hay AI hộp đen <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th>Tiêu chí</th><th>Cox / logistic</th><th>AI/ML hộp đen</th></tr>
+<tr><td>Diễn giải được</td><td>Cao</td><td>Thường thấp</td></tr>
+<tr><td>Cỡ mẫu cần</td><td>Vừa phải</td><td>Lớn hơn</td></tr>
+<tr><td>Bắt tương tác phi tuyến</td><td>Hạn chế</td><td>Tốt hơn</td></tr>
+<tr><td>Nguy cơ quá khớp</td><td>Thấp hơn</td><td>Cao hơn nếu mẫu nhỏ</td></tr>
+<tr><td>Chuẩn báo cáo</td><td>TRIPOD</td><td>TRIPOD+AI (2024); đánh giá bằng PROBAST+AI (2025)</td></tr>
+</table></div>
+
+<h3 id="h9-2">9.2. Câu 2 — Hiệu năng: AUC chưa bao giờ là đủ</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 26. Bốn tầng đánh giá hiệu năng <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th>Tầng</th><th>Đo gì</th><th>Đọc thế nào</th></tr>
+<tr><td><strong>Phân biệt</strong> (discrimination): AUC/C-statistic</td><td>Mô hình xếp người có biến cố cao hơn người không có?</td><td>0,5 ngẫu nhiên; 0,7–0,8 khá, chấp nhận được lâm sàng; &gt; 0,9 hiếm gặp — <strong>cảnh giác quá khớp</strong></td></tr>
+<tr><td><strong>Hiệu chuẩn</strong> (calibration) — “gót chân Achilles”</td><td>Nguy cơ dự đoán có khớp nguy cơ thực tế?</td><td>Calibration-in-the-large (trung bình dự đoán ≈ thực tế); độ dốc = 1 là lí tưởng; biểu đồ dự đoán – quan sát theo nhóm nguy cơ. Đa số nghiên cứu không báo cáo đủ 3 mức</td></tr>
+<tr><td><strong>Phân loại lại</strong>: NRI, IDI</td><td>So với mô hình/thực hành hiện có, xếp đúng nhóm nguy cơ hơn bao nhiêu?</td><td>Cần có công cụ chuẩn để so; nhiều nghiên cứu bỏ qua</td></tr>
+<tr><td><strong>Phân tích đường cong quyết định</strong> (decision curve)</td><td>Lợi ích ròng tại từng ngưỡng quyết định</td><td>So với “điều trị tất cả” và “không điều trị ai”; AUC cao mà không đổi quyết định thì vô dụng</td></tr>
+</table></div>
+<div class="rec"><span class="num">Vì sao AUC cao vẫn có thể vô dụng</span> <span class="src s-d">Claude</span>: AUC chỉ đo thứ tự. Một mô hình dự đoán mọi người có nguy cơ gấp đôi thực tế vẫn giữ nguyên AUC, nhưng nếu bác sĩ dùng ngưỡng “nguy cơ &gt; 10% thì can thiệp” sẽ điều trị thừa hàng loạt — đó là lỗi hiệu chuẩn.</div>
+
+<h3 id="h9-3">9.3. Câu 3 — Từ mô hình đến giường bệnh</h3>
+<div class="grid2">
+<div class="card"><b class="h">3 MỨC NGOẠI KIỂM (EXTERNAL VALIDATION)</b><strong>Thời gian</strong>: dân số sau này, cùng trung tâm. <strong>Địa lí</strong>: trung tâm/quốc gia khác. <strong>Lĩnh vực</strong>: nhóm bệnh nhân khác hẳn (trẻ em – người lớn). Càng xa càng đáng tin về khả năng khái quát. <span class="src s-a">GS Tuấn 2026</span></div>
+<div class="card"><b class="h">4 MỨC BẰNG CHỨNG</b>(1) Phát triển mô hình — đa số dừng ở đây. (2) Kiểm định nội bộ/bên ngoài. (3) So sánh quyết định lâm sàng có/không có mô hình. (4) <strong>Kết cục bệnh nhân thực sự cải thiện</strong> (impact study) — hiếm khi có. <span class="src s-a">GS Tuấn 2026</span></div>
+<div class="card"><b class="h">TÍNH KHẢ THI</b>Predictor có đo thường quy tại cấp cứu/phòng khám? Kết quả có kịp lúc ra quyết định? Chi phí thêm có xứng đáng? Có hạ tầng máy tính, tích hợp hồ sơ điện tử? <span class="src s-a">GS Tuấn 2026</span></div>
+<div class="card"><b class="h">ĐẶC THÙ AI</b>Công bằng thuật toán: hiệu năng đồng đều giữa giới, tuổi, chủng tộc? Dữ liệu huấn luyện đại diện dân số đích? Trôi mô hình (model drift): biến chủng mới, điều trị mới → mô hình lỗi thời; cần lịch tái đánh giá. <span class="src s-a">GS Tuấn 2026</span></div>
+</div>
+
+<h3 id="h9-4">9.4. Ca thẩm định: 145 mô hình COVID-19 và hai mô hình Việt Nam</h3>
+<p>Tổng quan sống của Wynants và cs. (BMJ 2020) rà soát 145 mô hình COVID-19: đa số có nguy cơ sai lệch cao, chủ yếu ở domain Analysis; <strong>không mô hình nào được khuyến cáo dùng thường quy</strong>. <span class="src s-a">GS Tuấn 2026</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 27. Hai nghiên cứu tại Bệnh viện Thống Nhất, 2026 <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th></th><th>Ca A: STEMI-OP (Nguyễn Thế Quyền và cs.)</th><th>Ca B: DINOv2 – mật độ xương từ X-quang (Huỳnh Nguyễn Thuấn và cs.)</th></tr>
+<tr><td>Dân số</td><td>&gt; 60 tuổi, STEMI, can thiệp mạch vành qua da tiên phát, 4 trung tâm, n = 1.460</td><td>1.511 bệnh nhân, 1.577 cặp X-quang cột sống – DXA, 27–95 tuổi</td></tr>
+<tr><td>Predictor</td><td>8 thuật toán ML + thang suy yếu lâm sàng (Clinical Frailty Scale)</td><td>10 kiến trúc học sâu (CNN, Transformer, DINOv2…)</td></tr>
+<tr><td>Kết cục</td><td>Tử vong nội viện (12,2%)</td><td>BMD liên tục + 3 nhóm (loãng xương, thiếu xương, bình thường)</td></tr>
+<tr><td>Thiết kế</td><td>Đoàn hệ tiến cứu, kiểm định chéo bỏ-một-trung-tâm (leave-one-center-out) — nghiêm hơn chia ngẫu nhiên</td><td>Hồi cứu, đơn trung tâm, chia tập theo bệnh nhân (patient-level split) — tránh rò rỉ dữ liệu</td></tr>
+<tr><td>Kết quả</td><td>AUC 0,92–0,95 (CatBoost/Random Forest) so với GRACE 0,83, CADILLAC 0,87; thang suy yếu là predictor quan trọng thứ 2 (SHAP)</td><td>AUC 0,965 phát hiện loãng xương; R² 0,79; MAE 0,054 g/cm²; gộp mô hình không tốt hơn DINOv2 đơn lẻ</td></tr>
+<tr><td>Điểm cần lưu ý</td><td><strong>Độ nhạy ~60% ở ngưỡng 0,5 → có thể bỏ sót ~40% ca tử vong</strong>; hai đợt thu thập cách 3 năm (thực hành thuốc ức chế P2Y12 thay đổi); chưa ngoại kiểm</td><td>Khoanh vùng L1–L4 vẫn thủ công; T-score theo WHO chỉ chuẩn cho phụ nữ sau mãn kinh và nam &gt; 50 tuổi; đơn trung tâm; chưa ngoại kiểm</td></tr>
+<tr><td>Điểm chung</td><td colspan="2">Cả hai rất trung thực về hạn chế — dấu hiệu của chất lượng cao, hiếm gặp</td></tr>
+</table></div>
+
+<h3 id="h9-5">9.5. Bảng kiểm nhanh — nghiên cứu tiên lượng</h3>
+<ul class="chk">
+<li>PICOT rõ ràng? Thời điểm (Timing) hợp lí?</li>
+<li>Predictor đo TRƯỚC kết cục, có sẵn lúc quyết định?</li>
+<li>Kết cục đo chuẩn, người đánh giá không biết predictor?</li>
+<li>Cỡ mẫu đủ (EPV &gt; 20)?</li>
+<li>AI: có nguy cơ rò rỉ dữ liệu? Chia tập theo bệnh nhân?</li>
+<li>Có báo cáo calibration?</li>
+<li>Có ngoại kiểm (ở đâu, mức nào)?</li>
+<li>Có decision curve / lợi ích thực tế? Độ nhạy ở ngưỡng dùng thực tế?</li>
+<li>Chi phí, khả thi tại giường?</li>
+<li>Có impact study chứng minh cải thiện kết cục?</li>
+</ul>
+<p style="font-size:14px;color:var(--ink-2)">Nguồn: <span class="src s-a">GS Tuấn 2026</span>. Thông điệp: AUC cao ≠ hữu ích; mô hình tốt thường có mẫu lớn, biến đơn giản, ngoại kiểm nhiều nơi; “đơn giản + kiểm chứng” thường thắng AI phức tạp chưa kiểm định.</p>
+
+<h2 id="h10">10. Thẩm định nghiên cứu chẩn đoán</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 28. Bốn câu hỏi về một xét nghiệm — bốn loại thiết kế <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th>Câu hỏi</th><th>Thiết kế</th><th>Kết quả báo cáo</th></tr>
+<tr><td>Tái lập được?</td><td>Đo lặp, nhiều người đọc (intra/inter-observer)</td><td>Tỉ lệ đồng thuận, hệ số kappa, tương quan</td></tr>
+<tr><td>Chính xác?</td><td>Cắt ngang (tốt nhất), bệnh chứng, đoàn hệ</td><td>Se, Sp, LR, AUC/ROC</td></tr>
+<tr><td>Đổi quyết định lâm sàng?</td><td>Diagnostic yield, nghiên cứu trước – sau</td><td>Tỉ lệ đổi điều trị</td></tr>
+<tr><td>Cải thiện kết cục bệnh nhân?</td><td>RCT, đoàn hệ, bệnh chứng</td><td>RR, OR, NNT</td></tr>
+</table></div>
+<p>Một xét nghiệm tốt cần: tái lập được · chính xác so với chuẩn vàng · khả thi tại giường · thực sự tác động quyết định lâm sàng. <span class="src s-a">GS Tuấn 2026</span></p>
+
+<h3 id="h10-1">10.1. Câu 1 — Tin được? Chuẩn vàng và 5 sai lệch kinh điển</h3>
+<p><strong>Ba loại chuẩn vàng</strong>: sinh học/mô học (sinh thiết — khách quan, trực tiếp) · theo định nghĩa (hẹp động mạch vành &gt; 50%, T-score ≤ −2,5) · hội chứng lâm sàng (tổ hợp dấu hiệu, như bệnh khớp). Không có chuẩn vàng hoàn hảo (trầm cảm, đau nửa đầu, lao trẻ em, sa sút trí tuệ). <strong>Độ chính xác của xét nghiệm không thể vượt quá độ chính xác của chuẩn vàng dùng để so.</strong> <span class="src s-a">GS Tuấn 2026</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 29. Năm sai lệch trong nghiên cứu chẩn đoán <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th>Sai lệch</th><th>Cơ chế</th><th>Ví dụ</th><th>Hậu quả</th></tr>
+<tr><td><strong>Phổ bệnh (spectrum) / tương phản cực đoan</strong></td><td>So ca nặng điển hình với người hoàn toàn khoẻ — dạng của sai lệch chọn mẫu; hay gặp nhất ở thiết kế bệnh chứng</td><td>CEA trong ung thư đại tràng: nghiên cứu đầu so ung thư giai đoạn cuối với người khoẻ → Se, Sp rất cao; khi có ca sớm thì kém hẳn → loại khỏi chẩn đoán. Que nhúng nước tiểu (esterase bạch cầu/nitrit) trong nhiễm khuẩn tiết niệu (Lachs, Ann Intern Med 1992): nhóm xác suất tiền nghiệm cao Se 92%, Sp 42%; nhóm thấp Se 56%, Sp 78%</td><td>Phóng đại; Se/Sp không cố định</td></tr>
+<tr><td><strong>Xác minh (verification / work-up)</strong></td><td>Chỉ làm chuẩn vàng khi xét nghiệm đang đánh giá dương tính</td><td>PIOPED: chụp mạch phổi chủ yếu khi xạ hình bất thường. Sưng mắt cá – gãy xương: X-quang hiếm khi chỉ định khi không sưng</td><td>Se tăng giả, Sp giảm giả</td></tr>
+<tr><td><strong>Người đọc không mù (reviewer)</strong></td><td>Người đọc biết kết quả còn lại</td><td>Khám cổ trướng khi đã biết siêu âm</td><td>Phóng đại độ chính xác; lí tưởng: mù hai chiều</td></tr>
+<tr><td><strong>Lồng ghép (incorporation)</strong></td><td>Xét nghiệm đang đánh giá nằm trong chuẩn vàng</td><td>Câu hỏi “Are you depressed?” là một trong 9 câu của bộ tiêu chuẩn trầm cảm → Se 100%, Sp 100%</td><td>Kết quả phi thực tế, tự tham chiếu</td></tr>
+<tr><td><strong>Dữ liệu thiếu / bất định</strong></td><td>Bỏ ô “không xác định” khỏi bảng 2×2</td><td>IGRA ở bệnh nhân lao + HIV: báo cáo Se 90% nhưng 30% kết quả bất định bị loại</td><td>Se thật thấp hơn nhiều</td></tr>
+</table></div>
+<div class="tbl-wrap"><table>
+<caption>Bảng 30. Bằng chứng định lượng: thiếu sót thiết kế phóng đại DOR bao nhiêu? — Lijmer và cs., JAMA 1999 (184 nghiên cứu, 218 xét nghiệm) <span class="src s-a">GS Tuấn 2026</span> <span class="src s-c">Bài gốc</span></caption>
+<tr><th>Đặc điểm thiết kế</th><th>Tỉ số DOR tương đối (95% CI)</th></tr>
+<tr><td>Bệnh chứng (bệnh nhân + nhóm chứng riêng) so với quần thể lâm sàng</td><td><strong>3,0</strong> (2,0–4,5)</td></tr>
+<tr><td>Chuẩn vàng khác nhau cho kết quả dương và âm</td><td><strong>2,2</strong> (1,5–3,3)</td></tr>
+<tr><td>Không mô tả tiêu chí xét nghiệm</td><td>1,7 (1,1–2,5)</td></tr>
+<tr><td>Không mô tả quần thể</td><td>1,4 (1,1–1,7)</td></tr>
+<tr><td>Đọc chuẩn vàng khi đã biết kết quả xét nghiệm</td><td>1,3 (1,0–1,9)</td></tr>
+</table></div>
+<p>Tương tự, phân tích gộp xét nghiệm khuếch đại acid nucleic cho lao màng não (Pai và cs.): DOR gộp 86,5 ở nghiên cứu bệnh chứng so với 43,3 ở nghiên cứu cắt ngang. <span class="src s-a">GS Tuấn 2026</span></p>
+<div class="rec"><span class="num">Quần thể đúng cho nghiên cứu độ chính xác</span>: những người <strong>đang bất định</strong> về chẩn đoán — chính là người sẽ dùng xét nghiệm để quyết định; đủ phổ bệnh nặng – trung bình – nhẹ, cộng người mắc bệnh khác dễ nhầm. <span class="src s-a">GS Tuấn 2026</span></div>
+<div class="tbl-wrap"><table>
+<caption>Bảng 31. QUADAS-2 (Whiting, Ann Intern Med 2011) và STARD 2015 <span class="src s-a">GS Tuấn 2026</span> <span class="src s-b">Công cụ chuẩn</span></caption>
+<tr><th>Domain QUADAS-2</th><th>Câu hỏi then chốt</th></tr>
+<tr><td>Chọn bệnh nhân</td><td>Mẫu đại diện, lấy liên tiếp hoặc ngẫu nhiên? Tránh bệnh chứng cực đoan? Tránh loại trừ không phù hợp?</td></tr>
+<tr><td>Xét nghiệm đánh giá (index test)</td><td>Đọc mù với chuẩn vàng? Ngưỡng cắt định trước?</td></tr>
+<tr><td>Chuẩn vàng</td><td>Chuẩn vàng phân loại đúng? Đọc mù với index test?</td></tr>
+<tr><td>Luồng và thời gian</td><td>Khoảng cách giữa hai xét nghiệm hợp lí? Mọi người đều làm cùng một chuẩn vàng? Mọi người đều được phân tích?</td></tr>
+</table></div>
+<p>STARD 2015 là chuẩn <em>báo cáo</em> (30 mục, có sơ đồ luồng bệnh nhân — giúp phát hiện sai lệch xác minh); QUADAS-2 là công cụ <em>đánh giá</em> — quan hệ giống TRIPOD với PROBAST. STARD-AI đang phát triển. <span class="src s-a">GS Tuấn 2026</span></p>
+
+<h3 id="h10-2">10.2. Câu 2 — Từ Se/Sp đến xác suất hậu nghiệm</h3>
+<div class="tbl-wrap"><table>
+<caption>Bảng 32. Các thước đo độ chính xác <span class="src s-a">GS Tuấn 2026</span> <span class="src s-d">Claude</span> (công thức)</caption>
+<tr><th>Thước đo</th><th>Công thức</th><th>Dùng để</th></tr>
+<tr><td>Độ nhạy (Se)</td><td>a/(a + c) — dương tính trong số người bệnh</td><td>Âm tính ở xét nghiệm Se cao giúp loại trừ</td></tr>
+<tr><td>Độ đặc hiệu (Sp)</td><td>d/(b + d) — âm tính trong số người không bệnh</td><td>Dương tính ở xét nghiệm Sp cao giúp khẳng định</td></tr>
+<tr><td>Tỉ số khả dĩ dương (LR+)</td><td>Se/(1 − Sp)</td><td rowspan="2">Chuyển xác suất tiền nghiệm → hậu nghiệm cho <strong>một bệnh nhân cụ thể</strong>. LR+ &gt; 10 hoặc LR− &lt; 0,1: thay đổi lớn; 2–5 / 0,2–0,5: nhỏ</td></tr>
+<tr><td>Tỉ số khả dĩ âm (LR−)</td><td>(1 − Se)/Sp</td></tr>
+<tr><td>Giá trị tiên đoán (PPV, NPV)</td><td>a/(a + b); d/(c + d)</td><td>Phụ thuộc tỉ lệ hiện mắc — không mang từ nghiên cứu sang nơi khác được</td></tr>
+<tr><td>AUC/ROC</td><td>Diện tích dưới đường cong</td><td>Đánh giá tổng thể qua mọi ngưỡng</td></tr>
+</table></div>
+<div class="order"><div class="ot">CÁCH TÍNH XÁC SUẤT HẬU NGHIỆM (THAY CHO TOÁN ĐỒ FAGAN)</div>
+<ol>
+<li>Odds tiền nghiệm = p/(1 − p).</li>
+<li>Odds hậu nghiệm = odds tiền nghiệm × LR.</li>
+<li>Xác suất hậu nghiệm = odds/(1 + odds).</li>
+</ol>
+<p style="margin:8px 0 0">Ví dụ slide: tiền nghiệm 20%, LR+ 5 → odds 0,25 × 5 = 1,25 → <strong>hậu nghiệm ≈ 56%</strong>. <span class="src s-a">GS Tuấn 2026</span> Câu thảo luận của slide (tiền nghiệm 5%, LR+ 10): odds 0,053 × 10 = 0,53 → hậu nghiệm ≈ <strong>34%</strong> — vẫn chưa đủ chắc để điều trị với hầu hết bệnh; hỏi tiếp: kết quả có đưa xác suất vượt ngưỡng điều trị không? <span class="src s-d">Claude</span></p>
+</div>
+<div class="tbl-wrap"><table>
+<caption>Bảng 33. Cùng một xét nghiệm Se 90%, Sp 90% — PPV sụp đổ khi tỉ lệ hiện mắc thấp <span class="src s-a">GS Tuấn 2026</span> <span class="src s-d">Claude</span> (kiểm lại phép tính)</caption>
+<tr><th>Bối cảnh</th><th>Tỉ lệ hiện mắc</th><th>PPV</th><th>Ý nghĩa</th></tr>
+<tr><td>Chuyên khoa</td><td>50%</td><td>90%</td><td>Dương tính đáng tin</td></tr>
+<tr><td>Sàng lọc cộng đồng</td><td>1%</td><td>≈ 8%</td><td>Khoảng 11 trong 12 kết quả dương tính là dương tính giả</td></tr>
+</table></div>
+<p>Đây là lí do không nên sàng lọc đại trà mọi xét nghiệm. Se/Sp cũng không cố định: đo ở một dân số, một thời điểm, một máy/kĩ thuật viên; khác labo, khác máy thì ngưỡng cắt có thể cần hiệu chỉnh tại chỗ. <span class="src s-a">GS Tuấn 2026</span></p>
+
+<figure class="svg">
+<svg viewBox="0 0 760 190" role="img" aria-label="Ngưỡng xét nghiệm và ngưỡng điều trị">
+<defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#E3F2EA"/><stop offset=".5" stop-color="#FBEFE0"/><stop offset="1" stop-color="#FDE8E8"/></linearGradient></defs>
+<g font-size="13">
+<rect x="40" y="60" width="680" height="34" rx="6" fill="url(#g1)" stroke="#6B6862"/>
+<line x1="230" y1="48" x2="230" y2="106" stroke="#2F4B8A" stroke-width="3"/>
+<line x1="540" y1="48" x2="540" y2="106" stroke="#B42318" stroke-width="3"/>
+<text x="40" y="122" text-anchor="middle">0%</text><text x="720" y="122" text-anchor="middle">100%</text>
+<text x="230" y="40" text-anchor="middle" font-weight="700" fill="#2F4B8A">Ngưỡng xét nghiệm</text>
+<text x="540" y="40" text-anchor="middle" font-weight="700" fill="#B42318">Ngưỡng điều trị</text>
+<text x="135" y="82" text-anchor="middle" font-weight="600" fill="#14532D">Không làm XN</text>
+<text x="135" y="146" text-anchor="middle" fill="#14532D">đủ chắc KHÔNG bệnh</text>
+<text x="385" y="82" text-anchor="middle" font-weight="700" fill="#6B3E06">LÀM XÉT NGHIỆM</text>
+<text x="385" y="146" text-anchor="middle" fill="#6B3E06">kết quả có thể đổi quyết định</text>
+<text x="630" y="82" text-anchor="middle" font-weight="600" fill="#8A1C1C">Điều trị luôn</text>
+<text x="630" y="146" text-anchor="middle" fill="#8A1C1C">đủ chắc CÓ bệnh</text>
+<text x="380" y="178" text-anchor="middle" fill="#6B6862" font-size="12">Trục ngang: xác suất mắc bệnh của bệnh nhân (tiền nghiệm)</text>
+</g>
+</svg>
+<figcaption>Hình 7. Ngưỡng xét nghiệm – ngưỡng điều trị (Pauker &amp; Kassirer). Ngoài khoảng giữa, xét nghiệm không đổi quyết định — chỉ tốn chi phí. Dựng lại theo slide (GS Tuấn 2026).</figcaption>
+</figure>
+
+<h3 id="h10-3">10.3. Câu 3 — Áp dụng cho bệnh nhân của tôi?</h3>
+<p>Theo Users' Guide: (a) kết quả có đúng — chuẩn vàng hợp lí, mù, tránh sai lệch? (b) kết quả ra sao — LR có thay đổi rõ theo giá trị xét nghiệm, có tái lập? (c) có đổi quyết định, đáng chi phí, bệnh nhân hưởng lợi thật? Xét nghiệm chính xác không đồng nghĩa thay đổi quyết định — đó là bước kiểm chứng riêng (diagnostic yield, nghiên cứu trước – sau). Lợi ích phải là sống lâu hơn, ít biến chứng hơn, không chỉ “biết thêm thông tin”; chi phí khác nhau giữa bệnh viện, vùng miền; ai chi trả — cá nhân hay BHYT? <span class="src s-a">GS Tuấn 2026</span></p>
+
+<h3 id="h10-4">10.4. Bảng kiểm nhanh — nghiên cứu chẩn đoán</h3>
+<ul class="chk">
+<li>Chuẩn vàng hợp lí? Có sẵn một chuẩn thật?</li>
+<li>Mẫu đủ phổ bệnh, là ca bất định lấy liên tiếp — tránh sai lệch phổ bệnh?</li>
+<li>Mọi bệnh nhân đều được xác minh bằng cùng chuẩn vàng?</li>
+<li>Mù hai chiều (xét nghiệm và chuẩn vàng)?</li>
+<li>Xét nghiệm có nằm TRONG chuẩn vàng không?</li>
+<li>Dữ liệu thiếu/bất định được báo cáo và phân tích?</li>
+<li>Có LR, không chỉ Se/Sp?</li>
+<li>Có ngoại kiểm ở dân số khác?</li>
+<li>Xét nghiệm có đổi quyết định lâm sàng thật sự?</li>
+<li>Chi phí có xứng đáng lợi ích?</li>
+</ul>
+
+<h2 id="h11">11. Chất lượng sống, QALY và phân tích kinh tế y tế</h2>
+<p>Hai tình huống mở đầu: <strong>sunitinib</strong> cho kĩ sư 47 tuổi ung thư thận di căn phổi — làm chậm tiến triển khoảng 6 tháng với chi phí khoảng 54.000 USD; <strong>bevacizumab</strong> cho ung thư đại tràng, phổi, vú giai đoạn cuối — 50.000–100.000 USD/năm, kéo dài sống thêm vài tháng (doanh thu toàn cầu 7 tỉ USD năm 2009). Có nên điều trị? Kết cục của RCT (tử vong, huyết áp, cholesterol) là cái nhìn của bác sĩ; bệnh nhân muốn sống lâu, đi lại độc lập, không đau, không độc tính — cần một thước đo phản ánh cả hai. <span class="src s-a">GS Tuấn 2026</span></p>
+
+<h3 id="h11-1">11.1. Chất lượng sống và QALY</h3>
+<ul>
+<li><strong>Chất lượng sống (QoL)</strong>: mọi định nghĩa (Kaplan, Greer, Burlinger) đều thiên về bệnh nhân, mang tính chủ quan; chất lượng sống liên quan sức khoẻ (HRQoL) đo đau, vận động, tâm thần – cảm xúc, chức năng xã hội, cảm giác khoẻ mạnh. Không có định nghĩa chuẩn duy nhất. Công cụ: SF-12/SF-36, Nottingham Health Profile, GHQ-30, thang lo âu Hamilton, HADS, Mental Health Index. <span class="src s-a">GS Tuấn 2026</span></li>
+<li><strong>QALY</strong> (Quality-Adjusted Life Year, năm sống điều chỉnh theo chất lượng) <strong>= số năm sống × thoả dụng (utility)</strong>. Thoả dụng đo từ 0 (chết) đến 1 (sức khoẻ hoàn hảo); có thể &lt; 0 nếu tình trạng bị đánh giá tệ hơn cái chết. Ưu điểm lớn nhất: cùng một đơn vị → so sánh được giữa các can thiệp và các bệnh khác nhau. <span class="src s-a">GS Tuấn 2026</span></li>
+<li><strong>Đo thoả dụng</strong>: trực tiếp — đánh cược chuẩn (standard gamble: chọn giữa chắc chắn và canh bạc có rủi ro tử vong), đánh đổi thời gian (time trade-off: đổi số năm sống lấy sức khoẻ hoàn hảo), thang nhìn VAS 0–100; gián tiếp — bộ câu hỏi chuẩn hoá <strong>EQ-5D</strong> (phổ biến nhất). <span class="src s-a">GS Tuấn 2026</span></li>
+</ul>
+<div class="tbl-wrap"><table>
+<caption>Bảng 34. EQ-5D-3L: 5 khía cạnh × 3 mức = 243 trạng thái (+ bất tỉnh, tử vong = 245) và vài giá trị trong bộ giá trị <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th>Khía cạnh</th><th>Mức 1 / 2 / 3</th></tr>
+<tr><td>Đi lại</td><td>Bình thường / khó khăn / nằm một chỗ</td></tr>
+<tr><td>Tự chăm sóc</td><td>Không khó khăn / khó khăn khi tắm, mặc / không thể</td></tr>
+<tr><td>Hoạt động thường ngày</td><td>Không khó khăn / khó khăn / không thể</td></tr>
+<tr><td>Đau, khó chịu</td><td>Không / vừa / rất đau</td></tr>
+<tr><td>Lo âu, trầm cảm</td><td>Không / vừa / rất nặng</td></tr>
+<tr><td colspan="2"><strong>Ví dụ</strong>: 11111 = 1,000 · 11221 (đau nhẹ, còn tốt) = 0,760 · 22222 = 0,516 · 23322 (nằm một chỗ hầu hết) = 0,079 · 33332 (nằm một chỗ, trầm cảm nặng) = <strong>−0,429</strong> (tệ hơn cái chết theo đánh giá của chính người dân)</td></tr>
+</table></div>
+<div class="tbl-wrap"><table>
+<caption>Bảng 35. Ba loại nghiên cứu và bốn loại phân tích kinh tế y tế <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th>Loại</th><th>Đơn vị hiệu quả</th><th>Khi nào dùng</th></tr>
+<tr><td>Lâm sàng (efficacy) → Kết cục (effectiveness) → Kinh tế (efficiency)</td><td>Chỉ số lâm sàng, sinh hoá → QoL, sống còn → QALY</td><td>Quần thể lâm sàng → cộng đồng → cộng đồng</td></tr>
+<tr><td>CMA — tối thiểu hoá chi phí</td><td>Giả định hiệu quả bằng nhau</td><td>Chọn phương án rẻ nhất</td></tr>
+<tr><td>CEA — chi phí – hiệu quả</td><td>Đơn vị tự nhiên (năm sống, ca khỏi bệnh)</td><td>So trong cùng một bệnh</td></tr>
+<tr><td>CUA — chi phí – thoả dụng</td><td>QALY</td><td>So giữa các bệnh; NICE (National Institute for Health and Care Excellence, Anh) và đa số cơ quan đánh giá công nghệ y tế (HTA) dùng chủ yếu</td></tr>
+<tr><td>CBA — chi phí – lợi ích</td><td>Quy tất cả ra tiền</td><td>Ít dùng trong lâm sàng</td></tr>
+</table></div>
+
+<h3 id="h11-2">11.2. ICER và mặt phẳng chi phí – hiệu quả</h3>
+<div class="rec"><span class="num">Ví dụ slide</span>: Thuốc A — 4 năm × thoả dụng 0,75 = 3 QALY, chi phí 5.000 USD (1.667 USD/QALY). Thuốc B — 4 năm × 0,50 = 2 QALY, chi phí 10.000 USD (5.000 USD/QALY). <strong>ICER</strong> (incremental cost-effectiveness ratio, tỉ số chi phí – hiệu quả gia tăng) của A so với B = (5.000 − 10.000)/(3 − 2) = <strong>−5.000 USD/QALY</strong>. Con số âm này không “khó hiểu”: A rẻ hơn <em>và</em> hiệu quả hơn → A <strong>thắng tuyệt đối (dominant)</strong>. <span class="src s-a">GS Tuấn 2026</span></div>
+<figure class="svg">
+<svg viewBox="0 0 760 330" role="img" aria-label="Mặt phẳng chi phí – hiệu quả">
+<defs><marker id="a5" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#211F1B"/></marker></defs>
+<g font-size="13" text-anchor="middle">
+<rect x="130" y="20" width="250" height="140" fill="#FDE8E8"/><rect x="380" y="20" width="250" height="140" fill="#FBEFE0"/>
+<rect x="130" y="160" width="250" height="140" fill="#FBEFE0"/><rect x="380" y="160" width="250" height="140" fill="#E3F2EA"/>
+<line x1="120" y1="160" x2="650" y2="160" stroke="#211F1B" stroke-width="1.8" marker-end="url(#a5)"/>
+<line x1="380" y1="310" x2="380" y2="12" stroke="#211F1B" stroke-width="1.8" marker-end="url(#a5)"/>
+<text x="690" y="164">ΔQALY</text><text x="380" y="10" font-size="12">ΔChi phí</text>
+<text x="255" y="70" font-weight="700" fill="#8A1C1C">ĐẮT HƠN, ÍT QALY HƠN</text>
+<text x="255" y="92" fill="#8A1C1C">→ bị loại (dominated)</text>
+<text x="505" y="70" font-weight="700" fill="#6B3E06">ĐẮT HƠN, NHIỀU QALY HƠN</text>
+<text x="505" y="92" fill="#6B3E06">→ so ICER với ngưỡng chi trả</text>
+<text x="505" y="114" fill="#6B3E06" font-size="12">(phần lớn thuốc mới nằm ở đây)</text>
+<text x="255" y="220" font-weight="700" fill="#6B3E06">RẺ HƠN, ÍT QALY HƠN</text>
+<text x="255" y="242" fill="#6B3E06">→ cân nhắc theo ngưỡng</text>
+<text x="505" y="220" font-weight="700" fill="#14532D">RẺ HƠN, NHIỀU QALY HƠN</text>
+<text x="505" y="242" fill="#14532D">→ thắng tuyệt đối (dominant)</text>
+<circle cx="440" cy="270" r="7" fill="#15803D"/><text x="485" y="275" font-size="12" fill="#14532D">A so với B</text>
+</g>
+</svg>
+<figcaption>Hình 8. Mặt phẳng chi phí – hiệu quả: luôn đặt ICER vào đúng góc phần tư trước khi diễn giải dấu của nó. Dựng lại theo slide (GS Tuấn 2026).</figcaption>
+</figure>
+<div class="tbl-wrap"><table>
+<caption>Bảng 36. Chi phí/QALY của vài can thiệp (USD, số liệu kinh điển trong slide) <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th>Can thiệp</th><th>USD/QALY</th></tr>
+<tr><td>GM-CSF ở bệnh nhân ung thư máu</td><td>235.958</td></tr>
+<tr><td>EPO cho bệnh nhân lọc máu</td><td>139.623</td></tr>
+<tr><td>Ghép phổi</td><td>100.957</td></tr>
+<tr><td>Quản lí suy thận giai đoạn cuối</td><td>53.513</td></tr>
+<tr><td>Ghép tim</td><td>46.775</td></tr>
+<tr><td>Etidronat (Didronel) cho loãng xương</td><td>32.047</td></tr>
+<tr><td>Nong mạch có stent</td><td>17.889</td></tr>
+<tr><td>Tầm soát ung thư vú</td><td>5.147</td></tr>
+<tr><td>Sildenafil (Viagra)</td><td>5.097</td></tr>
+</table></div>
+
+<h3 id="h11-3">11.3. Bao nhiêu là “đáng tiền”?</h3>
+<ul>
+<li><strong>NICE (Anh)</strong>: 20.000–30.000 bảng/QALY trong giai đoạn 2000–2025; <strong>25.000–35.000 bảng/QALY từ 4/2026</strong>. <strong>Mỹ</strong> (không chính thức): 50.000–150.000 USD/QALY; “50.000 USD/QALY” là ngưỡng kinh điển của Mỹ từ thập niên 1980, không phải của NICE. <span class="src s-a">GS Tuấn 2026</span></li>
+<li><strong>WHO-CHOICE</strong> (Choosing Interventions that are Cost-Effective) theo thu nhập bình quân đầu người tính theo sức mua tương đương (PPP): &lt; 1 lần — rất đáng tiền; 1–3 lần — đáng tiền; &gt; 3 lần — không đáng tiền. Việt Nam: PPP khoảng 15.000 USD/năm → ngưỡng ước tính 15.000–45.000 USD/QALY. <span class="src s-a">GS Tuấn 2026</span></li>
+<li><strong>Lưu ý thêm</strong> <span class="src s-d">Claude</span>: chính các tác giả WHO (Bertram và cs., Bull World Health Organ 2016) khuyên không dùng máy móc ngưỡng 1–3 lần GDP; nhiều nước thu nhập trung bình đang dùng ngưỡng thấp hơn. Coi đây là mốc tham khảo, không phải tiêu chuẩn bắt buộc.</li>
+<li><strong>Kết hợp với NNT</strong>: tỉ số chi phí – hiệu quả = (chi phí 1 − chi phí 2) × NNT — chi phí để ngăn một biến cố. <span class="src s-a">GS Tuấn 2026</span></li>
+<li><strong>Chiết khấu</strong> (discounting): chi phí và QALY tương lai chiết khấu khoảng 3%/năm. <strong>Góc nhìn</strong> (perspective): xã hội (tính cả mất năng suất, người chăm sóc) hay người chi trả (chỉ chi phí y tế trực tiếp). <strong>Bất định</strong>: thoả dụng và chi phí đều là ước tính → cần phân tích độ nhạy, đường cong chấp nhận chi phí – hiệu quả theo mức sẵn lòng chi trả (WTP). <span class="src s-a">GS Tuấn 2026</span></li>
+<li><strong>Giới hạn đạo đức</strong>: QALY bất lợi cho người cao tuổi, người khuyết tật (ít năm để “thu hồi” chi phí; “double jeopardy” — thoả dụng nền đã thấp nên khó đạt ngưỡng). Không áp dụng máy móc. <span class="src s-a">GS Tuấn 2026</span></li>
+</ul>
+
+<h3 id="h11-4">11.4. TWiST — không phải ngày sống nào cũng như nhau</h3>
+<p><strong>TWiST</strong> (Time Without Symptoms of disease and subjective Toxic effects of treatment — Richard Gelber) = ngày sống sót − ngày độc tính điều trị − ngày có triệu chứng bệnh (Glasziou, Simes, Gelber, Stat Med 1990). <span class="src s-a">GS Tuấn 2026</span></p>
+<div class="tbl-wrap"><table>
+<caption>Bảng 37. Ví dụ thuốc X và Y trong ung thư <span class="src s-a">GS Tuấn 2026</span></caption>
+<tr><th></th><th>Thuốc X</th><th>Thuốc Y</th></tr>
+<tr><td>Ngày sống sót</td><td>300</td><td>400</td></tr>
+<tr><td>Ngày độc tính hoá trị</td><td>10</td><td>150</td></tr>
+<tr><td>Ngày có triệu chứng bệnh</td><td>100</td><td>30</td></tr>
+<tr><td><strong>TWiST</strong></td><td><strong>190</strong></td><td><strong>220</strong></td></tr>
+<tr><td colspan="3">Với ngân sách cố định 50.000 USD/năm: X điều trị được 28,5 bệnh nhân (tổng 8.550 ngày sống, 5.415 ngày TWiST), Y được 25 bệnh nhân (10.000 ngày sống, 5.500 ngày TWiST). Nhìn ngày sống thô Y thắng rõ; nhìn TWiST, Y chỉ nhỉnh hơn rất ít.</td></tr>
+</table></div>
+
+<h3 id="h11-5">11.5. Bảng kiểm nhanh — nghiên cứu QALY / chi phí – thoả dụng</h3>
+<ul class="chk">
+<li>QALY tính đúng công thức (số năm × thoả dụng)?</li>
+<li>Thoả dụng đo bằng phương pháp nào (EQ-5D, đánh cược chuẩn, đánh đổi thời gian), bộ giá trị của nước nào?</li>
+<li>Có chiết khấu chi phí và QALY tương lai?</li>
+<li>Góc nhìn phân tích (xã hội hay người chi trả)?</li>
+<li>ICER có đặt vào mặt phẳng chi phí – hiệu quả?</li>
+<li>Ngưỡng chi trả phù hợp bối cảnh (PPP, BHYT Việt Nam)?</li>
+<li>Có phân tích độ nhạy?</li>
+<li>TWiST/kết cục gộp có tách rõ độc tính và triệu chứng?</li>
+<li>Có bàn giới hạn đạo đức (công bằng)?</li>
+<li>Áp dụng được với ngân sách thực tế? Báo cáo theo CHEERS 2022?</li>
+</ul>
+
+<h2 id="h12">12. Máy tính nhanh dùng tại giường</h2>
+<p>Ba phép tính dùng nhiều nhất khi áp kết quả nghiên cứu vào một bệnh nhân cụ thể. Công thức như ở mục 6.3, 7.3, 10.2. <span class="src s-d">Claude</span></p>
+<div class="calc" id="c1">
+<div class="ct">① NNT cho bệnh nhân của tôi (từ nguy cơ nền và RR của nghiên cứu)</div>
+<label>Nguy cơ nền của BN (%)<input type="number" id="c1p" value="2" step="0.1" min="0" max="100"></label>
+<label>RR (hoặc HR) của nghiên cứu<input type="number" id="c1r" value="0.75" step="0.01" min="0"></label>
+<label>NNH của thuốc (nếu biết)<input type="number" id="c1h" value="" step="1" min="1" placeholder="ví dụ 200"></label>
+<div class="out" id="c1o"></div>
+</div>
+<div class="calc" id="c2">
+<div class="ct">② Xác suất hậu nghiệm (từ tiền nghiệm và Se/Sp hoặc LR)</div>
+<label>Xác suất tiền nghiệm (%)<input type="number" id="c2p" value="20" step="1" min="0" max="100"></label>
+<label>Độ nhạy Se (%)<input type="number" id="c2se" value="90" step="1" min="0" max="100"></label>
+<label>Độ đặc hiệu Sp (%)<input type="number" id="c2sp" value="82" step="1" min="0" max="100"></label>
+<label>Hoặc nhập LR+ trực tiếp<input type="number" id="c2lr" value="" step="0.1" min="0" placeholder="bỏ trống = tính từ Se/Sp"></label>
+<div class="out" id="c2o"></div>
+</div>
+<div class="calc" id="c3">
+<div class="ct">③ PPV/NPV theo tỉ lệ hiện mắc (vì sao xét nghiệm tốt vẫn sai khi sàng lọc)</div>
+<label>Tỉ lệ hiện mắc (%)<input type="number" id="c3p" value="1" step="0.1" min="0" max="100"></label>
+<label>Se (%)<input type="number" id="c3se" value="90" step="1" min="0" max="100"></label>
+<label>Sp (%)<input type="number" id="c3sp" value="90" step="1" min="0" max="100"></label>
+<div class="out" id="c3o"></div>
+</div>
+
+<h2 id="h13">13. Tổng hợp toàn bài</h2>
+<div class="tbl-wrap"><table>
+<caption>Bảng 38. Một trang: thiết kế → câu hỏi cần soi → bẫy hay gặp → công cụ</caption>
+<tr><th>Thiết kế</th><th>Tin được? (soi gì)</th><th>Đổi thực hành? (đọc gì)</th><th>Bẫy kinh điển trong bài</th><th>Công cụ</th></tr>
+<tr><td>RCT</td><td>Che giấu phân bổ, mù, bỏ cuộc &lt; 20%, ITT, đăng kí trước</td><td>ARR, NNT/NNH, CI; từng thành phần kết cục gộp</td><td>CLEAR SYNERGY vs COLCOT/LoDoCo2; RV144 (P = 0,04 nhưng xác suất thật ~22%); CAST (kết cục thay thế)</td><td>RoB 2, CONSORT 2025</td></tr>
+<tr><td>Quan sát (liên quan)</td><td>Chọn mẫu, thời gian bất tử, nhiễu do chỉ định, nhân quả ngược, collider</td><td>Độ lớn + CI, liều – đáp ứng, nhất quán, Bradford Hill</td><td>HRT; metformin – sa sút trí tuệ; statin – đái tháo đường (HR 0,74 → 1,97); bác sĩ da đen – tử vong sơ sinh</td><td>ROBINS-I/E, STROBE</td></tr>
+<tr><td>Chẩn đoán</td><td>Phổ bệnh, xác minh, mù, lồng ghép, dữ liệu bất định</td><td>LR → xác suất hậu nghiệm; ngưỡng xét nghiệm/điều trị</td><td>CEA; IGRA ở HIV; PPV 8% khi sàng lọc</td><td>QUADAS-2, STARD 2015</td></tr>
+<tr><td>Tiên lượng / AI</td><td>Predictor đo trước, EPV, rò rỉ dữ liệu, chia tập theo bệnh nhân</td><td>AUC + calibration + decision curve; ngoại kiểm; impact study</td><td>145 mô hình COVID-19; STEMI-OP (AUC 0,95 nhưng Se ~60%)</td><td>PROBAST(+AI), TRIPOD+AI</td></tr>
+<tr><td>Kinh tế y tế</td><td>Nguồn thoả dụng, chiết khấu, góc nhìn, phân tích độ nhạy</td><td>ICER trên mặt phẳng CE, ngưỡng theo bối cảnh</td><td>ICER âm = dominant; TWiST</td><td>CHEERS 2022</td></tr>
+</table></div>
+
+<div class="trap"><div class="tt">10 BẪY KHI ĐỌC BÀI BÁO</div>
+<ol style="margin:0;padding-left:20px">
+<li>Đọc tóm tắt và kết luận, bỏ qua phần phương pháp.</li>
+<li>Coi P &lt; 0,05 là “thuốc có hiệu quả”, P ≥ 0,05 là “hai thuốc như nhau”.</li>
+<li>Chỉ nhìn RRR mà không quy về ARR, NNT theo nguy cơ nền của bệnh nhân.</li>
+<li>Tin kết cục gộp mà không xem thành phần nào kéo kết quả.</li>
+<li>Tin cải thiện chỉ số thay thế (HbA1c, LDL, ngoại tâm thu) là cải thiện kết cục.</li>
+<li>Tin “thuốc giảm nguy cơ” trong nghiên cứu quan sát mà không tìm thời gian bất tử và nhiễu do chỉ định.</li>
+<li>Nghĩ rằng hiệu chỉnh càng nhiều biến càng tốt (hiệu chỉnh trung gian, collider làm sai).</li>
+<li>Mang PPV/NPV từ nghiên cứu chuyên khoa sang sàng lọc cộng đồng.</li>
+<li>Tin mô hình AI vì AUC 0,95 mà chưa thấy calibration và ngoại kiểm.</li>
+<li>Tin guideline vì “của hội lớn” mà không xem xung đột lợi ích và bằng chứng nền.</li>
+</ol>
+<p style="margin:8px 0 0;font-size:13px">Tổng hợp từ các thông điệp mang về trong slide <span class="src s-a">GS Tuấn 2026</span>; người biên soạn gom lại thành danh sách.</p>
+</div>
+<div class="box"><div class="box-title">5 THÔNG ĐIỆP KẾT LUẬN CỦA KHOÁ HỌC <span class="src s-a">GS Tuấn 2026</span></div>
+<ol style="margin:0;padding-left:20px">
+<li>Đọc y văn có hệ thống là kĩ năng lâm sàng thiết yếu.</li>
+<li>Ba câu hỏi: Tin? Đổi thực hành? Áp dụng cho bệnh nhân?</li>
+<li>Trình tự: PICOT → thiết kế → cỡ mẫu → bias/nhiễu → phân tích.</li>
+<li>Guideline cũng cần được đọc với tinh thần phản biện.</li>
+<li>Giữ hoài nghi lành mạnh; không phủ nhận toàn bộ.</li>
+</ol></div>
+
+<h2 id="h14">14. Giải thích chữ viết tắt</h2>
+<div class="tbl-wrap"><table>
+<tr><th>Viết tắt</th><th>Tên đầy đủ – nghĩa</th></tr>
+<tr><td>ARR / RRR / RR</td><td>Absolute / Relative Risk Reduction; Relative Risk — giảm nguy cơ tuyệt đối / tương đối; nguy cơ tương đối</td></tr>
+<tr><td>AUC</td><td>Area Under the (ROC) Curve — diện tích dưới đường cong ROC (Receiver Operating Characteristic)</td></tr>
+<tr><td>CI / KTC</td><td>Confidence Interval — khoảng tin cậy</td></tr>
+<tr><td>DOR</td><td>Diagnostic Odds Ratio — tỉ số chênh chẩn đoán = LR+/LR−</td></tr>
+<tr><td>EPV</td><td>Events Per Variable — số biến cố trên mỗi biến dự báo</td></tr>
+<tr><td>HR / OR</td><td>Hazard Ratio / Odds Ratio — tỉ số nguy hại / tỉ số chênh</td></tr>
+<tr><td>ICER</td><td>Incremental Cost-Effectiveness Ratio — tỉ số chi phí – hiệu quả gia tăng</td></tr>
+<tr><td>IPTW / IPW, MSM</td><td>Inverse Probability (of Treatment) Weighting — trọng số nghịch đảo xác suất (điều trị); Marginal Structural Model — mô hình cấu trúc biên</td></tr>
+<tr><td>ITT</td><td>Intention-To-Treat — phân tích theo ý định điều trị</td></tr>
+<tr><td>LR</td><td>Likelihood Ratio — tỉ số khả dĩ</td></tr>
+<tr><td>NNT / NNH</td><td>Number Needed to Treat / to Harm — số cần điều trị để có lợi / gây hại thêm 1 người</td></tr>
+<tr><td>NRI / IDI</td><td>Net Reclassification Improvement / Integrated Discrimination Improvement</td></tr>
+<tr><td>PICOT</td><td>Patient – Intervention – Comparison – Outcome – Time</td></tr>
+<tr><td>PPV / NPV</td><td>Positive / Negative Predictive Value — giá trị tiên đoán dương / âm</td></tr>
+<tr><td>PS, SMD</td><td>Propensity Score — điểm xu hướng; Standardized Mean Difference — chênh lệch trung bình chuẩn hoá</td></tr>
+<tr><td>QALY, TWiST</td><td>Quality-Adjusted Life Year; Time Without Symptoms of disease and Toxicity</td></tr>
+<tr><td>VIA</td><td>Validity – Importance – Applicability</td></tr>
+<tr><td>Các bảng kiểm</td><td>Tên đầy đủ ở Bảng 6 (CONSORT, STROBE, STARD, TRIPOD, PRISMA, CHEERS, RoB 2, ROBINS-I/E, QUADAS-2, PROBAST, AMSTAR 2, GRADE)</td></tr>
+</table></div>
+
+<h2 id="h15">15. Tài liệu tham khảo</h2>
+<p style="font-size:14px;color:var(--ink-2)">Tài liệu nền</p>
+<ol style="font-size:14px">
+<li>Nguyễn Văn Tuấn. Tài liệu khoá học chuyên gia “Phương pháp đánh giá nghiên cứu y khoa” (9 bài: Đọc, hiểu và đánh giá y văn; Các mô hình nghiên cứu; Thiên lệch; Nhiễu; RCT; Nghiên cứu liên quan; Nghiên cứu tiên lượng; Nghiên cứu chẩn đoán; QALY). Viện Phát triển Nguồn lực Xã hội Phương Nam – Bệnh viện Thống Nhất, 10–12/8/2026.</li>
+</ol>
+<p style="font-size:14px;color:var(--ink-2)">Công cụ chuẩn (bổ sung)</p>
+<ol start="2" style="font-size:14px">
+<li>Hopewell S, et al. CONSORT 2025 statement: updated guideline for reporting randomised trials. BMJ 2025;389:e081123.</li>
+<li>Sterne JAC, et al. RoB 2: a revised tool for assessing risk of bias in randomised trials. BMJ 2019;366:l4898.</li>
+<li>Sterne JA, et al. ROBINS-I: a tool for assessing risk of bias in non-randomised studies of interventions. BMJ 2016;355:i4919.</li>
+<li>von Elm E, et al. The STROBE statement. Lancet 2007;370:1453–1457.</li>
+<li>Whiting PF, et al. QUADAS-2. Ann Intern Med 2011;155:529–536.</li>
+<li>Bossuyt PM, et al. STARD 2015. BMJ 2015;351:h5527.</li>
+<li>Collins GS, et al. TRIPOD+AI statement. BMJ 2024;385:e078378.</li>
+<li>Wolff RF, et al. PROBAST. Ann Intern Med 2019;170:51–58.</li>
+<li>Page MJ, et al. The PRISMA 2020 statement. BMJ 2021;372:n71.</li>
+<li>Shea BJ, et al. AMSTAR 2. BMJ 2017;358:j4008.</li>
+<li>Husereau D, et al. CHEERS 2022 statement. BMJ 2022;376:e067975.</li>
+<li>Guyatt GH, et al. GRADE: an emerging consensus on rating quality of evidence and strength of recommendations. BMJ 2008;336:924–926.</li>
+<li>Guyatt G, et al. Users' Guides to the Medical Literature: A Manual for Evidence-Based Clinical Practice. 3rd ed. JAMA/McGraw-Hill; 2015.</li>
+<li>Hernán MA, Robins JM. Using big data to emulate a target trial when a randomized trial is not available. Am J Epidemiol 2016;183:758–764.</li>
+<li>VanderWeele TJ, Ding P. Sensitivity analysis in observational research: introducing the E-value. Ann Intern Med 2017;167:268–274.</li>
+<li>Walsh M, et al. The statistical significance of randomized controlled trial results is frequently fragile. J Clin Epidemiol 2014;67:622–628.</li>
+<li>Boutron I, et al. Reporting and interpretation of RCTs with statistically nonsignificant results for primary outcomes. JAMA 2010;303:2058–2064.</li>
+<li>Hill AB. The environment and disease: association or causation? Proc R Soc Med 1965;58:295–300.</li>
+<li>Bertram MY, et al. Cost-effectiveness thresholds: pros and cons. Bull World Health Organ 2016;94:925–930.</li>
+</ol>
+<p style="font-size:14px;color:var(--ink-2)">Nghiên cứu gốc được dẫn trong bài giảng</p>
+<ol start="21" style="font-size:14px">
+<li>Tseng CH. Metformin and the risk of dementia in type 2 diabetes patients. Aging Dis 2019;10:37–48.</li>
+<li>Voora D, et al. The SLCO1B1*5 genetic variant is associated with statin-induced side effects. J Am Coll Cardiol 2009;54:1609–1616.</li>
+<li>Lévesque LE, et al. Problem of immortal time bias in cohort studies: example using statins for preventing progression of diabetes. BMJ 2010;340:b5087.</li>
+<li>Stampfer MJ, et al. NEJM 1985;313:1044–1049 · Hulley S, et al. (HERS) JAMA 1998;280:605–613 · Rossouw JE, et al. (WHI) JAMA 2002;288:321–333.</li>
+<li>MacMahon B, et al. Coffee and cancer of the pancreas. NEJM 1981;304:630–633.</li>
+<li>Greenwood BN, et al. PNAS 2020;117:21194–21200 · Borjas GJ, VerBruggen R. PNAS 2024.</li>
+<li>Hernán MA, Brumback B, Robins JM. Marginal structural models to estimate the causal effect of zidovudine on the survival of HIV-positive men. Epidemiology 2000;11:561–570.</li>
+<li>Baker SG, Kramer BS. Good for women, good for men, bad for people: Simpson's paradox. J Womens Health Gend Based Med 2001;10:867–872.</li>
+<li>RECOVERY Collaborative Group. Dexamethasone in hospitalized patients with Covid-19. NEJM 2021;384:693–704.</li>
+<li>Baden LR, et al. Efficacy and safety of the mRNA-1273 SARS-CoV-2 vaccine. NEJM 2021;384:403–416.</li>
+<li>Gilbert PB, et al. Statistical interpretation of the RV144 HIV vaccine efficacy trial. J Infect Dis 2011;203:969–975.</li>
+<li>Jolly SS, et al. (CLEAR SYNERGY) NEJM 2025;392:633–642 · Tardif JC, et al. (COLCOT) NEJM 2019;381:2497–2505 · Nidorf SM, et al. (LoDoCo2) NEJM 2020;383:1838–1847.</li>
+<li>Vuong LN, et al. IVF transfer of fresh or frozen embryos in women without polycystic ovaries. NEJM 2018;378:137–147.</li>
+<li>Aggarwal NR, et al. Real-world use of nirmatrelvir–ritonavir in outpatients with COVID-19. Lancet Infect Dis 2023;23:696–705 · Hammond J, et al. (EPIC-HR) NEJM 2022;386:1397–1408.</li>
+<li>Wynants L, et al. Prediction models for diagnosis and prognosis of covid-19: systematic review and critical appraisal. BMJ 2020;369:m1328.</li>
+<li>Van Calster B, et al. Calibration: the Achilles heel of predictive analytics. BMC Med 2019;17:230.</li>
+<li>Lachs MS, et al. Spectrum bias in the evaluation of diagnostic tests: lessons from the rapid dipstick test for urinary tract infection. Ann Intern Med 1992;117:135–140.</li>
+<li>Lijmer JG, et al. Empirical evidence of design-related bias in studies of diagnostic tests. JAMA 1999;282:1061–1066.</li>
+<li>Glasziou PP, Simes RJ, Gelber RD. Quality adjusted survival analysis. Stat Med 1990;9:1259–1276.</li>
+<li>Ta MTT, et al. Identification of undiagnosed type 2 diabetes by systolic blood pressure and waist-to-hip ratio. Diabetologia 2010;53:2139–2146.</li>
+</ol>
+
+</main>
+</div>
+
+<div id="hlbtn">Đánh dấu</div>
+
+<script>
+(function(){
+  const content = document.getElementById('content');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const progress = document.getElementById('progress');
+  const readpct = document.getElementById('readpct');
+  const tocEl = document.getElementById('toc');
+  const hlbtn = document.getElementById('hlbtn');
+  const hlcount = document.getElementById('hlcount');
+  const clearHlBtn = document.getElementById('clearHl');
+  const STORAGE_KEY = 'hl-pp-danh-gia-nghien-cuu-y-khoa';
+
+  menuBtn.addEventListener('click', ()=>{ sidebar.classList.add('open'); overlay.classList.add('show'); });
+  overlay.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+
+  const headings = Array.from(content.querySelectorAll('h2, h3, h4'));
+  const links = [];
+  headings.forEach(h=>{
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#'+h.id;
+    a.textContent = h.textContent;
+    a.className = h.tagName === 'H2' ? 'lvl2' : (h.tagName === 'H3' ? 'lvl3' : 'lvl4');
+    a.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+    li.appendChild(a);
+    tocEl.appendChild(li);
+    links.push({id:h.id, el:a});
+  });
+
+  function onScroll(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop/docHeight)*100)) : 0;
+    progress.style.width = pct + '%';
+    readpct.textContent = 'Đã đọc: ' + pct + '%';
+    let currentId = links[0] ? links[0].id : null;
+    for (const h of headings){
+      const rect = h.getBoundingClientRect();
+      if (rect.top - 90 <= 0) currentId = h.id;
+    }
+    links.forEach(l=> l.el.classList.toggle('active', l.id === currentId));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const blocks = Array.from(content.querySelectorAll('p, li, td'));
+  blocks.forEach((el, i)=>{ el.setAttribute('data-hid', 'b'+i); });
+
+  function getTextOffset(container, node, offset){
+    let total = 0; let found = false;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while(n = walker.nextNode()){
+      if (n === node){ total += offset; found = true; break; }
+      total += n.textContent.length;
+    }
+    return found ? total : null;
+  }
+
+  function wrapRange(container, start, end, hlid){
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let pos = 0; let n; const toWrap = [];
+    while(n = walker.nextNode()){
+      const len = n.textContent.length;
+      const nStart = pos, nEnd = pos+len;
+      if (nEnd > start && nStart < end){
+        const wStart = Math.max(0, start-nStart);
+        const wEnd = Math.min(len, end-nStart);
+        toWrap.push({node:n, wStart, wEnd});
+      }
+      pos += len;
+      if (pos >= end) break;
+    }
+    toWrap.reverse().forEach(({node, wStart, wEnd})=>{
+      const range = document.createRange();
+      range.setStart(node, wStart);
+      range.setEnd(node, wEnd);
+      const mark = document.createElement('mark');
+      mark.className = 'hl';
+      mark.setAttribute('data-hlid', hlid);
+      mark.title = 'Bấm để xoá highlight';
+      try{ range.surroundContents(mark); }catch(e){}
+    });
+  }
+
+  function loadHighlights(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list.forEach(item=>{
+      const container = content.querySelector('[data-hid="'+item.bid+'"]');
+      if (container) wrapRange(container, item.start, item.end, item.id);
+    });
+    updateHlCount();
+  }
+
+  function saveHighlight(bid, start, end, text){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    list.push({id, bid, start, end, text});
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateHlCount();
+  }
+
+  function removeHighlight(hlid){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list = list.filter(x=>x.id !== hlid);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    document.querySelectorAll('mark.hl[data-hlid="'+hlid+'"]').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  }
+
+  function updateHlCount(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    hlcount.textContent = list.length + ' đoạn đã highlight';
+  }
+
+  content.addEventListener('click', (e)=>{
+    if (e.target.tagName === 'MARK' && e.target.classList.contains('hl')){
+      const hlid = e.target.getAttribute('data-hlid');
+      if (confirm('Xoá highlight này?')) removeHighlight(hlid);
+    }
+  });
+
+  clearHlBtn.addEventListener('click', ()=>{
+    if (!confirm('Xoá toàn bộ highlight đã lưu?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('mark.hl').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  });
+
+  let pendingSelection = null;
+  document.addEventListener('mouseup', (e)=>{
+    if (e.target === hlbtn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0){ hlbtn.style.display='none'; return; }
+    const range = sel.getRangeAt(0);
+    const container = range.commonAncestorContainer;
+    const el = container.nodeType === 1 ? container : container.parentElement;
+    const block = el.closest ? el.closest('[data-hid]') : null;
+    if (!block || !content.contains(block)){ hlbtn.style.display='none'; return; }
+    const start = getTextOffset(block, range.startContainer, range.startOffset);
+    const end = getTextOffset(block, range.endContainer, range.endOffset);
+    if (start === null || end === null || end <= start){ hlbtn.style.display='none'; return; }
+    pendingSelection = { bid: block.getAttribute('data-hid'), start, end, text: sel.toString() };
+    const rect = range.getBoundingClientRect();
+    hlbtn.style.left = (window.scrollX + rect.left + rect.width/2 - 34) + 'px';
+    hlbtn.style.top = (window.scrollY + rect.top - 38) + 'px';
+    hlbtn.style.display = 'block';
+  });
+
+  hlbtn.addEventListener('mousedown', (e)=> e.preventDefault());
+  hlbtn.addEventListener('click', ()=>{
+    if (!pendingSelection) return;
+    const { bid, start, end } = pendingSelection;
+    const container = content.querySelector('[data-hid="'+bid+'"]');
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    if (container) wrapRange(container, start, end, id);
+    saveHighlight(bid, start, end, pendingSelection.text);
+    window.getSelection().removeAllRanges();
+    hlbtn.style.display = 'none';
+    pendingSelection = null;
+  });
+
+  document.addEventListener('mousedown', (e)=>{
+    if (e.target !== hlbtn) hlbtn.style.display = 'none';
+  });
+
+  loadHighlights();
+})();
+</script>
+<script>
+(function(){
+  function v(id){var x=parseFloat(document.getElementById(id).value);return isNaN(x)?null:x}
+  function f(x,d){return x.toLocaleString('vi-VN',{maximumFractionDigits:d===undefined?1:d})}
+  function c1(){var p=v('c1p'),r=v('c1r'),h=v('c1h'),o=document.getElementById('c1o');
+    if(p===null||r===null){o.textContent='Nhập nguy cơ nền và RR.';return}
+    var arr=p/100*(1-r);var s='';
+    if(arr<=0){s='RR ≥ 1: không có lợi ích (ARR ≤ 0).';}
+    else{s='ARR = '+f(p)+'% × (1 − '+f(r,2)+') = <b>'+f(arr*100,2)+'%</b> → <b>NNT ≈ '+f(Math.ceil(1/arr),0)+'</b>.';
+      if(h){var lhh=h/(1/arr);var thr=(1/h)/(1-r)*100;
+        s+='<br>Với NNH = '+f(h,0)+': tỉ số được lợi/bị hại (LHH) = NNH/NNT ≈ <b>'+f(lhh,1)+'</b> ('+(lhh>1?'lợi nhiều hơn hại':'hại nhiều hơn lợi')+'). Lợi bằng hại khi nguy cơ nền ≈ <b>'+f(thr,2)+'%</b>.';}}
+    o.innerHTML=s}
+  function c2(){var p=v('c2p'),se=v('c2se'),sp=v('c2sp'),lr=v('c2lr'),o=document.getElementById('c2o');
+    if(p===null||p<=0||p>=100){o.textContent='Nhập xác suất tiền nghiệm trong khoảng 0–100%.';return}
+    var lrp,lrn=null;
+    if(lr!==null){lrp=lr}else{if(se===null||sp===null||sp>=100){o.textContent='Nhập Se/Sp (Sp < 100%) hoặc LR+.';return}lrp=(se/100)/(1-sp/100);lrn=(1-se/100)/(sp/100)}
+    var od=p/(100-p);var pos=od*lrp/(1+od*lrp)*100;
+    var s='Odds tiền nghiệm = '+f(od,3)+'. LR+ = '+f(lrp,2)+' → xác suất hậu nghiệm khi <b>dương tính ≈ '+f(pos)+'%</b>.';
+    if(lrn!==null){var neg=od*lrn/(1+od*lrn)*100;s+='<br>LR− = '+f(lrn,2)+' → khi <b>âm tính ≈ '+f(neg)+'%</b>.'}
+    o.innerHTML=s}
+  function c3(){var p=v('c3p'),se=v('c3se'),sp=v('c3sp'),o=document.getElementById('c3o');
+    if(p===null||se===null||sp===null){o.textContent='Nhập đủ 3 ô.';return}
+    var P=p/100,SE=se/100,SP=sp/100;var tp=P*SE,fp=(1-P)*(1-SP),tn=(1-P)*SP,fn=P*(1-SE);
+    var ppv=tp/(tp+fp)*100,npv=tn/(tn+fn)*100;
+    o.innerHTML='Trong 1.000 người: dương tính thật '+f(tp*1000,0)+', dương tính giả '+f(fp*1000,0)+'.<br><b>PPV ≈ '+f(ppv)+'%</b> · <b>NPV ≈ '+f(npv,2)+'%</b>.'}
+  ['c1p','c1r','c1h'].forEach(function(i){document.getElementById(i).addEventListener('input',c1)});
+  ['c2p','c2se','c2sp','c2lr'].forEach(function(i){document.getElementById(i).addEventListener('input',c2)});
+  ['c3p','c3se','c3sp'].forEach(function(i){document.getElementById(i).addEventListener('input',c3)});
+  c1();c2();c3();
+})();
+</script>
+</body>
+</html>

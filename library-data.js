@@ -7,7 +7,7 @@
 // trong chuyên khoa đó (ví dụ bài Viêm phổi đầu tiên trong "hh"), tự đặt tên topic mới
 // hợp lý (ví dụ "Nhiễm trùng hô hấp") — không cần hỏi lại, trang sẽ tự tạo nhóm mới.
 window.LIBRARY = {
-  updated: "2026-12-12",
+  updated: "2026-12-18",
   dashboardUrl: "https://huuhuynh2k2-droid.github.io/on-thi-dashboard/",
   // "topic" mới trong "tm" (Tim mạch): "Kháng kết tập tiểu cầu" — nhóm này chưa từng có bài
   // nào trước đó nên tự tạo mới theo hướng dẫn ở trên.
@@ -22,7 +22,8 @@ window.LIBRARY = {
     nt: ["Đái tháo đường – ngoại trú","Đái tháo đường – nội viện & cấp cứu","Tuyến giáp","Tuyến thượng thận"],
     hscc: ["Sepsis","Kháng sinh – vi khuẩn đa kháng","Phản vệ"],
     tq: ["Rối loạn điện giải","Giảm đau"],
-    than: ["Nhiễm khuẩn đường tiết niệu"]
+    than: ["Nhiễm khuẩn đường tiết niệu"],
+    nckh: ["Phương pháp đánh giá nghiên cứu"]
   },
   specialties: [
     { id: "tm",  name: "Tim mạch",             en: "Cardiology" },
@@ -34,9 +35,12 @@ window.LIBRARY = {
     { id: "tk",  name: "Thần kinh",            en: "Neurology" },
     { id: "tq",  name: "Tổng quát",            en: "General Internal Medicine" },
     { id: "hscc",name: "Hồi sức – Cấp cứu",    en: "Critical Care & Emergency" },
-    { id: "cls", name: "Cận lâm sàng",         en: "Laboratory & Diagnostics" }
+    { id: "cls", name: "Cận lâm sàng",         en: "Laboratory & Diagnostics" },
+    { id: "nckh",name: "Nghiên cứu khoa học",  en: "Research Methods" }
   ],
   items: [
+    // 2026-12-18: chuyên khoa MỚI "nckh" (Nghiên cứu khoa học) — tạo theo yêu cầu; topic đầu tiên "Phương pháp đánh giá nghiên cứu".
+    {"id": "nckh-pp-danh-gia-nghien-cuu-y-khoa", "sp": "nckh", "topic": "Phương pháp đánh giá nghiên cứu", "short": "Phương pháp đánh giá nghiên cứu y khoa", "ord": 1, "title": "Phương pháp đánh giá nghiên cứu y khoa — đọc, thẩm định và áp dụng bằng chứng tại giường bệnh (khung VIA, bias, nhiễu, RCT, quan sát, tiên lượng/AI, chẩn đoán, QALY)", "org": "Khoá tập huấn GS.TS. Nguyễn Văn Tuấn (UTS/UNSW) – BV Thống Nhất 8/2026 · bổ sung CONSORT 2025, RoB 2, ROBINS-I, STROBE, QUADAS-2, STARD 2015, TRIPOD+AI, PROBAST, PRISMA 2020, AMSTAR 2, CHEERS 2022, GRADE", "year": 2026, "doi": "", "status": 2, "cat": "Chuyên đề · Có nhãn nguồn từng ý · 8 sơ đồ tự vẽ · 38 bảng · 6 bảng kiểm · 3 máy tính (NNT, xác suất hậu nghiệm, PPV/NPV) · 10 bẫy", "note": "3 câu hỏi cốt lõi (tin được – đổi thực hành – áp dụng), chọn tập san, guideline cũng cần phản biện, PICOT, thứ tự đọc; thiết kế và tháp bằng chứng, RR/OR, hợp lí nội tại – ngoại tại, bản đồ câu hỏi → công cụ thẩm định; sai lệch chọn mẫu (Berkson, healthy worker/user, HRT), thông tin, thời gian bất tử, thời gian dẫn; nhiễu (do chỉ định, phụ thuộc thời gian, tồn dư), Simpson, ngụy biện sinh thái, collider; trị số P (RV144), CI, NNT (RECOVERY), kết cục thay thế/gộp; RCT theo RoB 2, bỏ cuộc, ITT, ngưỡng điều trị, ca colchicine (CLEAR SYNERGY); nghiên cứu liên quan (Paxlovid, metformin – sa sút trí tuệ), Bradford Hill; tiên lượng/AI (PROBAST, rò rỉ dữ liệu, EPV, AUC – calibration – decision curve, ngoại kiểm, 2 mô hình BV Thống Nhất); chẩn đoán (5 sai lệch, Lijmer 1999, QUADAS-2, LR, PPV theo tỉ lệ hiện mắc, ngưỡng xét nghiệm); QALY, EQ-5D, ICER, ngưỡng NICE/WHO/Việt Nam, TWiST. Đính chính 3 chi tiết slide khi đối chiếu bài gốc.", "updated": "2026-12-18", "url": "docs/pp-danh-gia-nghien-cuu-y-khoa.html"},
     // "topic" mới trong "than" (Thận): "Nhiễm khuẩn đường tiết niệu" — chuyên khoa "than" chưa có bài nào trước đó, tự tạo mới theo hướng dẫn ở trên.
     { id: "than-nktn-idsa-eau-vuna", sp: "than", topic: "Nhiễm khuẩn đường tiết niệu", short: "Điều trị NK tiết niệu · IDSA 2025 + EAU 2026", ord: 1,
       title: "Điều trị nhiễm khuẩn đường tiết niệu ở người lớn — viêm bàng quang, viêm thận bể thận, cUTI/UTI toàn thân, nhiễm khuẩn huyết nguồn tiết niệu",
