@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AHA/ASA 2026 — Xử trí xuất huyết não tự phát (Phần 5/8): Mục 4.4–4.5: Co giật, thuốc chống động kinh, theo dõi xâm lấn, tăng áp lực nội sọ và não úng thủy</title>
+<style>
+  :root{
+    --bg:#FAFAF7; --surface:#FFFFFF; --ink:#211F1B; --ink-2:#6B6862;
+    --border:#E4E1D8; --accent:#A23B3B; --accent-ink:#5E1A1A; --accent-bg:#F8ECEA;
+    --warn-bg:#FBEFE0; --warn-ink:#6B3E06; --warn-border:#EBCE9C;
+    --hl:#FFE58A;
+    --serif:"Source Serif 4","Iowan Old Style",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --sidebar-w:290px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.7; font-size:16px;}
+  a{color:var(--accent-ink);}
+  #progress{position:fixed; top:0; left:0; height:3px; background:var(--accent); width:0%; z-index:100; transition:width .1s linear;}
+  #topbar{display:none; position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 14px; align-items:center; gap:10px;}
+  #topbar button{background:none; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:14px; color:var(--ink); cursor:pointer;}
+  #topbar .ttl{font-family:var(--serif); font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .layout{display:flex; max-width:1180px; margin:0 auto;}
+  #sidebar{width:var(--sidebar-w); flex-shrink:0; position:sticky; top:0; align-self:flex-start; height:100vh; overflow-y:auto; padding:28px 18px 40px 28px; border-right:1px solid var(--border);}
+  #sidebar .eyebrow{font-size:11px; letter-spacing:.03em; color:var(--accent-ink); font-weight:600; margin-bottom:6px;}
+  #sidebar .doc-title{font-family:var(--serif); font-size:16.5px; font-weight:600; line-height:1.35; margin-bottom:14px;}
+  #readpct{font-size:12px; color:var(--ink-2); margin-bottom:18px;}
+  #toc{list-style:none; margin:0; padding:0; font-size:13.5px;}
+  #toc li{margin:0;}
+  #toc a{display:block; padding:6px 8px; border-radius:6px; color:var(--ink-2); text-decoration:none; border-left:2px solid transparent;}
+  #toc a.lvl2{font-weight:600; color:var(--ink); margin-top:6px;}
+  #toc a.lvl3{padding-left:20px; font-size:13px;}
+  #toc a:hover{background:var(--accent-bg);}
+  #toc a.active{border-left:2px solid var(--accent); color:var(--accent-ink); background:var(--accent-bg); font-weight:600;}
+  #sidebar-foot{margin-top:22px; padding-top:14px; border-top:1px solid var(--border);}
+  #sidebar-foot button{width:100%; background:none; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:12.5px; color:var(--ink-2); cursor:pointer;}
+  #sidebar-foot button:hover{border-color:var(--accent); color:var(--accent-ink);}
+  #hlcount{font-size:12px; color:var(--ink-2); margin-bottom:8px;}
+  main{flex:1; min-width:0; padding:44px 48px 120px; max-width:780px;}
+  .kicker{display:inline-block; background:var(--accent); color:#fff; font-size:11.5px; letter-spacing:.06em; font-weight:600; padding:4px 10px; border-radius:4px; margin-bottom:16px;}
+  h1{font-family:var(--serif); font-size:32px; line-height:1.22; font-weight:600; margin:0 0 10px;}
+  .byline{color:var(--ink-2); font-size:14px; margin-bottom:4px;}
+  .cite{color:var(--ink-2); font-size:12.5px; margin-bottom:30px; border-bottom:1px solid var(--border); padding-bottom:26px;}
+  h2{font-family:var(--serif); font-size:23px; font-weight:600; margin:44px 0 14px; scroll-margin-top:20px;}
+  h3{font-family:var(--serif); font-size:18.5px; font-weight:600; margin:30px 0 10px; scroll-margin-top:20px;}
+  p{margin:0 0 16px;}
+  .sup{font-size:11px; vertical-align:super; color:var(--accent-ink);}
+  strong{font-weight:600;}
+  .box{background:var(--accent-bg); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:20px 0;}
+  .box .box-title{font-weight:600; color:var(--accent-ink); font-size:13px; letter-spacing:.02em; margin-bottom:8px;}
+  .box ul{margin:0; padding-left:20px;}
+  .box li{margin-bottom:6px;}
+  .rec{background:#F1EFE6; border-left:3px solid var(--accent); border-radius:6px; padding:12px 16px; margin:14px 0; font-size:14.5px;}
+  .rec .num{font-weight:700; color:var(--accent-ink);}
+  .grade{display:inline-block; font-weight:700; font-size:11.5px; background:var(--accent); color:#fff; border-radius:4px; padding:1px 6px; margin-left:4px;}
+  .warn{background:var(--warn-bg); border:1px solid var(--warn-border); border-radius:10px; padding:16px 20px; margin:20px 0; color:var(--warn-ink); font-size:14.5px;}
+  table{width:100%; border-collapse:collapse; margin:18px 0 26px; font-size:13.5px;}
+  caption{caption-side:top; text-align:left; font-weight:600; font-size:13.5px; margin-bottom:8px; color:var(--ink);}
+  th,td{border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#F1EFE6; font-weight:600;}
+  tr:nth-child(even) td{background:#FCFCFA;}
+  .tbl-wrap{overflow-x:auto;}
+  ul,ol{padding-left:22px;}
+  li{margin-bottom:6px;}
+  .fig-caption{font-size:13px; color:var(--ink-2); font-style:italic; margin-top:8px;}
+  hr.sect{border:none; border-top:1px solid var(--border); margin:36px 0;}
+  mark.hl{background:var(--hl); padding:0 1px; border-radius:2px; cursor:pointer;}
+  #hlbtn{position:absolute; display:none; z-index:80; background:var(--ink); color:#fff; font-size:12.5px; padding:7px 12px; border-radius:6px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); user-select:none;}
+  #hlbtn:hover{background:#000;}
+  @media (max-width:880px){
+    #topbar{display:flex;}
+    .layout{flex-direction:column;}
+    #sidebar{position:fixed; top:0; left:0; height:100%; z-index:70; background:var(--surface); width:82vw; max-width:320px; transform:translateX(-100%); transition:transform .22s ease; box-shadow:8px 0 30px rgba(0,0,0,.12);}
+    #sidebar.open{transform:translateX(0);}
+    #overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:65;}
+    #overlay.show{display:block;}
+    main{padding:28px 20px 100px; max-width:100%;}
+    h1{font-size:25px;}
+  }
+
+  h4.sub{font-family:var(--serif); font-style:italic; color:var(--accent-ink); font-size:16.5px; margin:22px 0 8px;}
+  p.np{padding-left:26px; text-indent:-26px;} p.np b.nn{display:inline-block; width:26px; text-indent:0; color:var(--accent-ink);}
+  table.rectbl caption{background:var(--accent); color:#fff; padding:8px 10px; border-radius:6px 6px 0 0; margin:0;}
+  table.rectbl td.cor, table.rectbl td.loe{text-align:center; vertical-align:middle; font-weight:700; white-space:nowrap; width:62px;}
+  table.rectbl tr:nth-child(even) td.cor, table.rectbl tr:nth-child(even) td.loe{}
+  td.c1{background:#7DC48F !important;} td.c2a{background:#FDD86B !important;} td.c2b{background:#F6A85A !important;}
+  td.c3nb{background:#F08080 !important;} td.c3h{background:#B22222 !important; color:#fff;}
+  td.lA{background:#0B5A8A !important; color:#fff;} td.lB{background:#6B9AC4 !important; color:#fff;} td.lC{background:#C7DAEE !important;}
+  tr.subrow td{background:#EDEBE3 !important; font-weight:600; font-style:italic;}
+  tr.noterow td{background:#FAFAF7 !important; font-size:12.5px; color:var(--ink-2);}
+  .box.kg{background:#F4F3EE;}
+  .navparts{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 26px;}
+  .navparts a{font-size:12.5px; text-decoration:none; border:1px solid var(--border); border-radius:20px; padding:4px 11px; color:var(--ink-2); background:var(--surface);}
+  .navparts a.cur{background:var(--accent); color:#fff; border-color:var(--accent);}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="topbar"><button id="menuBtn" aria-label="Mục lục">☰ Mục lục</button><div class="ttl">Xuất huyết não AHA/ASA 2026 · Phần 5/8</div></div>
+<div id="overlay"></div>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="eyebrow">GUIDELINE AHA/ASA 2026 · STROKE · DOI 10.1161/STR.0000000000000541</div>
+    <div class="doc-title">Xử trí xuất huyết não tự phát — Phần 5/8</div>
+    <div id="readpct">Đã đọc: 0%</div>
+    <ul id="toc"></ul>
+    <div id="sidebar-foot">
+      <div id="hlcount">0 đoạn đã highlight</div>
+      <button id="clearHl">Xoá tất cả highlight</button>
+    </div>
+  </aside>
+
+  <main id="content">
+    <span class="kicker">PHẦN 5/8 · MỤC 4.4–4.5</span>
+    <h1>Mục 4.4–4.5: Co giật, thuốc chống động kinh, theo dõi xâm lấn, tăng áp lực nội sọ và não úng thủy</h1>
+    <div class="byline">Ziai WC và cộng sự — Hội Tim mạch Hoa Kỳ/Hội Đột quỵ Hoa Kỳ (American Heart Association/American Stroke Association)</div>
+    <div class="cite">2026 Guideline for the Management of Spontaneous Intracerebral Hemorrhage: A Guideline From the American Heart Association/American Stroke Association. <i>Stroke</i>. 2026. DOI: 10.1161/STR.0000000000000541. Bản dịch tham khảo phục vụ học tập lâm sàng — không thay thế bản gốc.</div>
+    <div class="navparts"><a href="aha-asa-2026-xhn-tu-phat-index.html">☰ Mục lục chung</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan1.html">Phần 1</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan2.html">Phần 2</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan3.html">Phần 3</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan4.html">Phần 4</a><a class="cur" href="aha-asa-2026-xhn-tu-phat-phan5.html">Phần 5</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan6.html">Phần 6</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan7.html">Phần 7</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan8.html">Phần 8</a><a class="" href="aha-asa-2026-xhn-tu-phat-so-do.html">📊 Sơ đồ tóm tắt</a></div>
+<h2 id="h-4-4">4.4. Co giật và thuốc chống động kinh</h2>
+<div class="tbl-wrap"><table class="rectbl"><caption>Khuyến cáo về co giật và thuốc chống động kinh</caption><thead><tr><th>COR</th><th>LOE</th><th>Khuyến cáo</th></tr></thead><tbody><tr><td class="cor c1">1</td><td class="loe lC">C-LD</td><td>1. Ở bệnh nhân ICH tự phát có suy giảm ý thức và co giật điện học đã xác nhận, cần dùng thuốc chống động kinh (ASM) để giảm bệnh tật.<span class="sup">1,2</span></td></tr><tr><td class="cor c1">1</td><td class="loe lC">C-EO</td><td>2. Ở bệnh nhân ICH tự phát có co giật lâm sàng hoặc điện học, khuyến cáo dùng ASM để ngăn tổn thương não do co giật kéo dài, tái diễn.</td></tr><tr><td class="cor c2a">2a</td><td class="loe lC">C-LD</td><td>3. Ở bệnh nhân ICH tự phát có tình trạng tâm thần bất thường hoặc dao động không giải thích được hoặc nghi co giật, theo dõi điện não đồ (EEG) liên tục là hợp lý để chẩn đoán co giật điện học và xác định các kiểu EEG giữa cơn nguy cơ cao.<span class="sup">3,4</span></td></tr><tr><td class="cor c2b">2b</td><td class="loe lC">C-LD</td><td>4. Ở bệnh nhân ICH tự phát, có thể hợp lý cân nhắc ASM dự phòng ở bệnh nhân có kiểu EEG nguy cơ cao, gồm các kiểu nhịp và chu kỳ,<span class="sup">5</span> hoặc có nguy cơ co giật trung bình–cao theo hệ thống tính điểm chuẩn hóa như 2HELPS2B,<span class="sup">6–8</span> để giảm nguy cơ co giật điện học sớm.</td></tr><tr><td class="cor c3nb">3: Không lợi ích</td><td class="loe lB">B-R</td><td>5. Ở bệnh nhân ICH tự phát không có bằng chứng co giật hoặc kiểu EEG nguy cơ cao, ASM dự phòng không giảm nguy cơ co giật sớm, co giật muộn hay tử vong, và có thể liên quan đến nhiều tác dụng bất lợi hơn và kết cục chức năng xấu hơn.<span class="sup">9–19</span></td></tr></tbody></table></div>
+<h4 class="sub">Tóm lược</h4>
+<p>Co giật mới khởi phát tương đối thường gặp (2,8%–31%), và đa số xảy ra trong vài ngày đầu sau chảy máu.<span class="sup">2–4,13,20</span> Đáng chú ý, 22%–90% cơn co giật ở bệnh nhân ICH và bệnh nhân nặng là co giật dưới lâm sàng hoặc chỉ có trên điện não (hoạt động EEG bất thường đáp ứng tiêu chuẩn co giật, có thể có hoặc không có biểu hiện lâm sàng).<span class="sup">2–4,13,21</span> Do đó, tỷ lệ co giật thực tế có thể bị đánh giá thấp. Các phân tích gộp gợi ý ASM có lợi ích hạn chế trong dự phòng tiên phát co giật sớm hoặc muộn, và có thể tăng nguy cơ tác dụng bất lợi khi điều trị và kết cục chức năng xấu hơn.<span class="sup">19</span> Dù một thử nghiệm lâm sàng ngẫu nhiên có đối chứng giả dược gần đây dùng theo dõi EEG liên tục hệ thống cho thấy giảm có ý nghĩa co giật sớm sau ICH ở bệnh nhân dùng levetiracetam so với giả dược (thử nghiệm PEACH), thử nghiệm nhỏ, bị dừng sớm và có mất cân bằng giữa các nhóm.<span class="sup">13</span> Một nghiên cứu phụ của PEACH xác định các đặc điểm điện não nguy cơ cao liên quan chặt với co giật sau đó. Bệnh nhân có các đặc điểm EEG nguy cơ cao được dùng levetiracetam có ít co giật điện học hơn có ý nghĩa so với nhóm giả dược.<span class="sup">5</span> Một nghiên cứu riêng dùng hệ thống tính điểm EEG (2HELPS2B) để định hướng dùng ASM dự phòng tiên phát sau ICH thấy số năm sống hiệu chỉnh chất lượng (QALY) cao hơn trong đa số kịch bản lâm sàng so với các chiến lược không dùng phân tầng nguy cơ dựa trên EEG.<span class="sup">22</span> Dù dữ liệu không ủng hộ dùng ASM chung để dự phòng tiên phát co giật trong ICH, có thể hợp lý cân nhắc ASM dự phòng ở bệnh nhân có kiểu EEG nguy cơ cao, cân bằng nguy cơ co giật với tác dụng bất lợi tiềm tàng của ASM.</p>
+<div class="box"><div class="box-title">Ghi chú: điểm 2HELPS2B (bổ sung của người dịch từ y văn gốc của thang điểm, Struck và cộng sự 2017/2020 — không nằm trong văn bản guideline)</div><ul>
+<li>Tần số &gt;2 Hz của bất kỳ hoạt động nhịp hoặc chu kỳ nào (trừ dạng sóng ba pha) — 1 điểm.</li>
+<li>Kịch phát dạng động kinh (sóng nhọn, gai) giữa cơn — 1 điểm.</li>
+<li>LPD/LRDA/BIPD (phóng điện chu kỳ một bên, hoạt động delta nhịp một bên, phóng điện chu kỳ hai bên độc lập) — 1 điểm.</li>
+<li>Thêm (Plus) các đặc điểm nhịp, chu kỳ hoặc nhanh chồng lên — 1 điểm.</li>
+<li>Tiền sử co giật (Seizure) trước đây hoặc trong đợt bệnh này — 1 điểm.</li>
+<li>Bùng phát nhịp ngắn dạng động kinh (BIRDs) — 2 điểm.</li>
+<li>Theo hướng dẫn 2026: điểm 0 sau 1 giờ EEG ở bệnh nhân chưa có co giật lâm sàng là đủ; điểm ≥2 cần theo dõi EEG ít nhất 24 giờ; điểm ≥1 có thể cân nhắc ASM dự phòng ngắn hạn (7 ngày).</li>
+</ul></div>
+<h4 class="sub">Diễn giải theo từng khuyến cáo</h4>
+<p class="np"><b class="nn">1.</b> Dù co giật sớm tương đối thường gặp sau ICH, tác động lên kết cục chưa rõ. Một số nghiên cứu gợi ý liên quan với tăng di lệch đường giữa, xấu đi thần kinh và kết cục chức năng xấu,<span class="sup">1–3</span> trong khi số khác không thấy liên quan giữa co giật sớm và kết cục chức năng hay tử vong ở tháng thứ 6, gợi ý co giật chỉ phản ánh tổn thương não do ICH gây ra lúc khởi phát và không liên quan độc lập với kết cục xấu hơn.<span class="sup">13,23,24</span> Tuy nhiên, các nghiên cứu sau không dùng theo dõi EEG liên tục một cách hệ thống (dẫn đến chẩn đoán thiếu co giật), và việc không có tác động lên kết cục có thể chỉ phản ánh xử trí co giật đầy đủ, vì bệnh nhân không được phép tiếp tục co giật mà không điều trị. Khuyến cáo khởi động ASM khi có co giật điện học được nghi ngờ trên lâm sàng là góp phần gây suy giảm ý thức, để cải thiện bệnh tật (định nghĩa là thời gian nằm viện &gt;14 ngày hoặc xuất viện đến nơi khác ngoài nhà hoặc cơ sở phục hồi chức năng).<span class="sup">1</span></p>
+<p class="np"><b class="nn">2.</b> Chưa có thử nghiệm ngẫu nhiên nghiên cứu điều trị ASM so với không điều trị sau co giật ở bệnh nhân ICH. Thực ra thử nghiệm như vậy khó tiến hành về mặt đạo đức vì thực hành lâm sàng đã mạnh mẽ ưu tiên dùng ASM sau co giật do ICH khởi phát. Y văn gợi ý co giật sớm không ảnh hưởng tử vong hay kết cục chức năng sau ICH<span class="sup">23–25</span> không nên dẫn đến giả định rằng việc không dùng ASM sau co giật là chính đáng, vì mọi bệnh nhân trong các nghiên cứu này đều được điều trị, và diễn tiến tự nhiên của co giật không điều trị sau ICH chưa được biết. Nguy cơ tiến triển thành trạng thái động kinh, tăng áp lực nội sọ, tăng di lệch đường giữa,<span class="sup">2</span> độc tính kích thích do co giật và tổn thương neuron<span class="sup">26</span> đã thúc đẩy điều trị cả co giật co cứng–co giật lẫn không co giật sau ICH bất kể ý thức có suy giảm hay không.<span class="sup">27</span> Tỷ lệ trạng thái động kinh ở bệnh nhân ICH thấp nhưng không phải không đáng kể, từ 0,2% đến 9%, trong đó trạng thái động kinh không co giật thường gặp hơn nhiều.<span class="sup">3,28–30</span> Dựa trên các nghiên cứu đoàn hệ lớn, trạng thái động kinh (co giật và không co giật) liên quan ICH tăng có ý nghĩa khả năng tử vong và bệnh tật.<span class="sup">1,28</span> Vì nguy cơ tác dụng bất lợi khi điều trị với ASM thế hệ mới tương đối thấp, trong khi nguy cơ tổn thương neuron,<span class="sup">27</span> bệnh tật<span class="sup">1</span> và tử vong<span class="sup">28</span> liên quan co giật kéo dài là cao, khuyến cáo khởi động ASM ở bệnh nhân có co giật lâm sàng hoặc điện học, ngay cả khi bệnh nhân tỉnh hoàn toàn, để ngăn tổn thương não do co giật kéo dài, tái diễn.</p>
+<p class="np"><b class="nn">3.</b> Vì nguy cơ co giật sớm dưới lâm sàng hoặc chỉ trên điện não sau ICH cao,<span class="sup">2,3,13</span> dùng theo dõi video-EEG liên tục để sàng lọc co giật và các đặc điểm EEG nguy cơ cao. EEG đã được chứng minh dự báo co giật tương lai tốt hơn các yếu tố lâm sàng đơn thuần.<span class="sup">8</span> Các hệ thống tính điểm nguy cơ dùng dữ liệu điện não, như điểm 2HELPS2B, đã được thẩm định để ước tính nguy cơ co giật sớm ở quần thể ICH.<span class="sup">6–8</span> Thời gian theo dõi EEG gợi ý phụ thuộc cả dữ kiện lâm sàng và điện não. Một nghiên cứu ghi nhận 88% người có co giật điện học được phát hiện sau ít nhất 24 giờ theo dõi EEG liên tục, trong khi 94% được phát hiện với ít nhất 48 giờ theo dõi. Ở bệnh nhân hôn mê, 36% cần theo dõi EEG liên tục &gt;24 giờ để phát hiện cơn co giật đầu tiên.<span class="sup">3,4</span> Dữ liệu gần đây hơn gợi ý ở bệnh nhân chưa có co giật lâm sàng trước đó, 1 giờ theo dõi EEG cho thấy điểm 2HELPS2B bằng 0 là đủ, trong khi bệnh nhân có điểm 2HELPS2B ≥2 cần ít nhất 24 giờ theo dõi EEG.<span class="sup">6,31</span> Khi không có video EEG đủ bộ điện cực, 1 giờ EEG đáp ứng nhanh (rapid-response EEG) đã được chứng minh không kém 1 giờ EEG liên tục chuẩn trong tính điểm 2HELPS2B để định hướng nhu cầu theo dõi video EEG liên tục thêm.<span class="sup">32</span></p>
+<p class="np"><b class="nn">4.</b> Một nghiên cứu phụ của PEACH thấy các kiểu nhịp và chu kỳ trên EEG dự báo mạnh co giật điện học, và bệnh nhân được dự phòng tiên phát bằng levetiracetam có tỷ lệ co giật thấp hơn bệnh nhân không điều trị (20% so với 75%, P=0,030).<span class="sup">5</span> Nghiên cứu này và các nghiên cứu khác ở quần thể tổn thương não cấp hỗn hợp<span class="sup">6,7</span> gợi ý theo dõi video EEG liên tục có thể xác định một phân nhóm bệnh nhân ICH có nguy cơ co giật cao, có thể hưởng lợi từ dự phòng co giật tiên phát.<span class="sup">3,4,6–8</span> Hơn nữa, dự phòng tiên phát bằng ASM dựa trên hệ thống tính điểm EEG như 2HELPS2B đã được chứng minh cải thiện QALY trong đa số kịch bản ICH thường gặp, cân bằng nguy cơ co giật và nguy cơ phản ứng bất lợi của ASM.<span class="sup">22</span> Dữ liệu này gợi ý có thể cân nhắc dự phòng ASM tiên phát ngắn hạn (7 ngày) khi điểm 2HELPS2B ≥1, và có thể tránh ASM khi 2HELPS2B=0. Cần lưu ý không có bằng chứng ở bệnh nhân ICH cho việc chỉnh liều ASM dự phòng tích cực để ức chế hoàn toàn các kiểu EEG nhịp và chu kỳ — điều có lẽ sẽ làm tăng tác dụng bất lợi.<span class="sup">33</span> Nếu dùng levetiracetam để điều trị hoặc dự phòng co giật, có thể cần liều ban đầu cao hơn (750–1 000 mg hai lần mỗi ngày) vì thời gian bán thải cuối ngắn hơn và chuyển hóa levetiracetam nhanh hơn ở bệnh nhân nặng, một phần do tăng thanh thải thận.<span class="sup">34</span> So với 500 mg hai lần mỗi ngày, liều cao hơn liên quan đến khả năng đạt nồng độ thuốc đích cao gấp 2 lần, cùng giảm 68% khả năng co giật điện học hoặc lâm sàng ở người có độ thanh thải creatinine &gt;30 mL/phút.<span class="sup">34</span></p>
+<p class="np"><b class="nn">5.</b> Với bệnh nhân ICH chưa được phân tầng nguy cơ, dùng chung ASM dự phòng chưa được chứng minh có lợi. Một phân tích gộp gần đây 10 nghiên cứu,<span class="sup">9–18</span> gồm cả thử nghiệm PEACH nêu trên,<span class="sup">13</span> không thấy lợi ích có ý nghĩa của ASM dự phòng trong giảm nguy cơ co giật sớm, co giật muộn hay tử vong.<span class="sup">19</span> Các nghiên cứu hồi cứu gần đây hơn cho kết quả tương tự.<span class="sup">35,36</span> Tuy nhiên, không thử nghiệm nào trong số này dùng EEG liên tục một cách hệ thống để phát hiện co giật, ngoại trừ PEACH. Phân tích gộp các nghiên cứu này cho thấy tác dụng bất lợi thường gặp hơn có ý nghĩa ở bệnh nhân dùng ASM, dù kết quả chủ yếu do các nghiên cứu dùng ASM thế hệ đầu như phenytoin và acid valproic.<span class="sup">11,14,19</span> Ngoài ra, có vẻ kết cục chức năng xấu hơn (điểm mRS ngày 90 từ 4–6) ở bệnh nhân dùng ASM dự phòng so với không dùng.<span class="sup">19</span> Tuy nhiên, tác động của ASM lên kết cục chức năng không có ý nghĩa trong phân tích gộp các OR hiệu chỉnh cho kết cục xấu (mRS 4–6) ở ngày 90.<span class="sup">19</span> Có 1 nghiên cứu gợi ý dự phòng tiên phát bằng levetiracetam trung vị 7 ngày liên quan đến chức năng nhận thức chủ quan xấu hơn ở thời điểm 1 tháng sau ICH.<span class="sup">12</span> Tuy nhiên, điểm nhận thức ở tháng thứ 3 và 12 không khác giữa nhóm dùng và không dùng levetiracetam.<span class="sup">12</span> Do cân bằng nguy cơ–lợi ích chưa chắc chắn, không khuyến cáo dùng ASM ở bệnh nhân ICH không có bằng chứng co giật hoặc đặc điểm EEG nguy cơ cao.</p>
+<div class="box kg"><div class="box-title">Khoảng trống kiến thức và hướng nghiên cứu tương lai</div><ul><li>Hiệu quả của dự phòng ASM tiên phát ở quần thể nguy cơ cao. Dù một số dữ liệu gợi ý lợi ích của ASM dự phòng tiên phát ở bệnh nhân nguy cơ co giật cao (ví dụ chảy máu vị trí thùy<span class="sup">37</span> hoặc điểm 2HELPS2B ≥1<span class="sup">22</span>), cần các thử nghiệm ngẫu nhiên lớn với tiêu chí kết cục co giật lâm sàng và điện học ở giai đoạn cấp và sau cấp, cùng kết cục chức năng.</li><li>Thời gian dự phòng tiên phát bằng ASM ở quần thể nguy cơ cao. Còn hạn chế dữ liệu định hướng thời gian dự phòng ASM tối ưu ở bệnh nhân có đặc điểm EEG nguy cơ cao. Dữ liệu hiện tại gợi ý giới hạn ASM dự phòng trong thời gian nằm viện hoặc 7 ngày,<span class="sup">22</span> tuy nhiên nhiều bác sĩ vẫn tiếp tục dự phòng ASM tiên phát khi ngoại trú và giảm dần dựa trên EEG theo dõi và tình trạng lâm sàng. Có ít dữ liệu chỉ ra kiểu EEG nào cần dự phòng dài hơn, và rất thiếu dữ liệu EEG theo dõi dọc ở người sống sót sau ICH. Cũng cần xây dựng các đoàn hệ theo dõi dọc với theo dõi lâm sàng và điện não hệ thống sau ICH, đặc biệt tập trung vào bệnh nhân ICH nặng hơn — vốn thường bị mất theo dõi trong các nghiên cứu sổ bộ.</li><li>ASM thay thế trong thử nghiệm lâm sàng. Đa số thử nghiệm levetiracetam dự phòng dùng phác đồ liều thấp không theo dõi nồng độ thuốc. Do đó, có thể các nghiên cứu này không phát hiện được lợi ích của levetiracetam dự phòng vì liều dưới mức điều trị. Chưa có thử nghiệm lâm sàng lớn về các ASM thế hệ mới khác, như lacosamide hoặc brivaracetam, cho dự phòng co giật tiên phát. Các ASM này có đặc điểm tác dụng phụ khác, có thể phù hợp hơn với một số bệnh nhân ICH.</li></ul></div>
+<h2 id="h-4-5">4.5. Theo dõi xâm lấn thần kinh, áp lực nội sọ và liệu pháp thẩm thấu</h2>
+<div class="tbl-wrap"><table class="rectbl"><caption>Khuyến cáo về theo dõi xâm lấn thần kinh, ICP và liệu pháp thẩm thấu</caption><thead><tr><th>COR</th><th>LOE</th><th>Khuyến cáo</th></tr></thead><tbody><tr><td class="cor c1">1</td><td class="loe lB">B-NR</td><td>1. Ở bệnh nhân ICH hoặc IVH tự phát có não úng thủy góp phần làm giảm mức độ ý thức, cần dẫn lưu não thất để giảm tử vong.<span class="sup">1–5</span></td></tr><tr><td class="cor c2b">2b</td><td class="loe lB">B-NR</td><td>2. Ở bệnh nhân ICH hoặc IVH tự phát có giảm mức độ ý thức, có thể cân nhắc theo dõi và điều trị ICP để giảm tử vong.<span class="sup">6–13</span></td></tr><tr><td class="cor c2b">2b</td><td class="loe lB">B-NR</td><td>3. Ở bệnh nhân ICH tự phát, hiệu quả của liệu pháp thẩm thấu dự phòng sớm trong cải thiện kết cục chưa được xác lập rõ.<span class="sup">14–18</span></td></tr><tr><td class="cor c2b">2b</td><td class="loe lC">C-LD</td><td>4. Ở bệnh nhân ICH tự phát, có thể cân nhắc liệu pháp thẩm thấu dạng bolus để giảm ICP tạm thời.<span class="sup">19–21</span></td></tr><tr><td class="cor c3nb">3: Không lợi ích</td><td class="loe lB">B-R</td><td>5. Ở bệnh nhân ICH tự phát, không nên dùng corticosteroid để điều trị tăng ICP.<span class="sup">22–26</span></td></tr></tbody></table></div>
+<h4 class="sub">Tóm lược</h4>
+<p>Còn ít dữ liệu về tần suất tăng ICP và xử trí trong bối cảnh ICH. ICP thường được đo bằng đặt cảm biến ICP vào nhu mô não hoặc EVD vào não thất. Các khuyến cáo hiện tại về thời điểm dùng EVD, theo dõi ICP, liệu pháp thẩm thấu và corticosteroid ở bệnh nhân ICH chủ yếu dựa trên dữ liệu từ RCT nhỏ, loạt ca hồi cứu, tổng quan hệ thống và phân tích gộp. Như khuyến cáo chính, cần dẫn lưu não thất ở bệnh nhân ICH/IVH có não úng thủy góp phần giảm mức độ ý thức. Chỉ định theo dõi ICP kém rõ ràng hơn. Có thể cân nhắc liệu pháp thẩm thấu để giảm ICP tạm thời; tuy nhiên, thuốc thẩm thấu dự phòng sớm chưa cho thấy cải thiện kết cục và hiệu quả vẫn chưa chắc chắn. Không nên dùng corticosteroid để điều trị tăng ICP trong bối cảnh ICH.</p>
+<h4 class="sub">Diễn giải theo từng khuyến cáo</h4>
+<p class="np"><b class="nn">1.</b> Não úng thủy là yếu tố dự báo độc lập tử vong sau ICH.<span class="sup">27</span> EVD là thủ thuật cứu mạng có thể giảm nhanh ICP do não úng thủy.<span class="sup">4</span> Một tổng quan hồi cứu loạt lớn bệnh nhân ICH có IVH cho thấy đặt EVD dự báo độc lập giảm tử vong lúc xuất viện ở bệnh nhân (GCS &gt;3) có não úng thủy lúc nhập viện.<span class="sup">1</span> Một phân tích hồi cứu đa cơ sở gợi ý dùng EVD liên quan đến tỷ lệ tử vong 30 ngày thấp hơn ở bệnh nhân có thể tích ICH lớn hơn, điểm ICH cao hơn và GCS lúc nhập viện thấp hơn.<span class="sup">2</span> Một phân tích hồi cứu đơn trung tâm năm 2022 cho thấy đặt EVD ở bệnh nhân ICH có IVH liên quan độc lập với tử vong 90 ngày thấp hơn nhưng không liên quan với khả năng thấp hơn kết cục chức năng xấu sau ICH.<span class="sup">5</span> Các nghiên cứu khác cho kết quả mâu thuẫn. Trong một phân tích thứ cấp của thử nghiệm FAST, một số ít bệnh nhân được đặt EVD không cho thấy lợi ích lâm sàng. Trong một tổng quan hồi cứu ICH nguyên phát ở đồi thị, đặt EVD không tương quan có ý nghĩa với kết cục lâm sàng. Cỡ mẫu nhỏ và phương pháp hồi cứu, phân tích hậu kiểm gây nguy cơ sai lệch đáng kể cho các nghiên cứu này. Dù chảy máu sau dẫn lưu não thất khá thường gặp trong bối cảnh ICH, nó dường như có ý nghĩa lâm sàng nhỏ ở đa số bệnh nhân.</p>
+<p class="np"><b class="nn">2.</b> Chưa có nghiên cứu ngẫu nhiên nào đề cập giá trị của theo dõi ICP ở bệnh nhân ICH như tiêu chí chính. Tuy nhiên, nhiều phân tích hồi cứu, loạt ca và phân tích thứ cấp đã khảo sát chủ đề này. Các nghiên cứu, gồm phân tích thứ cấp của 1 RCT, gợi ý mức, thời gian và độ dao động ICP tăng liên quan đến kết cục xấu và tử vong.<span class="sup">8–10,27</span> Một phân tích cơ sở dữ liệu hồi cứu gợi ý theo dõi ICP có lợi ở bệnh nhân ICH/IVH mức vừa–nặng có giảm mức độ ý thức, đặc biệt người có GCS 9–12.<span class="sup">7</span> Phân tích thứ cấp dữ liệu ERICH và MISTIE III không ủng hộ theo dõi ICP thường quy ở bệnh nhân ICH.<span class="sup">28</span> Tử vong dài hạn liên quan với tỷ lệ thời gian ICP cao và CPP thấp lớn hơn ở bệnh nhân được theo dõi trong đoàn hệ MISTIE III. Một nghiên cứu quan sát năm 2022 cho thấy liên quan độc lập giữa theo dõi ICP và cải thiện tử vong nhưng không với kết cục chức năng dài hạn.<span class="sup">11</span> Hai phân tích gộp gần đây cho thấy cải thiện tử vong 6 tháng với theo dõi ICP ở bệnh nhân ICH.<span class="sup">12,13</span> Một trong số đó cho thấy lợi ích về kết cục chức năng 6 tháng.<span class="sup">12</span> Cần cân nhắc các hạn chế vốn có của nghiên cứu hồi cứu hoặc phân tích thứ cấp như cỡ mẫu nhỏ và sai lệch chọn lọc khi diễn giải các kết quả này.</p>
+<p class="np"><b class="nn">3.</b> Các nghiên cứu hồi cứu nhỏ gợi ý lợi ích tiềm năng của truyền dung dịch ưu trương lên lưu lượng máu não, tiến triển phù và tần suất cơn tăng ICP. Dùng mannitol dự phòng chưa cho thấy lợi ích lâm sàng,<span class="sup">17,18</span> và truyền natri chloride ưu trương dự phòng chưa được nghiên cứu đầy đủ. Phân tích hồi cứu ghép cặp điểm xu hướng từ đoàn hệ ERICH (78% ca được điều trị chỉ dùng mannitol) gợi ý liệu pháp thẩm thấu không liên quan đến kết cục mRS 3 tháng tốt hơn. Một tổng quan Cochrane năm 2007 kết luận chưa đủ bằng chứng để xác định dùng mannitol thường quy có lợi hay có hại. Một tổng quan hệ thống và phân tích gộp xác định mannitol có thể dẫn đến khối máu tụ lớn thêm và không khuyến cáo dùng thường quy ở giai đoạn sớm của ICH trên lều.<span class="sup">17</span> Một nghiên cứu cơ sở dữ liệu y khoa hồi cứu năm 2025 gợi ý dùng mannitol liên quan đến tử vong mọi nguyên nhân 28 ngày cao hơn ở bệnh nhân ICH có tổn thương thận cấp đồng thời. Trong một nghiên cứu ICH năm 2025, nhóm phối hợp mannitol và nimodipine cho thấy giảm thể tích khối máu tụ và cải thiện chức năng thần kinh ở tháng thứ 3; tác giả gợi ý tác động hiệp đồng tiềm năng. Dù hiệu quả của điều trị thẩm thấu nhằm đạt tăng áp lực thẩm thấu huyết thanh chưa được xác lập rõ, chăm sóc nội khoa hỗ trợ thông thường bao gồm điều trị hạ natri máu và các biến chứng nội khoa khác sau ICH.</p>
+<p class="np"><b class="nn">4.</b> Liệu pháp thẩm thấu là chiến lược nội khoa chính trong điều trị phù não. Một phân tích gộp năm 2011 các thử nghiệm lâm sàng ngẫu nhiên gợi ý mannitol hoặc natri chloride ưu trương, ở liều đẳng thẩm thấu (equiosmolar), có thể hiệu quả trong điều trị tăng ICP cấp nhưng natri chloride ưu trương hiệu quả hơn mannitol. Phân tích gộp này gồm các nghiên cứu ở bệnh nhân được theo dõi ICP định lượng bất kể nguyên nhân nền.<span class="sup">19</span> Một phân tích hồi cứu khảo sát liều mannitol cần để đạt mức ICP ổn định trong bối cảnh ICH. Nghiên cứu thấy tác động của mannitol lên ICP phụ thuộc liều trong giai đoạn ICP giảm nhưng không phụ thuộc liều sau khi ICP đã đạt mức ổn định.<span class="sup">20</span> Liều mannitol tối ưu cho từng bệnh nhân ICH có tăng ICP có thể được tính dựa trên vị trí chảy máu, thể tích khối máu tụ và ICP trước điều trị.<span class="sup">20</span> Một nghiên cứu 20 bệnh nhân ICH khảo sát vận tốc dòng trung bình và chỉ số đập vùng động mạch não giữa. Kết quả gợi ý một liều bolus mannitol duy nhất làm thay đổi huyết động não (tăng vận tốc dòng ở động mạch não giữa bên tổn thương) ở bệnh nhân ICH.<span class="sup">21</span></p>
+<p class="np"><b class="nn">5.</b> Một nghiên cứu ngẫu nhiên có đối chứng năm 1987 thấy điều trị dexamethasone không có lợi và tăng biến chứng ở bệnh nhân ICH trên lều. Một RCT năm 1989 không thấy khác biệt kết cục giữa bệnh nhân ICH được và không được điều trị corticosteroid.<span class="sup">22</span> Một RCT năm 1998 gợi ý dexamethasone có lẽ không gây tỷ lệ biến chứng cao không chấp nhận được nhưng cũng không mang lại lợi ích.<span class="sup">23</span> Một tổng quan Cochrane<span class="sup">24</span> và một phân tích gộp<span class="sup">26</span> không cho thấy lợi ích rõ ở bệnh nhân ICH được điều trị dexamethasone hoặc glucocorticoid. Các nghiên cứu nhỏ, không ngẫu nhiên gần đây đã đánh giá liều thấp hơn và thời gian ngắn hơn của dexamethasone trong ICH. Một nghiên cứu so sánh bệnh nhân ICH được điều trị dexamethasone (24 mg, 12 mg, 8 mg mỗi ngày; ngày 4–7) với nhóm chứng không dùng dexamethasone. Nhóm dexamethasone giảm nhiều hơn phức hợp khối máu tụ–phù, di lệch đường giữa và phù quanh khối máu tụ. Một phân tích năm 2025 dùng cơ sở dữ liệu MIMIC-IV (Medical Information Mart for Intensive Care-IV) gợi ý dùng dexamethasone liều thấp (≤12 mg/ngày) có thể liên quan đến giảm tử vong mọi nguyên nhân ngắn hạn ở bệnh nhân ICH.<span class="sup">29</span> Không chứng minh được lợi ích về sống còn dài hạn. Cần cân nhắc các hạn chế vốn có của nghiên cứu hồi cứu và bộ dữ liệu hành chính khi diễn giải các kết quả này.</p>
+<div class="box kg"><div class="box-title">Khoảng trống kiến thức và hướng nghiên cứu tương lai</div><ul><li>Bằng chứng vẫn còn yếu rằng theo dõi ICP và điều trị theo giá trị ICP ảnh hưởng đến kết cục.</li></ul></div>
+    <hr class="sect">
+    <div class="navparts"><a href="aha-asa-2026-xhn-tu-phat-index.html">☰ Mục lục chung</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan1.html">Phần 1</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan2.html">Phần 2</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan3.html">Phần 3</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan4.html">Phần 4</a><a class="cur" href="aha-asa-2026-xhn-tu-phat-phan5.html">Phần 5</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan6.html">Phần 6</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan7.html">Phần 7</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan8.html">Phần 8</a><a class="" href="aha-asa-2026-xhn-tu-phat-so-do.html">📊 Sơ đồ tóm tắt</a></div>
+    <p style="font-size:12.5px; color:var(--ink-2);">Nguồn: Ziai WC, et al. 2026 Guideline for the Management of Spontaneous Intracerebral Hemorrhage: A Guideline From the American Heart Association/American Stroke Association. Stroke. 2026. DOI: 10.1161/STR.0000000000000541. Bản gốc có danh mục tài liệu tham khảo đầy đủ theo từng mục (số chỉ mục trên đầu dòng giữ nguyên theo bản gốc), phụ lục công bố quan hệ công nghiệp và dữ liệu bổ sung trực tuyến — không chép lại ở đây.</p>
+</main>
+</div>
+
+<div id="hlbtn">Đánh dấu</div>
+
+<script>
+(function(){
+  const content = document.getElementById('content');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const progress = document.getElementById('progress');
+  const readpct = document.getElementById('readpct');
+  const tocEl = document.getElementById('toc');
+  const hlbtn = document.getElementById('hlbtn');
+  const hlcount = document.getElementById('hlcount');
+  const clearHlBtn = document.getElementById('clearHl');
+  const STORAGE_KEY = 'aha26xhn_p5_hl_v1';
+
+  menuBtn.addEventListener('click', ()=>{ sidebar.classList.add('open'); overlay.classList.add('show'); });
+  overlay.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+
+  const headings = Array.from(content.querySelectorAll('h2, h3'));
+  const links = [];
+  headings.forEach(h=>{
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#'+h.id;
+    a.textContent = h.textContent;
+    a.className = h.tagName === 'H2' ? 'lvl2' : 'lvl3';
+    a.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+    li.appendChild(a);
+    tocEl.appendChild(li);
+    links.push({id:h.id, el:a});
+  });
+
+  function onScroll(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop/docHeight)*100)) : 0;
+    progress.style.width = pct + '%';
+    readpct.textContent = 'Đã đọc: ' + pct + '%';
+    let currentId = links[0] ? links[0].id : null;
+    for (const h of headings){
+      const rect = h.getBoundingClientRect();
+      if (rect.top - 90 <= 0) currentId = h.id;
+    }
+    links.forEach(l=> l.el.classList.toggle('active', l.id === currentId));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const blocks = Array.from(content.querySelectorAll('p, li, td'));
+  blocks.forEach((el, i)=>{ el.setAttribute('data-hid', 'b'+i); });
+
+  function getTextOffset(container, node, offset){
+    let total = 0; let found = false;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while(n = walker.nextNode()){
+      if (n === node){ total += offset; found = true; break; }
+      total += n.textContent.length;
+    }
+    return found ? total : null;
+  }
+
+  function wrapRange(container, start, end, hlid){
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let pos = 0; let n; const toWrap = [];
+    while(n = walker.nextNode()){
+      const len = n.textContent.length;
+      const nStart = pos, nEnd = pos+len;
+      if (nEnd > start && nStart < end){
+        const wStart = Math.max(0, start-nStart);
+        const wEnd = Math.min(len, end-nStart);
+        toWrap.push({node:n, wStart, wEnd});
+      }
+      pos += len;
+      if (pos >= end) break;
+    }
+    toWrap.reverse().forEach(({node, wStart, wEnd})=>{
+      const range = document.createRange();
+      range.setStart(node, wStart);
+      range.setEnd(node, wEnd);
+      const mark = document.createElement('mark');
+      mark.className = 'hl';
+      mark.setAttribute('data-hlid', hlid);
+      mark.title = 'Bấm để xoá highlight';
+      try{ range.surroundContents(mark); }catch(e){}
+    });
+  }
+
+  function loadHighlights(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list.forEach(item=>{
+      const container = content.querySelector('[data-hid="'+item.bid+'"]');
+      if (container) wrapRange(container, item.start, item.end, item.id);
+    });
+    updateHlCount();
+  }
+
+  function saveHighlight(bid, start, end, text){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    list.push({id, bid, start, end, text});
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateHlCount();
+  }
+
+  function removeHighlight(hlid){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list = list.filter(x=>x.id !== hlid);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    document.querySelectorAll('mark.hl[data-hlid="'+hlid+'"]').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  }
+
+  function updateHlCount(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    hlcount.textContent = list.length + ' đoạn đã highlight';
+  }
+
+  content.addEventListener('click', (e)=>{
+    if (e.target.tagName === 'MARK' && e.target.classList.contains('hl')){
+      const hlid = e.target.getAttribute('data-hlid');
+      if (confirm('Xoá highlight này?')) removeHighlight(hlid);
+    }
+  });
+
+  clearHlBtn.addEventListener('click', ()=>{
+    if (!confirm('Xoá toàn bộ highlight đã lưu?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('mark.hl').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  });
+
+  let pendingSelection = null;
+  document.addEventListener('mouseup', (e)=>{
+    if (e.target === hlbtn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0){ hlbtn.style.display='none'; return; }
+    const range = sel.getRangeAt(0);
+    const container = range.commonAncestorContainer;
+    const el = container.nodeType === 1 ? container : container.parentElement;
+    const block = el.closest ? el.closest('[data-hid]') : null;
+    if (!block || !content.contains(block)){ hlbtn.style.display='none'; return; }
+    const start = getTextOffset(block, range.startContainer, range.startOffset);
+    const end = getTextOffset(block, range.endContainer, range.endOffset);
+    if (start === null || end === null || end <= start){ hlbtn.style.display='none'; return; }
+    pendingSelection = { bid: block.getAttribute('data-hid'), start, end, text: sel.toString() };
+    const rect = range.getBoundingClientRect();
+    hlbtn.style.left = (window.scrollX + rect.left + rect.width/2 - 34) + 'px';
+    hlbtn.style.top = (window.scrollY + rect.top - 38) + 'px';
+    hlbtn.style.display = 'block';
+  });
+
+  hlbtn.addEventListener('mousedown', (e)=> e.preventDefault());
+  hlbtn.addEventListener('click', ()=>{
+    if (!pendingSelection) return;
+    const { bid, start, end } = pendingSelection;
+    const container = content.querySelector('[data-hid="'+bid+'"]');
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    if (container) wrapRange(container, start, end, id);
+    saveHighlight(bid, start, end, pendingSelection.text);
+    window.getSelection().removeAllRanges();
+    hlbtn.style.display = 'none';
+    pendingSelection = null;
+  });
+
+  document.addEventListener('mousedown', (e)=>{
+    if (e.target !== hlbtn) hlbtn.style.display = 'none';
+  });
+
+  loadHighlights();
+})();
+</script>
+</body>
+</html>

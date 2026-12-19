@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AHA/ASA 2026 — Xử trí xuất huyết não tự phát (Phần 8/8): Chương 8: Dự phòng thứ phát</title>
+<style>
+  :root{
+    --bg:#FAFAF7; --surface:#FFFFFF; --ink:#211F1B; --ink-2:#6B6862;
+    --border:#E4E1D8; --accent:#A23B3B; --accent-ink:#5E1A1A; --accent-bg:#F8ECEA;
+    --warn-bg:#FBEFE0; --warn-ink:#6B3E06; --warn-border:#EBCE9C;
+    --hl:#FFE58A;
+    --serif:"Source Serif 4","Iowan Old Style",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --sidebar-w:290px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.7; font-size:16px;}
+  a{color:var(--accent-ink);}
+  #progress{position:fixed; top:0; left:0; height:3px; background:var(--accent); width:0%; z-index:100; transition:width .1s linear;}
+  #topbar{display:none; position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 14px; align-items:center; gap:10px;}
+  #topbar button{background:none; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:14px; color:var(--ink); cursor:pointer;}
+  #topbar .ttl{font-family:var(--serif); font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .layout{display:flex; max-width:1180px; margin:0 auto;}
+  #sidebar{width:var(--sidebar-w); flex-shrink:0; position:sticky; top:0; align-self:flex-start; height:100vh; overflow-y:auto; padding:28px 18px 40px 28px; border-right:1px solid var(--border);}
+  #sidebar .eyebrow{font-size:11px; letter-spacing:.03em; color:var(--accent-ink); font-weight:600; margin-bottom:6px;}
+  #sidebar .doc-title{font-family:var(--serif); font-size:16.5px; font-weight:600; line-height:1.35; margin-bottom:14px;}
+  #readpct{font-size:12px; color:var(--ink-2); margin-bottom:18px;}
+  #toc{list-style:none; margin:0; padding:0; font-size:13.5px;}
+  #toc li{margin:0;}
+  #toc a{display:block; padding:6px 8px; border-radius:6px; color:var(--ink-2); text-decoration:none; border-left:2px solid transparent;}
+  #toc a.lvl2{font-weight:600; color:var(--ink); margin-top:6px;}
+  #toc a.lvl3{padding-left:20px; font-size:13px;}
+  #toc a:hover{background:var(--accent-bg);}
+  #toc a.active{border-left:2px solid var(--accent); color:var(--accent-ink); background:var(--accent-bg); font-weight:600;}
+  #sidebar-foot{margin-top:22px; padding-top:14px; border-top:1px solid var(--border);}
+  #sidebar-foot button{width:100%; background:none; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:12.5px; color:var(--ink-2); cursor:pointer;}
+  #sidebar-foot button:hover{border-color:var(--accent); color:var(--accent-ink);}
+  #hlcount{font-size:12px; color:var(--ink-2); margin-bottom:8px;}
+  main{flex:1; min-width:0; padding:44px 48px 120px; max-width:780px;}
+  .kicker{display:inline-block; background:var(--accent); color:#fff; font-size:11.5px; letter-spacing:.06em; font-weight:600; padding:4px 10px; border-radius:4px; margin-bottom:16px;}
+  h1{font-family:var(--serif); font-size:32px; line-height:1.22; font-weight:600; margin:0 0 10px;}
+  .byline{color:var(--ink-2); font-size:14px; margin-bottom:4px;}
+  .cite{color:var(--ink-2); font-size:12.5px; margin-bottom:30px; border-bottom:1px solid var(--border); padding-bottom:26px;}
+  h2{font-family:var(--serif); font-size:23px; font-weight:600; margin:44px 0 14px; scroll-margin-top:20px;}
+  h3{font-family:var(--serif); font-size:18.5px; font-weight:600; margin:30px 0 10px; scroll-margin-top:20px;}
+  p{margin:0 0 16px;}
+  .sup{font-size:11px; vertical-align:super; color:var(--accent-ink);}
+  strong{font-weight:600;}
+  .box{background:var(--accent-bg); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:20px 0;}
+  .box .box-title{font-weight:600; color:var(--accent-ink); font-size:13px; letter-spacing:.02em; margin-bottom:8px;}
+  .box ul{margin:0; padding-left:20px;}
+  .box li{margin-bottom:6px;}
+  .rec{background:#F1EFE6; border-left:3px solid var(--accent); border-radius:6px; padding:12px 16px; margin:14px 0; font-size:14.5px;}
+  .rec .num{font-weight:700; color:var(--accent-ink);}
+  .grade{display:inline-block; font-weight:700; font-size:11.5px; background:var(--accent); color:#fff; border-radius:4px; padding:1px 6px; margin-left:4px;}
+  .warn{background:var(--warn-bg); border:1px solid var(--warn-border); border-radius:10px; padding:16px 20px; margin:20px 0; color:var(--warn-ink); font-size:14.5px;}
+  table{width:100%; border-collapse:collapse; margin:18px 0 26px; font-size:13.5px;}
+  caption{caption-side:top; text-align:left; font-weight:600; font-size:13.5px; margin-bottom:8px; color:var(--ink);}
+  th,td{border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#F1EFE6; font-weight:600;}
+  tr:nth-child(even) td{background:#FCFCFA;}
+  .tbl-wrap{overflow-x:auto;}
+  ul,ol{padding-left:22px;}
+  li{margin-bottom:6px;}
+  .fig-caption{font-size:13px; color:var(--ink-2); font-style:italic; margin-top:8px;}
+  hr.sect{border:none; border-top:1px solid var(--border); margin:36px 0;}
+  mark.hl{background:var(--hl); padding:0 1px; border-radius:2px; cursor:pointer;}
+  #hlbtn{position:absolute; display:none; z-index:80; background:var(--ink); color:#fff; font-size:12.5px; padding:7px 12px; border-radius:6px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); user-select:none;}
+  #hlbtn:hover{background:#000;}
+  @media (max-width:880px){
+    #topbar{display:flex;}
+    .layout{flex-direction:column;}
+    #sidebar{position:fixed; top:0; left:0; height:100%; z-index:70; background:var(--surface); width:82vw; max-width:320px; transform:translateX(-100%); transition:transform .22s ease; box-shadow:8px 0 30px rgba(0,0,0,.12);}
+    #sidebar.open{transform:translateX(0);}
+    #overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:65;}
+    #overlay.show{display:block;}
+    main{padding:28px 20px 100px; max-width:100%;}
+    h1{font-size:25px;}
+  }
+
+  h4.sub{font-family:var(--serif); font-style:italic; color:var(--accent-ink); font-size:16.5px; margin:22px 0 8px;}
+  p.np{padding-left:26px; text-indent:-26px;} p.np b.nn{display:inline-block; width:26px; text-indent:0; color:var(--accent-ink);}
+  table.rectbl caption{background:var(--accent); color:#fff; padding:8px 10px; border-radius:6px 6px 0 0; margin:0;}
+  table.rectbl td.cor, table.rectbl td.loe{text-align:center; vertical-align:middle; font-weight:700; white-space:nowrap; width:62px;}
+  table.rectbl tr:nth-child(even) td.cor, table.rectbl tr:nth-child(even) td.loe{}
+  td.c1{background:#7DC48F !important;} td.c2a{background:#FDD86B !important;} td.c2b{background:#F6A85A !important;}
+  td.c3nb{background:#F08080 !important;} td.c3h{background:#B22222 !important; color:#fff;}
+  td.lA{background:#0B5A8A !important; color:#fff;} td.lB{background:#6B9AC4 !important; color:#fff;} td.lC{background:#C7DAEE !important;}
+  tr.subrow td{background:#EDEBE3 !important; font-weight:600; font-style:italic;}
+  tr.noterow td{background:#FAFAF7 !important; font-size:12.5px; color:var(--ink-2);}
+  .box.kg{background:#F4F3EE;}
+  .navparts{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 26px;}
+  .navparts a{font-size:12.5px; text-decoration:none; border:1px solid var(--border); border-radius:20px; padding:4px 11px; color:var(--ink-2); background:var(--surface);}
+  .navparts a.cur{background:var(--accent); color:#fff; border-color:var(--accent);}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="topbar"><button id="menuBtn" aria-label="Mục lục">☰ Mục lục</button><div class="ttl">Xuất huyết não AHA/ASA 2026 · Phần 8/8</div></div>
+<div id="overlay"></div>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="eyebrow">GUIDELINE AHA/ASA 2026 · STROKE · DOI 10.1161/STR.0000000000000541</div>
+    <div class="doc-title">Xử trí xuất huyết não tự phát — Phần 8/8</div>
+    <div id="readpct">Đã đọc: 0%</div>
+    <ul id="toc"></ul>
+    <div id="sidebar-foot">
+      <div id="hlcount">0 đoạn đã highlight</div>
+      <button id="clearHl">Xoá tất cả highlight</button>
+    </div>
+  </aside>
+
+  <main id="content">
+    <span class="kicker">PHẦN 8/8 · CHƯƠNG 8</span>
+    <h1>Chương 8: Dự phòng thứ phát</h1>
+    <div class="byline">Ziai WC và cộng sự — Hội Tim mạch Hoa Kỳ/Hội Đột quỵ Hoa Kỳ (American Heart Association/American Stroke Association)</div>
+    <div class="cite">2026 Guideline for the Management of Spontaneous Intracerebral Hemorrhage: A Guideline From the American Heart Association/American Stroke Association. <i>Stroke</i>. 2026. DOI: 10.1161/STR.0000000000000541. Bản dịch tham khảo phục vụ học tập lâm sàng — không thay thế bản gốc.</div>
+    <div class="navparts"><a href="aha-asa-2026-xhn-tu-phat-index.html">☰ Mục lục chung</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan1.html">Phần 1</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan2.html">Phần 2</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan3.html">Phần 3</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan4.html">Phần 4</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan5.html">Phần 5</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan6.html">Phần 6</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan7.html">Phần 7</a><a class="cur" href="aha-asa-2026-xhn-tu-phat-phan8.html">Phần 8</a><a class="" href="aha-asa-2026-xhn-tu-phat-so-do.html">📊 Sơ đồ tóm tắt</a></div>
+<h2 id="h-8">8. Dự phòng</h2>
+<h3 id="h-8-1">8.1. Dự phòng thứ phát</h3>
+<h3 id="h-8-1-1">8.1.1. Tiên lượng nguy cơ biến cố tim mạch và mạch máu não nặng (MACE) tương lai</h3>
+<div class="tbl-wrap"><table class="rectbl"><caption>Khuyến cáo về tiên lượng nguy cơ MACE tương lai</caption><thead><tr><th>COR</th><th>LOE</th><th>Khuyến cáo</th></tr></thead><tbody><tr><td class="cor c2a">2a</td><td class="loe lB">B-NR</td><td>1. Bệnh nhân ICH tự phát có nguy cơ ICH tái phát, nhồi máu não và MACE tăng so với dân số chung. Hợp lý khi dùng hiểu biết về nguy cơ MACE và các yếu tố dự báo để tiên lượng và xử trí lâm sàng bệnh nhân ICH tự phát.<span class="sup">1,2</span></td></tr><tr><td class="cor c2a">2a</td><td class="loe lB">B-NR</td><td>2. Ở bệnh nhân ICH tự phát, hợp lý khi đưa các yếu tố nguy cơ ICH tái phát sau vào quá trình ra quyết định:<span class="sup">3–13</span><br>– yếu tố không thay đổi được: (a) tuổi cao; (b) chủng tộc châu Á hoặc da đen; (c) có alen apolipoprotein E ε2 hoặc ε4;<br>– yếu tố thay đổi được: tăng huyết áp;<br>– yếu tố hình ảnh thần kinh: (a) ICH ban đầu ở vị trí thùy; (b) có các chồi dạng ngón tay và xuất huyết dưới nhện vùng vòm đi kèm trên CT; (c) có, số lượng và vị trí thùy của vi chảy máu trên MRI; (d) có nhiễm hemosiderin bề mặt vỏ não lan tỏa trên MRI.</td></tr><tr><td class="cor c2a">2a</td><td class="loe lB">B-NR</td><td>3. Ở bệnh nhân ICH tự phát, hợp lý khi đưa các yếu tố nguy cơ nhồi máu não hoặc MACE tương lai sau vào quá trình ra quyết định:<span class="sup">1,14–17</span><br>– yếu tố không thay đổi được: (a) tuổi cao; (b) nhồi máu não hoặc TIA; (c) bệnh tim mạch; (d) suy giảm chức năng thận;<br>– yếu tố thay đổi được: (a) rung nhĩ; (b) đái tháo đường; (c) tăng huyết áp;<br>– yếu tố hình ảnh thần kinh: (a) ICH ở vị trí không thùy; (b) có và số lượng vi chảy máu não.</td></tr></tbody></table></div>
+<h4 class="sub">Tóm lược</h4>
+<p>Người sống sót sau ICH đối mặt với nguy cơ tăng của cả MACE thiếu máu và chảy máu, với tỷ lệ ICH tái phát ước tính 1%–6% mỗi năm, nhồi máu não 1%–9% mỗi năm, nhồi máu cơ tim 0,5%–2% mỗi năm, MACE chảy máu 1%–4% mỗi năm và MACE thiếu máu 2%–8% mỗi năm.<span class="sup">1,2</span> Tuy nhiên, nguy cơ cá thể của ICH tái phát và MACE thiếu máu tương lai khác nhau đáng kể theo cơ chế bệnh sinh nền, nhân khẩu học và bối cảnh lâm sàng chung. Cần cân nhắc cẩn thận nguy cơ chảy máu cá thể với nguy cơ bệnh thiếu máu và tắc mạch khi ước tính tác động mà thuốc chống huyết khối hoặc hạ lipid có thể có lên tỷ lệ biến cố cá thể hóa. (Quá trình ra quyết định phức tạp lồng ghép các thông tin này được đề cập ở mục 8.1.3 "Xử trí thuốc chống huyết khối".)</p>
+<h4 class="sub">Diễn giải theo từng khuyến cáo</h4>
+<p class="np"><b class="nn">1.</b> Trong một nghiên cứu quan sát tiến cứu tại Pháp (n=310), tỷ lệ tích lũy 5 năm là 9,0% với nhồi máu não và 15,2% với biến cố mạch máu thiếu máu nặng, so với tỷ lệ thấp hơn của ICH tái phát (4,9%) và biến cố chảy máu nặng (6,2%).<span class="sup">16</span> Sự mất cân bằng này rõ nhất ở bệnh nhân ICH không thùy (sâu), trong đó nguy cơ nhồi máu não 5 năm (11,2%) vượt đáng kể nguy cơ ICH tái phát (3,2%). Ngược lại, ở người có ICH thùy, ICH tái phát hơi thường gặp hơn nhồi máu não (7,9% so với 5,3% ở 5 năm).<span class="sup">16</span> Trong một nghiên cứu dựa trên quần thể lớn tại Trung Quốc (n=45 732), bệnh nhân ICH có nguy cơ 5 năm đột quỵ tái phát (44% so với 41%) và tử vong mọi nguyên nhân (28% so với 16%) sau 28 ngày kể từ biến cố đầu cao hơn so với bệnh nhân nhồi máu não.<span class="sup">18</span> Trong số bệnh nhân nhồi máu não lần đầu, chỉ 7% đột quỵ tái phát là do ICH, trong khi ở bệnh nhân ICH lần đầu, 41% đột quỵ tái phát là nhồi máu.<span class="sup">18,19</span> Nguy cơ biến cố mạch máu thiếu máu dường như tăng dai dẳng sau ICH, với một số bằng chứng về tập trung sớm trong các tháng sau biến cố đầu. Trong một đoàn hệ Hà Lan gồm 19 444 người sống sót 30 ngày sau ICH, nguy cơ nhồi máu não 10 năm từ 2,6% đến 7% tùy tuổi và giới, tương đương nguy cơ ICH tái phát (3,7%–8,1%).<span class="sup">19</span> Trong một phân tích gộp dữ liệu từng người tham gia gồm 47 886 người từ 4 đoàn hệ dựa trên quần thể tại Hoa Kỳ (4% có rung nhĩ [AF]; 318 ICH mới mắc), tiền sử ICH liên quan đến nguy cơ nhồi máu não cao gấp ba (HR 3,1 [KTC 95% 2,1–4,5]) và nguy cơ nhồi máu cơ tim cao gấp 2 (HR 1,9 [KTC 95% 1,2–2,9]) so với người không có ICH.<span class="sup">20</span> Một phân tích gộp mức nghiên cứu gần đây gồm 26 nghiên cứu với 198 289 bệnh nhân cho thấy tỷ lệ ICH tái phát và nhồi máu não tương tự (khoảng 2,0/100 người-năm) ở bệnh nhân ICH. Tỷ lệ nhồi máu cơ tim gộp hằng năm là 0,7%.<span class="sup">1</span></p>
+<p class="np"><b class="nn">2.</b> Đánh giá lâm sàng và cận lâm sàng, gồm MRI, hữu ích cho phân tầng nguy cơ ICH tái phát và xử trí mạch máu tổng thể tối ưu. Một phân tích gộp 325 người có ICH được chẩn đoán do CAA thấy nguy cơ tái phát 7,4% mỗi năm (KTC 95% 3,2%–12,6% mỗi năm), cao hơn đáng kể so với 981 người có ICH không liên quan CAA (tỷ lệ tái phát 1,1% [KTC 95% 0,5%–1,7%]).<span class="sup">5</span> Tuy nhiên, bệnh nhân ICH thùy đáp ứng Tiêu chuẩn Boston 2.0 cho CAA có khả năng chỉ dựa trên đặc điểm chất trắng — như tăng tín hiệu chất trắng dạng nhiều đốm hoặc khoang quanh mạch trung tâm bán bầu dục giãn nặng — và không có dấu ấn chảy máu (vi chảy máu não hoặc nhiễm hemosiderin bề mặt vỏ não) dường như có nguy cơ ICH tái phát thấp (0,9/100 người-năm [KTC 95% 0,1–6,7]), tương đương bệnh nhân không đáp ứng tiêu chuẩn Boston.<span class="sup">21</span> Ngược lại, bệnh nhân trong nghiên cứu đoàn hệ đơn trung tâm này đáp ứng tiêu chuẩn Boston "có khả năng" theo phiên bản 1.5 (có ≥2 ổ chảy máu hoàn toàn ở thùy) có tỷ lệ cao gấp 11 lần (10,9/100 người-năm [KTC 95% 7,8–15,1]). Ở các ca ICH thùy, các đặc điểm CT cấp như chồi dạng ngón tay và xuất huyết dưới nhện vùng vòm đi kèm còn dự báo thêm bệnh lý CAA nền và liên quan đến nguy cơ ICH tái phát cao hơn.<span class="sup">13</span> Các đặc điểm hình ảnh gợi ý bệnh mạch máu dạng bột nền liên quan đến nguy cơ ICH tái phát cao nhất. Gồm ICH thùy trước đó (HR 4,8),<span class="sup">22</span> có vi chảy máu (OR 2,–2,7 [bản gốc in như vậy]),<span class="sup">23</span> và số lượng vi chảy máu thùy (HR 1,88 với 1 vi chảy máu, 2,93 với 2–4 vi chảy máu, 4,12 với &gt;4 vi chảy máu).<span class="sup">22</span> Những năm gần đây, nhiễm hemosiderin bề mặt vỏ não lan tỏa ở bệnh nhân ICH thùy nổi lên là yếu tố dự báo hình ảnh độc lập mạnh nhất của ICH tái phát (HR 4,69).<span class="sup">5,24</span> Có thể xác định vi chảy máu và nhiễm hemosiderin vỏ não trong quá trình tìm nguyên nhân ICH (mục 3.1 "Đánh giá chẩn đoán diễn tiến ICH cấp"). Người mang kiểu gen apolipoprotein E liên quan bệnh mạch máu dạng bột cũng có nguy cơ ICH tái phát cao hơn so với kiểu gen phổ biến hơn ε3/ε3; người có alen ε2 hoặc ε4 có HR tái phát lần lượt 3,3 và 2,5.<span class="sup">25</span> Ở bệnh nhân ICH thùy, có chồi dạng ngón tay hoặc xuất huyết dưới nhện vùng vòm liên quan đến tăng nguy cơ ICH tái phát (HR 1,7), và có cả hai cùng lúc làm nguy cơ tăng thêm (HR 3,0).<span class="sup">13</span> Nguy cơ tái phát cũng tăng theo HA đo ngoại trú cao hơn<span class="sup">4</span> và tuổi<span class="sup">11,26</span> (HR 2,8 ở tuổi &gt;65) và cao hơn ở bệnh nhân da đen (HR 1,22) hoặc châu Á (HR 1,29) so với bệnh nhân da trắng (chủng tộc do bệnh nhân tự khai, bác sĩ hoặc nhân viên hành chính xác định khi nằm viện).<span class="sup">9</span> Liên quan giữa ICH tái phát với sắc tộc gốc Tây Ban Nha không nhất quán.<span class="sup">9,27</span></p>
+<p class="np"><b class="nn">3.</b> Trong một phân tích gộp mức nghiên cứu 198 289 bệnh nhân ICH, rung nhĩ nổi lên là yếu tố dự báo độc lập duy nhất của nhồi máu não.<span class="sup">1</span> Ở 307 bệnh nhân ICH Trung Quốc, các yếu tố dự báo MACE gồm tuổi cao (OR 1,8 với tuổi &gt;55) và tiền sử nhồi máu não hoặc TIA (OR 3,2).<span class="sup">14</span> Phân tích 7 589 bệnh nhân ICH trong Cơ sở dữ liệu Nghiên cứu Bảo hiểm Y tế Quốc gia Đài Loan xác định tuổi cao (OR 2,99 với tuổi &gt;60), đái tháo đường (OR 1,28), tăng huyết áp (OR 2,68), rung nhĩ (OR 1,97), bệnh tim mạch (OR 1,42) và tiền sử nhồi máu não (OR 1,68) là yếu tố nguy cơ nhồi máu não tương lai.<span class="sup">15</span> Nghiên cứu đoàn hệ tiến cứu tại Pháp nêu trên (n=310) còn xác định tiền sử nhồi máu não hoặc TIA (HR 2,3), suy giảm chức năng thận (HR 2,2), đái tháo đường (HR 2,1), đã được kê kháng đông (HR 3,5) và vị trí ICH sâu (HR 1,9) là các yếu tố quyết định MACE thiếu máu.<span class="sup">16</span> Liên quan giữa dấu ấn hình ảnh và nguy cơ MACE thiếu máu ở bệnh nhân ICH chưa được nghiên cứu đầy đủ, nhưng ở bệnh nhân không có ICH, có vi chảy máu và số lượng vi chảy máu nhiều hơn luôn liên quan đến tăng nguy cơ nhồi máu não (HR 1,3 với 2–4 vi chảy máu, 1,7 với 5–10 vi chảy máu và 1,9 với ≥20 vi chảy máu).<span class="sup">17</span></p>
+<div class="box kg"><div class="box-title">Khoảng trống kiến thức và hướng nghiên cứu tương lai</div><ul><li>Chưa đủ bằng chứng để ước tính nguy cơ ICH tái phát ở mức từng bệnh nhân. Xây dựng và thẩm định một quy tắc dự báo gồm các dấu ấn lâm sàng, hình ảnh và kiểu gen, cùng xác định các ngưỡng phân loại cung cấp nhiều thông tin nhất cho các yếu tố này, sẽ hữu ích để ước tính nguy cơ tái phát.</li><li>Cơ chế qua đó chủng tộc liên quan đến ICH tái phát, gồm vai trò có lẽ then chốt của các yếu tố xã hội quyết định sức khỏe, chưa rõ. Cần nghiên cứu thêm về mối liên quan này.</li><li>Các dấu hiệu MRI gợi ý bệnh mạch máu nhỏ có thể phản ánh nguy cơ tăng ICH tái phát và biến cố tim mạch thiếu máu nặng (MACE). Cần nghiên cứu thêm về nguy cơ tuyệt đối của ICH tái phát và MACE thiếu máu liên quan với tăng tín hiệu T2, khoang quanh mạch giãn, nhiễm hemosiderin bề mặt vỏ não/xuất huyết dưới nhện vùng vòm, và vi chảy máu thùy so với không thùy.</li><li>Cần nghiên cứu thêm để hiểu bệnh lý mạch máu hay cơ sở lâm sàng phân biệt bệnh nhân ICH thùy đáp ứng Tiêu chuẩn Boston 2.0 cho CAA có khả năng chỉ dựa trên đặc điểm chất trắng (không có vi chảy máu hay nhiễm hemosiderin bề mặt vỏ não) như một kiểu hình nguy cơ ICH tái phát thấp hơn.</li><li>Xây dựng các thang điểm nguy cơ có thể phân biệt bệnh nhân có nguy cơ tuyệt đối ICH tái phát cao hơn biến cố tim mạch thiếu máu nặng, và ngược lại, có thể hỗ trợ ra quyết định phức tạp, toàn diện về điều trị chống huyết khối và hạ lipid ở quần thể này.</li></ul></div>
+<h3 id="h-8-1-2">8.1.2. Kiểm soát huyết áp</h3>
+<div class="tbl-wrap"><table class="rectbl"><caption>Khuyến cáo về kiểm soát huyết áp</caption><thead><tr><th>COR</th><th>LOE</th><th>Khuyến cáo</th></tr></thead><tbody><tr><td class="cor c1">1</td><td class="loe lA">A</td><td>1. Ở bệnh nhân ICH tự phát, khuyến cáo kiểm soát HA tích cực để giảm nguy cơ đột quỵ và các biến cố tim mạch nặng khác.<span class="sup">1–3</span></td></tr><tr><td class="cor c1">1</td><td class="loe lB">B-R</td><td>2. Ở bệnh nhân ICH tự phát có HATT 130–160 mm Hg, viên phối hợp 3 thuốc hạ áp liều thấp vượt trội so với giả dược khi thêm vào điều trị hạ áp chuẩn và là lựa chọn phù hợp để hạ HATT &lt;130 mm Hg. Khuyến cáo điều trị hạ áp bằng viên phối hợp để giảm nguy cơ đột quỵ tái phát ở quần thể này.<span class="sup">3</span></td></tr><tr><td class="cor c2a">2a</td><td class="loe lB">B-NR</td><td>3. Ở bệnh nhân ICH tự phát, hợp lý khi hạ HA đo tại phòng khám xuống HATT &lt;130 mm Hg và HATTr &lt;80 mm Hg để dự phòng đột quỵ lâu dài.<span class="sup">2,4,5</span></td></tr></tbody></table></div>
+<h4 class="sub">Tóm lược</h4>
+<p>Tăng huyết áp có liên quan nhân quả mạnh với ICH và là yếu tố nguy cơ chính có thể thay đổi của mọi thể đột quỵ. Tăng huyết áp không kiểm soát chiếm 73,6% nguy cơ quy thuộc dân số toàn cầu của ICH và là yếu tố đóng góp hàng đầu vào số năm sống hiệu chỉnh theo tàn tật (DALY) do ICH hoặc xuất huyết dưới nhện trong Nghiên cứu Gánh nặng Bệnh tật Toàn cầu.<span class="sup">6</span> Dù HA cao tác động lớn đến người sống sót sau ICH, tỷ lệ đáng kể người sống sót vẫn có HA kiểm soát kém.<span class="sup">1,7,8</span> Hơn nữa, bệnh nhân ICH cũng có nguy cơ nhồi máu não và bệnh tim mạch tương lai do các yếu tố nguy cơ chồng lấp. Điều trị tăng huyết áp sau ICH là cách an toàn và hiệu quả để giảm nguy cơ ICH tương lai và giảm biến cố trên toàn phổ bệnh mạch máu.<span class="sup">2</span> Vì vậy, đo và xác định tăng huyết áp không kiểm soát sau ICH và kiểm soát HA tích cực để ngăn tái phát là then chốt.</p>
+<div class="box"><div class="box-title">Ghi chú của người dịch: thành phần viên "triple-pill" trong TRIDENT (không nêu trong văn bản guideline)</div><ul><li>Theo công bố gốc của thử nghiệm TRIDENT (Lancet 2025), viên phối hợp liều thấp gồm <b>telmisartan 20 mg + amlodipine 2,5 mg + indapamide 1,25 mg</b>, uống 1 viên/ngày, thêm vào thuốc hạ áp nền. Tại Việt Nam chưa có viên phối hợp này; có thể tham khảo nguyên tắc phối hợp ức chế thụ thể angiotensin + chẹn kênh calci + lợi tiểu giống thiazide liều thấp — đối chiếu phác đồ và nhãn thuốc tại chỗ.</li></ul></div>
+<h4 class="sub">Diễn giải theo từng khuyến cáo</h4>
+<p class="np"><b class="nn">1.</b> Trong một nghiên cứu đoàn hệ tiến cứu lớn 1 145 bệnh nhân ICH nguyên phát với thời gian theo dõi trung vị 36,8 tháng, kiểm soát HA không đầy đủ liên quan đến tăng nguy cơ tái phát cả ICH thùy (HR 3,53 [KTC 95% 1,65–7,54]) lẫn không thùy (HR 4,23 [KTC 95% 1,02–17,52]).<span class="sup">1</span> Trong PROGRESS (nghiên cứu bảo vệ chống đột quỵ tái phát bằng perindopril), điều trị perindopril và indapamide giảm HA trung bình 10,8/4,4 mm Hg ở bệnh nhân tuyển vào có ICH, và giảm nguy cơ tương đối 42% (KTC 95% 14–60) biến cố mạch máu nặng, với số cần điều trị là 18 để ngăn một ICH tái phát trong 5 năm.<span class="sup">2</span> Trong một phân tích gộp dữ liệu từng người tham gia của 4 thử nghiệm ngẫu nhiên, hạ HA tích cực giảm HATT/HATTr trung bình 11,2/5,2 mm Hg, giảm 48% nguy cơ đột quỵ tái phát (HR 0,62 [KTC 95% 0,48–0,80]) và giảm 33% nguy cơ biến cố tim mạch nặng (HR 0,67 [KTC 95% 0,54–0,84]). Các tác động này chủ yếu do giảm 61% nguy cơ ICH tái phát (HR 0,39 [KTC 95% 0,26–0,59]). Thời điểm tối ưu hạ HA sau ICH chưa được biết, và quyết định bắt đầu thuốc hạ áp ở giai đoạn cấp cần theo các khuyến cáo thảo luận ở mục 4.1 "Hạ HA cấp".</p>
+<p class="np"><b class="nn">2.</b> Trong thử nghiệm TRIDENT (dự phòng biến cố bệnh nội sọ tái phát bằng ba thuốc), hạ HA tích cực dài hạn bằng viên phối hợp "triple-pill" so với giả dược tương ứng, dùng thêm vào điều trị hạ áp chuẩn ở bệnh nhân ICH tự phát có HATT đã điều trị 130–160 mm Hg, giúp tăng gấp 3 khả năng đạt đích HATT &lt;130 mm Hg ở tháng thứ 6, giảm 49% nguy cơ đột quỵ tái phát (HR 0,61 [KTC 95% 0,41–0,92]), giảm 60% nguy cơ ICH tái phát (HR 0,40 [KTC 95% 0,22–0,73]) và giảm 43% nguy cơ biến cố tim mạch nặng (HR 0,67 [KTC 95% 0,41–0,94]). Đại đa số người tham gia TRIDENT đang dùng thuốc hạ áp nền (khoảng 89% lúc ban đầu: 30% đơn trị, 59% đa trị) bên cạnh thuốc nghiên cứu. Cải thiện kiểm soát HATT với "triple-pill" nhất quán ở các nước thu nhập cao tham gia (Úc, Hà Lan, Đài Loan, Vương quốc Anh) và các nước thu nhập thấp–trung bình.<span class="sup">3</span> Viên phối hợp có thể không phải cách duy nhất để đạt HATT &lt;130 mm Hg. Tuy nhiên, đề cương thử nghiệm yêu cầu tuân thủ hướng dẫn xử trí tăng huyết áp tại chỗ và áp dụng đích HATT &lt;130 mm Hg hoặc &lt;140 mm Hg cho mọi người tham gia ở cả hai nhóm, và cho phép thêm thuốc dùng kèm để đạt đích. <i>(Ghi chú người dịch: các tỷ lệ phần trăm "giảm 48%/49%/43%" được giữ đúng như bản gốc, dù không khớp hoàn toàn với HR tương ứng.)</i></p>
+<p class="np"><b class="nn">3.</b> Trong thử nghiệm PRoFESS (phác đồ dự phòng tránh đột quỵ lần hai hiệu quả), nguy cơ ICH trong thời gian theo dõi cao hơn ở người có HATT ≥160 mm Hg so với HATT 130–139 mm Hg (HR 2,07 [KTC 95% 1,22–3,51]), với xu hướng không có ý nghĩa về tỷ lệ ICH thấp hơn khi HATT &lt;130 mm Hg. Tương tự, nguy cơ ICH cao hơn ở người có HATTr ≥100 mm Hg so với HATTr 80–89 mm Hg (HR 2,58 [KTC 95% 1,50–4,45]).<span class="sup">4</span> Trong một nghiên cứu đoàn hệ tiến cứu lớn 1 145 bệnh nhân ICH nguyên phát, nguy cơ ICH tái phát cao hơn có ý nghĩa ở bệnh nhân có HATT ≥120 mm Hg và HATTr ≥80 mm Hg so với bệnh nhân có HATT &lt;120 mm Hg và HATTr &lt;80 mm Hg.<span class="sup">2,9</span> Quan hệ giữa HATT và ICH tái phát là liên tục, với HR 1,33 và 1,54 cho mỗi 10 mm Hg tăng đối với ICH tái phát thùy và không thùy. Trong thử nghiệm SPS3 (dự phòng thứ phát đột quỵ dưới vỏ nhỏ), đích HATT &lt;130 mm Hg so với 130–149 mm Hg giảm 63% nguy cơ ICH (HR 0,37 [KTC 95% 0,15–0,95]) ở bệnh nhân đột quỵ ổ khuyết — vốn có chung bệnh lý mạch máu nền (xơ tiểu động mạch) với đa số bệnh nhân ICH.<span class="sup">5</span> Lợi ích của đích HATT &lt;130 mm Hg dường như mạnh hơn ở bệnh nhân có nhiều vi chảy máu (≥3 vi chảy máu; HR đột quỵ 0,20 [KTC 95% 0,10–0,80]; P tương tác 0,087).<span class="sup">10</span></p>
+<div class="box kg"><div class="box-title">Khoảng trống kiến thức và hướng nghiên cứu tương lai</div><ul><li>Đích HA lý tưởng để ngăn ICH tái phát chưa được biết. Cần nghiên cứu thêm để xác định liệu đích tích cực hơn HATT &lt;120 mm Hg có lợi hay không.</li><li>Thời điểm tối ưu bắt đầu thuốc hạ áp uống để dự phòng thứ phát dài hạn ở người sống sót sau ICH chưa chắc chắn. Hơn nữa, nghiên cứu mới gợi ý đo HA tại nhà và nhật ký HA có thể chính xác và hiệu quả hơn trong đạt đích HA. Thời điểm điều trị, lựa chọn thuốc hạ áp tốt nhất và cách theo dõi HA ngoại trú tốt nhất cần nghiên cứu thêm.</li><li>Quan trọng là xác định các yếu tố chủ yếu ở cấp cá nhân, hệ thống và xã hội cản trở kiểm soát HA tối ưu và tìm chiến lược vượt qua các rào cản này.</li></ul></div>
+<h3 id="h-8-1-3">8.1.3. Xử trí thuốc chống huyết khối</h3>
+<div class="tbl-wrap"><table class="rectbl"><caption>Khuyến cáo về xử trí thuốc chống huyết khối</caption><thead><tr><th>COR</th><th>LOE</th><th>Khuyến cáo</th></tr></thead><tbody><tr><td class="cor c2a">2a</td><td class="loe lC">C-LD</td><td>1. Ở bệnh nhân ICH tự phát có tình trạng nguy cơ cao biến cố huyết khối thuyên tắc, ví dụ van cơ học hoặc LVAD, dùng lại kháng đông sớm (6–14 ngày sau ICH) là hợp lý để ngăn biến chứng huyết khối thuyên tắc.<span class="sup">1–3</span></td></tr><tr><td class="cor c2b">2b</td><td class="loe lB">B-R</td><td>2. Ở bệnh nhân ICH tự phát liên quan thuốc chống huyết khối và có chỉ định dùng kháng tiểu cầu, bắt đầu kháng tiểu cầu có thể hợp lý để dự phòng MACE.<span class="sup">4–6</span></td></tr><tr><td class="cor c2b">2b</td><td class="loe lB">B-R</td><td>3. Ở bệnh nhân rung nhĩ không do bệnh van tim và ICH tự phát, có thể cân nhắc DOAC để giảm nguy cơ biến cố thiếu máu nặng so với tránh kháng đông đường uống. Tuy nhiên, khả năng tăng nguy cơ biến cố chảy máu nặng khiến tác động ròng của DOAC chưa chắc chắn, cả chung<span class="sup">7–12</span> lẫn ở các phân nhóm.<span class="sup">13,14</span></td></tr><tr><td class="cor c2b">2b</td><td class="loe lC">C-LD</td><td>4. Ở bệnh nhân rung nhĩ và ICH tự phát, hiệu quả của bít tiểu nhĩ trái so với DOAC chưa được xác lập rõ.<span class="sup">15–18</span></td></tr></tbody></table></div>
+<h4 class="sub">Tóm lược</h4>
+<p>Quyết định về thuốc kháng tiểu cầu và kháng đông (tức thuốc chống huyết khối) sau ICH vẫn khó khăn. Các RCT nhỏ đã cung cấp thông tin sơ bộ về an toàn và hiệu quả của thuốc chống huyết khối sau ICH, nhưng các RCT quyết định về tác động của các thuốc này nói chung và ở các phân nhóm bệnh nhân vẫn đang tiến hành. Thời điểm tối ưu bắt đầu điều trị chống huyết khối sau ICH chưa chắc chắn, nhưng các RCT đã hoàn thành không thấy tác động thay đổi theo thời gian. Bác sĩ có thể cân nhắc các yếu tố nguy cơ ICH tái phát, nhồi máu não và MACE khác sau ICH khi cá thể hóa các quyết định này (xem mục 8.1.1), lưu ý rằng chưa chắc chắn các yếu tố nguy cơ này có làm thay đổi tác động của thuốc chống huyết khối hay không.</p>
+<h4 class="sub">Diễn giải theo từng khuyến cáo</h4>
+<p class="np"><b class="nn">1.</b> Cân bằng giữa nguy cơ huyết khối ở bệnh nhân ICH có LVAD hoặc van cơ học với nguy cơ chảy máu khi dùng lại kháng đông đường uống vẫn là thách thức. Dữ liệu về nguy cơ và thời điểm huyết khối thiết bị so với chảy máu nặng thêm còn thưa thớt và vẫn là dữ liệu quan sát.<span class="sup">2,3</span> Ở bệnh nhân van tim cơ học, 1 nghiên cứu báo cáo dù biến chứng tăng có ý nghĩa khi dùng lại kháng đông trước ngày 14, kết cục gộp nguy cơ chảy máu và huyết khối thuyên tắc gợi ý có thể cân nhắc kháng đông ở người có van cơ học sớm nhất từ ngày 6 sau ICH.<span class="sup">1</span> Quyết định dùng lại kháng đông đòi hỏi đánh giá cá thể hóa nguy cơ và lợi ích.</p>
+<p class="np"><b class="nn">2.</b> Trong RCT PROBE (thiết kế mở, đánh giá kết cục mù) RESTART gồm 537 bệnh nhân được phân ngẫu nhiên ở thời điểm trung vị 76 ngày sau khởi phát ICH và theo dõi trung vị 2 năm, điều trị kháng tiểu cầu (aspirin hoặc clopidogrel) có vẻ ít có khả năng làm tăng nguy cơ ICH tái phát và giảm nguy cơ kết cục gộp gồm nhồi máu cơ tim không tử vong, đột quỵ không tử vong và tử vong do mạch máu.<span class="sup">4</span> Không có tính không đồng nhất của tác động giữa các phân nhóm theo vị trí ICH, thời gian từ khởi phát ICH hay đặc điểm hình ảnh não (gồm dấu ấn hình ảnh của CAA), nhưng kết quả chưa chính xác.<span class="sup">4,5</span> Sau theo dõi kéo dài đến 7 năm, không có tác động có ý nghĩa thống kê của kháng tiểu cầu lên ICH tái phát hay MACE.<span class="sup">6</span> Kết quả RESTART nhất quán với các liên quan được thấy với dùng kháng tiểu cầu sau ICH trong các nghiên cứu đoàn hệ.<span class="sup">19</span> Dữ liệu hiện có gợi ý bắt đầu kháng tiểu cầu sau ICH liên quan thuốc chống huyết khối có vẻ an toàn và có thể hợp lý để dự phòng MACE, dù dữ liệu từ thêm các RCT lớn sẽ nâng mức khuyến cáo. Không có bằng chứng tác hại khi bắt đầu kháng tiểu cầu từ 24 giờ đến 76 ngày hoặc &gt;76 ngày sau khởi phát ICH trong RESTART<span class="sup">4</span>; ngoài ra, RCT PROBE E-start gồm 269 bệnh nhân Trung Quốc 18–70 tuổi có nguy cơ cao biến cố thiếu máu sau mổ được phẫu thuật lấy ICH thấy aspirin 100 mg mỗi ngày bắt đầu vào ngày thứ ba sau mổ vượt trội so với bắt đầu vào ngày thứ ba mươi sau mổ trong giảm biến cố thiếu máu tim mạch, mạch máu não hoặc mạch ngoại biên nặng mới trong 90 ngày, mang lại phần nào sự yên tâm về bắt đầu kháng tiểu cầu sớm sau lấy ICH.<span class="sup">20</span></p>
+<p class="np"><b class="nn">3.</b> Kết quả gộp mức nghiên cứu của 4 RCT PROBE so sánh bắt đầu/dùng lại với tránh DOAC liều điều trị ở 653 người sống sót sau ICH có rung nhĩ, ở thời điểm trung vị 2–3 tháng sau khởi phát ICH,<span class="sup">7–10</span> cùng 80 người có ICH trong một RCT lớn hơn về edoxaban liều thấp,<span class="sup">11</span> thấy DOAC giảm nguy cơ biến cố thiếu máu nặng và tăng nguy cơ biến cố chảy máu nặng, nhưng không có tác động có ý nghĩa lên tử vong mọi nguyên nhân trong khoảng 2 năm.<span class="sup">12</span> Trong một RCT lớn gồm 319 người tham gia (PRESTIGE-AF),<span class="sup">10</span> tỷ lệ nhồi máu não hằng năm là 0,8% ở nhóm DOAC so với 8,6% ở nhóm không kháng đông, và tỷ lệ ICH tái phát hằng năm là 5,0% ở nhóm DOAC so với 0,8% ở nhóm không kháng đông. Vì vậy, có thể cân nhắc DOAC để dự phòng biến cố thiếu máu nặng, lưu ý tăng nguy cơ biến cố chảy máu nặng và tác động ròng chưa chắc chắn (đặc biệt khi xét kết cục chức năng và chất lượng sống<span class="sup">21</span>). Từng RCT riêng lẻ không đủ lực mẫu để khảo sát tác động ở phân nhóm, nhưng một phân tích gộp mức bệnh nhân của 4 RCT không thấy tính không đồng nhất của tác động kháng đông lên mọi loại đột quỵ hay tử vong mạch máu giữa các phân nhóm.<span class="sup">13</span> Tuy nhiên, hội đồng giám sát dữ liệu của thử nghiệm ENRICH-AF đã ngừng tuyển người có ICH thùy hoặc xuất huyết dưới nhện vùng vòm có thể/chắc chắn liên quan CAA vì lý do an toàn.<span class="sup">14</span> Các nghiên cứu không ngẫu nhiên gợi ý thời điểm có lợi nhất để bắt đầu kháng đông đường uống là ≥8 tuần sau khởi phát ICH và nguy cơ chảy máu cao nhất 4–8 tuần sau khởi phát,<span class="sup">22,23</span> nhưng các nghiên cứu này bị hạn chế bởi nhiễu do chỉ định và mong muốn của bác sĩ, bệnh nhân, nên hiện tại cần cân nhắc thời điểm theo từng trường hợp.<span class="sup">14</span></p>
+<p class="np"><b class="nn">4.</b> Bít tiểu nhĩ trái là lựa chọn thay thế tiềm năng cho kháng đông đường uống ở người sống sót sau ICH có rung nhĩ có nguy cơ cao biến cố chảy máu nặng. Một phân tích gộp ở người không có ICH thấy tỷ lệ nhồi máu não với bít tiểu nhĩ trái không chứng minh được không kém hơn so với warfarin, nhưng tỷ lệ ICH và chảy máu thấp hơn, và tiêu chí chính gồm đột quỵ, thuyên tắc hệ thống và tử vong tim mạch tương tự ở 2 nhánh điều trị.<span class="sup">24,25</span> Chỉ có một phân tích gộp các nghiên cứu quan sát gồm 1 235 người có rung nhĩ và ICH trước đó và/hoặc CAA để định hướng ra quyết định,<span class="sup">15</span> nhưng kết quả các nghiên cứu không ngẫu nhiên không có nhóm chứng không thể áp dụng cho từng bệnh nhân. Ba thử nghiệm ngẫu nhiên so sánh bít tiểu nhĩ trái với chăm sóc nội khoa tốt nhất (ở nhóm sau, tỷ lệ dùng DOAC là 100% trong 2 thử nghiệm<span class="sup">17,18</span> và 85% trong thử nghiệm còn lại<span class="sup">16</span>) ở bệnh nhân có nguy cơ cao đột quỵ và chảy máu. Hai thử nghiệm thấy bít tiểu nhĩ trái không kém DOAC,<span class="sup">17,18</span> nhưng thử nghiệm còn lại không khẳng định được không kém so với chăm sóc nội khoa tốt nhất.<span class="sup">16</span> Không thử nghiệm nào trình bày kết quả riêng cho các phân nhóm rất nhỏ có ICH trước đó, nên hiệu quả của bít tiểu nhĩ trái cho rung nhĩ sau ICH vẫn chưa chắc chắn.<span class="sup">26,27</span></p>
+<div class="box kg"><div class="box-title">Khoảng trống kiến thức và hướng nghiên cứu tương lai</div><ul><li>Chưa chắc chắn về tác động của kháng tiểu cầu sau ICH liên quan thuốc chống huyết khối ở các phân nhóm nhân khẩu học, lâm sàng và hình ảnh, cũng như tác động ở người sống sót sau ICH chưa từng dùng thuốc chống huyết khối hoặc không có chỉ định kháng tiểu cầu.<span class="sup">28</span> Các RCT nhỏ đã hoàn thành nhưng chưa báo cáo,<span class="sup">29–31</span> và một RCT quyết định đang tiến hành (ISRCTN16705062) để giải quyết các tình huống khó này.</li><li>Chưa chắc chắn về tác động của DOAC cho rung nhĩ sau ICH lên tần suất ròng của biến cố thiếu máu và chảy máu, cũng như tác động ròng lên tàn tật và chất lượng sống. Cũng chưa chắc chắn về các tác động này ở các phân nhóm nhân khẩu học, lâm sàng và hình ảnh (như dấu ấn sinh học của bệnh mạch máu nhỏ não), đặc biệt với người có ICH thùy liên quan CAA.<span class="sup">14</span> ENRICH-AF đang hoàn tất theo dõi 987 người tham gia, và kết quả sẽ góp phần giải quyết tình huống khó này (NCT03950076), cùng với kết quả STATICH.<span class="sup">31</span> Trong khi đó, bác sĩ được khuyến khích góp phần giải quyết các bất định này bằng cách đưa người sống sót sau ICH vào RCT mù đôi duy nhất đang tiến hành (ASPIRE, NCT03907046) và một RCT 3 nhánh có thêm nhóm so sánh bít tiểu nhĩ trái (A3ICH, NCT03243175). Dự kiến các RCT này và một phân tích gộp mức bệnh nhân sẽ cung cấp thêm thông tin về tác động của kháng đông đường uống theo phân nhóm nhân khẩu học, lâm sàng, hình ảnh và thời gian từ khởi phát ICH.<span class="sup">13</span></li><li>Chưa chắc chắn về an toàn và tác động chung của bít tiểu nhĩ trái ở bệnh nhân rung nhĩ có ICH hoặc CAA; điều này có thể được giải quyết bởi một RCT đã hoàn thành (STROKECLOSE, NCT02830152). Trong khi đó, bác sĩ được khuyến khích đưa các bệnh nhân này vào các RCT đang tiến hành (NCT04298723, NCT03243175) khi có thể.</li></ul></div>
+<h3 id="h-8-1-4">8.1.4. Xử trí các thuốc khác</h3>
+<div class="tbl-wrap"><table class="rectbl"><caption>Khuyến cáo về xử trí các thuốc khác</caption><thead><tr><th>COR</th><th>LOE</th><th>Khuyến cáo</th></tr></thead><tbody><tr><td class="cor c2b">2b</td><td class="loe lB">B-NR</td><td>1. Ở bệnh nhân ICH tự phát có chỉ định rõ ràng dùng statin, nguy cơ và lợi ích của statin đối với kết cục ICH và tái phát so với dự phòng chung các biến cố tim mạch chưa chắc chắn.<span class="sup">1–6</span></td></tr><tr><td class="cor c3h">3: Có hại</td><td class="loe lB">B-NR</td><td>2. Ở bệnh nhân ICH tự phát, dùng thường xuyên lâu dài thuốc chống viêm không steroid (NSAID) có khả năng gây hại do tăng nguy cơ ICH.<span class="sup">7,8</span></td></tr></tbody></table></div>
+<h4 class="sub">Tóm lược</h4>
+<p>Nhiều nhóm thuốc, gồm SSRI, statin và NSAID, có khả năng tăng nguy cơ ICH tái phát, đặt ra tình huống khó trong xử trí thuốc ở bệnh nhân đang dùng các thuốc này khi bị ICH. Điều trị statin ở bệnh nhân ICH liên quan đến tăng nguy cơ ICH tái phát trong thử nghiệm SPARCL (dự phòng đột quỵ bằng giảm tích cực mức cholesterol).<span class="sup">2,9</span> Tuy nhiên, các nghiên cứu quan sát, không ngẫu nhiên khác không thấy liên quan này ở bệnh nhân tăng cholesterol máu, và nguy cơ có thể phụ thuộc nguy cơ ICH tái phát của bệnh nhân và loại statin dùng.<span class="sup">3,5,6,10–15</span> Với cả thuốc hạ lipid lẫn SSRI, cần cân nhắc chỉ định và hồ sơ nguy cơ–lợi ích cho từng bệnh nhân. Dùng NSAID liên quan đến tăng nguy cơ chảy máu<span class="sup">7,8</span>; vì vậy, nên tránh dùng thường xuyên lâu dài khi có thể ở bệnh nhân ICH. (SSRI được thảo luận ở mục 7.2 "Biến chứng thần kinh – hành vi".)</p>
+<h4 class="sub">Diễn giải theo từng khuyến cáo</h4>
+<p class="np"><b class="nn">1.</b> Liên quan giữa dùng statin với cả kết cục cấp và giảm biến cố mạch máu tái phát ở bệnh nhân đã bị ICH vẫn chưa chắc chắn. Nghiên cứu SPARCL xác định tăng nguy cơ ICH với atorvastatin liều cao trong bối cảnh nồng độ lipoprotein rất thấp.<span class="sup">9</span> Các phân tích hậu kiểm xác định việc tham gia thử nghiệm với ICH là thể đột quỵ mang nguy cơ ICH sau đó cao nhất nhưng không thấy liên quan giữa ICH với giá trị LDL gần nhất trước ICH.<span class="sup">2</span> Các nghiên cứu quan sát, không ngẫu nhiên bổ sung không thấy liên quan với dùng statin ở bệnh nhân ICH.<span class="sup">3,5,6,10,13,15</span> Nguy cơ có thể được trung gian bởi tương tác phức tạp giữa nguy cơ di truyền ICH tái phát, nồng độ lipid và vị trí ICH.<span class="sup">11,14</span> Ngoài ra, statin ưa mỡ có thể liên quan đến tỷ lệ ICH cao hơn statin ưa nước.<span class="sup">12</span> Các phân tích hồi cứu khác gợi ý khả năng cải thiện kết cục sau ICH khi dùng statin,<span class="sup">1,16,17</span> nguy cơ nhồi máu não thấp hơn<span class="sup">6</span> và giảm tử vong ngắn hạn và dài hạn khi dùng statin.<span class="sup">4,15,18–24</span> Tuy nhiên, cần diễn giải kết quả thận trọng do sai lệch chọn lọc và nhiễu do chỉ định trong các nghiên cứu không ngẫu nhiên này. Với sự bất định này, quyết định dùng statin ở bệnh nhân ICH phụ thuộc vào đánh giá nguy cơ biến cố thiếu máu tim mạch và mạch máu não so với ICH tái phát. Có thể khuyến khích đưa bệnh nhân vào các thử nghiệm lâm sàng ngẫu nhiên đang tiến hành về câu hỏi này. Các thử nghiệm lâm sàng thuốc hạ lipid ức chế PCSK9 (PCSK9i — proprotein convertase subtilisin/kexin type 9) đến nay không gợi ý tăng nguy cơ ICH lần đầu nhưng chưa khảo sát nguy cơ tái phát ở bệnh nhân có ICH trước đó.<span class="sup">25–27</span></p>
+<p class="np"><b class="nn">2.</b> Dùng NSAID liên quan đến tăng nguy cơ chảy máu. Nguy cơ dường như mạnh nhất với chảy máu tiêu hóa và khi dùng NSAID lâu dài. Một phân tích gộp dữ liệu từng người tham gia gồm &gt;120 000 bệnh nhân trong 280 thử nghiệm ngẫu nhiên NSAID &gt;4 tuần so với giả dược thấy tỷ lệ chảy máu tiêu hóa cao hơn &gt;2 lần với NSAID.<span class="sup">28</span> Hơn nữa, NSAID liên quan đến tăng nguy cơ biến cố mạch máu như nhồi máu cơ tim — điều quan trọng do liên quan ngày càng được nhận biết giữa ICH và biến cố mạch máu thiếu máu tương lai.<span class="sup">29</span> Ngược lại, các thử nghiệm ngẫu nhiên về dùng NSAID ngắn hạn quanh phẫu thuật nhìn chung không thấy tăng nguy cơ chảy máu.<span class="sup">30</span> Phân tích gộp các nghiên cứu quan sát thấy tăng nguy cơ đột quỵ chảy máu khi dùng diclofenac và meloxicam.<span class="sup">8</span> Một phân tích gộp lớn sau đó thấy tăng nguy cơ ICH khi dùng bất kỳ NSAID nào.<span class="sup">7</span> Một nghiên cứu nhỏ ở bệnh nhân ICH với kết cục ngắn hạn không thấy liên quan giữa dùng NSAID với kết cục và ICH tái phát, nhưng theo dõi chỉ 90 ngày.<span class="sup">31</span> Do tăng nguy cơ chảy máu và các biến cố mạch máu khác khi dùng NSAID lâu dài, bệnh nhân ICH có nguy cơ ICH tái phát và biến cố mạch máu khác cao hơn dân số chung, và có các lựa chọn an toàn hơn NSAID như acetaminophen (paracetamol) cho đa số chỉ định, không khuyến cáo dùng NSAID thường xuyên (ví dụ hằng ngày) sau ICH, dù còn thiếu dữ liệu ngẫu nhiên và dữ liệu từ người có ICH.</p>
+<div class="box kg"><div class="box-title">Khoảng trống kiến thức và hướng nghiên cứu tương lai</div><ul><li>Tác động của statin lên biến cố thiếu máu và chảy máu mới mắc dài hạn ở bệnh nhân ICH chưa chắc chắn, cũng như tác động của statin lên kết cục ngắn hạn sau ICH. Cần các nghiên cứu đang và sẽ tiến hành như thử nghiệm SATURN (dùng statin ở bệnh nhân ICH), xác định quần thể bệnh nhân có thể hưởng lợi từ dùng statin ngắn và dài hạn hoặc từ chuyển sang thuốc hạ lipid thay thế như ezetimibe, PCSK9i, hoặc các điều trị mới như acid bempedoic hoặc inclisiran. Nhìn chung, do liên quan dịch tễ giữa hồ sơ lipid và nguy cơ ICH, các đích hạ lipid ngày càng tích cực để dự phòng biến cố mạch máu thiếu máu, và các lựa chọn mới phát triển nhanh để kiểm soát lipid, cần giám sát nguy cơ ICH với các điều trị mới này.</li><li>Nghiên cứu thêm về các dấu ấn hình ảnh và sinh học có thể tinh chỉnh nguy cơ tái phát — như dấu ấn MRI của bệnh mạch máu nhỏ não, nguy cơ di truyền, HA và tương tác thuốc — sẽ hỗ trợ phân tầng nguy cơ ở bệnh nhân cần các thuốc này.</li><li>Có bằng chứng ngày càng nhiều nhưng vẫn chưa chắc chắn rằng một số thuốc thường dùng ngoài thuốc chống huyết khối có thể tăng nguy cơ ICH.</li></ul></div>
+<h3 id="h-8-1-5">8.1.5. Thay đổi lối sống</h3>
+<div class="tbl-wrap"><table class="rectbl"><caption>Khuyến cáo về thay đổi lối sống/giáo dục bệnh nhân và người chăm sóc</caption><thead><tr><th>COR</th><th>LOE</th><th>Khuyến cáo</th></tr></thead><tbody><tr class="subrow"><td colspan="3">Thay đổi lối sống</td></tr><tr><td class="cor c1">1</td><td class="loe lB">B-R</td><td>1. Ở bệnh nhân ICH tự phát, khuyến cáo chế độ ăn ít natri và/hoặc dùng muối thay thế để giảm HA và nguy cơ đột quỵ cũng như tái phát.<span class="sup">1,2</span></td></tr><tr><td class="cor c2a">2a</td><td class="loe lC">C-LD</td><td>2. Ở bệnh nhân ICH tự phát, thay đổi lối sống — gồm tập thể dục và hoạt động thể lực thường xuyên, ngừng hút thuốc, giảm uống rượu và ăn uống lành mạnh — là hợp lý để giảm HA và biến cố tim.<span class="sup">3</span></td></tr><tr><td class="cor c2a">2a</td><td class="loe lB">B-NR</td><td>3. Ở bệnh nhân ICH tự phát, tránh uống rượu là hợp lý để giảm tăng huyết áp và nguy cơ ICH tái phát.<span class="sup">4–6</span></td></tr><tr class="subrow"><td colspan="3">Giáo dục bệnh nhân và người chăm sóc</td></tr><tr><td class="cor c2a">2a</td><td class="loe lC">C-LD</td><td>4. Ở bệnh nhân ICH tự phát, giáo dục tâm lý – xã hội cho người chăm sóc là hợp lý để cải thiện sức khỏe tâm lý – xã hội của bệnh nhân và người chăm sóc, giảm sử dụng nguồn lực y tế, và tăng mức hoạt động, sự tham gia và/hoặc chất lượng sống của bệnh nhân.<span class="sup">7,8</span></td></tr><tr><td class="cor c2a">2a</td><td class="loe lC">C-LD</td><td>5. Ở bệnh nhân ICH tự phát, hỗ trợ thực hành và đào tạo người chăm sóc là hợp lý để cải thiện thăng bằng đứng, khả năng di chuyển và chất lượng sống của bệnh nhân.<span class="sup">9,10</span></td></tr><tr><td class="cor c2b">2b</td><td class="loe lC">C-LD</td><td>6. Ở bệnh nhân ICH tự phát, tập luyện có giám sát và tư vấn có thể hợp lý để tăng hoạt động thể lực và hạ HA.<span class="sup">11,12</span></td></tr></tbody></table></div>
+<h4 class="sub">Tóm lược</h4>
+<p>Tăng huyết áp không kiểm soát là yếu tố nguy cơ chính của ICH và tái phát ICH.<span class="sup">13</span> Uống rượu quá mức và dùng chất gây nghiện, ít vận động, béo phì, hút thuốc và ăn nhiều muối liên quan đến HA cao<span class="sup">14</span> và OSA,<span class="sup">15</span> bản thân OSA cũng liên quan chặt với tăng huyết áp, bệnh tim mạch và đột quỵ.<span class="sup">16,17</span> Lối sống lành mạnh — tập thể dục và hoạt động thể lực thường xuyên, ngừng hút thuốc, giảm uống rượu, tránh chất gây nghiện, giảm cân và chế độ ăn cân bằng, ít natri, lành mạnh — có thể giúp hạ HA, cải thiện OSA và giảm nguy cơ ICH.<span class="sup">15,18</span> Thay đổi lối sống lành mạnh cần là phần không thể thiếu trong kiểm soát HA và OSA để giảm nguy cơ đột quỵ. Bệnh nhân và người chăm sóc cần được giáo dục về tầm quan trọng của những thay đổi này trong lối sống của mỗi người cho cả dự phòng ICH nguyên phát và thứ phát, và sức khỏe chung. Điều này đòi hỏi đào tạo thực hành cho người chăm sóc và cung cấp hỗ trợ đầy đủ. Việc dùng các công nghệ theo dõi di động đeo trên người đang phát triển nhanh và có thể giúp bệnh nhân và người chăm sóc theo dõi hoạt động thể lực và thay đổi lối sống.</p>
+<h4 class="sub">Diễn giải theo từng khuyến cáo</h4>
+<p class="np"><b class="nn">1.</b> Khuyến cáo của Tổ chức Y tế Thế giới về lượng natri ăn vào là &lt;2 g/ngày. Tuy nhiên, hàm lượng natri trong thực phẩm chế biến tăng đều đặn, hạn chế việc tuân thủ khuyến cáo này. Giảm lượng natri (muối ăn) hoặc thay thế muối quan trọng để giảm HA và các biến chứng tim mạch liên quan. Trong thử nghiệm DASH (chế độ ăn ngăn chặn tăng huyết áp), có tác động phụ thuộc liều của giảm natri lên HA và mức giảm lớn nhất khi lượng natri &lt;50 mmol/ngày.<span class="sup">1</span> Một phân tích phân nhóm định trước gồm 15 249 bệnh nhân Trung Quốc có tiền sử đột quỵ tham gia Nghiên cứu Muối thay thế và Đột quỵ — kiểm định tác động của giáo dục giảm natri và thay muối ăn bằng muối kali chứa 25% kali chloride so với muối thường — cho thấy dùng muối thay thế giảm có ý nghĩa HA và nguy cơ đột quỵ tái phát, với tác động lớn lên đột quỵ chảy máu và tử vong.<span class="sup">2</span></p>
+<p class="np"><b class="nn">2.</b> Lối sống lành mạnh — gồm hoạt động thể lực, ngừng hút thuốc và chất gây nghiện, giảm uống rượu, chế độ ăn cân bằng ít natri và giảm cân — có nhiều tác động tích cực và có thể hạ HA và nguy cơ đột quỵ kể cả ICH.<span class="sup">3,18</span> Các nghiên cứu di truyền thấy hút thuốc, chỉ số khối cơ thể (BMI) và tỷ lệ vòng eo/vòng hông liên quan đến tăng nguy cơ đột quỵ, kể cả ICH.<span class="sup">19</span> Các nghiên cứu quan sát cho thấy vòng eo (hiệu chỉnh theo BMI) liên quan thuận với ICH.<span class="sup">20</span> Hoạt động thể lực liên quan nghịch với mọi thể đột quỵ và dường như có quan hệ hình chữ U giữa hoạt động thể lực và ICH.<span class="sup">21</span> Ngừng hút thuốc liên quan đến giảm nguy cơ đột quỵ nói chung.<span class="sup">22</span> Khuyến cáo chế độ ăn cân bằng lành mạnh gồm tăng cá giàu acid béo omega-3 chuỗi dài, nhiều loại rau và trái cây, ngũ cốc nguyên hạt, cùng giảm thịt đỏ, giảm muối và đường bổ sung, và ưu tiên thực phẩm ít chế biến.<span class="sup">23</span> Ăn nhiều đậu phộng hơn và chế độ ăn thực vật lành mạnh liên quan đến giảm nguy cơ đột quỵ nói chung (nhồi máu và chảy máu), đặc biệt nhồi máu não, và bệnh tim mạch.<span class="sup">24–26</span> Một phân tích gộp các can thiệp hành vi dự phòng thứ phát đa thành phần cho thấy lợi ích giảm HA, vòng eo và biến cố tim, dù không giảm TIA/đột quỵ tái phát.<span class="sup">3</span></p>
+<p class="np"><b class="nn">3.</b> Uống nhiều rượu có thể làm HA tăng từng đợt, đặc biệt không tốt cho người đã bị ICH.<span class="sup">4,5</span> Ở người uống hơn 2 ly mỗi ngày, giảm lượng rượu hạ HA theo kiểu phụ thuộc liều; giảm một nửa có tác động lớn nhất.<span class="sup">6</span> Một nghiên cứu ngẫu nhiên Mendel khảo sát quan hệ nhân quả giữa mức uống rượu và các đặc điểm tim mạch – chuyển hóa trong UK Biobank thấy thêm 1 ly rượu mỗi ngày liên quan đến HATT cao hơn và tăng nguy cơ đột quỵ chảy máu, bệnh tim mạch và tử vong mọi nguyên nhân.<span class="sup">27</span> Các nghiên cứu dựa trên quần thể cho thấy uống ≥100 mL rượu/tuần trong ≥2 năm làm tăng nguy cơ đột quỵ, chủ yếu ICH, ở người trẻ tuổi<span class="sup">28</span> và cả uống rượu mạn tính lẫn uống say từng đợt đều liên quan đến tăng nguy cơ ICH và tử vong liên quan.<span class="sup">29</span> Nguy cơ đột quỵ chảy máu cao hơn ở người mang kiểu gen chuyển hóa rượu alcohol dehydrogenase 1B và uống ≥150 mL/tuần.<span class="sup">30</span> Một nghiên cứu ở cựu chiến binh Hoa Kỳ thấy uống rượu mức vừa 1–2 ly mỗi ngày liên quan đến nguy cơ nhồi máu não thấp hơn nhưng nguy cơ đột quỵ chảy máu cao hơn không có ý nghĩa thống kê.<span class="sup">31</span></p>
+<p class="np"><b class="nn">4.</b> Giáo dục tâm lý – xã hội cho người chăm sóc người sống sót sau đột quỵ nhằm trang bị kỹ năng giải quyết vấn đề, chăm sóc và đối phó căng thẳng có ảnh hưởng tích cực lên sức khỏe tâm lý – xã hội của người chăm sóc và giảm sử dụng nguồn lực y tế của người sống sót sau đột quỵ.<span class="sup">8</span> Các can thiệp tâm lý – xã hội cũng giảm triệu chứng trầm cảm ở người sống sót và người chăm sóc, với bằng chứng hạn chế rằng các can thiệp này giảm triệu chứng lo âu và cải thiện chất lượng sống, khả năng đối phó của người sống sót và người chăm sóc.<span class="sup">7</span> Một can thiệp hướng đến người chăm sóc do nhà tâm lý nghiên cứu thực hiện trong 6 buổi có cấu trúc, mỗi buổi 2 giờ, kết hợp giáo dục về tác động sinh học, tâm lý và xã hội của đột quỵ với các chiến lược và kỹ thuật tập trung vào thích nghi với đột quỵ và việc chăm sóc, được người chăm sóc chấp nhận và có thể thực hiện theo nhóm hoặc một–một.<span class="sup">32</span></p>
+<p class="np"><b class="nn">5.</b> Hỗ trợ thực hành cho người chăm sóc (như cách đi cùng bệnh nhân an toàn) và đào tạo (như cách thực hiện một số bài tập) là hợp lý và có thể giúp thực hiện một số bài tập phục hồi chức năng tại nhà khả thi. Một phân tích gộp 6 RCT thấy bằng chứng chất lượng thấp–trung bình rằng các bài tập do người chăm sóc hướng dẫn có thể cải thiện thăng bằng đứng, khả năng di chuyển, chất lượng sống, hồi phục chung và quãng đường đi bộ 6 phút ở bệnh nhân đột quỵ khi thêm vào chăm sóc thông thường mà không tăng gánh nặng người chăm sóc.<span class="sup">9</span> Hỗ trợ đồng đẳng do điều dưỡng dẫn dắt cải thiện tham gia xã hội, cảm nhận hỗ trợ xã hội và sự tự tin; giảm căng thẳng tâm lý; và cải thiện chất lượng sống ở người sống sót sau đột quỵ.<span class="sup">10</span> Dùng can thiệp chăm sóc phối hợp đa thành phần — gồm thăm nhà của nhân viên y tế cộng đồng, thăm qua điện thoại và tài liệu giáo dục phù hợp văn hóa, ngôn ngữ — giúp cải thiện nhiều hơn lượng muối ăn vào do bệnh nhân tự báo cáo, nhưng không ảnh hưởng HA, chế độ ăn, mức hoạt động thể lực, BMI, tình trạng hút thuốc, hemoglobin A1c hay nồng độ lipoprotein.<span class="sup">33</span></p>
+<p class="np"><b class="nn">6.</b> Thay đổi lối sống, đặc biệt tăng hoạt động thể lực, có thể giúp hạ HA.<span class="sup">12,18</span> Các buổi tập luyện và tư vấn có giám sát với thông điệp "ngồi ít hơn và vận động nhiều hơn" giảm thời gian ngồi trung bình 30 ± 50,6 phút và tăng thời gian đứng và bước đi. Các hoạt động này khả thi với nhiều bệnh nhân sau đột quỵ.<span class="sup">11</span></p>
+<div class="box kg"><div class="box-title">Khoảng trống kiến thức và hướng nghiên cứu tương lai</div><ul><li>Thiếu dữ liệu về lợi ích của thay đổi lối sống ở quần thể ICH, liệu can thiệp cá thể hóa hay chuẩn hóa có lợi hơn, và liệu tác động của thay đổi lối sống có khác nhau theo thể/vị trí ICH hay không.</li><li>Liên quan giữa OSA và điều trị OSA với kết cục của bệnh nhân ICH và nguy cơ ICH tái phát cần nghiên cứu thêm. Tương tự, cần khảo sát tác động của giảm cân bằng thuốc so với thay đổi lối sống lên mức độ nặng OSA và kết cục chức năng/thần kinh và nhận thức ở bệnh nhân ICH.</li><li>Chiến lược tối ưu để đào tạo và giáo dục bệnh nhân, người chăm sóc sau ICH cần nghiên cứu thêm. Việc dùng công nghệ đeo trên người để hỗ trợ bệnh nhân, người chăm sóc và bảo đảm tăng hoạt động thể lực bền vững sau ICH cũng cần nghiên cứu thêm.</li><li>Giá trị của huấn luyện viên lối sống hướng dẫn bệnh nhân và người chăm sóc sau ICH cần được khảo sát.</li><li>Việc dùng hệ thống chỉ thị trước để xác định mong muốn trong trường hợp ICH tái phát hoặc biến cố lớn khác cần được nghiên cứu.</li><li>Với bối cảnh xã hội – pháp lý thay đổi quanh việc sử dụng cần sa, cần đánh giá nghiêm ngặt tác động của sử dụng cần sa (liều và tần suất) lên nguy cơ và kết cục đột quỵ.</li><li>Cần lồng ghép đa chuyên ngành giữa hồi phục và nghiên cứu đột quỵ với các tổ chức hỗ trợ đột quỵ dựa vào cộng đồng.</li><li>Cần nghiên cứu thêm về tác động của các đặc điểm văn hóa cụ thể (thực hành tôn giáo, ngày lễ, tương tác gia đình và sự gần gũi với bạn đời) lên chất lượng sống và tái hòa nhập cộng đồng sau đột quỵ.</li></ul></div>
+<div class="box kg"><div class="box-title">Phần cuối văn bản gốc</div><ul><li>Văn bản gốc kết thúc bằng danh sách Ủy ban Giám sát Tuyên bố Khoa học của Hội đồng Đột quỵ AHA/ASA (Chủ tịch Nerissa U. Ko), lãnh đạo và nhân viên AHA, thông tin bài báo (ARTICLE INFORMATION), phụ lục công bố quan hệ công nghiệp của Nhóm biên soạn và phản biện viên, và danh mục tài liệu tham khảo theo từng mục — không chép lại ở đây.</li></ul></div>
+    <hr class="sect">
+    <div class="navparts"><a href="aha-asa-2026-xhn-tu-phat-index.html">☰ Mục lục chung</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan1.html">Phần 1</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan2.html">Phần 2</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan3.html">Phần 3</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan4.html">Phần 4</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan5.html">Phần 5</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan6.html">Phần 6</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan7.html">Phần 7</a><a class="cur" href="aha-asa-2026-xhn-tu-phat-phan8.html">Phần 8</a><a class="" href="aha-asa-2026-xhn-tu-phat-so-do.html">📊 Sơ đồ tóm tắt</a></div>
+    <p style="font-size:12.5px; color:var(--ink-2);">Nguồn: Ziai WC, et al. 2026 Guideline for the Management of Spontaneous Intracerebral Hemorrhage: A Guideline From the American Heart Association/American Stroke Association. Stroke. 2026. DOI: 10.1161/STR.0000000000000541. Bản gốc có danh mục tài liệu tham khảo đầy đủ theo từng mục (số chỉ mục trên đầu dòng giữ nguyên theo bản gốc), phụ lục công bố quan hệ công nghiệp và dữ liệu bổ sung trực tuyến — không chép lại ở đây.</p>
+</main>
+</div>
+
+<div id="hlbtn">Đánh dấu</div>
+
+<script>
+(function(){
+  const content = document.getElementById('content');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const progress = document.getElementById('progress');
+  const readpct = document.getElementById('readpct');
+  const tocEl = document.getElementById('toc');
+  const hlbtn = document.getElementById('hlbtn');
+  const hlcount = document.getElementById('hlcount');
+  const clearHlBtn = document.getElementById('clearHl');
+  const STORAGE_KEY = 'aha26xhn_p8_hl_v1';
+
+  menuBtn.addEventListener('click', ()=>{ sidebar.classList.add('open'); overlay.classList.add('show'); });
+  overlay.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+
+  const headings = Array.from(content.querySelectorAll('h2, h3'));
+  const links = [];
+  headings.forEach(h=>{
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#'+h.id;
+    a.textContent = h.textContent;
+    a.className = h.tagName === 'H2' ? 'lvl2' : 'lvl3';
+    a.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+    li.appendChild(a);
+    tocEl.appendChild(li);
+    links.push({id:h.id, el:a});
+  });
+
+  function onScroll(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop/docHeight)*100)) : 0;
+    progress.style.width = pct + '%';
+    readpct.textContent = 'Đã đọc: ' + pct + '%';
+    let currentId = links[0] ? links[0].id : null;
+    for (const h of headings){
+      const rect = h.getBoundingClientRect();
+      if (rect.top - 90 <= 0) currentId = h.id;
+    }
+    links.forEach(l=> l.el.classList.toggle('active', l.id === currentId));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const blocks = Array.from(content.querySelectorAll('p, li, td'));
+  blocks.forEach((el, i)=>{ el.setAttribute('data-hid', 'b'+i); });
+
+  function getTextOffset(container, node, offset){
+    let total = 0; let found = false;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while(n = walker.nextNode()){
+      if (n === node){ total += offset; found = true; break; }
+      total += n.textContent.length;
+    }
+    return found ? total : null;
+  }
+
+  function wrapRange(container, start, end, hlid){
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let pos = 0; let n; const toWrap = [];
+    while(n = walker.nextNode()){
+      const len = n.textContent.length;
+      const nStart = pos, nEnd = pos+len;
+      if (nEnd > start && nStart < end){
+        const wStart = Math.max(0, start-nStart);
+        const wEnd = Math.min(len, end-nStart);
+        toWrap.push({node:n, wStart, wEnd});
+      }
+      pos += len;
+      if (pos >= end) break;
+    }
+    toWrap.reverse().forEach(({node, wStart, wEnd})=>{
+      const range = document.createRange();
+      range.setStart(node, wStart);
+      range.setEnd(node, wEnd);
+      const mark = document.createElement('mark');
+      mark.className = 'hl';
+      mark.setAttribute('data-hlid', hlid);
+      mark.title = 'Bấm để xoá highlight';
+      try{ range.surroundContents(mark); }catch(e){}
+    });
+  }
+
+  function loadHighlights(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list.forEach(item=>{
+      const container = content.querySelector('[data-hid="'+item.bid+'"]');
+      if (container) wrapRange(container, item.start, item.end, item.id);
+    });
+    updateHlCount();
+  }
+
+  function saveHighlight(bid, start, end, text){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    list.push({id, bid, start, end, text});
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateHlCount();
+  }
+
+  function removeHighlight(hlid){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list = list.filter(x=>x.id !== hlid);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    document.querySelectorAll('mark.hl[data-hlid="'+hlid+'"]').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  }
+
+  function updateHlCount(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    hlcount.textContent = list.length + ' đoạn đã highlight';
+  }
+
+  content.addEventListener('click', (e)=>{
+    if (e.target.tagName === 'MARK' && e.target.classList.contains('hl')){
+      const hlid = e.target.getAttribute('data-hlid');
+      if (confirm('Xoá highlight này?')) removeHighlight(hlid);
+    }
+  });
+
+  clearHlBtn.addEventListener('click', ()=>{
+    if (!confirm('Xoá toàn bộ highlight đã lưu?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('mark.hl').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  });
+
+  let pendingSelection = null;
+  document.addEventListener('mouseup', (e)=>{
+    if (e.target === hlbtn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0){ hlbtn.style.display='none'; return; }
+    const range = sel.getRangeAt(0);
+    const container = range.commonAncestorContainer;
+    const el = container.nodeType === 1 ? container : container.parentElement;
+    const block = el.closest ? el.closest('[data-hid]') : null;
+    if (!block || !content.contains(block)){ hlbtn.style.display='none'; return; }
+    const start = getTextOffset(block, range.startContainer, range.startOffset);
+    const end = getTextOffset(block, range.endContainer, range.endOffset);
+    if (start === null || end === null || end <= start){ hlbtn.style.display='none'; return; }
+    pendingSelection = { bid: block.getAttribute('data-hid'), start, end, text: sel.toString() };
+    const rect = range.getBoundingClientRect();
+    hlbtn.style.left = (window.scrollX + rect.left + rect.width/2 - 34) + 'px';
+    hlbtn.style.top = (window.scrollY + rect.top - 38) + 'px';
+    hlbtn.style.display = 'block';
+  });
+
+  hlbtn.addEventListener('mousedown', (e)=> e.preventDefault());
+  hlbtn.addEventListener('click', ()=>{
+    if (!pendingSelection) return;
+    const { bid, start, end } = pendingSelection;
+    const container = content.querySelector('[data-hid="'+bid+'"]');
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    if (container) wrapRange(container, start, end, id);
+    saveHighlight(bid, start, end, pendingSelection.text);
+    window.getSelection().removeAllRanges();
+    hlbtn.style.display = 'none';
+    pendingSelection = null;
+  });
+
+  document.addEventListener('mousedown', (e)=>{
+    if (e.target !== hlbtn) hlbtn.style.display = 'none';
+  });
+
+  loadHighlights();
+})();
+</script>
+</body>
+</html>

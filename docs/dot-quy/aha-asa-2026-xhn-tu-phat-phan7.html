@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AHA/ASA 2026 — Xử trí xuất huyết não tự phát (Phần 7/8): Chương 6–7: Tiên lượng, mục tiêu chăm sóc, phục hồi chức năng và biến chứng thần kinh – hành vi</title>
+<style>
+  :root{
+    --bg:#FAFAF7; --surface:#FFFFFF; --ink:#211F1B; --ink-2:#6B6862;
+    --border:#E4E1D8; --accent:#A23B3B; --accent-ink:#5E1A1A; --accent-bg:#F8ECEA;
+    --warn-bg:#FBEFE0; --warn-ink:#6B3E06; --warn-border:#EBCE9C;
+    --hl:#FFE58A;
+    --serif:"Source Serif 4","Iowan Old Style",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --sidebar-w:290px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.7; font-size:16px;}
+  a{color:var(--accent-ink);}
+  #progress{position:fixed; top:0; left:0; height:3px; background:var(--accent); width:0%; z-index:100; transition:width .1s linear;}
+  #topbar{display:none; position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 14px; align-items:center; gap:10px;}
+  #topbar button{background:none; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:14px; color:var(--ink); cursor:pointer;}
+  #topbar .ttl{font-family:var(--serif); font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .layout{display:flex; max-width:1180px; margin:0 auto;}
+  #sidebar{width:var(--sidebar-w); flex-shrink:0; position:sticky; top:0; align-self:flex-start; height:100vh; overflow-y:auto; padding:28px 18px 40px 28px; border-right:1px solid var(--border);}
+  #sidebar .eyebrow{font-size:11px; letter-spacing:.03em; color:var(--accent-ink); font-weight:600; margin-bottom:6px;}
+  #sidebar .doc-title{font-family:var(--serif); font-size:16.5px; font-weight:600; line-height:1.35; margin-bottom:14px;}
+  #readpct{font-size:12px; color:var(--ink-2); margin-bottom:18px;}
+  #toc{list-style:none; margin:0; padding:0; font-size:13.5px;}
+  #toc li{margin:0;}
+  #toc a{display:block; padding:6px 8px; border-radius:6px; color:var(--ink-2); text-decoration:none; border-left:2px solid transparent;}
+  #toc a.lvl2{font-weight:600; color:var(--ink); margin-top:6px;}
+  #toc a.lvl3{padding-left:20px; font-size:13px;}
+  #toc a:hover{background:var(--accent-bg);}
+  #toc a.active{border-left:2px solid var(--accent); color:var(--accent-ink); background:var(--accent-bg); font-weight:600;}
+  #sidebar-foot{margin-top:22px; padding-top:14px; border-top:1px solid var(--border);}
+  #sidebar-foot button{width:100%; background:none; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:12.5px; color:var(--ink-2); cursor:pointer;}
+  #sidebar-foot button:hover{border-color:var(--accent); color:var(--accent-ink);}
+  #hlcount{font-size:12px; color:var(--ink-2); margin-bottom:8px;}
+  main{flex:1; min-width:0; padding:44px 48px 120px; max-width:780px;}
+  .kicker{display:inline-block; background:var(--accent); color:#fff; font-size:11.5px; letter-spacing:.06em; font-weight:600; padding:4px 10px; border-radius:4px; margin-bottom:16px;}
+  h1{font-family:var(--serif); font-size:32px; line-height:1.22; font-weight:600; margin:0 0 10px;}
+  .byline{color:var(--ink-2); font-size:14px; margin-bottom:4px;}
+  .cite{color:var(--ink-2); font-size:12.5px; margin-bottom:30px; border-bottom:1px solid var(--border); padding-bottom:26px;}
+  h2{font-family:var(--serif); font-size:23px; font-weight:600; margin:44px 0 14px; scroll-margin-top:20px;}
+  h3{font-family:var(--serif); font-size:18.5px; font-weight:600; margin:30px 0 10px; scroll-margin-top:20px;}
+  p{margin:0 0 16px;}
+  .sup{font-size:11px; vertical-align:super; color:var(--accent-ink);}
+  strong{font-weight:600;}
+  .box{background:var(--accent-bg); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:20px 0;}
+  .box .box-title{font-weight:600; color:var(--accent-ink); font-size:13px; letter-spacing:.02em; margin-bottom:8px;}
+  .box ul{margin:0; padding-left:20px;}
+  .box li{margin-bottom:6px;}
+  .rec{background:#F1EFE6; border-left:3px solid var(--accent); border-radius:6px; padding:12px 16px; margin:14px 0; font-size:14.5px;}
+  .rec .num{font-weight:700; color:var(--accent-ink);}
+  .grade{display:inline-block; font-weight:700; font-size:11.5px; background:var(--accent); color:#fff; border-radius:4px; padding:1px 6px; margin-left:4px;}
+  .warn{background:var(--warn-bg); border:1px solid var(--warn-border); border-radius:10px; padding:16px 20px; margin:20px 0; color:var(--warn-ink); font-size:14.5px;}
+  table{width:100%; border-collapse:collapse; margin:18px 0 26px; font-size:13.5px;}
+  caption{caption-side:top; text-align:left; font-weight:600; font-size:13.5px; margin-bottom:8px; color:var(--ink);}
+  th,td{border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#F1EFE6; font-weight:600;}
+  tr:nth-child(even) td{background:#FCFCFA;}
+  .tbl-wrap{overflow-x:auto;}
+  ul,ol{padding-left:22px;}
+  li{margin-bottom:6px;}
+  .fig-caption{font-size:13px; color:var(--ink-2); font-style:italic; margin-top:8px;}
+  hr.sect{border:none; border-top:1px solid var(--border); margin:36px 0;}
+  mark.hl{background:var(--hl); padding:0 1px; border-radius:2px; cursor:pointer;}
+  #hlbtn{position:absolute; display:none; z-index:80; background:var(--ink); color:#fff; font-size:12.5px; padding:7px 12px; border-radius:6px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); user-select:none;}
+  #hlbtn:hover{background:#000;}
+  @media (max-width:880px){
+    #topbar{display:flex;}
+    .layout{flex-direction:column;}
+    #sidebar{position:fixed; top:0; left:0; height:100%; z-index:70; background:var(--surface); width:82vw; max-width:320px; transform:translateX(-100%); transition:transform .22s ease; box-shadow:8px 0 30px rgba(0,0,0,.12);}
+    #sidebar.open{transform:translateX(0);}
+    #overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:65;}
+    #overlay.show{display:block;}
+    main{padding:28px 20px 100px; max-width:100%;}
+    h1{font-size:25px;}
+  }
+
+  h4.sub{font-family:var(--serif); font-style:italic; color:var(--accent-ink); font-size:16.5px; margin:22px 0 8px;}
+  p.np{padding-left:26px; text-indent:-26px;} p.np b.nn{display:inline-block; width:26px; text-indent:0; color:var(--accent-ink);}
+  table.rectbl caption{background:var(--accent); color:#fff; padding:8px 10px; border-radius:6px 6px 0 0; margin:0;}
+  table.rectbl td.cor, table.rectbl td.loe{text-align:center; vertical-align:middle; font-weight:700; white-space:nowrap; width:62px;}
+  table.rectbl tr:nth-child(even) td.cor, table.rectbl tr:nth-child(even) td.loe{}
+  td.c1{background:#7DC48F !important;} td.c2a{background:#FDD86B !important;} td.c2b{background:#F6A85A !important;}
+  td.c3nb{background:#F08080 !important;} td.c3h{background:#B22222 !important; color:#fff;}
+  td.lA{background:#0B5A8A !important; color:#fff;} td.lB{background:#6B9AC4 !important; color:#fff;} td.lC{background:#C7DAEE !important;}
+  tr.subrow td{background:#EDEBE3 !important; font-weight:600; font-style:italic;}
+  tr.noterow td{background:#FAFAF7 !important; font-size:12.5px; color:var(--ink-2);}
+  .box.kg{background:#F4F3EE;}
+  .navparts{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 26px;}
+  .navparts a{font-size:12.5px; text-decoration:none; border:1px solid var(--border); border-radius:20px; padding:4px 11px; color:var(--ink-2); background:var(--surface);}
+  .navparts a.cur{background:var(--accent); color:#fff; border-color:var(--accent);}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="topbar"><button id="menuBtn" aria-label="Mục lục">☰ Mục lục</button><div class="ttl">Xuất huyết não AHA/ASA 2026 · Phần 7/8</div></div>
+<div id="overlay"></div>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="eyebrow">GUIDELINE AHA/ASA 2026 · STROKE · DOI 10.1161/STR.0000000000000541</div>
+    <div class="doc-title">Xử trí xuất huyết não tự phát — Phần 7/8</div>
+    <div id="readpct">Đã đọc: 0%</div>
+    <ul id="toc"></ul>
+    <div id="sidebar-foot">
+      <div id="hlcount">0 đoạn đã highlight</div>
+      <button id="clearHl">Xoá tất cả highlight</button>
+    </div>
+  </aside>
+
+  <main id="content">
+    <span class="kicker">PHẦN 7/8 · CHƯƠNG 6–7</span>
+    <h1>Chương 6–7: Tiên lượng, mục tiêu chăm sóc, phục hồi chức năng và biến chứng thần kinh – hành vi</h1>
+    <div class="byline">Ziai WC và cộng sự — Hội Tim mạch Hoa Kỳ/Hội Đột quỵ Hoa Kỳ (American Heart Association/American Stroke Association)</div>
+    <div class="cite">2026 Guideline for the Management of Spontaneous Intracerebral Hemorrhage: A Guideline From the American Heart Association/American Stroke Association. <i>Stroke</i>. 2026. DOI: 10.1161/STR.0000000000000541. Bản dịch tham khảo phục vụ học tập lâm sàng — không thay thế bản gốc.</div>
+    <div class="navparts"><a href="aha-asa-2026-xhn-tu-phat-index.html">☰ Mục lục chung</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan1.html">Phần 1</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan2.html">Phần 2</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan3.html">Phần 3</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan4.html">Phần 4</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan5.html">Phần 5</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan6.html">Phần 6</a><a class="cur" href="aha-asa-2026-xhn-tu-phat-phan7.html">Phần 7</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan8.html">Phần 8</a><a class="" href="aha-asa-2026-xhn-tu-phat-so-do.html">📊 Sơ đồ tóm tắt</a></div>
+<h2 id="h-6">6. Dự báo kết cục và mục tiêu chăm sóc</h2>
+<h3 id="h-6-1">6.1. Dự báo kết cục</h3>
+<div class="tbl-wrap"><table class="rectbl"><caption>Khuyến cáo về dự báo kết cục</caption><thead><tr><th>COR</th><th>LOE</th><th>Khuyến cáo</th></tr></thead><tbody><tr><td class="cor c1">1</td><td class="loe lB">B-NR</td><td>1. Ở bệnh nhân ICH tự phát, khuyến cáo đánh giá mức độ nặng tổng thể của xuất huyết bằng một thang đo ban đầu như một phần của đánh giá ban đầu, để cung cấp số đo tổng thể về mức độ nặng lâm sàng.<span class="sup">1–3</span></td></tr><tr><td class="cor c2b">2b</td><td class="loe lB">B-NR</td><td>2. Ở bệnh nhân ICH tự phát, thang điểm mức độ nặng ban đầu có thể hợp lý để cung cấp khung chung cho trao đổi với người bệnh và người chăm sóc.<span class="sup">1,3</span></td></tr><tr><td class="cor c2a">2a</td><td class="loe lB">B-NR</td><td>3. Ở bệnh nhân ICH tự phát, hợp lý khi cân nhắc các khía cạnh ngoài thang điểm mức độ nặng ICH ban đầu (ví dụ đáp ứng điều trị, quỹ đạo hồi phục qua đánh giá lặp lại theo thời gian, dấu ấn sinh học hình ảnh và lâm sàng, mức độ suy yếu và bệnh đồng mắc) khi đánh giá tiên lượng, do kết cục dài hạn còn bất định trong giai đoạn đầu.<span class="sup">4–10</span></td></tr><tr><td class="cor c3nb">3: Không lợi ích</td><td class="loe lB">B-NR</td><td>4. Ở bệnh nhân ICH tự phát, không nên dùng thang điểm mức độ nặng ban đầu làm cơ sở duy nhất để dự báo tiên lượng từng cá nhân hoặc hạn chế điều trị duy trì sự sống.<span class="sup">11,12</span></td></tr></tbody></table></div>
+<h4 class="sub">Tóm lược</h4>
+<p>Trong 2 thập kỷ qua, các thang đo mức độ nặng ICH ban đầu đã được xây dựng và kiểm định. Các thang như điểm ICH và điểm NIHSS là cách chấp nhận được để phân độ mức độ nặng lâm sàng ICH và đã được thẩm định ở nhiều đoàn hệ độc lập với nhiều đặc điểm bệnh nhân và ICH khác nhau. Ngày càng được thừa nhận rằng nỗ lực tiên lượng chính xác kết cục dài hạn sớm sau ICH vốn dĩ bất định ở đa số bệnh nhân. Thang điểm mức độ nặng ban đầu (thường có được khi đánh giá thần kinh ban đầu) cần được bổ sung bằng các thông số khác và đánh giá bệnh nhân lặp lại.</p>
+<div class="box"><div class="box-title">Ghi chú: điểm ICH (Hemphill 2001) — bổ sung của người dịch từ y văn gốc, không nằm trong văn bản guideline</div><ul>
+<li>GCS 3–4: 2 điểm; GCS 5–12: 1 điểm; GCS 13–15: 0 điểm.</li>
+<li>Thể tích ICH ≥30 mL: 1 điểm.</li>
+<li>Có IVH: 1 điểm.</li>
+<li>Vị trí dưới lều: 1 điểm.</li>
+<li>Tuổi ≥80: 1 điểm.</li>
+<li>Tổng 0–6 điểm; tử vong 30 ngày trong nghiên cứu gốc tăng dần theo điểm (0 điểm: 0%; 5 điểm: 100%). Theo khuyến cáo 4 ở trên, không dùng điểm này làm cơ sở duy nhất để tiên lượng cá thể hay hạn chế điều trị.</li>
+</ul></div>
+<h4 class="sub">Diễn giải theo từng khuyến cáo</h4>
+<p class="np"><b class="nn">1.</b> Nhiều thang đo mức độ nặng ICH ban đầu đã được xây dựng và kiểm định ở các quần thể độc lập. Nổi bật nhất là điểm ICH, dù các phiên bản cải biên của điểm ICH gốc<span class="sup">1,3</span> và các thang điểm khác cũng đã được xây dựng.<span class="sup">2</span> Điểm max-ICH được xây dựng đặc biệt để giảm thiểu nhiễu do hạn chế chăm sóc sớm và đã được thẩm định là vượt trội điểm ICH về kết cục chức năng dài hạn ở bệnh nhân ICH không bị hạn chế chăm sóc sớm.<span class="sup">13,14</span> Các thang điểm mức độ nặng ban đầu dành riêng cho ICH gồm, và chỉ giới hạn ở, thông tin có sẵn lúc đánh giá bệnh nhân ban đầu. Đa số thang điểm gồm một số ít thông số, kết hợp đặc điểm bệnh nhân (như tuổi), khối máu tụ (như thể tích, vị trí giải phẫu) và thiếu sót lâm sàng (như điểm GCS hoặc NIHSS). Trong tổn thương thần kinh cấp và bệnh nặng, đánh giá sớm mức độ nặng giúp phân tầng nguy cơ bệnh nhân. Phân tầng nguy cơ này hữu ích cho các chỉ số chất lượng chăm sóc và chọn bệnh nhân vào thử nghiệm lâm sàng.</p>
+<p class="np"><b class="nn">2.</b> Nhiều phân tích gộp hệ thống đã định lượng giá trị của điểm ICH trong phân tầng ban đầu bệnh nhân theo nguy cơ tử vong và kết cục chức năng.<span class="sup">1,3</span> Dữ liệu này cho thấy các thang điểm mức độ nặng ban đầu đã xác lập có hiệu năng tốt và tiềm năng dùng trong đánh giá ban đầu mức độ nặng bệnh, hiệu chỉnh các chỉ số chất lượng, và làm khung chung cho trao đổi giữa bác sĩ với bệnh nhân và gia đình. Tuy nhiên, chúng không nhằm dự báo chính xác kết cục bệnh nhân, và điều này cần được thừa nhận khi trao đổi với bệnh nhân và người chăm sóc. Thang điểm tiên lượng ban đầu thường được tính trong 24 giờ đầu, dù thời điểm tối ưu chưa được nghiên cứu kỹ.</p>
+<p class="np"><b class="nn">3.</b> Nhiều nghiên cứu đã xác định nhiều đặc điểm bệnh nhân không có trong đa số thang điểm mức độ nặng ban đầu nhưng có thể liên quan hoặc bị ảnh hưởng bởi nguy cơ tử vong hoặc tàn phế sau ICH. Các đặc điểm này gồm đặc điểm có từ trước như sa sút trí tuệ, suy yếu (frailty) và các bệnh đồng mắc khác như ung thư, tổn thương thận mới hoặc có từ trước, và bệnh tim mạch.<span class="sup">5,10,15,16</span> Hơn nữa, nhiều dấu ấn sinh học từ hình ảnh thần kinh ngoài thể tích, vị trí khối máu tụ và spot sign, và từ huyết thanh ngoài sinh hóa máu chuẩn, có thể cung cấp thông tin tinh tế hơn về mức độ nặng bệnh và tiềm năng hồi phục.<span class="sup">4,6,7</span> Cuối cùng, và có lẽ quan trọng nhất, do sự bất định vốn có của tiên lượng sớm về kết cục dài hạn, đánh giá lặp lại tình trạng bệnh nhân theo thời gian thường cung cấp thông tin quan trọng về đáp ứng điều trị và quỹ đạo hồi phục mà không thể đánh giá đúng lúc đánh giá bệnh nhân ban đầu.<span class="sup">8,9,17</span></p>
+<p class="np"><b class="nn">4.</b> Cần lưu ý nhiều phân tích bổ sung và các khuyến cáo hướng dẫn tương tự nêu bật hạn chế tiềm tàng của việc lạm dụng thang điểm mức độ nặng ban đầu để dự báo tử vong sớm và kết cục dài hạn, đặc biệt với bệnh có tử vong cao và bất định tiên lượng vốn có như ICH.<span class="sup">11</span> Nhiều phân tích dựa trên bộ dữ liệu thực tế, trong đó quyết định xử trí dựa trên tiên lượng được hình thành. Trong chừng mực tiên lượng được định hướng bởi thang điểm mức độ nặng và tiên lượng đó ảnh hưởng quyết định xử trí, tồn tại khả năng "lời tiên tri tự ứng nghiệm". Trong 1 phân tích như vậy,<span class="sup">12</span> hiệu năng mô hình tiên lượng ICH bị thay đổi khi phân tầng đối tượng theo tình trạng DNAR sớm. Tương tự, một phân tích tiến cứu khác thấy nhận định chủ quan của bác sĩ có thể tương quan chặt hơn với kết cục lâm sàng tháng thứ 3 so với các thang điểm hiện có.<span class="sup">11</span></p>
+<div class="box kg"><div class="box-title">Khoảng trống kiến thức và hướng nghiên cứu tương lai</div><ul><li>Việc ứng dụng các dấu ấn sinh học ban đầu khác (dựa trên hình ảnh, dịch thể hoặc điện sinh lý) vào dự báo kết cục tiếp tục được làm rõ. Cần nghiên cứu thêm về giá trị và thực hành tốt nhất khi dùng thang điểm mức độ nặng và các chỉ số khác cho trao đổi với bệnh nhân/người chăm sóc và ra quyết định chung.</li><li>Vai trò của thang điểm mức độ nặng ban đầu trong hiệu chỉnh các chỉ số chất lượng chăm sóc ICH ở cấp bệnh viện và hệ thống chưa rõ và cần nghiên cứu thêm.</li><li>Việc dùng thang điểm mức độ nặng ban đầu để phân tầng cho quyết định chăm sóc hoặc xếp vào tầng thử nghiệm lâm sàng cần nghiên cứu thêm.</li><li>Khái niệm suy yếu (frailty), ngày càng được nghiên cứu như yếu tố dự báo kết cục bệnh ở người lớn tuổi, cần nghiên cứu thêm về giá trị độc lập trong dự báo kết cục ICH.</li><li>Cần thêm nghiên cứu đánh giá giá trị của thang điểm mức độ nặng ban đầu và các đặc điểm bệnh nhân khác đối với kết cục chức năng chứ không chỉ tử vong.</li><li>Vai trò của giáo dục bệnh nhân và gia đình/người chăm sóc về cách dùng và hạn chế của các công cụ tính điểm mức độ nặng và tiên lượng cho ra quyết định lâm sàng cần nghiên cứu thêm.</li><li>Quỹ đạo hồi phục ICH và thời điểm tối ưu đánh giá lại bệnh nhân, cũng như kết cục chức năng ICH dài hạn, cần nghiên cứu thêm.</li><li>Cần nghiên cứu việc dùng trí tuệ nhân tạo để dự báo kết cục ICH.</li><li>Cần nghiên cứu thêm về hệ thống y tế và cách sử dụng tốt nhất nguồn lực hiện có cho từng bệnh nhân ICH cụ thể để ra quyết định dựa trên bằng chứng ở giai đoạn sớm.</li></ul></div>
+<h3 id="h-6-2">6.2. Quyết định hạn chế điều trị duy trì sự sống</h3>
+<div class="tbl-wrap"><table class="rectbl"><caption>Khuyến cáo về quyết định hạn chế điều trị duy trì sự sống</caption><thead><tr><th>COR</th><th>LOE</th><th>Khuyến cáo</th></tr></thead><tbody><tr><td class="cor c2a">2a</td><td class="loe lB">B-NR</td><td>1. Ở bệnh nhân ICH tự phát không có yêu cầu hạn chế điều trị duy trì sự sống được ghi nhận từ trước, chăm sóc tích cực ban đầu — gồm hoãn y lệnh DNAR mới hoặc rút hỗ trợ y tế trong tối thiểu 48 giờ — là hợp lý để giảm tử vong và cải thiện kết cục chức năng.<span class="sup">1–4</span></td></tr><tr><td class="cor c2a">2a</td><td class="loe lC">C-LD</td><td>2. Ở bệnh nhân ICH tự phát không thể tham gia đầy đủ vào ra quyết định y khoa, dùng mô hình ra quyết định chung có cấu trúc giữa người đại diện và bác sĩ là hợp lý để tối ưu sự phù hợp giữa chăm sóc với giá trị của bệnh nhân, cũng như sự thấu hiểu và hài lòng của người đại diện.<span class="sup">5</span></td></tr><tr><td class="cor c2b">2b</td><td class="loe lB">B-NR</td><td>3. Ở bệnh nhân ICH tự phát không có yêu cầu hạn chế điều trị duy trì sự sống được ghi nhận từ trước, điều trị tích cực — gồm hoãn y lệnh DNAR mới hoặc rút hỗ trợ y tế cho đến khi nhóm lâm sàng và gia đình hoặc người đại diện thống nhất rằng điều trị thêm kiểu này không còn phù hợp với giá trị và mong muốn của bệnh nhân — có thể hợp lý để giảm tử vong và cải thiện kết cục chức năng.<span class="sup">1,3,6–8</span></td></tr><tr><td class="cor c3h">3: Có hại</td><td class="loe lB">B-NR</td><td>4. Ở bệnh nhân ICH tự phát, tình trạng DNAR chỉ áp dụng cho các nỗ lực hồi sinh và không được hạn chế tiếp cận các can thiệp nội – ngoại khoa khác trừ khi bệnh nhân hoặc người đại diện nêu rõ, vì việc này liên quan đến tăng tử vong.<span class="sup">1,8–10</span></td></tr></tbody></table></div>
+<h4 class="sub">Tóm lược</h4>
+<p>Đa số bệnh nhân ICH tử vong trong bệnh viện là sau khi bác sĩ và người đại diện ra quyết định hạn chế dùng các điều trị duy trì sự sống như nuôi dưỡng hoặc bù dịch nhân tạo, đặt nội khí quản và thở máy, kháng sinh hoặc thuốc vận mạch. Quyết định hạn chế chăm sóc thường khác nhau theo các yếu tố lâm sàng và không lâm sàng. Về yếu tố lâm sàng, bệnh nhân nặng hơn có tần suất hạn chế chăm sóc cao hơn. Vẫn còn bất định đáng kể về độ chính xác của tiên lượng, đặc biệt sớm sau khởi phát ICH.<span class="sup">1,6,7</span> Khi một bệnh nhân lẽ ra hồi phục sau ICH đến mức họ chấp nhận được lại bị hạn chế điều trị duy trì sự sống hoặc rút hỗ trợ sự sống, điều này tạo ra "lời tiên tri tự ứng nghiệm" về kết cục xấu. Nhiều nghiên cứu thấy hạn chế chăm sóc dưới dạng rút hỗ trợ y tế hoặc ra y lệnh DNAR liên quan độc lập với tăng nguy cơ tử vong và có thể giảm khả năng kết cục chức năng thuận lợi khi được áp dụng sớm (thường trong ngày đầu) sau khởi phát ICH. Vì vậy, các khuyến cáo được đưa ra về việc sử dụng và mục đích của các hạn chế chăm sóc này và quy trình ra quyết định chung giữa người đại diện và bác sĩ. Các vấn đề trong mục này giao thoa với dự báo kết cục và tiên lượng<span class="sup">2,11</span> (mục 6.1 "Dự báo kết cục" và mục 8.1.1 "Tiên lượng nguy cơ ICH tương lai"). Mọi khuyến cáo cần được cân nhắc trong bối cảnh văn hóa, tôn giáo và pháp lý liên quan nơi áp dụng.</p>
+<h4 class="sub">Diễn giải theo từng khuyến cáo</h4>
+<p class="np"><b class="nn">1.</b> Để tránh "lời tiên tri tự ứng nghiệm" về kết cục xấu trong giai đoạn còn bất định tiên lượng, khuyến cáo chăm sóc tích cực ban đầu phù hợp hướng dẫn cho mọi bệnh nhân ICH, trừ khi bệnh nhân đã ghi nhận mong muốn hạn chế điều trị trước khi khởi phát ICH. Đa số nghiên cứu đánh giá hạn chế điều trị sớm xem xét các quyết định đưa ra trong ngày đầu sau khởi phát ICH.<span class="sup">1–3</span> Thời gian tối ưu của điều trị tích cực vẫn chưa chắc chắn và có thể kéo dài quá ngày nằm viện thứ hai đến ít nhất 5 ngày.<span class="sup">4</span> Y lệnh DNAR có thể được sử dụng khác nhau giữa các bối cảnh văn hóa.<span class="sup">12</span> Bác sĩ cần bảo đảm đánh giá các yếu tố gây nhiễu có thể hồi phục như an thần, não úng thủy và sảng trước khi áp dụng hạn chế điều trị, và không chỉ dựa vào thang điểm mức độ nặng ban đầu.<span class="sup">13</span> Các cân nhắc đạo đức khiến thử nghiệm ngẫu nhiên trong lĩnh vực này khó xảy ra.</p>
+<p class="np"><b class="nn">2.</b> Vì nhiều bệnh nhân ICH không thể tham gia về mặt thần kinh vào các quyết định chăm sóc, các bày tỏ mong muốn bằng văn bản hoặc lời nói trước đó cần định hướng gia đình và bác sĩ. Ngay cả khi đã biết, việc ra quyết định vẫn có thể khó khăn. Mô hình ra quyết định chung — ưu tiên sự thấu hiểu, lắng nghe phản hồi của người đại diện và lồng ghép vào quyết định lâm sàng — được khuyến khích trong thực hành hồi sức và không đặc hiệu cho bệnh. Một nghiên cứu về sự hài lòng của người đại diện với việc ra quyết định sau ICH thấy hài lòng cao hơn khi dùng mô hình ra quyết định chung.<span class="sup">5</span> Các thử nghiệm ngẫu nhiên khó kiểm định các lựa chọn thay thế cho ra quyết định chung; tuy nhiên, đây được xem là thực hành lâm sàng tốt hợp lý.</p>
+<p class="np"><b class="nn">3.</b> Khi bệnh nhân ICH tự phát không có mong muốn hạn chế điều trị duy trì sự sống được ghi nhận từ trước, việc rút hỗ trợ y tế sớm hoặc ra y lệnh DNAR mới có thể phản ánh sự bất định tiên lượng hơn là quyết định có hiểu biết và phù hợp giá trị. Tiên lượng ở giai đoạn cấp của ICH là động và có thể thay đổi khi bệnh nhân ổn định, khi tổn thương thứ phát được điều trị (ví dụ kiểm soát HA, đảo ngược rối loạn đông máu, xử trí áp lực nội sọ, điều trị co giật hoặc nhiễm trùng) và qua đánh giá thần kinh lặp lại.<span class="sup">2,11</span> Hạn chế điều trị duy trì sự sống sớm, đặc biệt trước khi gia đình có đủ thời gian hiểu tình trạng, quỹ đạo dự kiến và kết cục tiềm năng của bệnh nhân, luôn liên quan đến tử vong cao hơn và có thể góp phần tạo ra "lời tiên tri tự ứng nghiệm".<span class="sup">1,3,6–8</span> Vì vậy, cách tiếp cận hợp lý là tiếp tục điều trị tích cực phù hợp hướng dẫn cho đến khi nhóm lâm sàng và gia đình hoặc người đại diện đạt được sự đồng thuận rằng điều trị duy trì sự sống thêm không còn phù hợp với giá trị, mục tiêu hoặc chất lượng sống chấp nhận được của bệnh nhân. Cách tiếp cận này cho phép có thời gian làm rõ mong muốn của bệnh nhân, đánh giá lại tiên lượng lặp đi lặp lại và trao đổi có cấu trúc, hỗ trợ các quyết định vững chắc về đạo đức đồng thời giảm nguy cơ việc hạn chế điều trị sớm — thay vì tổn thương não không hồi phục — quyết định sự sống còn và kết cục chức năng.</p>
+<p class="np"><b class="nn">4.</b> Y lệnh DNAR chỉ áp dụng khi xảy ra ngừng tim hoặc ngừng thở. Tuy nhiên, nhiều nghiên cứu cho thấy y lệnh DNAR có thể vô tình ảnh hưởng các khía cạnh chăm sóc khác, gồm giảm khả năng nhập đơn vị đột quỵ, ít thủ thuật phẫu thuật hơn, dự phòng VTE ít tuân thủ hướng dẫn hơn, chuyển sang chăm sóc cuối đời sớm hơn và tử vong cao hơn.<span class="sup">1,8–10</span> Vì tình trạng DNAR liên quan đến chăm sóc ít tích cực hơn vượt quá mục đích dự định, cần áp dụng nó trong phạm vi hẹp. Quyết định hạn chế các điều trị khác cần thông qua ra quyết định chung có cấu trúc giữa bác sĩ và người đại diện.</p>
+<div class="box kg"><div class="box-title">Khoảng trống kiến thức và hướng nghiên cứu tương lai</div><ul><li>Thời gian tối ưu cho một thử nghiệm điều trị tích cực có giới hạn thời gian nhằm làm rõ tiên lượng chưa được biết và có thể vượt quá vài ngày.</li><li>Trải nghiệm tâm lý, sự hối tiếc về quyết định và sức khỏe tinh thần của người đại diện ra quyết định vẫn ít được nghiên cứu; nghiên cứu tương lai cần đưa vào các kết cục lấy gia đình làm trung tâm.</li><li>Các chiến lược trao đổi và phương pháp ra quyết định chung cần được đánh giá thêm để chọn và tối ưu các kết cục lấy bệnh nhân và gia đình làm trung tâm.</li><li>Căng thẳng đạo đức của bác sĩ điều trị liên quan đến việc tiếp tục hoặc rút điều trị duy trì sự sống được cảm nhận là không phù hợp ít được nghiên cứu.</li><li>Cần đánh giá vai trò của việc tránh hạn chế chăm sóc như một phần của gói chăm sóc cấp.</li><li>Chiến lược, thời điểm và phương pháp của cách tiếp cận chăm sóc giảm nhẹ ít được nghiên cứu.<span class="sup">14</span></li></ul></div>
+<h2 id="h-7">7. Hồi phục, phục hồi chức năng và biến chứng sau ICH</h2>
+<h3 id="h-7-1">7.1. Phục hồi chức năng và hồi phục</h3>
+<div class="tbl-wrap"><table class="rectbl"><caption>Khuyến cáo về phục hồi chức năng và hồi phục</caption><thead><tr><th>COR</th><th>LOE</th><th>Khuyến cáo</th></tr></thead><tbody><tr><td class="cor c1">1</td><td class="loe lA">A</td><td>1. Ở bệnh nhân ICH tự phát, khuyến cáo phục hồi chức năng đa chuyên ngành, gồm họp nhóm định kỳ và lập kế hoạch xuất viện, để cải thiện hồi phục chức năng và giảm bệnh tật, tử vong.<span class="sup">1,2</span></td></tr><tr><td class="cor c1">1</td><td class="loe lA">A</td><td>2. Ở bệnh nhân ICH tự phát mức nhẹ–vừa, chương trình xuất viện sớm có hỗ trợ (ESD) có lợi để tăng khả năng bệnh nhân sống tại nhà sau 3 tháng.<span class="sup">3,4</span></td></tr><tr><td class="cor c2a">2a</td><td class="loe lB">B-R</td><td>3. Ở bệnh nhân ICH tự phát mức vừa, điều trị co cứng bằng nhiều kỹ thuật khác nhau có thể có lợi để cải thiện trương lực cơ và thiếu sót vận động.<span class="sup">5–12</span></td></tr><tr><td class="cor c2b">2b</td><td class="loe lB">B-R</td><td>4. Ở bệnh nhân ICH tự phát mức vừa, bắt đầu phục hồi chức năng từ 24–48 giờ sau khởi phát (gồm tập hoạt động sống hằng ngày, kéo giãn, tập nhiệm vụ chức năng) có thể hữu ích để cải thiện hồi phục chức năng và giảm tử vong.<span class="sup">13–15</span></td></tr><tr><td class="cor c2b">2b</td><td class="loe lB">B-R</td><td>5. Ở bệnh nhân ICH tự phát mức vừa, phòng khám đột quỵ ảo đa chuyên ngành có thể hợp lý để giảm số lần đến ED và tái nhập viện.<span class="sup">16</span></td></tr><tr><td class="cor c2b">2b</td><td class="loe lB">B-R</td><td>6. Ở bệnh nhân ICH tự phát, phục hồi chức năng từ xa có thể hợp lý cho bệnh nhân ở nơi hạn chế phục hồi chức năng trực tiếp (ví dụ khó tiếp cận) để cải thiện kết cục chức năng và hỗ trợ tâm lý – xã hội cho người chăm sóc trong gia đình.<span class="sup">17–20</span></td></tr><tr><td class="cor c2b">2b</td><td class="loe lC">C-LD</td><td>7. Ở bệnh nhân ICH tự phát, sàng lọc rối loạn thở khi ngủ, chủ yếu ngưng thở tắc nghẽn khi ngủ (OSA), có thể hữu ích để giảm nguy cơ ICH.<span class="sup">21–25</span></td></tr><tr><td class="cor c3nb">3: Không lợi ích</td><td class="loe lB">B-R</td><td>8. Ở bệnh nhân ICH tự phát không trầm cảm, dùng fluoxetine không hiệu quả để tăng cường hồi phục và làm tăng nguy cơ tác dụng bất lợi.<span class="sup">26–29</span></td></tr><tr><td class="cor c3h">3: Có hại</td><td class="loe lB">B-R</td><td>9. Ở bệnh nhân ICH tự phát, bắt đầu phục hồi chức năng cường độ cao trong 24 giờ đầu liên quan đến khả năng hồi phục tốt thấp hơn.<span class="sup">13–15,30,31</span></td></tr></tbody></table></div>
+<h4 class="sub">Tóm lược</h4>
+<p>Sau ICH, phục hồi chức năng là thiết yếu để tối đa hóa hồi phục thông qua cả bù trừ lẫn phục hồi chức năng. Quá trình này dựa trên mối quan hệ hai chiều giữa thay đổi hành vi và tính mềm dẻo thần kinh, trong đó não có khả năng đáng kể tái tổ chức các kết nối synap sau tổn thương. Liệu pháp cần được điều chỉnh theo thiếu sót cụ thể như mất ngôn ngữ, suy giảm vận động và co cứng. Xem Bảng 4 về các quần thể bệnh nhân chịu thiệt thòi.</p>
+<div class="tbl-wrap"><table><caption>Bảng 4. Đặc điểm nhân khẩu học, giai đoạn cấp, phục hồi chức năng và hồi phục ở các quần thể bệnh nhân chịu thiệt thòi</caption>
+<tr><th>Quần thể chịu thiệt thòi</th><th>Nhân khẩu học/giai đoạn chăm sóc cấp</th><th>Giai đoạn phục hồi chức năng và hồi phục</th></tr>
+<tr><td>Người Mỹ gốc Tây Ban Nha/Latinh<span class="sup">50</span></td><td>Tăng huyết áp nhiều hơn; mức độ nặng lúc nhập viện cao hơn; chậm trễ chăm sóc cấp.</td><td>Trầm cảm nhiều hơn; ít tiếp cận chăm sóc co cứng; tỷ lệ OSA cao hơn.</td></tr>
+<tr><td>Người Mỹ da đen<span class="sup">51</span></td><td>Tỷ lệ đột quỵ cao gấp 3; nhiều chảy máu sâu do tăng huyết áp hơn; chậm trễ/ít tiếp cận chăm sóc toàn diện.</td><td>Kết cục FIM xấu hơn; ít tiếp cận phục hồi chức năng nội trú.</td></tr>
+<tr><td>Bệnh nhân nữ<span class="sup">51,52</span></td><td>Nhiều chảy máu do tăng huyết áp hơn; ít tiếp cận đơn vị đột quỵ đa chuyên ngành.</td><td>Trầm cảm nhiều hơn; kết cục FIM xấu hơn; ít tiếp cận phục hồi chức năng nội trú.</td></tr>
+<tr><td>Tình trạng kinh tế – xã hội thấp<span class="sup">9</span></td><td>Chậm trễ đến viện; ít tiếp cận chăm sóc đột quỵ toàn diện.</td><td>Kết cục chức năng xấu hơn; ít tiếp cận phục hồi chức năng nội trú và chăm sóc co cứng.</td></tr>
+<tr><td>Trẻ em và vị thành niên<span class="sup">53</span></td><td>Đột quỵ chảy máu nhiều hơn; rối loạn đông máu thường gặp; có thể cần chụp mạch não.</td><td>50% sống sót kèm tàn tật chức năng; trẻ sơ sinh/bệnh nhân hemophilia có kết cục xấu hơn.</td></tr>
+<tr><td>Người cao tuổi (&gt;80 tuổi)<span class="sup">52</span></td><td>Đột quỵ nặng hơn lúc nhập viện (đặc biệt nữ); ít độc lập trước đột quỵ.</td><td>Kết cục chức năng xấu hơn ở nữ; nhìn chung thiếu nghiên cứu ở nhóm tuổi này.</td></tr>
+<tr><td>Thai kỳ/sau sinh<span class="sup">54,55</span></td><td>Nguyên nhân: tăng huyết áp và tiền sản giật; nhiều đau nửa đầu/RCVS hơn; tỷ lệ cao hơn ở bệnh nhân da đen.</td><td>1/3 còn thiếu sót tồn dư; tỷ lệ trầm cảm, lo âu, mệt mỏi và mất ngủ cao.</td></tr>
+<tr class="noterow"><td colspan="3">FIM: thang đo độc lập chức năng (functional independence measure); HTN: tăng huyết áp; OSA: ngưng thở tắc nghẽn khi ngủ; RCVS: hội chứng co mạch não có hồi phục.</td></tr>
+</table></div>
+<p>Phần lớn dữ liệu hiện có về phục hồi chức năng sau đột quỵ được gộp từ các nghiên cứu gồm mọi thể đột quỵ, cả nhồi máu và chảy máu.</p>
+<p>Cường độ và thời lượng buổi phục hồi chức năng được điều chỉnh theo nhu cầu lâm sàng và khả năng dung nạp thể chất của từng bệnh nhân. Hồi phục chức năng được tối ưu qua các cuộc họp đa chuyên ngành định kỳ, bảo đảm chuyển tiếp liền mạch trở lại cộng đồng.<span class="sup">1</span> Dù phục hồi chức năng sau đột quỵ bắt đầu ở giai đoạn cấp (24–48 giờ) và tiếp tục đến lập kế hoạch xuất viện nội trú,<span class="sup">3,4</span> nó còn mở rộng sang chăm sóc ngoại trú, gồm tái khám và phục hồi chức năng từ xa cho bệnh nhân ở vùng thiếu nguồn lực.<span class="sup">18–20</span></p>
+<p>Y văn hiện tại không ủng hộ các liệu pháp tối cấp (&lt;24 giờ), vì liên quan đến kết cục chức năng xấu hơn và giảm độc lập.<span class="sup">15</span> Hơn nữa, dù fluoxetine có thể điều trị trầm cảm sau đột quỵ, nó chưa được chứng minh hỗ trợ hồi phục chức năng; với các tác dụng phụ đã biết, không khuyến cáo dùng thường quy cho hồi phục chức năng hay trầm cảm. Cuối cùng, chẩn đoán và điều trị sớm các tình trạng như co cứng<span class="sup">8–10,12</span> và rối loạn thở khi ngủ<span class="sup">22–25</span> là then chốt để cải thiện chất lượng chung của chăm sóc sau đột quỵ và có dữ liệu sơ bộ gợi ý cải thiện kết cục thần kinh chức năng.</p>
+<h4 class="sub">Diễn giải theo từng khuyến cáo</h4>
+<p class="np"><b class="nn">1.</b> Chăm sóc đột quỵ và lập kế hoạch xuất viện là quá trình đa diện, phải được điều chỉnh theo các biến số lâm sàng và cá nhân riêng của từng bệnh nhân. Họp định kỳ (hằng tuần), có cả bệnh nhân và người chăm sóc, để đánh giá nhu cầu bệnh nhân và phối hợp kế hoạch xuất viện an toàn có thể cải thiện khả năng kết cục chức năng tốt và giảm tử vong ở nhiều bệnh nhân thuộc các nền tảng kinh tế – xã hội, sắc tộc và giới khác nhau. Chuyển tiếp chăm sóc hiệu quả là sống còn để bảo đảm xuất viện an toàn về nhà sau đợt nằm viện cấp. Quá trình này gồm giáo dục về các nguồn lực sẵn có và đào tạo bệnh nhân, người chăm sóc ở cấp xã hội, hệ thống và cá nhân. Phục hồi chức năng đa chuyên ngành, phối hợp nhóm định kỳ và lập kế hoạch xuất viện có cấu trúc trong đơn vị đột quỵ nội trú có tổ chức có thể cứu sống và tăng độc lập. Một phân tích gộp 8 thử nghiệm với 2 657 bệnh nhân thấy bệnh nhân ICH hưởng lợi ít nhất ngang bệnh nhân nhồi máu não từ chăm sóc tại đơn vị đột quỵ có tổ chức.<span class="sup">1</span> Một phân tích gộp mạng lưới 29 RCT với 5 902 người tham gia so sánh chăm sóc tại đơn vị đột quỵ nội trú có tổ chức với chăm sóc quy ước thấy cứ mỗi 100 bệnh nhân được điều trị tại đơn vị đột quỵ chuyên biệt có họp nhóm định kỳ và lập kế hoạch phục hồi chức năng khi xuất viện, chăm sóc có tổ chức mang lại thêm 2 người sống sót và thêm 12 người sống sót độc lập, và khoảng một nửa trong số họ có thể trở về nhà.<span class="sup">1,2</span></p>
+<p class="np"><b class="nn">2.</b> Các hướng dẫn xuất viện sớm có hỗ trợ (ESD) đã được xây dựng; gồm tổ chức họp nhóm đa chuyên ngành với các nguyên tắc cốt lõi để bảo đảm lập kế hoạch xuất viện phù hợp và mục tiêu chuyển tiếp chăm sóc suôn sẻ trở lại cộng đồng để tiếp tục phục hồi chức năng sau đột quỵ sau khi xuất viện. Một phân tích gộp 1 659 bệnh nhân gồm 12 RCT cho thấy dịch vụ ESD giảm thời gian nằm viện 8 ngày và giảm biến cố bất lợi 5/100 bệnh nhân so với chăm sóc đột quỵ quy ước.<span class="sup">4</span> Trong một phân tích gộp 17 thử nghiệm với 2 422 người tham gia, chủ yếu là người sống sót sau đột quỵ lớn tuổi có tàn tật mức vừa, dịch vụ ESD với sự tham gia phối hợp của nhóm đa chuyên ngành giảm tiêu chí gộp chính gồm tử vong hoặc phụ thuộc dài hạn, cũng như nhập cơ sở chăm sóc dài hạn và thời gian nằm viện.<span class="sup">3</span> Trung bình 6 tháng sau đột quỵ, bệnh nhân ESD dễ sống tại nhà hơn (thêm 5 bệnh nhân sống tại nhà trên mỗi 100 người nhận dịch vụ ESD). Tuy nhiên, không có cải thiện rõ về hoạt động sống hằng ngày (ADL), tình trạng sức khỏe chủ quan hay khí sắc.<span class="sup">3</span> Các mục tiêu đa chuyên ngành và dựa trên nhiệm vụ sớm tăng khả năng trở về nhà trong 3 tháng sau ICH.<span class="sup">3,4</span></p>
+<p class="np"><b class="nn">3.</b> Co cứng, định nghĩa là trương lực cơ phụ thuộc vận tốc, do tăng kích thích của phản xạ căng cơ. Co cứng sau đột quỵ thường gây tàn tật, đặc trưng bởi hạn chế tầm vận động và co thắt gây đau, làm tăng chi phí y tế. Một phân tích gộp 27 RCT (&gt;2 000 bệnh nhân) cho thấy tiêm botulinum cải thiện trương lực cơ, đánh giá tổng thể của bác sĩ và đánh giá tàn tật, và cải thiện điểm Fugl-Meyer về suy giảm chi dưới (P=0,001); tuy nhiên, không cải thiện rõ tốc độ đi.<span class="sup">10</span> Một phân tích gộp khác 11 RCT (&gt;1 000 bệnh nhân) cho thấy dù tiêm botulinum cải thiện hiệu quả trương lực cơ, tác động lên dáng đi và thăng bằng không nhất quán do không đồng nhất đáng kể giữa các nghiên cứu.<span class="sup">12</span> Dù lợi ích về trương lực và tầm vận động đã được xác lập, tác động dài hạn lên kết cục chức năng và độ vững chi dưới kém chắc chắn hơn. Tuy nhiên, các dấu hiệu cảnh báo sớm cần dẫn đến chuyển ngay đến nhóm chuyên biệt gồm bác sĩ phục hồi chức năng, bác sĩ thần kinh đột quỵ/chuyên gia phục hồi chức năng đột quỵ, chuyên viên trị liệu phục hồi thần kinh và điều dưỡng có chứng chỉ đột quỵ.<span class="sup">5–12</span></p>
+<p class="np"><b class="nn">4.</b> Dù các phân tích gộp và thử nghiệm lâm sàng chỉ ra can thiệp sớm trong cửa sổ tối ưu 24–48 giờ cải thiện có ý nghĩa kết cục chức năng và tái hòa nhập, can thiệp tối cấp (trong 24 giờ) dường như có hại cho người sống sót sau đột quỵ. Trong một thử nghiệm ngẫu nhiên đa trung tâm tại Trung Quốc gồm 243 bệnh nhân ICH, phục hồi chức năng sớm trong 48 giờ cho thấy cải thiện sống còn, chênh lệch 6 điểm về điểm chức năng thể chất, 13 điểm về chỉ số Barthel sửa đổi (BI) và 6 điểm về lo âu chủ quan ở tháng thứ 3 và 6 so với liệu pháp quy ước.<span class="sup">13</span> Một phân tích gộp tổng cộng 18 RCT và bài bệnh–chứng (1 631 bệnh nhân liệt nửa người sau đột quỵ chưa phân định thể) so sánh điều dưỡng phục hồi chức năng sớm (24–48 giờ sau đột quỵ) với chăm sóc điều dưỡng thường quy cũng cho thấy lợi ích có ý nghĩa trên nhiều chỉ số chức năng vận động, gồm NIHSS, đánh giá chi trên Fugl-Meyer (FM), chất lượng sống và độc lập chức năng theo chỉ số Barthel.<span class="sup">14</span> Tuy nhiên, vận động cường độ cao trong giai đoạn tối cấp này liên quan đến tăng tử vong, gợi ý có một ngưỡng then chốt cho phục hồi chức năng an toàn.<span class="sup">14,15,32</span></p>
+<p class="np"><b class="nn">5.</b> Tàn tật thể chất thường là rào cản nặng nề đối với chăm sóc lâm sàng trực tiếp ở người sống sót sau đột quỵ. Dù theo dõi HA tại nhà từ xa (HBPTM) kết hợp quản lý ca bệnh của điều dưỡng qua điện thoại cải thiện kiểm soát HA ở các quần thể nguy cơ cao, ít được đại diện như người Mỹ gốc Tây Ban Nha và da đen, hiệu quả chi phí và kết cục lâm sàng dài hạn vẫn chưa rõ. Một RCT 10 trung tâm gần đây gồm 256 bệnh nhân nhồi máu và chảy máu não tại Hồng Kông đánh giá mô hình chăm sóc đa chuyên ngành ảo. Can thiệp này — kết hợp một điều dưỡng chuyên trách, theo dõi HA tại nhà và truy cập không giới hạn nguồn tài liệu trực tuyến — cho thấy giảm có ý nghĩa nhập viện (chênh lệch trung bình [MD] −0,08 [KTC 95% −0,40 đến 0,24]) và lượt đến phòng cấp cứu (MD −0,06 [KTC 95% −0,14 đến 0,01]). Mô hình chăm sóc ảo có chi phí trung bình mỗi bệnh nhân cao hơn (6 070 đô la Hồng Kông) so với chăm sóc quy ước (4 826 đô la Hồng Kông).</p>
+<p class="np"><b class="nn">6.</b> Dù nhiều phân tích gộp gợi ý phục hồi chức năng từ xa là cách tiếp cận hứa hẹn cho người sống sót sau đột quỵ, việc áp dụng lâm sàng bị cản trở do thiếu RCT được tiến hành tốt. Chăm sóc sau đột quỵ hiệu quả đòi hỏi tập trung kép: cải thiện kết cục bệnh nhân và giảm gánh nặng người chăm sóc qua tăng kiến thức và năng lực.<span class="sup">17</span> Một phân tích gộp 16 thử nghiệm với 992 người chăm sóc người sống sót sau đột quỵ thấy cải thiện về gánh nặng, kiến thức và năng lực của người chăm sóc, nhưng trầm cảm, lo âu và sự tự tin không cải thiện với phục hồi chức năng từ xa. Một phân tích phân nhóm của cùng nghiên cứu thấy phục hồi chức năng từ xa đa hình thức cải thiện có ý nghĩa năng lực người chăm sóc (P&lt;0,001).<span class="sup">17</span> Một thử nghiệm ngẫu nhiên 12 tuần gồm 52 bệnh nhân đột quỵ so sánh phục hồi chức năng từ xa tại nhà với liệu pháp quy ước; kết quả cho thấy cải thiện có ý nghĩa điểm Fugl-Meyer và chỉ số Barthel sửa đổi. Dùng hình ảnh thần kinh, nghiên cứu cũng ghi nhận thay đổi tích cực ở vùng M1 hai bên, các vùng chất xám và tính toàn vẹn bó vỏ–tủy.<span class="sup">18</span> Tương tự, một thử nghiệm nhỏ tại Tây Ban Nha gồm 30 người sống sót sau đột quỵ mạn dùng ứng dụng tại nhà và thấy cải thiện có ý nghĩa thang suy giảm thân mình thêm 2,76 điểm (P=0,001) nhưng khác biệt không có ý nghĩa về thăng bằng và dáng đi.<span class="sup">19</span> Thử nghiệm ARMed4Stroke gồm 41 cặp bệnh nhân–người chăm sóc trong vòng 3 tháng sau đột quỵ nêu bật lợi ích tâm lý – xã hội của cách tiếp cận này, báo cáo cải thiện chất lượng sống, giảm trầm cảm và tăng độc lập giải trí cho người chăm sóc.<span class="sup">17–20</span></p>
+<p class="np"><b class="nn">7.</b> OSA là yếu tố nguy cơ của cả nhồi máu và chảy máu não, với tỷ lệ hiện mắc ước tính vượt 50% ở quần thể sau đột quỵ. Dữ liệu từ nghiên cứu BASIC (giám sát đột quỵ não tại Corpus Christi) cho thấy bệnh nhân ICH (298 bệnh nhân) duy trì hồ sơ nguy cơ cao cả trước và sau biến cố. Nghiên cứu gồm đoàn hệ chủ yếu là người gốc Tây Ban Nha (64%). Gần một nửa người tham gia được xác nhận rối loạn thở khi ngủ sau ICH; hơn nữa, khoảng một phần ba bệnh nhân sàng lọc dương tính với rối loạn thở khi ngủ trước biến cố theo Bộ câu hỏi Berlin.<span class="sup">21</span> Trong một nghiên cứu so sánh lớn hơn gồm 6 000 người tham gia (3 000 bệnh nhân ICH và 3 000 người chứng), Bộ câu hỏi Berlin xác định tỷ lệ OSA cao hơn có ý nghĩa, 71% ở nhóm ICH so với 52% ở nhóm chứng.<span class="sup">22</span> Nguy cơ cao nhất ở nam giới, người có bệnh đồng mắc như tăng huyết áp, rối loạn lipid máu, bệnh mạch vành và béo phì, và ở bệnh nhân thích nằm ngửa khi ngủ có điểm NIHSS cao hơn (P&lt;0,001).<span class="sup">23–25</span> Dù bệnh nhân ICH chưa được nghiên cứu riêng, một RCT nhỏ ở bệnh nhân nhồi máu não có OSA cho thấy dùng sớm thông khí áp lực dương liên tục qua mũi dường như đẩy nhanh hồi phục thần kinh và làm chậm xuất hiện biến cố tim mạch.<span class="sup">33</span></p>
+<p class="np"><b class="nn">8.</b> Nhiều RCT chất lượng cao cho thấy fluoxetine không mang lại lợi ích chức năng có ý nghĩa cho người sống sót sau đột quỵ so với giả dược.<span class="sup">15,27,29</span> Dù trước đây fluoxetine được cho là có lợi cho hồi phục vận động, bằng chứng gần đây cho thấy không ủng hộ dùng thường quy trong phục hồi chức năng sau đột quỵ. Hơn nữa, nguy cơ té ngã, gãy xương, hạ natri máu và có thể co giật động kinh tăng khi dùng fluoxetine. Khuyến cáo sàng lọc trầm cảm sau đột quỵ và điều trị nếu có (xem mục 7.2 "Biến chứng thần kinh – hành vi").</p>
+<p class="np"><b class="nn">9.</b> Dù vận động sớm (trong 48 giờ) là thực hành chuẩn, can thiệp tối cấp trong 24 giờ đầu có thể cản trở hồi phục và tăng tử vong. Bằng chứng gợi ý hoạt động quá tích cực trong cửa sổ then chốt này có thể ảnh hưởng ổn định thần kinh.<span class="sup">13,14,30,31</span> Nghiên cứu AVERT, gồm 2 104 bệnh nhân tại 56 trung tâm ở 5 quốc gia (chủ yếu Vương quốc Anh và Úc), so sánh vận động rất sớm trong 24 giờ sau đột quỵ với chăm sóc chuẩn. Bệnh nhân nhóm vận động rất sớm bắt đầu trị liệu sớm hơn khoảng 4,8 giờ và nhận thêm 3 buổi mỗi ngày. Kết quả cho thấy vận động rất sớm dẫn đến kết cục chức năng xấu hơn có ý nghĩa ở tháng thứ 3 (khiến các nhà nghiên cứu cảnh báo chống lại can thiệp nhanh như vậy). Dù các chỉ số chất lượng sống cân bằng giữa hai nhóm ở mốc 12 tháng, nghiên cứu kết luận các buổi ngắn hơn, thường xuyên hơn hiệu quả hơn vận động sớm cường độ cao.<span class="sup">15</span></p>
+<div class="box kg"><div class="box-title">Khoảng trống kiến thức và hướng nghiên cứu tương lai</div><ul><li>Dù kích thích dây thần kinh phế vị ghép cặp đã được FDA phê duyệt để cải thiện chức năng vận động chi trên sau nhồi máu não, ứng dụng cho ICH vẫn ít được nghiên cứu. Dù các nghiên cứu quy mô nhỏ cho kết quả hứa hẹn ở bệnh nhân ICH, cần thử nghiệm lâm sàng lớn hơn để khẳng định lợi ích.<span class="sup">34,35</span></li><li>Các liệu pháp robot đã được quan tâm đáng kể trong 2 thập kỷ qua, và bằng chứng hiện có chủ yếu từ nghiên cứu thí điểm và thử nghiệm ngẫu nhiên quy mô nhỏ. Để xác lập đầy đủ hiệu quả, cần thêm nghiên cứu ở quần thể bệnh nhân này. Với các liệu pháp robot hỗ trợ dáng đi, có hạn chế ở người suy giảm khả năng nhận thức.<span class="sup">36</span></li><li>Xử trí co cứng, từ tiêm độc tố botulinum và thuốc đến can thiệp phẫu thuật, kiểm soát hiệu quả trương lực cơ và giảm nguy cơ co rút.<span class="sup">9</span> Tuy nhiên, dữ liệu không nhất quán khiến tác động dài hạn lên dáng đi, thăng bằng và các biến chứng tiềm tàng vẫn chưa được hiểu rõ.<span class="sup">12</span></li><li>Thử nghiệm SLEEP SMART do NIH tài trợ, gồm bệnh nhân TIA nguy cơ cao hoặc nhồi máu não, sắp hoàn thành và sẽ xác định liệu điều trị OSA bằng thông khí áp lực dương liên tục (CPAP) có cải thiện hồi phục và ngăn biến cố thiếu máu tương lai hay không. Tuy nhiên, hiện thiếu thử nghiệm lâm sàng ngẫu nhiên khảo sát các kết cục này riêng ở ICH.<span class="sup">37</span></li><li>Có dữ liệu sơ bộ hứa hẹn về các liệu pháp mới, như châm cứu cho hồi phục sau đột quỵ nhằm giảm mất ngủ và chuông báo ghế tự nhả để giảm té ngã. Tuy nhiên, vẫn cần bằng chứng mạnh từ các thử nghiệm lâm sàng nghiêm ngặt trước khi các điều trị này có thể được triển khai an toàn và hiệu quả vào thực hành lâm sàng chuẩn.<span class="sup">38</span></li><li>Hủy thần kinh bằng lạnh (cryoneurolysis), liệu pháp sóng xung kích và tiêm hyaluronidase hiện được xem là các điều trị mới nổi cho đau do co cứng và co cứng. Dù dữ liệu sơ bộ hứa hẹn, việc áp dụng lâm sàng bị cản trở bởi bằng chứng ngẫu nhiên hạn chế. Cần các nghiên cứu mạnh, quy mô lớn hơn để thẩm định các kết quả này.<span class="sup">9</span></li><li>Liệu pháp oxy cao áp đã được nghiên cứu để giảm viêm thần kinh trong đột quỵ chảy máu. Ngược lại, dùng thường quy oxy liều thấp dự phòng không cho thấy lợi ích lâm sàng ở các thể đột quỵ khác nhau. Dù có xu hướng thuận lợi ở bệnh nhân ICH với oxy liều thấp, cần các thử nghiệm lâm sàng mạnh hơn để làm rõ hiệu quả dài hạn của các phác đồ oxy cao áp, đặc biệt về tác động cụ thể lên tỷ lệ sống còn và hồi phục chức năng dài hạn.<span class="sup">39,40</span></li><li>Dù còn ở giai đoạn nghiên cứu, kích thích não sâu nhân răng tiểu não đang cho thấy tiềm năng thú vị trong phục hồi chức năng cánh tay và bàn tay; tuy nhiên, cần thử nghiệm lớn hơn trước khi trở thành lựa chọn lâm sàng thường quy cho cả nhồi máu và chảy máu não.<span class="sup">41–44</span></li><li>Các can thiệp hỗ trợ đồng đẳng do điều dưỡng dẫn dắt cho kết cục tốt hơn về tham gia xã hội, sự tự tin, căng thẳng tâm lý, kỳ thị bệnh tật và chất lượng sống. Dù các chương trình này cho kết quả hứa hẹn, cần thêm thử nghiệm ngẫu nhiên đủ lực mẫu để khẳng định độ tin cậy của lợi ích trước khi khuyến cáo dùng rộng rãi.<span class="sup">18,45</span></li><li>Kích thích dòng điện một chiều xuyên sọ (tDCS) hai bên, thực hiện 2 lần/ngày trong 2 tuần, đã được so sánh với kích thích giả, và các chỉ số kết cục không khác biệt có ý nghĩa giữa các nhánh. Các chỉ số kết cục gồm thang đánh giá Fugl-Meyer, chỉ số Barthel và thang chức năng bàn tay Jebsen-Taylor. Kết cục vận động, nhận thức và khí sắc không cải thiện với tDCS, nhưng người trẻ hơn và bệnh nhân ít tàn tật hơn lúc ban đầu có cải thiện phần nào. Do quần thể bệnh nhân không đồng nhất, cần thêm nghiên cứu.<span class="sup">30,46,47</span></li><li>Xác định sớm các dấu ấn sinh học hình ảnh và máu đặc hiệu có thể giúp bác sĩ dự báo tàn tật tiềm tàng và can thiệp kịp thời: tổn thương bó vỏ–tủy (đặc biệt ở thân não hoặc bao trong) và tổn thương lớn hơn 3 cm là yếu tố dự báo mạnh của kết cục xấu hơn. Điểm NIHSS ban đầu cao (&gt;10) là chỉ dấu then chốt của thiếu sót nặng và tiên lượng dài hạn xấu.<span class="sup">9</span> Hình ảnh khuếch tán sức căng (DTI) cho thấy đứt cuống tiểu não dưới liên quan đến chức năng dáng đi xấu hơn, và đứt cánh tay sau bao trong liên quan đến chức năng chi trên xấu hơn, đặc biệt chức năng bàn tay ở tháng thứ 3. Cần biết rằng thời gian đánh giá kết cục ở đột quỵ chảy máu dài hơn so với nhồi máu não, và cần thêm nghiên cứu quy mô lớn để đánh giá kết cục.<span class="sup">41</span></li><li>Một nghiên cứu quy mô nhỏ tại Hồng Kông khảo sát việc tiếp cận vật lý trị liệu bị chậm trễ cho thấy kiểu hồi phục khác nhau giữa các thể đột quỵ. Dù cả hai nhóm đều tiến bộ, bệnh nhân nhồi máu não cải thiện nhiều hơn có ý nghĩa trong test "Đứng dậy và đi có tính giờ" (Timed Up and Go) so với bệnh nhân chảy máu não. Do cỡ mẫu hạn chế, cần nghiên cứu lớn hơn, đủ lực mẫu để thẩm định. Quỹ đạo hồi phục trong chăm sóc đột quỵ cấp còn phức tạp thêm bởi các biến thứ phát, gồm nhiễm trùng toàn thân và tác động sinh lý của theo dõi hồi sức thần kinh kéo dài. Với những phức tạp này, cần các RCT lớn hơn đủ lực mẫu riêng để đánh giá kết cục hồi phục ở bệnh nhân ICH.<span class="sup">41–44</span></li><li>Tái hòa nhập cộng đồng và áp dụng các kỹ thuật thích nghi để chuyển tiếp trở lại cuộc sống tại nhà vẫn là chủ đề ít được công bố. Dữ liệu khảo sát người sống sót sau đột quỵ trẻ tuổi cho thấy nhiều bệnh nhân và người chăm sóc cảm thấy chưa sẵn sàng đối phó với các đòi hỏi thể chất và tâm lý. Vì vậy, khởi động sớm các thảo luận lâm sàng về rào cản môi trường, đặt kỳ vọng hồi phục thực tế và thiết lập chăm sóc tâm lý thích nghi có thể cải thiện chất lượng sống dài hạn. Nghiên cứu cần chủ động đề cập các chiến lược dựa vào cộng đồng để xử trí các biến chứng phức tạp sau đột quỵ, bên cạnh tuân thủ thuốc, tuân thủ lịch hẹn và theo dõi HA tại nhà. Bảng 5 tổng hợp các can thiệp tiềm năng dựa vào cộng đồng và tại nhà nhằm giảm thiểu các thách thức này.<span class="sup">48,49</span></li></ul></div>
+<div class="tbl-wrap"><table><caption>Bảng 5. Rào cản đặc thù đối với hồi phục và các kỹ thuật thích nghi tại cộng đồng</caption>
+<tr><th>Loại tàn tật</th><th>Kỹ thuật thích nghi tại nhà và cộng đồng</th></tr>
+<tr><td>Rối loạn dáng đi<span class="sup">48</span></td><td>Tập đứng lên – ngồi xuống trong giờ quảng cáo; máy chạy bộ, tập đi trên mặt đất, xe đạp nằm, tập thân mình và thăng bằng; chương trình tập thích nghi cộng đồng tại địa phương; kích thích điện chức năng, thiết bị hỗ trợ robot; kích thích cổ chân–bàn chân, nẹp ổn định cổ chân hoặc gối; can thiệp thuốc điều trị co cứng.</td></tr>
+<tr><td>Mất ngôn ngữ<span class="sup">48</span></td><td>Giao tiếp tăng cường và thay thế (AAC) với hệ thống theo dõi ánh mắt cho cả kỹ năng giao tiếp và nhận thức; liệu pháp ngữ điệu giai điệu (melodic intonation); can thiệp nghe nhìn kỹ thuật số; thẻ kèm bằng lái xe ghi rõ có mất ngôn ngữ để xuất trình khi bị dừng xe.</td></tr>
+<tr><td>Liệt nửa người<span class="sup">48</span></td><td>Tập vừa sức với dây đàn hồi và tạ; liệu pháp vận động cưỡng bức/tập hai tay; nẹp cổ tay; dụng cụ ăn chuyên biệt như muỗng nĩa có trọng lượng, gờ chắn đĩa, móc kéo khóa kéo để hỗ trợ ăn uống và mặc quần áo; can thiệp thuốc điều trị co cứng; liệu pháp gương.</td></tr>
+<tr><td>Khiếm khuyết thị trường/lãng quên nửa bên<span class="sup">48</span></td><td>Liệu pháp bù trừ trên máy tính, kính lăng trụ, liệu pháp gương và các buổi thực tế ảo.</td></tr>
+<tr><td>Sức khỏe tâm thần<span class="sup">49</span></td><td>Nhu cầu chăm sóc tâm lý/tâm thần, gồm tư vấn.</td></tr>
+<tr class="noterow"><td colspan="2">AAC: giao tiếp tăng cường và thay thế.</td></tr>
+</table></div>
+<h3 id="h-7-2">7.2. Biến chứng thần kinh – hành vi</h3>
+<div class="tbl-wrap"><table class="rectbl"><caption>Khuyến cáo về biến chứng thần kinh – hành vi của ICH</caption><thead><tr><th>COR</th><th>LOE</th><th>Khuyến cáo</th></tr></thead><tbody><tr><td class="cor c1">1</td><td class="loe lB">B-R</td><td>1. Ở bệnh nhân ICH tự phát có trầm cảm mức vừa–nặng, các điều trị dựa trên bằng chứng phù hợp gồm tâm lý trị liệu và thuốc là hữu ích để giảm triệu chứng trầm cảm.<span class="sup">1,2</span></td></tr><tr><td class="cor c1">1</td><td class="loe lB">B-NR</td><td>2. Ở bệnh nhân ICH tự phát, khuyến cáo dùng công cụ sàng lọc trầm cảm và lo âu trong giai đoạn sau cấp để xác định bệnh nhân trầm cảm và lo âu sau đột quỵ.<span class="sup">3</span></td></tr><tr><td class="cor c1">1</td><td class="loe lB">B-NR</td><td>3. Ở bệnh nhân ICH tự phát, dùng công cụ sàng lọc nhận thức trong giai đoạn sau cấp là hữu ích để xác định bệnh nhân suy giảm nhận thức và sa sút trí tuệ.<span class="sup">4</span></td></tr><tr><td class="cor c2a">2a</td><td class="loe lB">B-NR</td><td>4. Ở bệnh nhân ICH tự phát có suy giảm nhận thức, chuyển đến liệu pháp nhận thức là hợp lý để cải thiện kết cục nhận thức.<span class="sup">5–9</span></td></tr><tr><td class="cor c2a">2a</td><td class="loe lB">B-NR</td><td>5. Ở bệnh nhân ICH tự phát có rối loạn khí sắc từ trước cần điều trị thuốc, tiếp tục SSRI sau ICH là hợp lý để điều trị rối loạn khí sắc.<span class="sup">2,10–12</span></td></tr></tbody></table></div>
+<h4 class="sub">Tóm lược</h4>
+<p>Rối loạn khí sắc và rối loạn chức năng nhận thức là hậu quả thường gặp sau ICH. Trầm cảm sau đột quỵ xảy ra ở 20%–30% bệnh nhân ICH trong năm đầu sau đột quỵ,<span class="sup">13,14</span> và kéo dài theo thời gian.<span class="sup">15</span> Ba mươi ba phần trăm bệnh nhân ICH bị sa sút trí tuệ trước hoặc sau ICH,<span class="sup">16</span> và tỷ lệ mới mắc sa sút trí tuệ sau ICH<span class="sup">17</span> tăng theo thời gian; 1 nghiên cứu cho thấy tỷ lệ sa sút trí tuệ mới khởi phát 14,2% ở năm thứ 1, tăng lên 28,3% ở năm thứ 4.<span class="sup">18</span> Một nghiên cứu khác ghi nhận tỷ lệ suy giảm nhận thức 32% ở năm thứ 3 sau đột quỵ, trong khi một bài tổng quan ước tính ít nhất 40%.<span class="sup">19,20</span> Phân tích đặc điểm hình ảnh thần kinh của bệnh nhân bị sa sút trí tuệ sau ICH gợi ý CAA nền là yếu tố góp phần.<span class="sup">18,21</span> Biến chứng thần kinh – hành vi sau ICH bị bác sĩ nhận biết chưa đủ, dẫn đến kết cục dài hạn lấy người bệnh làm trung tâm xấu hơn như độc lập và tái hòa nhập cộng đồng.<span class="sup">22</span> Trầm cảm sau đột quỵ liên quan đến tăng tử vong ngắn hạn và dài hạn<span class="sup">23–27</span> và kết cục chức năng xấu,<span class="sup">27–29</span> và dẫn đến hạn chế thể chất nhiều hơn, có thể làm suy giảm nỗ lực phục hồi chức năng.<span class="sup">30</span> Trầm cảm sau đột quỵ cũng có thể dẫn đến tự sát, với tỷ lệ cao gấp đôi ở bệnh nhân trong 2 năm đầu sau đột quỵ so với dân số chung.<span class="sup">31</span> Tương tự, suy giảm nhận thức dự báo tàn tật sau đột quỵ<span class="sup">20,30,32</span> và tử vong.<span class="sup">32–34</span> Cũng có tương tác giữa hai tình trạng: triệu chứng nhận thức có thể do trầm cảm gây ra, và trầm cảm có thể ảnh hưởng chức năng nhận thức. Nhận biết và điều trị các biến chứng đột quỵ này có thể tác động lớn đến hồi phục sau đột quỵ.</p>
+<h4 class="sub">Diễn giải theo từng khuyến cáo</h4>
+<p class="np"><b class="nn">1.</b> Bệnh nhân trầm cảm và lo âu sau đột quỵ nên được chuyển đến chuyên gia sức khỏe tâm thần để cân nhắc tâm lý trị liệu hoặc liệu pháp trò chuyện, vì nhiều phân tích gộp cho thấy cải thiện có ý nghĩa điểm trầm cảm<span class="sup">35,36</span> và thuyên giảm trầm cảm sau đột quỵ<span class="sup">35,36</span> ở bệnh nhân được tâm lý trị liệu có hoặc không kèm thuốc. Tâm lý trị liệu cũng giảm có ý nghĩa lo âu sau đột quỵ.<span class="sup">37</span> Điều trị thuốc có lợi trong giảm tỷ lệ và triệu chứng trầm cảm, lo âu sau đột quỵ.<span class="sup">35,37–43</span> Ba thử nghiệm ngẫu nhiên đánh giá fluoxetine cho hồi phục vận động sau đột quỵ cho thấy giảm trầm cảm sau đột quỵ khi fluoxetine được bắt đầu 2–15 ngày sau nhồi máu não hoặc đột quỵ chảy máu.<span class="sup">44–46</span> Nhiều nghiên cứu gợi ý kích thích từ xuyên sọ cũng giảm triệu chứng trầm cảm sau đột quỵ.<span class="sup">39,47</span> Một thử nghiệm ngẫu nhiên nhỏ về chăm sóc do điều dưỡng dẫn dắt cho thấy cải thiện trầm cảm và lo âu tự báo cáo sau ICH do tăng huyết áp.<span class="sup">48</span></p>
+<p class="np"><b class="nn">2.</b> Các công cụ sàng lọc đã thẩm định để đánh giá trầm cảm và lo âu có thể cải thiện kết cục bệnh nhân. Một RCT tiến cứu thấy cải thiện có ý nghĩa triệu chứng trầm cảm ở bệnh nhân nhồi máu não cấp khi sàng lọc được kết hợp với can thiệp Activate-Initiate-Monitor (Kích hoạt – Khởi động – Theo dõi), trong đó Kích hoạt là bệnh nhân nhận ra trầm cảm, Khởi động là dùng thuốc chống trầm cảm và Theo dõi là theo dõi điều trị.<span class="sup">49</span> Trong một phân tích gộp, Meader và cộng sự<span class="sup">3</span> đánh giá Thang trầm cảm của Trung tâm Nghiên cứu Dịch tễ (CES-D), Thang đánh giá trầm cảm Hamilton và Bộ câu hỏi sức khỏe bệnh nhân-9 (PHQ-9). Tất cả đều có đường cong ROC tối ưu để phát hiện trầm cảm và lo âu sau đột quỵ; vì vậy có thể dùng bất kỳ công cụ nào để đánh giá rối loạn khí sắc sau ICH. Dù nhiều nghiên cứu báo cáo trầm cảm sau đột quỵ trong thời gian nằm viện và phục hồi chức năng, rối loạn khí sắc tái phát theo thời gian. Với bệnh nhân đã bị trầm cảm sau đột quỵ, tỷ lệ tái phát tăng từ 28% ở năm thứ 2 lên 100% vào năm thứ 15.<span class="sup">24</span> Dù thời điểm và tần suất sàng lọc trầm cảm tối ưu chưa chắc chắn, cần sàng lọc không chỉ ở các điểm chuyển tiếp trong chuỗi chăm sóc (ví dụ từ nằm viện sang phục hồi chức năng nội trú) mà cả ở ngoại trú, đặc biệt ở bệnh nhân có tiền sử trầm cảm sau đột quỵ trong năm đầu sau ICH.<span class="sup">24</span></p>
+<p class="np"><b class="nn">3.</b> Có nhiều test sàng lọc suy giảm nhận thức. Một phân tích gộp so sánh các nghiên cứu đánh giá thang MMSE (Mini-Mental State Examination), MoCA (Montreal Cognitive Assessment), Rotterdam–Cambridge Cognition Examination và Addenbrooke's Cognitive Examination–Revised cho thấy tất cả có độ chính xác tương tự trong phát hiện suy giảm nhận thức và sa sút trí tuệ.<span class="sup">4</span> MoCA có độ đặc hiệu cao và trong 1 nghiên cứu được chứng minh là công cụ có giá trị và khả thi lâm sàng nhất trên phạm vi rộng các mức suy giảm nhận thức,<span class="sup">1</span> nhưng có độ đặc hiệu thấp hơn khi sàng lọc.<span class="sup">4,50</span> Công cụ sàng lọc Trầm cảm, Ngưng thở tắc nghẽn khi ngủ và Suy giảm nhận thức mất &lt;5 phút để thực hiện và có thể thực tế hơn để đánh giá nhiều tình trạng trong một lần khám ngoại trú.<span class="sup">22,51</span> Vì không có test sàng lọc nào vượt trội, cần cân nhắc tính khả thi và mức độ lo ngại suy giảm nhận thức khi chọn test. Thời điểm sàng lọc ban đầu chưa chắc chắn. Sảng thường gây nhiễu đánh giá nhận thức khi nằm viện nhưng liên quan đến suy giảm nhận thức sau xuất viện và giảm chất lượng sống.<span class="sup">52,53</span> Gia đình và người chăm sóc bệnh nhân nên được đưa vào đánh giá. Bằng chứng cho thấy sa sút trí tuệ tiếp tục phát triển sau ICH; vì vậy, cần sàng lọc xuyên suốt chuỗi chăm sóc nội trú và định kỳ ở ngoại trú. Dù phát hiện suy giảm nhận thức sau ICH có lẽ là thông tin hữu ích cho gia đình và nhóm chăm sóc, cần lưu ý các điều trị hiện tại cho suy giảm nhận thức dường như chỉ có lợi ích khiêm tốn.</p>
+<p class="np"><b class="nn">4.</b> Trong nhiều phân tích gộp, liệu pháp nhận thức — định nghĩa rộng là các nhiệm vụ chuẩn hóa được thiết kế để thu hút, duy trì và cải thiện kỹ năng tư duy của bệnh nhân — cho thấy lợi ích nhẹ đến khiêm tốn trong cải thiện chức năng nhận thức chung ở bệnh nhân sa sút trí tuệ.<span class="sup">5,9,54,55</span> Chất lượng bằng chứng trong các nghiên cứu này bị hạn chế bởi không đồng nhất về loại và thời gian điều trị, mức độ sa sút trí tuệ và thiếu chuẩn hóa các can thiệp phục hồi. Ở bệnh nhân đột quỵ có sa sút trí tuệ, lợi ích của liệu pháp nhận thức kém rõ ràng hơn, với các phân tích gộp cho thấy lợi ích chưa chắc chắn trong cải thiện thiếu sót chú ý,<span class="sup">6</span> thiếu sót trí nhớ<span class="sup">8</span> và rối loạn chức năng điều hành.<span class="sup">6</span> Lợi ích tiềm năng của liệu pháp nhận thức cho sa sút trí tuệ sau ICH chưa được xác lập rõ, nhưng với lợi ích tiềm năng dựa trên quần thể sa sút trí tuệ chung và không có tác dụng phụ, hợp lý khi chuyển bệnh nhân ICH có suy giảm nhận thức hoặc sa sút trí tuệ đến liệu pháp nhận thức.</p>
+<p class="np"><b class="nn">5.</b> SSRI có thể giảm triệu chứng trầm cảm và lo âu sau đột quỵ.<span class="sup">2,56</span> Cần thận trọng đặc biệt khi cân nhắc bắt đầu SSRI ở quần thể ICH. Nhiều phân tích gộp cho thấy nguy cơ ICH tăng nhỏ nhưng có thật khi dùng SSRI,<span class="sup">2,10,11,57</span> đặc biệt ở bệnh nhân đang dùng kháng đông và SSRI mạnh.<span class="sup">2,57,58</span> Dùng SSRI có thể dẫn đến kết cục thần kinh tháng thứ 3 xấu hơn.<span class="sup">12</span> Ngược lại, 4 thử nghiệm ngẫu nhiên đánh giá fluoxetine cho hồi phục vận động sau đột quỵ không cho thấy tăng nguy cơ đột quỵ chảy máu so với giả dược.<span class="sup">31,44–46,59</span> Ở bệnh nhân ICH, tiếp tục SSRI sau ICH là hợp lý ở bệnh nhân trầm cảm mức vừa–nặng để cân bằng tầm quan trọng của điều trị trầm cảm với nguy cơ tăng chảy máu.</p>
+<div class="box kg"><div class="box-title">Khoảng trống kiến thức và hướng nghiên cứu tương lai</div><ul><li>Cần nghiên cứu thêm để xác định công cụ sàng lọc, thời điểm và tần suất sàng lọc tối ưu cho trầm cảm, lo âu và suy giảm nhận thức sau ICH. Do lo ngại sàng lọc tốn thời gian trong phòng khám ngoại trú bận rộn, cần xây dựng và thẩm định các công cụ sàng lọc nhanh để bảo đảm nhận diện các hậu quả thần kinh – hành vi quan trọng này của ICH.</li><li>Thiếu dữ liệu về hồ sơ nguy cơ giữa SSRI và các nhóm thuốc chống trầm cảm khác như thuốc ức chế tái hấp thu serotonin–norepinephrine hoặc ức chế tái hấp thu norepinephrine–dopamine, dẫn đến chưa chắc chắn trong lựa chọn thuốc cụ thể ở bệnh nhân ICH cần điều trị thuốc cho trầm cảm. Nguy cơ và lợi ích tương đối của các thuốc chống trầm cảm khác nhau ở quần thể người sống sót sau ICH có trầm cảm cần được đánh giá tiến cứu thêm.</li><li>Chưa rõ các thuốc dùng điều trị sa sút trí tuệ Alzheimer, sa sút trí tuệ mạch máu và suy giảm nhận thức có lợi trong điều trị suy giảm nhận thức sau ICH hay không. Đây là lĩnh vực nghiên cứu tương lai.</li><li>Bệnh nhân có ICH trước đó thường bị loại khỏi các liệu pháp kháng amyloid do lo ngại biến chứng chảy máu như ARIA dạng chảy máu. Tuy nhiên, người sống sót sau ICH có thể bị suy giảm nhận thức liên quan một phần đến bệnh lý amyloid, đặt ra khả năng họ bị loại không cần thiết khỏi các điều trị thay đổi diễn tiến bệnh có thể có lợi. Nghiên cứu tương lai cần cân nhắc nghiên cứu điều trị kháng amyloid ở bệnh nhân ICH không do CAA và nghiên cứu các liệu pháp thay đổi diễn tiến bệnh khác ngoài kháng thể kháng amyloid ở mọi bệnh nhân ICH.</li></ul></div>
+    <hr class="sect">
+    <div class="navparts"><a href="aha-asa-2026-xhn-tu-phat-index.html">☰ Mục lục chung</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan1.html">Phần 1</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan2.html">Phần 2</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan3.html">Phần 3</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan4.html">Phần 4</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan5.html">Phần 5</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan6.html">Phần 6</a><a class="cur" href="aha-asa-2026-xhn-tu-phat-phan7.html">Phần 7</a><a class="" href="aha-asa-2026-xhn-tu-phat-phan8.html">Phần 8</a><a class="" href="aha-asa-2026-xhn-tu-phat-so-do.html">📊 Sơ đồ tóm tắt</a></div>
+    <p style="font-size:12.5px; color:var(--ink-2);">Nguồn: Ziai WC, et al. 2026 Guideline for the Management of Spontaneous Intracerebral Hemorrhage: A Guideline From the American Heart Association/American Stroke Association. Stroke. 2026. DOI: 10.1161/STR.0000000000000541. Bản gốc có danh mục tài liệu tham khảo đầy đủ theo từng mục (số chỉ mục trên đầu dòng giữ nguyên theo bản gốc), phụ lục công bố quan hệ công nghiệp và dữ liệu bổ sung trực tuyến — không chép lại ở đây.</p>
+</main>
+</div>
+
+<div id="hlbtn">Đánh dấu</div>
+
+<script>
+(function(){
+  const content = document.getElementById('content');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const progress = document.getElementById('progress');
+  const readpct = document.getElementById('readpct');
+  const tocEl = document.getElementById('toc');
+  const hlbtn = document.getElementById('hlbtn');
+  const hlcount = document.getElementById('hlcount');
+  const clearHlBtn = document.getElementById('clearHl');
+  const STORAGE_KEY = 'aha26xhn_p7_hl_v1';
+
+  menuBtn.addEventListener('click', ()=>{ sidebar.classList.add('open'); overlay.classList.add('show'); });
+  overlay.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+
+  const headings = Array.from(content.querySelectorAll('h2, h3'));
+  const links = [];
+  headings.forEach(h=>{
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#'+h.id;
+    a.textContent = h.textContent;
+    a.className = h.tagName === 'H2' ? 'lvl2' : 'lvl3';
+    a.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+    li.appendChild(a);
+    tocEl.appendChild(li);
+    links.push({id:h.id, el:a});
+  });
+
+  function onScroll(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop/docHeight)*100)) : 0;
+    progress.style.width = pct + '%';
+    readpct.textContent = 'Đã đọc: ' + pct + '%';
+    let currentId = links[0] ? links[0].id : null;
+    for (const h of headings){
+      const rect = h.getBoundingClientRect();
+      if (rect.top - 90 <= 0) currentId = h.id;
+    }
+    links.forEach(l=> l.el.classList.toggle('active', l.id === currentId));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const blocks = Array.from(content.querySelectorAll('p, li, td'));
+  blocks.forEach((el, i)=>{ el.setAttribute('data-hid', 'b'+i); });
+
+  function getTextOffset(container, node, offset){
+    let total = 0; let found = false;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while(n = walker.nextNode()){
+      if (n === node){ total += offset; found = true; break; }
+      total += n.textContent.length;
+    }
+    return found ? total : null;
+  }
+
+  function wrapRange(container, start, end, hlid){
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let pos = 0; let n; const toWrap = [];
+    while(n = walker.nextNode()){
+      const len = n.textContent.length;
+      const nStart = pos, nEnd = pos+len;
+      if (nEnd > start && nStart < end){
+        const wStart = Math.max(0, start-nStart);
+        const wEnd = Math.min(len, end-nStart);
+        toWrap.push({node:n, wStart, wEnd});
+      }
+      pos += len;
+      if (pos >= end) break;
+    }
+    toWrap.reverse().forEach(({node, wStart, wEnd})=>{
+      const range = document.createRange();
+      range.setStart(node, wStart);
+      range.setEnd(node, wEnd);
+      const mark = document.createElement('mark');
+      mark.className = 'hl';
+      mark.setAttribute('data-hlid', hlid);
+      mark.title = 'Bấm để xoá highlight';
+      try{ range.surroundContents(mark); }catch(e){}
+    });
+  }
+
+  function loadHighlights(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list.forEach(item=>{
+      const container = content.querySelector('[data-hid="'+item.bid+'"]');
+      if (container) wrapRange(container, item.start, item.end, item.id);
+    });
+    updateHlCount();
+  }
+
+  function saveHighlight(bid, start, end, text){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    list.push({id, bid, start, end, text});
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateHlCount();
+  }
+
+  function removeHighlight(hlid){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list = list.filter(x=>x.id !== hlid);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    document.querySelectorAll('mark.hl[data-hlid="'+hlid+'"]').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  }
+
+  function updateHlCount(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    hlcount.textContent = list.length + ' đoạn đã highlight';
+  }
+
+  content.addEventListener('click', (e)=>{
+    if (e.target.tagName === 'MARK' && e.target.classList.contains('hl')){
+      const hlid = e.target.getAttribute('data-hlid');
+      if (confirm('Xoá highlight này?')) removeHighlight(hlid);
+    }
+  });
+
+  clearHlBtn.addEventListener('click', ()=>{
+    if (!confirm('Xoá toàn bộ highlight đã lưu?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('mark.hl').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  });
+
+  let pendingSelection = null;
+  document.addEventListener('mouseup', (e)=>{
+    if (e.target === hlbtn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0){ hlbtn.style.display='none'; return; }
+    const range = sel.getRangeAt(0);
+    const container = range.commonAncestorContainer;
+    const el = container.nodeType === 1 ? container : container.parentElement;
+    const block = el.closest ? el.closest('[data-hid]') : null;
+    if (!block || !content.contains(block)){ hlbtn.style.display='none'; return; }
+    const start = getTextOffset(block, range.startContainer, range.startOffset);
+    const end = getTextOffset(block, range.endContainer, range.endOffset);
+    if (start === null || end === null || end <= start){ hlbtn.style.display='none'; return; }
+    pendingSelection = { bid: block.getAttribute('data-hid'), start, end, text: sel.toString() };
+    const rect = range.getBoundingClientRect();
+    hlbtn.style.left = (window.scrollX + rect.left + rect.width/2 - 34) + 'px';
+    hlbtn.style.top = (window.scrollY + rect.top - 38) + 'px';
+    hlbtn.style.display = 'block';
+  });
+
+  hlbtn.addEventListener('mousedown', (e)=> e.preventDefault());
+  hlbtn.addEventListener('click', ()=>{
+    if (!pendingSelection) return;
+    const { bid, start, end } = pendingSelection;
+    const container = content.querySelector('[data-hid="'+bid+'"]');
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    if (container) wrapRange(container, start, end, id);
+    saveHighlight(bid, start, end, pendingSelection.text);
+    window.getSelection().removeAllRanges();
+    hlbtn.style.display = 'none';
+    pendingSelection = null;
+  });
+
+  document.addEventListener('mousedown', (e)=>{
+    if (e.target !== hlbtn) hlbtn.style.display = 'none';
+  });
+
+  loadHighlights();
+})();
+</script>
+</body>
+</html>
