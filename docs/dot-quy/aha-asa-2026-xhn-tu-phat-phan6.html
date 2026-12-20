@@ -368,12 +368,16 @@
 })();
 </script>
 
+
+
 <!--TTS-READER-START-->
 <style>
 #ttsbar{position:fixed;right:16px;bottom:16px;z-index:90;background:#211F1B;color:#fff;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);padding:8px 10px;display:flex;align-items:center;gap:6px;font-family:var(--sans);font-size:13px;max-width:calc(100vw - 32px)}
 #ttsbar button{background:#3A3732;color:#fff;border:none;border-radius:9px;min-width:40px;height:38px;font-size:16px;cursor:pointer;padding:0 10px}
 #ttsbar button.main{background:var(--accent);min-width:96px;font-size:14px;font-weight:600}
 #ttsbar button:disabled{opacity:.4}
+#ttsbar #ttsEmph{font-size:12.5px;min-width:0}
+#ttsbar #ttsEmph.off{opacity:.55;text-decoration:line-through}
 #ttsbar select{background:#3A3732;color:#fff;border:none;border-radius:9px;height:38px;padding:0 6px;font-size:13px}
 #ttsbar .ttsmsg{font-size:12px;color:#D9D5CC;max-width:220px;line-height:1.3}
 .tts-cur{background:#FFF3C4 !important;outline:2px solid #E5B92E;outline-offset:3px;border-radius:4px}
@@ -381,6 +385,7 @@ tr.tts-cur td{background:#FFF3C4 !important}
 #ttsvoicebox{display:none}
 @media (max-width:880px){#ttsbar{left:8px;right:8px;bottom:8px;justify-content:center;flex-wrap:wrap}#ttsbar .ttsmsg{max-width:100%;text-align:center;flex-basis:100%}}
 body{padding-bottom:72px}
+@media (max-width:880px){body{padding-bottom:130px}}
 @media print{#ttsbar{display:none!important}}
 </style>
 <div id="ttsbar" role="region" aria-label="Nghe bản dịch">
@@ -391,6 +396,10 @@ body{padding-bottom:72px}
   <select id="ttsRate" title="Tốc độ đọc" aria-label="Tốc độ đọc">
     <option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option><option value="1.4">1.4×</option><option value="1.6">1.6×</option><option value="1.8">1.8×</option>
   </select>
+  <select id="ttsPitch" title="Độ cao giọng" aria-label="Độ cao giọng">
+    <option value="0.85">Giọng trầm</option><option value="0.95">Giọng hơi trầm</option><option value="1" selected>Giọng vừa</option><option value="1.1">Giọng sáng</option>
+  </select>
+  <button id="ttsEmph" class="on" title="Đọc chậm, rõ các liều thuốc và ngưỡng" aria-pressed="true">Nhấn số ✓</button>
   <select id="ttsVoice" title="Giọng đọc" aria-label="Giọng đọc"></select>
   <div class="ttsmsg" id="ttsMsg"></div>
 </div>
@@ -402,11 +411,14 @@ body{padding-bottom:72px}
   var playBtn = document.getElementById('ttsPlay');
   var rateSel = document.getElementById('ttsRate');
   var voiceSel = document.getElementById('ttsVoice');
+  var pitchSel = document.getElementById('ttsPitch');
+  var emphBtn = document.getElementById('ttsEmph');
+  var emph = true;
   var content = document.getElementById('content');
   if (!synth || !window.SpeechSynthesisUtterance){ msg.textContent='Trình duyệt này không hỗ trợ đọc to. Hãy dùng Chrome, Edge hoặc Safari.'; playBtn.disabled=true; return; }
   var KEY='tts_settings_v1';
-  try{ var st=JSON.parse(localStorage.getItem(KEY)||'{}'); if(st.rate) rateSel.value=st.rate; }catch(e){ st={}; }
-  function save(){ try{ localStorage.setItem(KEY, JSON.stringify({rate:rateSel.value, voice:voiceSel.value})); }catch(e){} }
+  try{ var st=JSON.parse(localStorage.getItem(KEY)||'{}'); if(st.rate) rateSel.value=st.rate; if(st.pitch) pitchSel.value=st.pitch; if(st.emph===false) emph=false; }catch(e){ st={}; }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify({rate:rateSel.value, voice:voiceSel.value, pitch:pitchSel.value, emph:emph})); }catch(e){} }
 
   // ---------- Thu thập các đoạn cần đọc ----------
   var blocks=[];
@@ -417,7 +429,12 @@ body{padding-bottom:72px}
     if (el.tagName!=='TR' && el.closest('td, th')) return;
     if (el.tagName==='TR' && el.closest('thead')) return;
     var t=readText(el);
-    if (t && t.replace(/[\s.,;:–—-]/g,'').length>1) blocks.push({el:el, text:t});
+    if (!(t && t.replace(/[\s.,;:–—-]/g,'').length>1)) return;
+    var kind='body';
+    if (/^H[1-4]$/.test(el.tagName) || el.classList.contains('box-title')) kind='head';
+    else if (el.tagName==='TR' && el.closest('table.rectbl')) kind='rec';
+    else if (el.closest('.kg, .noterow, figcaption, .fig-caption, .warn') || el.tagName==='FIGCAPTION') kind='aside';
+    blocks.push({el:el, text:t, kind:kind});
   });
   document.body.setAttribute('data-tts-blocks', blocks.length);
 
@@ -427,10 +444,10 @@ body{padding-bottom:72px}
       var tds=el.querySelectorAll('td, th'); if(!tds.length) return '';
       var tb=el.closest('table');
       if (tb && tb.classList.contains('rectbl') && tds.length===3 && tds[0].classList.contains('cor')){
-        return 'Khuyến cáo mức '+cellText(tds[0])+', mức bằng chứng '+cellText(tds[1])+'. '+cellText(tds[2]);
+        return 'Khuyến cáo mức '+cellText(tds[0])+', mức bằng chứng '+cellText(tds[1])+'.¦'+cellText(tds[2]);
       }
       if (tb && tb.classList.contains('rectbl') && tds.length===3){ // bảng "điểm mới" có cột Mục
-        return 'Mục '+cellText(tds[0])+'. Khuyến cáo mức '+cellText(tds[1])+'. '+cellText(tds[2]);
+        return 'Mục '+cellText(tds[0])+'. Khuyến cáo mức '+cellText(tds[1])+'.¦'+cellText(tds[2]);
       }
       return Array.prototype.map.call(tds, cellText).filter(Boolean).join('. ');
     }
@@ -442,7 +459,7 @@ body{padding-bottom:72px}
 
   // ---------- Chuẩn hoá chữ cho dễ nghe ----------
   var REP=[
-    [/ENRICH-AF/g,'ENRICH A F'],[/PRESTIGE-AF/g,'PRESTIGE A F'],[/ARIA-H/g,'ARIA dạng chảy máu'],
+    [/(\d)[ \u00a0\u202f](\d{3})(?!\d)/g,'$1$2'],[/ENRICH-AF/g,'ENRICH A F'],[/PRESTIGE-AF/g,'PRESTIGE A F'],[/ARIA-H/g,'ARIA dạng chảy máu'],
     [/\[KTC 95% ([^\]]+)\]/g,'(khoảng tin cậy 95 phần trăm $1)'],
     [/KTC 95%/g,'khoảng tin cậy 95 phần trăm'],
     [/\bHATTr\b/g,'huyết áp tâm trương'],[/\bHATT\b/g,'huyết áp tâm thu'],[/\bHA\b/g,'huyết áp'],
@@ -473,14 +490,40 @@ body{padding-bottom:72px}
     [/±/g,' có hoặc không có '],[/→/g,', rồi '],[/(\d)%/g,'$1 phần trăm'],[/\bvs\.?\b/g,'so với'],[/•/g,''],[/\s+/g,' ']
   ];
   function norm(t){ for (var i=0;i<REP.length;i++) t=t.replace(REP[i][0], REP[i][1]); return t.trim(); }
-  function chunks(t){
-    t=norm(t); var out=[]; var parts=t.match(/[^.!?;:]+[.!?;:]*\s*/g)||[t]; var cur='';
-    parts.forEach(function(p){ if((cur+p).length>200 && cur){ out.push(cur); cur=p; } else cur+=p; });
+  function sentences(t){
+    var out=[]; var parts=t.match(/[^.!?;:]+[.!?;:]*\s*/g)||[t]; var cur='';
+    parts.forEach(function(p){ if((cur+p).length>170 && cur){ out.push(cur); cur=p; } else cur+=p; });
     if(cur.trim()) out.push(cur);
-    var res=[]; out.forEach(function(c){ while(c.length>260){ var k=c.lastIndexOf(',',240); if(k<80) k=240; res.push(c.slice(0,k+1)); c=c.slice(k+1);} res.push(c); });
+    var res=[]; out.forEach(function(c){ while(c.length>220){ var k=c.lastIndexOf(',',200); if(k<60) k=200; res.push(c.slice(0,k+1)); c=c.slice(k+1);} res.push(c); });
     return res.filter(function(c){return c.trim();});
   }
-
+  // Cụm liều thuốc / ngưỡng cần nhấn (sau khi đã chuẩn hoá chữ)
+  var EMPH=/((?:lớn hơn hoặc bằng |nhỏ hơn hoặc bằng |lớn hơn |nhỏ hơn |dưới |trên )?\d[\d.,]*(?: đến \d[\d.,]*)? (?:mi li mét thủy ngân|mi crô gam mỗi ki lô gam|mi li gam mỗi ki lô gam|đơn vị mỗi ki lô gam|mi li gam mỗi đề xi lít|gam mỗi đề xi lít|mi li mol mỗi lít|mi li gam|gam|mi li lít|đơn vị|độ C))/g;
+  var STYLE={ head:{r:0.9,p:0.9,gap:180,after:750}, rec:{r:1,p:1,gap:160,after:450}, body:{r:1,p:1,gap:140,after:380}, aside:{r:1.08,p:1,gap:110,after:300} };
+  function plan(b){
+    var S=STYLE[b.kind]||STYLE.body, items=[];
+    var raw=b.text, lead='';
+    if(raw.indexOf('¦')>=0){ lead=raw.split('¦')[0]; raw=raw.split('¦')[1]; }
+    if(lead) items.push({t:norm(lead), r:0.93, p:1.12, after:320});
+    var ss=sentences(norm(raw));
+    ss.forEach(function(sn, si){
+      var last = si===ss.length-1;
+      if(emph && b.kind!=='head' && EMPH.test(sn)){
+        EMPH.lastIndex=0;
+        var segs=sn.split(EMPH).filter(function(x){return x && x.trim();});
+        segs.forEach(function(sg, k){
+          if(!/[0-9A-Za-zÀ-ỹ]/.test(sg)){ if(items.length){ var pv=items[items.length-1]; pv.t+=sg; if(k===segs.length-1) pv.after=last?S.after:S.gap; } return; }
+          EMPH.lastIndex=0; var isN=EMPH.test(sg); EMPH.lastIndex=0;
+          var lastSeg = k===segs.length-1;
+          items.push({t:sg, r:isN?S.r*0.82:S.r, p:isN?S.p*1.06:S.p, after: lastSeg ? (last?S.after:S.gap) : (isN?140:60)});
+        });
+      } else {
+        items.push({t:sn, r:S.r, p:S.p, after: last?S.after:S.gap});
+      }
+      EMPH.lastIndex=0;
+    });
+    return items;
+  }
   // ---------- Giọng đọc ----------
   var voices=[];
   function loadVoices(){
@@ -509,34 +552,44 @@ body{padding-bottom:72px}
     for(var i=0;i<blocks.length;i++){ var r=blocks[i].el.getBoundingClientRect(); if(r.bottom>80) return i; }
     return 0;
   }
+  var timer=null;
   function speakBlock(i){
     if(i<0) i=0;
     if(i>=blocks.length){ stop(); msg.textContent='Đã đọc hết trang.'; return; }
-    idx=i; q=chunks(blocks[i].text); qi=0; mark(blocks[i].el); speakNext(++token);
+    idx=i; q=plan(blocks[i]); qi=0; mark(blocks[i].el); speakNext(++token);
   }
   function speakNext(tk){
-    if(tk!==token || !playing) return;
+    if(tk!==token || !playing || paused) return;
     if(qi>=q.length){ speakBlock(idx+1); return; }
-    var u=new SpeechSynthesisUtterance(q[qi]);
+    var it=q[qi];
+    var u=new SpeechSynthesisUtterance(it.t);
     var v=voices.filter(function(x){return x.name===voiceSel.value;})[0] || voices[0];
     if(v){ u.voice=v; u.lang=v.lang; } else u.lang='vi-VN';
-    u.rate=parseFloat(rateSel.value)||1;
-    u.onend=function(){ if(tk!==token) return; qi++; speakNext(tk); };
-    u.onerror=function(e){ if(tk!==token) return; if(e && (e.error==='interrupted'||e.error==='canceled')) return; qi++; speakNext(tk); };
+    var base=parseFloat(rateSel.value)||1, bp=parseFloat(pitchSel.value)||1;
+    u.rate=Math.max(0.5, Math.min(2.5, base*it.r));
+    u.pitch=Math.max(0.5, Math.min(1.6, bp*it.p));
+    var done=false;
+    function next(){ if(done||tk!==token) return; done=true; qi++; var wait=Math.round((it.after||0)/Math.max(0.8,base)); clearTimeout(timer); timer=setTimeout(function(){ speakNext(tk); }, wait); }
+    u.onend=next;
+    u.onerror=function(e){ if(tk!==token) return; if(e && (e.error==='interrupted'||e.error==='canceled')) return; next(); };
     synth.speak(u);
   }
   function setUI(){ playBtn.textContent = playing && !paused ? '⏸ Tạm dừng' : (paused ? '▶ Tiếp tục' : '▶ Nghe'); }
   function start(i){ synth.cancel(); playing=true; paused=false; setUI(); msg.textContent= msg.textContent.indexOf('giọng tiếng Việt')>=0 ? msg.textContent : ''; speakBlock(i); }
-  function stop(){ token++; playing=false; paused=false; synth.cancel(); mark(null); setUI(); }
+  function stop(){ clearTimeout(timer); token++; playing=false; paused=false; synth.cancel(); mark(null); setUI(); }
   playBtn.addEventListener('click', function(){
     if(!playing){ start(firstVisible()); return; }
-    if(!paused){ paused=true; synth.pause(); setTimeout(function(){ if(paused && synth.speaking && !synth.paused){ token++; synth.cancel(); } },300); setUI(); }
-    else { paused=false; setUI(); if(synth.paused) synth.resume(); else speakBlock(idx); }
+    if(!paused){ paused=true; clearTimeout(timer); synth.pause(); setTimeout(function(){ if(paused && synth.speaking && !synth.paused){ token++; synth.cancel(); } },300); setUI(); }
+    else { paused=false; setUI(); if(synth.paused && synth.speaking) synth.resume(); else { synth.cancel(); speakBlock(idx); } }
   });
   document.getElementById('ttsStop').addEventListener('click', stop);
-  document.getElementById('ttsNext').addEventListener('click', function(){ if(!playing) return; synth.cancel(); speakBlock(idx+1); });
-  document.getElementById('ttsPrev').addEventListener('click', function(){ if(!playing) return; synth.cancel(); speakBlock(idx-1); });
-  rateSel.addEventListener('change', function(){ save(); if(playing && !paused){ synth.cancel(); speakBlock(idx); } });
+  document.getElementById('ttsNext').addEventListener('click', function(){ if(!playing) return; clearTimeout(timer); paused=false; setUI(); synth.cancel(); speakBlock(idx+1); });
+  document.getElementById('ttsPrev').addEventListener('click', function(){ if(!playing) return; clearTimeout(timer); paused=false; setUI(); synth.cancel(); speakBlock(idx-1); });
+  rateSel.addEventListener('change', function(){ save(); if(playing && !paused){ clearTimeout(timer); synth.cancel(); speakBlock(idx); } });
+  pitchSel.addEventListener('change', function(){ save(); if(playing && !paused){ clearTimeout(timer); synth.cancel(); speakBlock(idx); } });
+  function emphUI(){ emphBtn.textContent = emph ? 'Nhấn số ✓' : 'Nhấn số'; emphBtn.className = emph ? 'on' : 'off'; emphBtn.setAttribute('aria-pressed', emph); }
+  emphUI();
+  emphBtn.addEventListener('click', function(){ emph=!emph; emphUI(); save(); if(playing && !paused){ clearTimeout(timer); synth.cancel(); speakBlock(idx); } });
   voiceSel.addEventListener('change', function(){ save(); if(playing && !paused){ synth.cancel(); speakBlock(idx); } });
   // Bấm đúp vào một đoạn để nghe từ đoạn đó
   content.addEventListener('dblclick', function(e){
