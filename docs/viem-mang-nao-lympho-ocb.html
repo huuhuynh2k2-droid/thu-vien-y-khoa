@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viêm màng não tăng lympho và OCB type 1–5</title>
+<style>
+  :root{
+    --bg:#FAFAF7; --surface:#FFFFFF; --ink:#211F1B; --ink-2:#6B6862;
+    --border:#E4E1D8; --accent:#2F4B8A; --accent-ink:#172447; --accent-bg:#E8EDF7;
+    --warn-bg:#FBEFE0; --warn-ink:#6B3E06; --warn-border:#EBCE9C;
+    --hl:#FFE58A;
+    --serif:"Source Serif 4","Iowan Old Style",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --sidebar-w:290px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.7; font-size:16px;}
+  a{color:var(--accent-ink);}
+  #progress{position:fixed; top:0; left:0; height:3px; background:var(--accent); width:0%; z-index:100; transition:width .1s linear;}
+  #topbar{display:none; position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 14px; align-items:center; gap:10px;}
+  #topbar button{background:none; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:14px; color:var(--ink); cursor:pointer;}
+  #topbar .ttl{font-family:var(--serif); font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .layout{display:flex; max-width:1180px; margin:0 auto;}
+  #sidebar{width:var(--sidebar-w); flex-shrink:0; position:sticky; top:0; align-self:flex-start; height:100vh; overflow-y:auto; padding:28px 18px 40px 28px; border-right:1px solid var(--border);}
+  #sidebar .eyebrow{font-size:11px; letter-spacing:.03em; color:var(--accent-ink); font-weight:600; margin-bottom:6px;}
+  #sidebar .doc-title{font-family:var(--serif); font-size:16.5px; font-weight:600; line-height:1.35; margin-bottom:14px;}
+  #readpct{font-size:12px; color:var(--ink-2); margin-bottom:18px;}
+  #toc{list-style:none; margin:0; padding:0; font-size:13.5px;}
+  #toc li{margin:0;}
+  #toc a{display:block; padding:6px 8px; border-radius:6px; color:var(--ink-2); text-decoration:none; border-left:2px solid transparent;}
+  #toc a.lvl2{font-weight:600; color:var(--ink); margin-top:6px;}
+  #toc a.lvl3{padding-left:20px; font-size:13px;}
+  #toc a.lvl4{padding-left:34px; font-size:12.5px; padding-top:3px; padding-bottom:3px;}
+  h4{scroll-margin-top:20px;}
+  #toc a:hover{background:var(--accent-bg);}
+  #toc a.active{border-left:2px solid var(--accent); color:var(--accent-ink); background:var(--accent-bg); font-weight:600;}
+  #sidebar-foot{margin-top:22px; padding-top:14px; border-top:1px solid var(--border);}
+  #sidebar-foot button{width:100%; background:none; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:12.5px; color:var(--ink-2); cursor:pointer;}
+  #sidebar-foot button:hover{border-color:var(--accent); color:var(--accent-ink);}
+  #hlcount{font-size:12px; color:var(--ink-2); margin-bottom:8px;}
+  main{flex:1; min-width:0; padding:44px 48px 120px; max-width:780px;}
+  .kicker{display:inline-block; background:var(--accent); color:#fff; font-size:11.5px; letter-spacing:.06em; font-weight:600; padding:4px 10px; border-radius:4px; margin-bottom:16px;}
+  h1{font-family:var(--serif); font-size:32px; line-height:1.22; font-weight:600; margin:0 0 10px;}
+  .byline{color:var(--ink-2); font-size:14px; margin-bottom:4px;}
+  .cite{color:var(--ink-2); font-size:12.5px; margin-bottom:30px; border-bottom:1px solid var(--border); padding-bottom:26px;}
+  h2{font-family:var(--serif); font-size:23px; font-weight:600; margin:44px 0 14px; scroll-margin-top:20px;}
+  h3{font-family:var(--serif); font-size:18.5px; font-weight:600; margin:30px 0 10px; scroll-margin-top:20px;}
+  p{margin:0 0 16px;}
+  .sup{font-size:11px; vertical-align:super; color:var(--accent-ink);}
+  strong{font-weight:600;}
+  .box{background:var(--accent-bg); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:20px 0;}
+  .box .box-title{font-weight:600; color:var(--accent-ink); font-size:13px; letter-spacing:.02em; margin-bottom:8px;}
+  .box ul{margin:0; padding-left:20px;}
+  .box li{margin-bottom:6px;}
+  .rec{background:#F1EFE6; border-left:3px solid var(--accent); border-radius:6px; padding:12px 16px; margin:14px 0; font-size:14.5px;}
+  .rec .num{font-weight:700; color:var(--accent-ink);}
+  .grade{display:inline-block; font-weight:700; font-size:11.5px; background:var(--accent); color:#fff; border-radius:4px; padding:1px 6px; margin-left:4px;}
+  .warn{background:var(--warn-bg); border:1px solid var(--warn-border); border-radius:10px; padding:16px 20px; margin:20px 0; color:var(--warn-ink); font-size:14.5px;}
+  table{width:100%; border-collapse:collapse; margin:18px 0 26px; font-size:13.5px;}
+  caption{caption-side:top; text-align:left; font-weight:600; font-size:13.5px; margin-bottom:8px; color:var(--ink);}
+  th,td{border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#F1EFE6; font-weight:600;}
+  tr:nth-child(even) td{background:#FCFCFA;}
+  .tbl-wrap{overflow-x:auto;}
+  ul,ol{padding-left:22px;}
+  li{margin-bottom:6px;}
+  .fig-caption{font-size:13px; color:var(--ink-2); font-style:italic; margin-top:8px;}
+  hr.sect{border:none; border-top:1px solid var(--border); margin:36px 0;}
+  mark.hl{background:var(--hl); padding:0 1px; border-radius:2px; cursor:pointer;}
+  #hlbtn{position:absolute; display:none; z-index:80; background:var(--ink); color:#fff; font-size:12.5px; padding:7px 12px; border-radius:6px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); user-select:none;}
+  #hlbtn:hover{background:#000;}
+  @media (max-width:880px){
+    #topbar{display:flex;}
+    .layout{flex-direction:column;}
+    #sidebar{position:fixed; top:0; left:0; height:100%; z-index:70; background:var(--surface); width:82vw; max-width:320px; transform:translateX(-100%); transition:transform .22s ease; box-shadow:8px 0 30px rgba(0,0,0,.12);}
+    #sidebar.open{transform:translateX(0);}
+    #overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:65;}
+    #overlay.show{display:block;}
+    main{padding:28px 20px 100px; max-width:100%;}
+    h1{font-size:25px;}
+  }
+  main{overflow-wrap:break-word;}
+  @media(max-width:700px){.tbl-wrap table{min-width:620px}}
+  .src{display:inline-block;font:600 11px/1.5 Inter,Arial,sans-serif;padding:0 6px;border-radius:4px;vertical-align:1px;white-space:nowrap;letter-spacing:.01em}
+  .s-ilae{background:#E8EDF7;color:#2F4B8A}.s-utd{background:#E3F2EA;color:#14532D}.s-aes{background:#F4E8F6;color:#5B2163}.s-goc{background:#FBEFE0;color:#6B3E06}.s-khac{background:#EFEDE7;color:#4A4741}
+  [data-theme="dark"] .s-ilae,.dark .s-ilae{background:#22304f;color:#c9d6f5}
+
+  .s-a{background:#E8EDF7;color:#2F4B8A}.s-b{background:#E3F2EA;color:#14532D}.s-c{background:#F4E8F6;color:#5B2163}.s-d{background:#FBEFE0;color:#6B3E06}.s-e{background:#EFEDE7;color:#4A4741}.s-f{background:#FDE8E8;color:#8A1C1C}
+  .flow{margin:22px 0;display:flex;flex-direction:column;align-items:stretch}
+  .flow .st{background:var(--surface);border:1.5px solid var(--accent);border-radius:10px;padding:12px 16px;font-size:14.5px}
+  .flow .st b.h{display:block;color:var(--accent-ink);font-size:13px;letter-spacing:.03em;margin-bottom:4px}
+  .flow .st.red{border-color:#B42318;background:#FEF3F2}.flow .st.red b.h{color:#B42318}
+  .flow .st.grn{border-color:#15803D;background:#F0FDF4}.flow .st.grn b.h{color:#15803D}
+  .flow .ar{align-self:center;width:2px;height:26px;background:var(--accent);position:relative;margin:2px 0 8px}
+  .flow .ar:after{content:"";position:absolute;left:-6px;bottom:-8px;border:7px solid transparent;border-top:9px solid var(--accent)}
+  .flow .ar span{position:absolute;left:12px;top:2px;font-size:12px;color:var(--ink-2);white-space:nowrap}
+  .flow .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .order{background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #15803D;border-radius:8px;padding:12px 16px;margin:16px 0;font-size:14.5px}
+  .order .ot{font-weight:700;color:#14532D;font-size:13px;letter-spacing:.03em;margin-bottom:6px}
+  .order ol,.order ul{margin:0}
+  .trap{background:#FEF3F2;border:1px solid #FECDCA;border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14.5px}
+  .trap .tt{font-weight:700;color:#B42318;font-size:13px;margin-bottom:6px}
+  .mech{background:#F4F1FE;border:1px solid #D9D0F7;border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14.5px}
+  .mech .tt{font-weight:700;color:#4B2E9E;font-size:13px;margin-bottom:6px;letter-spacing:.01em}
+  .mech p{margin:6px 0}.mech ul{margin:6px 0;padding-left:20px}.mech table{font-size:14px}
+  .s-t{background:#EDE4FF;color:#4C1D95}
+  .fig{margin:16px 0;text-align:center}.fig img{max-width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:#fff}
+  .fig figcaption{font-size:12.5px;color:var(--ink-2);margin-top:6px;text-align:left}
+  .vid{font-size:13.5px;margin:6px 0}.vid a{font-weight:600}
+  a.rf{font-size:11.5px;text-decoration:none;vertical-align:1px;color:var(--accent-ink)}
+  ol.refs li{margin-bottom:5px}ol.refs li:target{background:#FEF9C3}
+
+:root{color-scheme:light}
+.gel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 6px}
+.gc{background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 8px;text-align:center;font-size:13px;line-height:1.4}
+.gc.on{border:2px solid #C2410C}.gc svg{display:block;width:100%;max-width:130px;margin:4px auto}.gc span,.gc em{display:block;font-style:normal}.gc em{color:var(--ink-2)}
+@media(max-width:700px){.gel{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tbl-wrap table.stack,.tbl-wrap table[style*="min-width:0"]{min-width:0!important}
+.stack thead{display:none}.stack,.stack tbody,.stack tr,.stack td,.stack caption{display:block;width:100%}
+.stack tr{border:1px solid var(--border);border-radius:8px;margin-bottom:12px;overflow:hidden;background:#fff}
+.stack td{border:0;padding:6px 12px;background:#fff!important;font-size:14.5px}.stack td:first-child{background:#F1EFE6!important}
+.stack td[data-l]::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--ink-2);font-weight:600}}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="topbar"><button id="menuBtn" aria-label="Mục lục">☰ Mục lục</button><div class="ttl">Viêm màng não lympho · OCB</div></div>
+<div id="overlay"></div>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="eyebrow">CHUYÊN ĐỀ THẦN KINH · 2026</div>
+    <div class="doc-title">Viêm màng não tăng lympho và OCB type 1–5</div>
+    <div id="readpct">Đã đọc: 0%</div>
+    <ul id="toc"></ul>
+    <div id="sidebar-foot">
+      <div id="hlcount">0 đoạn đã highlight</div>
+      <button id="clearHl">Xoá tất cả highlight</button>
+    </div>
+  </aside>
+
+  <main id="content">
+<span class="kicker">CHUYÊN ĐỀ THẦN KINH · NHIỄM TRÙNG THẦN KINH</span>
+<h1>Viêm màng não tăng bạch cầu lympho ưu thế và cách đọc dải oligoclonal (OCB) type 1–5</h1>
+<div class="byline">Biên soạn: BS. Huỳnh Hữu Minh (với hỗ trợ của Claude) · 12/2026 · Người lớn</div>
+<div class="cite">Tổng hợp bằng lời của người biên soạn, mỗi ý có số tài liệu. Liều cho người lớn, chức năng thận bình thường. Đối chiếu phác đồ bệnh viện trước khi ra y lệnh.</div>
+
+<div class="box">
+<div class="box-title">MỘT MÀN HÌNH: 6 ĐIỀU CẦN NHỚ</div>
+<ol style="margin:0;padding-left:20px">
+<li><strong>Lympho ưu thế không đồng nghĩa với virus.</strong> Nhìn glucose trước. Lympho + glucose thấp: nghĩ lao, nấm, Listeria, rồi tới sarcoid và ung thư màng não. <a class="rf" href="#r-1">[1]</a></li>
+<li><strong>Vi khuẩn vẫn có thể cho lympho</strong>: đã dùng kháng sinh trước chọc dò, hoặc Listeria. <a class="rf" href="#r-2">[2]</a></li>
+<li><strong>Có rối loạn ý thức, hành vi, co giật, dấu khu trú</strong>: coi là viêm não, cho aciclovir ngay, không chờ PCR. <a class="rf" href="#r-3">[3]</a></li>
+<li><strong>Xpert Ultra âm tính không loại trừ lao</strong>: độ nhạy chỉ 47% trong nghiên cứu tại Việt Nam. <a class="rf" href="#r-4">[4]</a></li>
+<li><strong>Trong 5 type OCB, chỉ type 2 và type 3 là có tổng hợp IgG trong hệ thần kinh.</strong> Type 1 là không có dải. Type 4 và 5 là IgG từ máu sang. <a class="rf" href="#r-5">[5]</a></li>
+<li><strong>OCB không cho biết tác nhân.</strong> OCB (+) type 2/3 gặp ở nhiễm trùng, tự miễn, ung thư và xơ cứng rải rác. Dùng nó để định hướng, không để chốt chẩn đoán. <a class="rf" href="#r-6">[6]</a><a class="rf" href="#r-5">[5]</a></li>
+</ol>
+</div>
+
+<div class="box">
+<div class="box-title">ĐỌC NHÃN NGUỒN</div>
+<ul>
+<li><span class="src s-a">Guideline</span> khuyến cáo của hiệp hội hoặc Bộ Y tế.</li>
+<li><span class="src s-b">Textbook</span> Harrison's Manual, MSD Manual.</li>
+<li><span class="src s-c">Nghiên cứu</span> thử nghiệm, đoàn hệ, loạt ca.</li>
+<li><span class="src s-e">Biên soạn</span> suy luận hoặc ghi chú thực hành của người biên soạn, <strong>không có trong guideline</strong>.</li>
+</ul>
+<p style="margin:10px 0 0;font-size:13.5px">Tên đầy đủ: <strong>DGN</strong> Hội Thần kinh Đức (Deutsche Gesellschaft für Neurologie) · <strong>EAN</strong> Viện Hàn lâm Thần kinh châu Âu (European Academy of Neurology) · <strong>ESCMID</strong> Hiệp hội Vi sinh Lâm sàng và Bệnh Truyền nhiễm châu Âu (European Society of Clinical Microbiology and Infectious Diseases) · <strong>CDC</strong> Trung tâm Kiểm soát và Phòng ngừa Dịch bệnh Hoa Kỳ (Centers for Disease Control and Prevention) · <strong>WHO</strong> Tổ chức Y tế Thế giới (World Health Organization) · <strong>ECMM/ISHAM</strong> Liên đoàn Nấm Y học châu Âu (European Confederation of Medical Mycology) và Hội Nấm học Người và Động vật Quốc tế (International Society for Human and Animal Mycology).</p>
+</div>
+
+<h2 id="p1">PHẦN 1. Định nghĩa và nguyên nhân</h2>
+<h3 id="p11">1.1. Các thuật ngữ hay bị dùng lẫn</h3>
+<ul>
+<li><strong>Tăng bạch cầu dịch não tuỷ</strong>: từ 5 tế bào/µL trở lên. Bình thường dưới 5/µL, gồm lympho và mono tỉ lệ khoảng 2:1 đến 3:1. <span class="src s-a">Guideline</span> <a class="rf" href="#r-5">[5]</a></li>
+<li><strong>Lympho ưu thế</strong>: lympho trên 50% tổng bạch cầu. Đây là ngưỡng của đoàn hệ Anh 2018 và của tiêu chuẩn lao màng não Marais. <span class="src s-c">Nghiên cứu</span> <a class="rf" href="#r-7">[7]</a><a class="rf" href="#r-8">[8]</a></li>
+<li><strong>Viêm màng não vô khuẩn</strong>: nhuộm Gram và cấy vi khuẩn thường quy âm tính. Thuật ngữ này <em>không</em> có nghĩa là do virus. <span class="src s-c">Nghiên cứu</span> <a class="rf" href="#r-9">[9]</a></li>
+<li><strong>Theo thời gian</strong>: bán cấp là vài ngày đến vài tuần; mạn là từ 4 tuần. <span class="src s-b">Textbook</span> <a class="rf" href="#r-10">[10]</a></li>
+</ul>
+
+<h3 id="p12">1.2. Nguyên nhân</h3>
+<div class="tbl-wrap"><table class="stack">
+<caption>Bảng 1. Nguyên nhân viêm màng não lympho</caption>
+<thead><tr><th>Nhóm</th><th>Nguyên nhân</th><th>Manh mối tại giường</th></tr></thead>
+<tr><td><strong>Virus</strong></td><td>Enterovirus, HSV-2, VZV; viêm não Nhật Bản, dengue; HIV giai đoạn cấp; quai bị; LCMV</td><td>Khởi phát cấp, tỉnh, glucose bình thường. Zona, herpes sinh dục, hành vi nguy cơ HIV</td></tr>
+<tr><td><strong>Lao</strong></td><td><em>M. tuberculosis</em></td><td>Trên 5 ngày, sụt cân, liệt dây sọ, glucose thấp, protein trên 1 g/L</td></tr>
+<tr><td><strong>Nấm</strong></td><td><em>Cryptococcus</em></td><td>HIV, ghép tạng, corticoid; áp lực mở rất cao; dịch có thể gần như bình thường</td></tr>
+<tr><td><strong>Vi khuẩn cho lympho</strong></td><td>Điều trị dở dang, <em>Listeria</em>, giang mai, <em>Leptospira</em>, <em>Brucella</em>, Lyme, ổ mủ cạnh màng não</td><td>Kháng sinh trước đó, trên 50 tuổi hoặc suy giảm miễn dịch, ban, tiếp xúc nước hay gia súc</td></tr>
+<tr><td><strong>Ký sinh trùng</strong></td><td><em>Angiostrongylus</em>, ấu trùng sán lợn</td><td>Ăn ốc sống, rau sống; bạch cầu ái toan máu hoặc dịch não tuỷ</td></tr>
+<tr><td><strong>Tự miễn, viêm</strong></td><td>Sarcoid, Behçet, lupus, Sjögren, viêm não tự miễn, bệnh GFAP, MOGAD</td><td>Loét miệng – sinh dục, viêm màng bồ đào, liệt mặt, triệu chứng tâm thần, viêm tuỷ</td></tr>
+<tr><td><strong>Ung thư</strong></td><td>Di căn màng não (vú, phổi, melanoma), lymphoma, bạch cầu cấp</td><td>Liệt nhiều dây sọ hoặc rễ, glucose thấp, tiền sử ung thư</td></tr>
+<tr><td><strong>Thuốc</strong></td><td>NSAID, kháng sinh (sulfamid, penicillin), globulin miễn dịch, kháng thể đơn dòng</td><td>Khởi phát thường trong tuần đầu, hết nhanh khi ngưng, tái phát khi dùng lại</td></tr>
+<tr><td><strong>Khác</strong></td><td>HaNDL (đau đầu + khiếm khuyết thoáng qua + tăng lympho)</td><td>Từng cơn, tự khỏi. Chẩn đoán loại trừ</td></tr>
+</table></div>
+<p style="font-size:14px">Nguồn bảng 1: <a class="rf" href="#r-1">[1]</a><a class="rf" href="#r-2">[2]</a><a class="rf" href="#r-9">[9]</a><a class="rf" href="#r-11">[11]</a><a class="rf" href="#r-3">[3]</a><a class="rf" href="#r-12">[12]</a><a class="rf" href="#r-13">[13]</a><a class="rf" href="#r-14">[14]</a>. Cột manh mối có phần gộp của người biên soạn. <span class="src s-e">Biên soạn</span></p>
+
+<div class="box">
+<div class="box-title">SỐ LIỆU VIỆT NAM VÀ ANH: ĐỪNG ÁP DỊCH TỄ CHÂU ÂU VÀO BỆNH NHÂN MÌNH</div>
+<ul>
+<li><strong>Việt Nam</strong>, 13 bệnh viện miền Trung và Nam, 2007–2010, 617 người lớn nghi nhiễm trùng thần kinh: <em>S. suis</em> 24%, lao xác định 5–6%, dengue 4%, HSV 4%, enterovirus 3%, viêm não Nhật Bản 2%. Tính cả trẻ em, chỉ tìm được tác nhân ở 52%. <a class="rf" href="#r-15">[15]</a></li>
+<li><strong>Anh</strong>, 638 người lớn viêm màng não: virus 36%, vi khuẩn 16%, còn lại phần lớn không rõ. Trong nhóm virus: enterovirus 55%, HSV-2 23%, VZV 19%. <a class="rf" href="#r-7">[7]</a></li>
+</ul>
+</div>
+
+<h2 id="p2">PHẦN 2. Cơ chế bệnh sinh</h2>
+<div class="mech"><div class="tt">VÌ SAO LYMPHO, VÌ SAO GLUCOSE GIẢM, VÌ SAO CÓ OCB</div>
+<ul>
+<li><strong>Vì sao lympho:</strong> tác nhân nội bào (virus, lao, nấm) được kiểm soát chủ yếu bằng miễn dịch qua tế bào T, nên lympho chiếm ưu thế. Vi khuẩn sinh mủ gọi bạch cầu đa nhân. <span class="src s-e">Biên soạn</span></li>
+<li><strong>Vì sao giai đoạn sớm có thể đa nhân:</strong> miễn dịch bẩm sinh đến trước. Enterovirus và lao đều có thể bắt đầu bằng đa nhân rồi chuyển sang lympho. <a class="rf" href="#r-3">[3]</a></li>
+<li><strong>Vì sao glucose giảm:</strong> màng não viêm làm rối loạn vận chuyển glucose, cộng với tiêu thụ tại chỗ. Virus thường không gây ra điều này nên glucose bình thường. <a class="rf" href="#r-16">[16]</a></li>
+<li><strong>Vì sao có OCB:</strong> tế bào B vào hệ thần kinh, một số ít dòng tăng sinh và mỗi dòng tiết một loại IgG. Khi điện di đẳng điện, mỗi loại IgG dừng ở một điểm pH riêng, tạo thành vài dải rời. Bình thường IgG đa dòng cho nền mờ liên tục. <a class="rf" href="#r-17">[17]</a><a class="rf" href="#r-18">[18]</a></li>
+<li><strong>Trong nhiễm trùng, các dải này chủ yếu là kháng thể chống chính tác nhân.</strong> Đã chứng minh với HSV, VZV và lao. Trong xơ cứng rải rác, kháng thể lại nhắm nhiều virus không liên quan (phản ứng MRZ: sởi, rubella, zona). <a class="rf" href="#r-19">[19]</a><a class="rf" href="#r-20">[20]</a><a class="rf" href="#r-21">[21]</a><a class="rf" href="#r-22">[22]</a></li>
+<li><strong>Cần thời gian:</strong> trong viêm màng não quai bị, tổng hợp kháng thể tại chỗ thấy ở 43% mẫu ngày 1–13 và 75% mẫu ngày 27–47. <a class="rf" href="#r-23">[23]</a> Vì vậy OCB âm trong tuần đầu không loại trừ nhiễm trùng.</li>
+</ul></div>
+
+<h2 id="p3">PHẦN 3. Đọc dịch não tuỷ</h2>
+<h3 id="p31">3.1. Bảng đối chiếu</h3>
+<div class="tbl-wrap"><table class="stack">
+<caption>Bảng 2. Dịch não tuỷ theo nguyên nhân</caption>
+<thead><tr><th>Nguyên nhân</th><th>Tế bào (/µL)</th><th>Protein, glucose</th><th>Xét nghiệm chốt</th></tr></thead>
+<tr><td><strong>Virus</strong></td><td>25–500, lympho. Đa nhân có thể trội trong 48 giờ đầu <a class="rf" href="#r-1">[1]</a></td><td>Protein 0,2–0,8 g/L; glucose bình thường <a class="rf" href="#r-1">[1]</a></td><td>PCR enterovirus, HSV-1/2, VZV <a class="rf" href="#r-2">[2]</a>; IgM viêm não Nhật Bản <a class="rf" href="#r-3">[3]</a></td></tr>
+<tr><td><strong>Lao</strong></td><td>5–500, lympho <a class="rf" href="#r-2">[2]</a></td><td>Protein tăng rõ; glucose rất thấp <a class="rf" href="#r-2">[2]</a></td><td>Xpert Ultra, cấy, nhuộm kháng cồn; lấy nhiều dịch</td></tr>
+<tr><td><strong>Cryptococcus</strong></td><td>5–500, lympho <a class="rf" href="#r-2">[2]</a>. Suy giảm miễn dịch: có thể gần bình thường <a class="rf" href="#r-11">[11]</a></td><td>Protein tăng; glucose thấp</td><td>Kháng nguyên CrAg máu và dịch, cấy, <strong>đo áp lực mở</strong> <a class="rf" href="#r-24">[24]</a></td></tr>
+<tr><td><strong>Listeria</strong></td><td>Trung vị 680; 26% ca có đa nhân dưới 50% <a class="rf" href="#r-5">[5]</a></td><td>Protein trung vị 2,5 g/L <a class="rf" href="#r-5">[5]</a></td><td>Cấy máu, cấy dịch, PCR</td></tr>
+<tr><td><strong>Giang mai thần kinh</strong></td><td>Viêm màng não cấp: 25–2000, lympho <a class="rf" href="#r-10">[10]</a></td><td>Protein tăng; glucose thường bình thường</td><td>Huyết thanh + VDRL dịch; nếu âm, thêm FTA-ABS dịch <a class="rf" href="#r-25">[25]</a></td></tr>
+<tr><td><strong>Sarcoid thần kinh</strong></td><td>0–575; khoảng một nửa trên 30 <a class="rf" href="#r-5">[5]</a></td><td>Protein tăng; glucose thấp ở khoảng một nửa <a class="rf" href="#r-5">[5]</a></td><td>Mô bệnh học (hạch, phổi, màng não); CT ngực/PET <a class="rf" href="#r-26">[26]</a></td></tr>
+<tr><td><strong>Ung thư màng não</strong></td><td>Thay đổi</td><td>Protein tăng; glucose có thể thấp</td><td>Tế bào học: lần đầu nhạy 70–80%; miễn dịch tế bào khi nghi lymphoma <a class="rf" href="#r-5">[5]</a></td></tr>
+<tr><td><strong>Xơ cứng rải rác</strong></td><td>Trung vị 10 ở người có tăng tế bào; cao nhất 65 trong 541 ca <a class="rf" href="#r-27">[27]</a></td><td>Protein bình thường hoặc tăng nhẹ</td><td>MRI + OCB. Trên 50 tế bào phải nghi ngờ chẩn đoán</td></tr>
+</table></div>
+<p style="font-size:14px"><strong>Tỉ số glucose dịch/máu</strong> phải tính cùng thời điểm lấy máu. Ngưỡng dưới 0,5 hoặc glucose dịch dưới 2,2 mmol/L được dùng trong tiêu chuẩn lao Marais. <a class="rf" href="#r-8">[8]</a></p>
+
+<h3 id="p32">3.2. Lactate: có ích nhưng có hai bẫy</h3>
+<ul>
+<li>Phân biệt vi khuẩn với vô khuẩn: độ nhạy 93%, độ đặc hiệu 96%. <strong>Đã dùng kháng sinh: độ nhạy chỉ còn 49%.</strong> Ngưỡng khoảng 35 mg/dL (3,9 mmol/L) tốt hơn 27 mg/dL. <span class="src s-c">Nghiên cứu</span> <a class="rf" href="#r-28">[28]</a></li>
+<li>Lactate cũng tăng trong trạng thái động kinh, nhồi máu, xuất huyết, u và viêm não herpes. <span class="src s-a">Guideline</span> <a class="rf" href="#r-5">[5]</a></li>
+</ul>
+
+<h3 id="p33">3.3. Lấy bao nhiêu dịch, gửi gì</h3>
+<ul>
+<li>Lấy 10–15 mL thường quy. Nghi lao có thể lấy tới 30 mL mà không tăng biến chứng. <span class="src s-a">Guideline</span> <a class="rf" href="#r-5">[5]</a></li>
+<li>Lấy <strong>máu cùng lúc</strong>: glucose, albumin, IgG và OCB. Thiếu mẫu máu thì không phân được type OCB. <a class="rf" href="#r-5">[5]</a><a class="rf" href="#r-29">[29]</a></li>
+<li>Chọc dò lần đầu trong 3 ngày đầu mà chưa ra chẩn đoán: <strong>lặp lại sau 2–3 ngày</strong> nếu còn nghi viêm não. <span class="src s-a">Guideline</span> <a class="rf" href="#r-3">[3]</a></li>
+</ul>
+
+<h2 id="p4">PHẦN 4. Tiếp cận chẩn đoán</h2>
+<div class="flow nmcf">
+<div class="st"><b class="h">BƯỚC 1. DỊCH NÃO TUỶ CÓ LYMPHO TRÊN 50%</b>Kiểm tra ngay: ý thức, dấu khu trú, glucose dịch/máu, protein, lactate, áp lực mở, kháng sinh đã dùng, HIV, thời gian bệnh.</div>
+<div class="ar"></div>
+<div class="row">
+<div class="st red"><b class="h">A. RỐI LOẠN Ý THỨC, HÀNH VI, CO GIẬT, KHU TRÚ</b>Coi là viêm não. Aciclovir 10 mg/kg truyền tĩnh mạch mỗi 8 giờ, lý tưởng trong 6 giờ từ lúc vào viện. MRI trong 24–48 giờ. <a class="rf" href="#r-3">[3]</a></div>
+<div class="st red"><b class="h">B. GLUCOSE THẤP HOẶC PROTEIN TRÊN 1 G/L</b>Lao, Cryptococcus, Listeria, vi khuẩn điều trị dở, sarcoid, ung thư. Gửi Xpert Ultra, cấy, CrAg, tế bào học. Tính điểm Thwaites và Marais.</div>
+<div class="st grn"><b class="h">C. TỈNH, GLUCOSE BÌNH THƯỜNG, BỆNH CẤP</b>Nhiều khả năng virus. PCR enterovirus, HSV, VZV. Xét nghiệm HIV, giang mai. Hỏi thuốc.</div>
+</div>
+<div class="ar"></div>
+<div class="st"><b class="h">BƯỚC 2. CÒN KHẢ NĂNG VI KHUẨN?</b>Nếu nặng, trên 50 tuổi, suy giảm miễn dịch, lactate cao hoặc đã dùng kháng sinh: giữ kháng sinh viêm màng não mủ, có ampicillin phủ Listeria, cho tới khi loại trừ. <span class="src s-e">Biên soạn</span></div>
+<div class="ar"></div>
+<div class="st"><b class="h">BƯỚC 3. CHƯA RA SAU 48–72 GIỜ</b>Chọc dò lại, lấy nhiều dịch. MRI não có thuốc cản từ. CT ngực. Thêm tế bào học, kháng thể tự miễn, <strong>OCB kèm huyết thanh</strong>.</div>
+<div class="ar"></div>
+<div class="row">
+<div class="st"><b class="h">OCB TYPE 2 HOẶC 3</b>Viêm thật trong hệ thần kinh. Tìm nhiễm trùng mạn, tự miễn, ung thư, xơ cứng rải rác.</div>
+<div class="st"><b class="h">OCB TYPE 4</b>Tìm bệnh toàn thân: nhiễm trùng, tự miễn, ung thư. Vẫn chưa loại nhiễm trùng thần kinh.</div>
+<div class="st"><b class="h">OCB TYPE 5</b>Điện di protein và miễn dịch cố định máu: tìm bệnh gamma đơn dòng.</div>
+</div>
+</div>
+
+<h3 id="p41">4.1. Phân biệt lao với vi khuẩn: thang Thwaites (xây dựng tại Việt Nam)</h3>
+<div class="tbl-wrap"><table style="min-width:0">
+<caption>Bảng 3. Tổng điểm từ 4 trở xuống nghĩ lao; trên 4 nghĩ vi khuẩn</caption>
+<tr><th>Yếu tố</th><th>Điểm</th></tr>
+<tr><td>Tuổi từ 36</td><td>+2</td></tr>
+<tr><td>Bạch cầu máu từ 15.000/mm³</td><td>+4</td></tr>
+<tr><td>Bệnh từ 6 ngày</td><td>−5</td></tr>
+<tr><td>Bạch cầu dịch não tuỷ từ 900/mm³</td><td>+3</td></tr>
+<tr><td>Đa nhân dịch não tuỷ từ 75%</td><td>+4</td></tr>
+</table></div>
+<p style="font-size:14px">Kiểm định tiến cứu trên 42 ca: độ nhạy 86%, độ đặc hiệu 79%. <a class="rf" href="#r-30">[30]</a> Điểm lấy qua một bài tổng quan 2026 <a class="rf" href="#r-31">[31]</a>; có bài khác ghi ngưỡng 750 và 90%, nên cần đối chiếu bản gốc. Thang chỉ so lao với vi khuẩn, <strong>không</strong> phân biệt lao với virus hay nấm.</p>
+
+<h3 id="p42">4.2. Tiêu chuẩn lao màng não Marais 2010</h3>
+<div class="tbl-wrap"><table class="stack">
+<caption>Bảng 4. Đủ các mục chấm điểm</caption>
+<thead><tr><th>Nhóm (điểm tối đa)</th><th>Mục và điểm</th></tr></thead>
+<tr><td><strong>Lâm sàng (6)</strong></td><td>Triệu chứng trên 5 ngày: 4 · Sụt cân, đổ mồ hôi đêm hoặc ho trên 2 tuần: 2 · Tiếp xúc gần nguồn lao phổi trong 1 năm (hoặc test lao dương ở trẻ dưới 10 tuổi): 2 · Dấu khu trú (không tính dây sọ): 1 · Liệt dây sọ: 1 · Rối loạn ý thức: 1</td></tr>
+<tr><td><strong>Dịch não tuỷ (4)</strong></td><td>Trong: 1 · Tế bào 10–500/µL: 1 · <strong>Lympho trên 50%: 1</strong> · Protein trên 1 g/L: 1 · Glucose dịch/máu dưới 50% hoặc dưới 2,2 mmol/L: 1</td></tr>
+<tr><td><strong>Hình ảnh não (6)</strong></td><td>Não úng thuỷ: 1 · Ngấm thuốc màng não nền: 2 · U lao: 2 · Nhồi máu: 1 · Tăng đậm độ nền sọ trước tiêm: 2</td></tr>
+<tr><td><strong>Lao nơi khác (4)</strong></td><td>X-quang gợi ý lao: 2, lao kê: 4 · Hình ảnh lao ngoài thần kinh: 2 · Soi/cấy dương từ mẫu khác: 4 · PCR lao dương từ mẫu ngoài thần kinh: 4</td></tr>
+<tr><td><strong>Kết luận</strong></td><td><strong>Xác định</strong>: tìm thấy vi khuẩn lao trong dịch não tuỷ (soi, cấy hoặc PCR). <strong>Rất có thể</strong>: từ 12 điểm có hình ảnh, hoặc từ 10 điểm khi không có hình ảnh. <strong>Có thể</strong>: 6–11 điểm có hình ảnh, hoặc 6–9 điểm khi không có. Luôn phải loại trừ chẩn đoán khác.</td></tr>
+</table></div>
+<p style="font-size:14px"><a class="rf" href="#r-8">[8]</a> Bảng điểm lấy qua một bài kiểm định <a class="rf" href="#r-32">[32]</a>, trong đó tiêu chuẩn có độ nhạy 97% nhưng độ đặc hiệu 56%. Tiêu chuẩn này dành cho nghiên cứu: điểm thấp không phải lý do trì hoãn điều trị khi lâm sàng nghi lao. <span class="src s-e">Biên soạn</span></p>
+<div class="mech"><div class="tt">CƠ CHẾ → GIẢI THÍCH TIÊU CHUẨN</div>
+<p>Củ lao vỡ vào khoang dưới nhện tạo dịch tiết đặc ở nền sọ. Dịch này chèn dây sọ (liệt VI, III, VII), tắc bể nền (não úng thuỷ), viêm động mạch xuyên (nhồi máu hạch nền) và ngấm thuốc màng não nền. Vì vậy các mục này được chấm điểm. <span class="src s-e">Biên soạn</span></p></div>
+
+<h2 id="p5">PHẦN 5. Dải oligoclonal (OCB) type 1–5</h2>
+<div class="warn"><strong>Cần thống nhất cách gọi trước khi đọc tiếp.</strong> “OCB type 1–5” là năm <em>kiểu hình</em> khi so dịch não tuỷ với huyết thanh. Type 1 là OCB âm tính. Khi y văn ghi “OCB dương tính” thường là type 2 hoặc 3. Vì vậy phần này đi qua đủ năm type nhưng không gọi cả năm là dương tính.</div>
+
+<h3 id="p51">5.1. Nhận dạng năm type</h3>
+<div class="gel" role="img" aria-label="Sơ đồ năm type OCB, mỗi ô gồm huyết thanh bên trái và dịch não tuỷ bên phải"><div class="gc"><b>Type 1</b><svg viewBox="0 0 120 130"><g><rect x="14" y="10" width="40" height="100" rx="3" fill="#EDEAF4"/><rect x="14" y="22" width="40" height="78" fill="#C9C2DC" opacity=".45"/><text x="34" y="124" text-anchor="middle" font-size="12" fill="#211F1B">Máu</text><rect x="66" y="10" width="40" height="100" rx="3" fill="#EDEAF4"/><rect x="66" y="22" width="40" height="78" fill="#C9C2DC" opacity=".45"/><text x="86" y="124" text-anchor="middle" font-size="12" fill="#211F1B">Dịch</text></g></svg><span>Không có dải</span><em>Âm tính</em></div><div class="gc on"><b>Type 2</b><svg viewBox="0 0 120 130"><g><rect x="14" y="10" width="40" height="100" rx="3" fill="#EDEAF4"/><rect x="14" y="22" width="40" height="78" fill="#C9C2DC" opacity=".45"/><text x="34" y="124" text-anchor="middle" font-size="12" fill="#211F1B">Máu</text><rect x="66" y="10" width="40" height="100" rx="3" fill="#EDEAF4"/><rect x="66" y="22" width="40" height="78" fill="#C9C2DC" opacity=".45"/><rect x="69" y="30" width="34" height="4" rx="1.5" fill="#C2410C"/><rect x="69" y="48" width="34" height="4" rx="1.5" fill="#C2410C"/><rect x="69" y="66" width="34" height="4" rx="1.5" fill="#C2410C"/><rect x="69" y="90" width="34" height="4" rx="1.5" fill="#C2410C"/><text x="86" y="124" text-anchor="middle" font-size="12" fill="#211F1B">Dịch</text></g></svg><span>Dải chỉ trong dịch</span><em>Tổng hợp trong hệ thần kinh</em></div><div class="gc on"><b>Type 3</b><svg viewBox="0 0 120 130"><g><rect x="14" y="10" width="40" height="100" rx="3" fill="#EDEAF4"/><rect x="14" y="22" width="40" height="78" fill="#C9C2DC" opacity=".45"/><rect x="17" y="38" width="34" height="4" rx="1.5" fill="#3B2F63"/><rect x="17" y="78" width="34" height="4" rx="1.5" fill="#3B2F63"/><text x="34" y="124" text-anchor="middle" font-size="12" fill="#211F1B">Máu</text><rect x="66" y="10" width="40" height="100" rx="3" fill="#EDEAF4"/><rect x="66" y="22" width="40" height="78" fill="#C9C2DC" opacity=".45"/><rect x="69" y="26" width="34" height="4" rx="1.5" fill="#C2410C"/><rect x="69" y="38" width="34" height="4" rx="1.5" fill="#3B2F63"/><rect x="69" y="56" width="34" height="4" rx="1.5" fill="#C2410C"/><rect x="69" y="78" width="34" height="4" rx="1.5" fill="#3B2F63"/><rect x="69" y="96" width="34" height="4" rx="1.5" fill="#C2410C"/><text x="86" y="124" text-anchor="middle" font-size="12" fill="#211F1B">Dịch</text></g></svg><span>Dải chung + dải riêng</span><em>Trong hệ thần kinh và toàn thân</em></div><div class="gc"><b>Type 4</b><svg viewBox="0 0 120 130"><g><rect x="14" y="10" width="40" height="100" rx="3" fill="#EDEAF4"/><rect x="14" y="22" width="40" height="78" fill="#C9C2DC" opacity=".45"/><rect x="17" y="30" width="34" height="4" rx="1.5" fill="#3B2F63"/><rect x="17" y="50" width="34" height="4" rx="1.5" fill="#3B2F63"/><rect x="17" y="72" width="34" height="4" rx="1.5" fill="#3B2F63"/><rect x="17" y="92" width="34" height="4" rx="1.5" fill="#3B2F63"/><text x="34" y="124" text-anchor="middle" font-size="12" fill="#211F1B">Máu</text><rect x="66" y="10" width="40" height="100" rx="3" fill="#EDEAF4"/><rect x="66" y="22" width="40" height="78" fill="#C9C2DC" opacity=".45"/><rect x="69" y="30" width="34" height="4" rx="1.5" fill="#3B2F63"/><rect x="69" y="50" width="34" height="4" rx="1.5" fill="#3B2F63"/><rect x="69" y="72" width="34" height="4" rx="1.5" fill="#3B2F63"/><rect x="69" y="92" width="34" height="4" rx="1.5" fill="#3B2F63"/><text x="86" y="124" text-anchor="middle" font-size="12" fill="#211F1B">Dịch</text></g></svg><span>Giống hệt nhau</span><em>Từ máu sang</em></div><div class="gc"><b>Type 5</b><svg viewBox="0 0 120 130"><g><rect x="14" y="10" width="40" height="100" rx="3" fill="#EDEAF4"/><rect x="14" y="22" width="40" height="78" fill="#C9C2DC" opacity=".45"/><rect x="17" y="56" width="34" height="4" rx="1.5" fill="#3B2F63"/><rect x="17" y="64" width="34" height="4" rx="1.5" fill="#3B2F63"/><rect x="17" y="72" width="34" height="4" rx="1.5" fill="#3B2F63"/><rect x="17" y="80" width="34" height="4" rx="1.5" fill="#3B2F63"/><text x="34" y="124" text-anchor="middle" font-size="12" fill="#211F1B">Máu</text><rect x="66" y="10" width="40" height="100" rx="3" fill="#EDEAF4"/><rect x="66" y="22" width="40" height="78" fill="#C9C2DC" opacity=".45"/><rect x="69" y="56" width="34" height="4" rx="1.5" fill="#3B2F63"/><rect x="69" y="64" width="34" height="4" rx="1.5" fill="#3B2F63"/><rect x="69" y="72" width="34" height="4" rx="1.5" fill="#3B2F63"/><rect x="69" y="80" width="34" height="4" rx="1.5" fill="#3B2F63"/><text x="86" y="124" text-anchor="middle" font-size="12" fill="#211F1B">Dịch</text></g></svg><span>Bậc thang đơn dòng</span><em>Từ máu sang, đơn dòng</em></div></div><p class="fig-caption">Sơ đồ minh hoạ do người biên soạn vẽ, không phải ảnh gel thật. Dải cam: chỉ có trong dịch não tuỷ. Khung cam: hai type có tổng hợp IgG trong hệ thần kinh.</p>
+<p style="font-size:14px"><span class="src s-a">Guideline</span> <a class="rf" href="#r-5">[5]</a><a class="rf" href="#r-18">[18]</a><a class="rf" href="#r-33">[33]</a> Nguyên văn DGN 2020: <em>“patterns 2 and 3 indicating intrathecal synthesis”</em>.</p>
+<ul>
+<li><strong>Kỹ thuật chuẩn:</strong> điện di đẳng điện trên gel agarose rồi nhuộm miễn dịch IgG, chạy song song dịch và huyết thanh với cùng lượng IgG. <a class="rf" href="#r-18">[18]</a></li>
+<li><strong>Ngưỡng dương:</strong> từ 2 dải trở lên chỉ có trong dịch. <a class="rf" href="#r-5">[5]</a></li>
+<li><strong>Một dải duy nhất chỉ có trong dịch</strong> không thuộc type nào: gặp ở 1,6% của 9422 mẫu, 58% ca đã rõ chẩn đoán là bệnh viêm – mất myelin. <a class="rf" href="#r-34">[34]</a> Trong một loạt khác, 9/27 ca về sau thành nhiều dải. <a class="rf" href="#r-35">[35]</a> Nên theo dõi và lặp lại.</li>
+</ul>
+
+<h3 id="p52">5.2. Ý nghĩa từng type khi bệnh nhân đang có viêm màng não lympho</h3>
+<div class="tbl-wrap"><table class="stack">
+<caption>Bảng 5. Từ type OCB đến hành động</caption>
+<thead><tr><th>Type</th><th>Cơ chế</th><th>Nghĩ tới</th><th>Làm gì tiếp</th></tr></thead>
+<tr><td><strong>Type 1</strong><br>Không dải ở cả hai</td><td>Chưa có, hoặc không có, đáp ứng IgG ít dòng</td><td>Viêm màng não virus giai đoạn sớm, do thuốc; phần lớn sarcoid thần kinh và Behçet</td><td>Không loại trừ nhiễm trùng. Còn nghi: PCR, chọc dò lại, chỉ số kháng thể sau 7–10 ngày</td></tr>
+<tr><td><strong>Type 2</strong><br>Chỉ có trong dịch</td><td>Tổng hợp IgG khu trú trong hệ thần kinh</td><td>Nhiễm trùng bán cấp – mạn (lao, giang mai, Lyme, HSV, VZV), viêm não NMDAR, lupus, ung thư màng não, xơ cứng rải rác</td><td>Tìm nhiễm trùng điều trị được trước. MRI não – tuỷ. Tế bào học. Kháng thể tự miễn</td></tr>
+<tr><td><strong>Type 3</strong><br>Dải chung + dải riêng trong dịch</td><td>Viêm cả toàn thân và trong hệ thần kinh</td><td>Như type 2, thêm bệnh toàn thân có xâm lấn thần kinh: HIV, lao, giang mai, lupus, viêm mạch</td><td>Như type 2 + HIV, giang mai, cấy máu, CT ngực, ANA, bổ thể</td></tr>
+<tr><td><strong>Type 4</strong><br>Giống hệt nhau (“soi gương”)</td><td>IgG từ máu thấm sang, hay kèm hỏng hàng rào máu – dịch não tuỷ</td><td>Nhiễm trùng toàn thân, bệnh tự miễn, ung thư, Guillain–Barré, MOGAD</td><td>Tìm nguyên nhân ngoài hệ thần kinh. Tính QAlb (tỉ số albumin dịch/máu) và chỉ số IgG. Không dừng tìm nhiễm trùng thần kinh</td></tr>
+<tr><td><strong>Type 5</strong><br>Dải đơn dòng ở cả hai</td><td>Một dòng tương bào ngoài hệ thần kinh, IgG thấm sang</td><td>Bệnh gamma đơn dòng chưa rõ ý nghĩa (MGUS), đa u tuỷ, lymphoma</td><td>Điện di protein, miễn dịch cố định, chuỗi nhẹ tự do. Nếu có tăng lympho: tế bào học + miễn dịch tế bào dịch</td></tr>
+</table></div>
+<p style="font-size:14px">Cột cơ chế: <a class="rf" href="#r-5">[5]</a><a class="rf" href="#r-36">[36]</a><a class="rf" href="#r-29">[29]</a>. Cột “nghĩ tới” gộp từ bảng 6 và <a class="rf" href="#r-37">[37]</a>. Cột “làm gì tiếp” là đề xuất thực hành. <span class="src s-e">Biên soạn</span></p>
+
+<div class="box">
+<div class="box-title">DỮ LIỆU ĐÁNG GIÁ NHẤT CHO TYPE 3 VÀ TYPE 4: 539 CA, ĐẠI HỌC UTAH 2015–2020 <a class="rf" href="#r-37">[37]</a></div>
+<table style="min-width:0;background:#fff;margin:8px 0">
+<tr><th></th><th>Type 4 (n = 436)</th><th>Type 3 (n = 103)</th></tr>
+<tr><td><strong>Nhiễm trùng thần kinh</strong></td><td>24 (5,5%)</td><td><strong>20 (19,4%)</strong></td></tr>
+<tr><td>Tăng tế bào dịch</td><td>25,9%</td><td>52,4%</td></tr>
+<tr><td>Chỉ số IgG cao</td><td>7,6%</td><td>52,2%</td></tr>
+<tr><td>Xơ cứng rải rác</td><td>1,8%</td><td>33%</td></tr>
+<tr><td>Bệnh thần kinh không viêm</td><td>68,1%</td><td>25,2%</td></tr>
+</table>
+<p style="margin:8px 0 0;font-size:14px"><strong>Rút ra:</strong> type 3 có tỉ lệ nhiễm trùng thần kinh cao hơn khoảng 3,5 lần, nhưng type 4 vẫn có 24 ca nhiễm trùng thật. Type 4 kèm chỉ số IgG cao thì 55,6% có bệnh thần kinh viêm, so với 30,4% khi chỉ số bình thường. Đây là nghiên cứu hồi cứu một trung tâm, không có nhóm type 1.</p>
+</div>
+
+<h3 id="p53">5.3. Tần suất OCB theo từng nguyên nhân</h3>
+<div class="tbl-wrap"><table class="stack">
+<caption>Bảng 6. Số liệu gốc và type được báo cáo</caption>
+<thead><tr><th>Bệnh</th><th>OCB</th><th>Type</th><th>Nguồn, độ mạnh</th></tr></thead>
+<tr><td><strong>Lao màng não</strong></td><td>8/8 có dải kháng thể kháng lao tổng hợp tại chỗ; số dải tăng dần, tồn tại nhiều năm dù đã khỏi</td><td>2 hoặc 3 (suy ra)</td><td>Loạt 8 ca <a class="rf" href="#r-21">[21]</a></td></tr>
+<tr><td><strong>Giang mai thần kinh</strong></td><td>Nhiều dải IgG, giảm dần khi điều trị</td><td>Không ghi</td><td>Loạt 6 ca <a class="rf" href="#r-38">[38]</a></td></tr>
+<tr><td><strong>Lyme thần kinh cấp</strong></td><td>83/118 (70%); thể viêm màng não chỉ 8 ca dương</td><td>2 hoặc 3 (suy ra)</td><td>Đoàn hệ hồi cứu <a class="rf" href="#r-39">[39]</a>, guideline <a class="rf" href="#r-5">[5]</a></td></tr>
+<tr><td><strong>Viêm não HSV</strong></td><td>7/7 và 6/11</td><td>Chủ yếu 2 hoặc 3; có ca dịch và máu giống nhau</td><td>Hai loạt ca nhỏ <a class="rf" href="#r-19">[19]</a><a class="rf" href="#r-40">[40]</a></td></tr>
+<tr><td><strong>VZV</strong></td><td>Dải kháng VZV kéo dài ít nhất 20 tháng</td><td>2 hoặc 3 (suy ra)</td><td>1 ca <a class="rf" href="#r-20">[20]</a></td></tr>
+<tr><td><strong>Quai bị</strong></td><td>5/24 (21%)</td><td>Không ghi</td><td>Loạt 24 ca <a class="rf" href="#r-23">[23]</a></td></tr>
+<tr><td><strong>LCMV</strong></td><td>Có, cả giai đoạn cấp và hồi phục</td><td>Không ghi</td><td>1 ca <a class="rf" href="#r-41">[41]</a></td></tr>
+<tr><td><strong>HIV chưa triệu chứng</strong></td><td>Thường gặp; mẫu dải ở máu và dịch khác nhau</td><td>Gợi ý 3 (suy ra)</td><td>Loạt 7 ca <a class="rf" href="#r-42">[42]</a></td></tr>
+<tr><td><strong>Cryptococcus</strong></td><td>Có dải, là kháng thể kháng nấm</td><td>Không ghi</td><td>Dẫn trong nghiên cứu cơ bản <a class="rf" href="#r-43">[43]</a></td></tr>
+<tr><td><strong>COVID-19 có triệu chứng thần kinh</strong></td><td>58/103 (56%) giống máu; 2/103 (2%) có dải riêng</td><td><strong>4</strong>; hiếm khi 3</td><td>Đa trung tâm <a class="rf" href="#r-44">[44]</a></td></tr>
+<tr><td><strong>Viêm não tự miễn</strong></td><td>NMDAR 50–70%; LGI1 dưới 10%</td><td>2 hoặc 3</td><td>Guideline <a class="rf" href="#r-5">[5]</a></td></tr>
+<tr><td><strong>Lupus thần kinh</strong></td><td>30%</td><td>2 hoặc 3, có thể về 1 hoặc 4 sau điều trị</td><td>Guideline <a class="rf" href="#r-5">[5]</a></td></tr>
+<tr><td><strong>Sarcoid thần kinh</strong></td><td>3% ở một đoàn hệ 85 ca; 33% ở đoàn hệ 27 ca</td><td>Phần lớn không có dải riêng</td><td>Hai đoàn hệ, kết quả lệch nhau <a class="rf" href="#r-45">[45]</a><a class="rf" href="#r-46">[46]</a></td></tr>
+<tr><td><strong>Behçet thần kinh</strong></td><td>8/74 thể nhu mô (10,8%); các nhóm khác 0</td><td><strong>2</strong></td><td>Đoàn hệ 121 ca <a class="rf" href="#r-47">[47]</a></td></tr>
+<tr><td><strong>Bệnh GFAP</strong></td><td>1 ca đau đầu 3 tháng, tăng lympho, dải giống máu</td><td><strong>4</strong></td><td>1 ca <a class="rf" href="#r-48">[48]</a></td></tr>
+<tr><td><strong>Ung thư màng não</strong></td><td>33%</td><td>Không ghi</td><td>Loạt ca <a class="rf" href="#r-49">[49]</a></td></tr>
+<tr><td><strong>Guillain–Barré</strong></td><td>Tới 40% dải giống máu</td><td><strong>4</strong></td><td>Guideline <a class="rf" href="#r-5">[5]</a></td></tr>
+<tr><td><strong>Xơ cứng rải rác</strong> (đối chiếu)</td><td>88–98%</td><td>2 hoặc 3</td><td>Guideline <a class="rf" href="#r-5">[5]</a></td></tr>
+</table></div>
+<div class="trap"><div class="tt">GIỚI HẠN CỦA Y VĂN</div>
+Không tìm thấy nghiên cứu nào chia riêng viêm màng não lympho theo đủ năm type. Phần lớn số liệu theo tác nhân là loạt ca nhỏ từ 1980–2012, nhiều bài chỉ ghi “dương tính” mà không ghi type. Chỗ ghi “suy ra” là suy luận từ mô tả của bài (dải chỉ thấy hoặc rõ hơn trong dịch). Không tìm thấy số liệu type 5 trong viêm màng não. <span class="src s-e">Biên soạn</span></div>
+
+<h3 id="p54">5.4. Nhiễm trùng hay xơ cứng rải rác khi OCB type 2/3?</h3>
+<p>Khi so với bệnh viêm thay vì bệnh không viêm, độ đặc hiệu của OCB cho xơ cứng rải rác giảm <strong>từ 94% xuống 61%</strong> (phân tích gộp 13.467 bệnh nhân). <a class="rf" href="#r-6">[6]</a></p>
+<div class="tbl-wrap"><table class="stack">
+<thead><tr><th>Dấu hiệu</th><th>Nghiêng nhiễm trùng / viêm khác</th><th>Nghiêng xơ cứng rải rác</th></tr></thead>
+<tr><td>Sốt, cứng gáy, đau đầu nổi bật</td><td>Có</td><td>Không</td></tr>
+<tr><td>Tế bào</td><td>Trên 50/µL</td><td>Dưới 50, thường khoảng 10 <a class="rf" href="#r-27">[27]</a></td></tr>
+<tr><td>Glucose, lactate</td><td>Bất thường</td><td>Bình thường</td></tr>
+<tr><td>Hàng rào máu – dịch não tuỷ (QAlb)</td><td>Tăng rõ: Lyme, lao, sarcoid <a class="rf" href="#r-5">[5]</a><a class="rf" href="#r-46">[46]</a></td><td>Bình thường hoặc tăng nhẹ; tăng ở 7% khi dùng ngưỡng theo tuổi <a class="rf" href="#r-27">[27]</a></td></tr>
+<tr><td>Kháng thể tổng hợp tại chỗ</td><td>Đặc hiệu một tác nhân (chỉ số kháng thể từ 1,5)</td><td>MRZ dương (đa đặc hiệu)</td></tr>
+<tr><td>OCB theo thời gian</td><td>Có thể giảm hoặc còn nhiều năm</td><td>Tồn tại lâu dài</td></tr>
+</table></div>
+
+<h3 id="p55">5.5. Khi nào nên và không nên gửi OCB</h3>
+<ul>
+<li><strong>Nên:</strong> viêm màng não lympho bán cấp, mạn hoặc tái phát chưa rõ nguyên nhân; có tổn thương nhu mô hoặc tuỷ trên MRI; nghi tự miễn. <span class="src s-e">Biên soạn</span></li>
+<li><strong>Không ưu tiên:</strong> viêm màng não virus cấp điển hình; giai đoạn cấp cứu. OCB không bao giờ làm chậm kháng sinh, kháng lao hay aciclovir. <span class="src s-e">Biên soạn</span></li>
+<li><strong>Mẫu máu:</strong> lấy cùng lúc, muộn nhất trong 2–3 tuần. IgG có thời gian bán huỷ khoảng 23 ngày nên lấy muộn có thể đọc nhầm type 4 thành type 2 hoặc 3. <a class="rf" href="#r-29">[29]</a></li>
+<li><strong>Trước truyền globulin miễn dịch.</strong> Đo sau truyền có thể sai lệch chỉ số IgG. <a class="rf" href="#r-5">[5]</a></li>
+</ul>
+
+<h2 id="p6">PHẦN 6. Điều trị theo nguyên nhân</h2>
+<h3 id="p61">6.1. Virus</h3>
+<ul>
+<li><strong>Enterovirus và viêm màng não virus nói chung:</strong> giảm đau, bù dịch. Ngưng kháng sinh khi đã xác định virus. <span class="src s-a">Guideline</span> <a class="rf" href="#r-2">[2]</a></li>
+<li><strong>Viêm màng não HSV/VZV đơn thuần (không viêm não):</strong> guideline Anh 2016 ghi nhận chưa có bằng chứng lợi ích của aciclovir hay valaciclovir; quyết định theo từng ca. <span class="src s-a">Guideline</span> <a class="rf" href="#r-2">[2]</a> Cân nhắc điều trị khi suy giảm miễn dịch hoặc bệnh nặng. <span class="src s-e">Biên soạn</span></li>
+<li><strong>Viêm não HSV:</strong> aciclovir tĩnh mạch ít nhất 14 ngày. Đang cải thiện thì không bắt buộc chọc dò lại trước khi ngưng. <span class="src s-a">Guideline</span> <a class="rf" href="#r-3">[3]</a></li>
+<li><strong>Viêm não VZV:</strong> 10 mg/kg mỗi 8 giờ. Chỉ thêm corticoid khi xác định viêm mạch. <span class="src s-a">Guideline</span> <a class="rf" href="#r-3">[3]</a></li>
+<li><strong>PCR HSV âm trong 72 giờ đầu</strong> mà lâm sàng vẫn nghi: không ngưng aciclovir, chọc dò lại. <span class="src s-a">Guideline</span> <a class="rf" href="#r-5">[5]</a><a class="rf" href="#r-3">[3]</a></li>
+<li><strong>Viêm màng não tái phát do HSV-2 (Mollaret):</strong> không dự phòng bằng valaciclovir. Thử nghiệm 101 bệnh nhân không giảm tái phát trong năm dùng thuốc, và tái phát nhiều hơn sau khi ngưng. <a class="rf" href="#r-2">[2]</a><a class="rf" href="#r-50">[50]</a></li>
+</ul>
+
+<h3 id="p62">6.2. Lao màng não</h3>
+<ul>
+<li><strong>Phác đồ B1 của Bộ Y tế: 2RHZE/10RHE</strong>, tổng 12 tháng, dùng hằng ngày, khi không nghi kháng thuốc. <span class="src s-a">Guideline</span> <a class="rf" href="#r-51">[51]</a></li>
+<li><strong>Liều</strong> theo thử nghiệm LAST ACT tại Việt Nam: R 10 mg/kg (tối đa 600 mg), H 5 mg/kg (tối đa 300 mg), Z 25 mg/kg (tối đa 2 g), E 20 mg/kg (tối đa 1,2 g). <a class="rf" href="#r-52">[52]</a></li>
+<li><strong>Corticoid:</strong> WHO 2025 khuyến cáo mạnh dexamethason hoặc prednisolon giảm liều trong 6–8 tuần, <em>“regardless of the severity of meningitis”</em>. <a class="rf" href="#r-53">[53]</a> Bộ Y tế 2024 cũng dùng 6–8 tuần đầu. <a class="rf" href="#r-51">[51]</a></li>
+</ul>
+<div class="tbl-wrap"><table class="stack">
+<caption>Bảng 7. Dexamethason tĩnh mạch rồi uống (phác đồ LAST ACT) <a class="rf" href="#r-52">[52]</a></caption>
+<thead><tr><th>Độ MRC</th><th>Tĩnh mạch</th><th>Uống</th></tr></thead>
+<tr><td><strong>Độ I</strong>: GCS 15, không khu trú</td><td>0,3 → 0,2 → 0,1 mg/kg/ngày, mỗi mức 1 tuần (3 tuần)</td><td>3 → 2 → 1 mg/ngày, mỗi mức 1 tuần (3 tuần)</td></tr>
+<tr><td><strong>Độ II–III</strong>: GCS dưới 15 hoặc có khu trú</td><td>0,4 → 0,3 → 0,2 → 0,1 mg/kg/ngày, mỗi mức 1 tuần (4 tuần)</td><td>4 → 3 → 2 → 1 mg/ngày, mỗi mức 1 tuần (4 tuần)</td></tr>
+</table></div>
+<div class="box">
+<div class="box-title">BA THỬ NGHIỆM MỚI CẦN BIẾT</div>
+<ul>
+<li><strong>LAST ACT (Nature Medicine 2026, Việt Nam, HIV âm):</strong> 613 người gen LTA4H CC/CT, tử vong hoặc biến cố thần kinh 35,4% (dexamethason) so với 35,7% (giả dược), HR 0,99. Không chứng minh được giả dược không kém hơn, cũng không thấy dexamethason gây hại. Gộp với thử nghiệm trước, tác giả vẫn ủng hộ dùng cho mọi người lớn HIV âm. <a class="rf" href="#r-52">[52]</a></li>
+<li><strong>ACT HIV (NEJM 2023, Việt Nam – Indonesia, HIV dương):</strong> tử vong 44,1% so với 49,0%, HR 0,85 (0,66–1,10), không có ý nghĩa thống kê. <a class="rf" href="#r-54">[54]</a> WHO vẫn giữ khuyến cáo chung.</li>
+<li><strong>Rifampicin 35 mg/kg (NEJM 2025):</strong> không giảm tử vong (44,6% so với 40,7%, HR 1,17), tổn thương gan do thuốc 8,0% so với 4,4%. <strong>Không tăng liều rifampicin thường quy.</strong> <a class="rf" href="#r-55">[55]</a></li>
+</ul>
+</div>
+
+<h3 id="p63">6.3. Cryptococcus</h3>
+<ul>
+<li><strong>Tấn công 2 tuần:</strong> amphotericin B liposome 3–4 mg/kg/ngày (hoặc amphotericin B deoxycholat 1 mg/kg/ngày) + flucytosin 25 mg/kg mỗi 6 giờ. <span class="src s-a">Guideline</span> <a class="rf" href="#r-24">[24]</a></li>
+<li><strong>Phương án cho người HIV:</strong> amphotericin B liposome liều đơn 10 mg/kg + flucytosin 14 ngày + fluconazol 1200 mg/ngày. <a class="rf" href="#r-24">[24]</a></li>
+<li><strong>Củng cố</strong> 8 tuần rồi <strong>duy trì</strong> bằng fluconazol. Trì hoãn thuốc kháng HIV 4–6 tuần. <a class="rf" href="#r-24">[24]</a></li>
+<li><strong>Đo áp lực mở ở mọi lần chọc dò</strong>, chọc tháo khi cao. <strong>Không dùng corticoid thường quy</strong>: thử nghiệm có Việt Nam tham gia phải dừng sớm vì an toàn, tàn tật nhiều hơn. <a class="rf" href="#r-24">[24]</a><a class="rf" href="#r-56">[56]</a></li>
+</ul>
+
+<h3 id="p64">6.4. Giang mai, Listeria và nguyên nhân không nhiễm trùng</h3>
+<ul>
+<li><strong>Giang mai thần kinh:</strong> penicillin G 18–24 triệu đơn vị/ngày (3–4 triệu đơn vị tĩnh mạch mỗi 4 giờ hoặc truyền liên tục) × 10–14 ngày. Thay thế khi dị ứng: ceftriaxon 1–2 g/ngày × 10–14 ngày, bằng chứng hạn chế. <span class="src s-a">Guideline</span> <a class="rf" href="#r-25">[25]</a></li>
+<li><strong>Listeria, vi khuẩn điều trị dở:</strong> theo chuyên đề <a href="viem-mang-nao-viem-nao.html">Viêm màng não – viêm não ở người lớn</a>.</li>
+<li><strong>Do thuốc:</strong> ngưng thuốc nghi ngờ, ghi vào hồ sơ dị ứng, không dùng lại. <a class="rf" href="#r-12">[12]</a></li>
+<li><strong>Tự miễn, sarcoid:</strong> chỉ bắt đầu corticoid <em>sau khi</em> đã lấy đủ dịch và loại trừ lao, nấm, lymphoma ở mức hợp lý, vì corticoid có thể che lấp các bệnh này. <span class="src s-e">Biên soạn</span></li>
+</ul>
+
+<h2 id="p7">PHẦN 7. Y lệnh mẫu</h2>
+<p style="font-size:14px">Khung thực hành ghép từ các nguồn trên, cần chỉnh theo bệnh nhân và phác đồ khoa. <span class="src s-e">Biên soạn</span></p>
+<div class="order"><div class="ot">Y LỆNH 1. CHỌC DÒ LẦN ĐẦU, DỊCH TRONG, LYMPHO ƯU THẾ</div>
+<ol>
+<li>Đo áp lực mở. Lấy 10–15 mL dịch; nghi lao lấy tới 30 mL nếu không có chống chỉ định.</li>
+<li>Dịch: tế bào + công thức, protein, glucose, lactate, Gram + cấy, Xpert Ultra + cấy lao, CrAg, PCR HSV-1/2 – VZV – enterovirus. Giữ lại 2 mL ở 2–8 °C.</li>
+<li>Máu cùng lúc: glucose, công thức máu, CRP, điện giải, creatinin, men gan, cấy máu 2 bộ, HIV, giang mai, CrAg.</li>
+<li>X-quang ngực. MRI não có cản từ khi có dấu thần kinh hoặc nghi lao.</li>
+</ol></div>
+<div class="order"><div class="ot">Y LỆNH 2. NGHI VIÊM NÃO (60 KG)</div>
+<ol>
+<li>Aciclovir 600 mg pha 100–250 mL NaCl 0,9%, truyền tĩnh mạch trên 1 giờ, mỗi 8 giờ. Chỉnh liều theo độ thanh thải creatinin.</li>
+<li>Bù đủ dịch. Creatinin mỗi 1–2 ngày.</li>
+<li>Kèm kháng sinh viêm màng não mủ nếu chưa loại trừ.</li>
+<li>PCR HSV âm trong 72 giờ đầu: chọc dò lại, chưa ngưng thuốc.</li>
+</ol></div>
+<div class="order"><div class="ot">Y LỆNH 3. LAO MÀNG NÃO ĐỘ II, HIV ÂM (50 KG)</div>
+<ol>
+<li>Uống hoặc qua sonde mỗi ngày: rifampicin 500 mg, isoniazid 250 mg, pyrazinamid 1250 mg, ethambutol 1000 mg. Nếu dùng viên phối hợp, theo bảng cân nặng của chương trình lao.</li>
+<li>Pyridoxin theo phác đồ khoa. Khám thị lực trước khi dùng ethambutol.</li>
+<li>Dexamethason 20 mg/ngày tĩnh mạch tuần 1 (0,4 mg/kg), rồi 15 → 10 → 5 mg/ngày mỗi tuần, sau đó uống 4 → 3 → 2 → 1 mg/ngày mỗi tuần.</li>
+<li>Theo dõi: ý thức mỗi 4–6 giờ, natri máu, men gan, dấu não úng thuỷ. Xấu đi: chụp lại sọ não, hội chẩn ngoại thần kinh.</li>
+</ol></div>
+<div class="order"><div class="ot">Y LỆNH 4. GỬI OCB</div>
+<ol>
+<li>Dịch não tuỷ và <strong>huyết thanh lấy cùng ngày</strong>, trước truyền globulin miễn dịch. Thể tích theo yêu cầu phòng xét nghiệm.</li>
+<li>Yêu cầu: OCB IgG bằng điện di đẳng điện, <strong>ghi rõ type 1–5 và số dải riêng trong dịch</strong>; albumin và IgG ở cả hai mẫu để tính QAlb và chỉ số IgG.</li>
+<li>Ghi trên phiếu: ngày bệnh, số tế bào, corticoid hoặc globulin miễn dịch đã dùng.</li>
+</ol></div>
+
+<h2 id="p8">PHẦN 8. Bẫy hay gặp</h2>
+<div class="trap"><div class="tt">10 BẪY</div>
+<ol style="margin:0;padding-left:20px">
+<li>Thấy lympho là kết luận virus, bỏ qua glucose thấp.</li>
+<li>Thấy đa nhân là loại virus và lao. Cả hai có thể đa nhân lúc đầu. <a class="rf" href="#r-3">[3]</a></li>
+<li>Không hỏi kháng sinh trước nhập viện. Lactate bình thường khi đã dùng kháng sinh không loại trừ vi khuẩn. <a class="rf" href="#r-28">[28]</a></li>
+<li>Xpert Ultra âm rồi ngưng thuốc lao. <a class="rf" href="#r-4">[4]</a></li>
+<li>Không đo áp lực mở, bỏ sót Cryptococcus.</li>
+<li>Không thấy ái toan nên loại giun <em>Angiostrongylus</em>. Nghiên cứu ở miền Bắc Việt Nam cho thấy có ca không tăng ái toan trong dịch. <a class="rf" href="#r-57">[57]</a></li>
+<li>Báo cáo “OCB dương tính” mà không có mẫu huyết thanh đi kèm.</li>
+<li>Coi type 4 là OCB dương và chẩn đoán xơ cứng rải rác.</li>
+<li>Coi type 2 là xơ cứng rải rác khi bệnh nhân có sốt, trên 50 tế bào hoặc glucose thấp.</li>
+<li>Dùng OCB để đánh giá khỏi bệnh. Dải có thể còn nhiều năm sau khi lao đã khỏi. <a class="rf" href="#r-21">[21]</a></li>
+</ol></div>
+
+<h2 id="p9">PHẦN 9. Tài liệu tham khảo</h2>
+<p style="font-size:14px">Dấu ● là bài đã đọc các phần liên quan trong toàn văn. Dấu ○ là bài mới đọc tóm tắt hoặc trích đoạn, nên mở bản gốc trước khi trích dẫn chính thức.</p>
+<ol class="refs" style="font-size:14px"><li id="r-1">○ Kasper DL, et al. Harrison's Manual of Medicine, 20th ed. McGraw Hill; 2020. Mục Viral meningitis; Chapter 195: Chronic and Recurrent Meningitis.</li><li id="r-2">● McGill F, et al. The UK joint specialist societies guideline on the diagnosis and management of acute meningitis and meningococcal sepsis in immunocompetent adults. J Infect 2016;72:405–38. <a href="https://doi.org/10.1016/j.jinf.2016.01.007">doi:10.1016/j.jinf.2016.01.007</a></li><li id="r-3">● Granerod J, et al. Diagnosis and management of infectious encephalitis in adults: guidelines from the EAN and ESCMID. Eur J Neurol 2026. <a href="https://doi.org/10.1111/ene.70647">doi:10.1111/ene.70647</a></li><li id="r-4">○ Donovan J, et al. Xpert MTB/RIF Ultra versus Xpert MTB/RIF for the diagnosis of tuberculous meningitis. Lancet Infect Dis 2020;20:299–307. <a href="https://doi.org/10.1016/S1473-3099(19)30649-8">doi:10.1016/S1473-3099(19)30649-8</a></li><li id="r-5">● Tumani H, et al. S1 guidelines “lumbar puncture and cerebrospinal fluid analysis” (Hội Thần kinh Đức, bản tiếng Anh rút gọn). Neurol Res Pract 2020;2:8. <a href="https://doi.org/10.1186/s42466-020-0051-z">doi:10.1186/s42466-020-0051-z</a></li><li id="r-6">○ Petzold A. Intrathecal oligoclonal IgG synthesis in multiple sclerosis. J Neuroimmunol 2013;262:1–10. <a href="https://doi.org/10.1016/j.jneuroim.2013.06.014">doi:10.1016/j.jneuroim.2013.06.014</a></li><li id="r-7">● McGill F, et al. Incidence, aetiology, and sequelae of viral meningitis in UK adults. Lancet Infect Dis 2018;18:992–1003. <a href="https://doi.org/10.1016/S1473-3099(18)30245-7">doi:10.1016/S1473-3099(18)30245-7</a></li><li id="r-8">○ Marais S, et al. Tuberculous meningitis: a uniform case definition for use in clinical research. Lancet Infect Dis 2010;10:803–12. <a href="https://doi.org/10.1016/S1473-3099(10)70138-9">doi:10.1016/S1473-3099(10)70138-9</a></li><li id="r-9">○ Tattevin P, et al. Aseptic meningitis. Rev Neurol (Paris) 2019;175:475–80. <a href="https://doi.org/10.1016/j.neurol.2019.07.005">doi:10.1016/j.neurol.2019.07.005</a></li><li id="r-10">○ MSD Manual Professional. Subacute and Chronic Meningitis (cập nhật 9/2026); bảng Cerebrospinal Fluid Abnormalities in Various Disorders. <a href="https://www.msdmanuals.com/professional/neurologic-disorders/meningitis/subacute-and-chronic-meningitis">msdmanuals.com</a></li><li id="r-11">● Thakur KT, Wilson MR. Chronic meningitis. Continuum (Minneap Minn) 2018;24:1298–326. <a href="https://doi.org/10.1212/CON.0000000000000664">doi:10.1212/CON.0000000000000664</a></li><li id="r-12">○ Yelehe-Okouma M, et al. Drug-induced aseptic meningitis: a mini-review. Fundam Clin Pharmacol 2018. <a href="https://doi.org/10.1111/fcp.12349">doi:10.1111/fcp.12349</a></li><li id="r-13">○ McBride A, et al. Angiostrongylus cantonensis is an important cause of eosinophilic meningitis in southern Vietnam. Clin Infect Dis 2017. <a href="https://doi.org/10.1093/cid/cix118">doi:10.1093/cid/cix118</a></li><li id="r-14">○ Säflund M, et al. The syndrome of transient headache and neurologic deficits with cerebrospinal fluid lymphocytosis (HaNDL). Läkartidningen 2018. <a href="https://pubmed.ncbi.nlm.nih.gov/29485673/">PMID 29485673</a></li><li id="r-15">● Ho Dang Trung N, et al. Aetiologies of central nervous system infection in Viet Nam. PLoS One 2012;7:e37825. <a href="https://doi.org/10.1371/journal.pone.0037825">doi:10.1371/journal.pone.0037825</a></li><li id="r-16">○ Tổng quan viêm màng não virus, bản lưu PubMed Central. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7173504">PMC7173504</a></li><li id="r-17">○ Holmøy T. The discovery of oligoclonal bands: a 50-year anniversary. Eur Neurol 2009;62:311–5. <a href="https://doi.org/10.1159/000235944">doi:10.1159/000235944</a></li><li id="r-18">○ Andersson M, et al. Cerebrospinal fluid in the diagnosis of multiple sclerosis: a consensus report. J Neurol Neurosurg Psychiatry 1994;57:897–902. <a href="https://doi.org/10.1136/jnnp.57.8.897">doi:10.1136/jnnp.57.8.897</a></li><li id="r-19">○ Vandvik B, et al. Herpes simplex virus encephalitis: intrathecal synthesis of oligoclonal virus-specific IgG, IgA and IgM antibodies. J Neurol 1982;228:25–38. <a href="https://doi.org/10.1007/BF00313407">doi:10.1007/BF00313407</a></li><li id="r-20">○ Vartdal F, et al. Intrathecal synthesis of virus-specific oligoclonal IgG, IgA and IgM antibodies in a case of varicella-zoster meningoencephalitis. J Neurol Sci 1982. <a href="https://doi.org/10.1016/0022-510x(82)90116-2">doi:10.1016/0022-510x(82)90116-2</a></li><li id="r-21">○ Sindic CJ, et al. Intrathecal synthesis of anti-mycobacterial antibodies in patients with tuberculous meningitis. J Neurol Neurosurg Psychiatry 1990;53:662–6. <a href="https://doi.org/10.1136/jnnp.53.8.662">doi:10.1136/jnnp.53.8.662</a></li><li id="r-22">○ Derfuss T, et al. Intrathecal antibody (IgG) production against human herpesvirus type 6… J Neurol 2005;252:968–71. <a href="https://doi.org/10.1007/s00415-005-0794-z">doi:10.1007/s00415-005-0794-z</a></li><li id="r-23">○ Link H, et al. Viral antibodies in oligoclonal and polyclonal IgG synthesized within the central nervous system over the course of mumps meningitis. J Neuroimmunol 1981;1:287–98. <a href="https://doi.org/10.1016/0165-5728(81)90032-1">doi:10.1016/0165-5728(81)90032-1</a></li><li id="r-24">● Chang CC, et al. Global guideline for the diagnosis and management of cryptococcosis (ECMM, ISHAM, ASM). Lancet Infect Dis 2024. <a href="https://doi.org/10.1016/S1473-3099(23)00731-4">doi:10.1016/S1473-3099(23)00731-4</a></li><li id="r-25">● Workowski KA, et al. Sexually transmitted infections treatment guidelines, 2021 (CDC). MMWR Recomm Rep 2021;70(4). <a href="https://doi.org/10.15585/mmwr.rr7004a1">doi:10.15585/mmwr.rr7004a1</a></li><li id="r-26">○ Stern BJ, et al. Definition and consensus diagnostic criteria for neurosarcoidosis. JAMA Neurol 2018;75:1546–53. <a href="https://doi.org/10.1001/jamaneurol.2018.2295">doi:10.1001/jamaneurol.2018.2295</a></li><li id="r-27">● Berek K, et al. Cerebrospinal fluid findings in 541 patients with clinically isolated syndrome and multiple sclerosis. Front Immunol 2021;12:675307. <a href="https://doi.org/10.3389/fimmu.2021.675307">doi:10.3389/fimmu.2021.675307</a></li><li id="r-28">○ Sakushima K, et al. Diagnostic accuracy of cerebrospinal fluid lactate for differentiating bacterial meningitis from aseptic meningitis. J Infect 2011;62:255–62. <a href="https://doi.org/10.1016/j.jinf.2011.02.010">doi:10.1016/j.jinf.2011.02.010</a></li><li id="r-29">● University of Birmingham, Clinical Immunology Service. Samples, method and OCBs. <a href="https://www.birmingham.ac.uk/about/college-of-medicine-and-health/clinical-immunology-services/samples-method-ocbs">birmingham.ac.uk</a></li><li id="r-30">○ Thwaites GE, et al. Diagnosis of adult tuberculous meningitis by use of clinical and laboratory features. Lancet 2002;360:1287–92. <a href="https://doi.org/10.1016/s0140-6736(02)11318-3">doi:10.1016/s0140-6736(02)11318-3</a></li><li id="r-31">● Tổng quan các thang điểm chẩn đoán lao màng não, 2026 (tác giả liên hệ: Teo E). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13010506/">PMC13010506</a></li><li id="r-32">● Nghiên cứu kiểm định thang Thwaites và Marais, có đăng đủ bảng điểm. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6978638/">PMC6978638</a></li><li id="r-33">○ Freedman MS, et al. Recommended standard of cerebrospinal fluid analysis in the diagnosis of multiple sclerosis: a consensus statement. Arch Neurol 2005;62:865–70. <a href="https://doi.org/10.1001/archneur.62.6.865">doi:10.1001/archneur.62.6.865</a></li><li id="r-34">○ Ferraro D, et al. A multicenter study on the diagnostic significance of a single cerebrospinal fluid IgG band. J Neurol 2017. <a href="https://doi.org/10.1007/s00415-017-8480-5">doi:10.1007/s00415-017-8480-5</a></li><li id="r-35">○ Davies G, et al. The clinical significance of an intrathecal monoclonal immunoglobulin band. Neurology 2003. <a href="https://doi.org/10.1212/01.wnl.0000055864.08740.cb">doi:10.1212/01.wnl.0000055864.08740.cb</a></li><li id="r-36">○ Willis MD, Kreft KL, Dancey B. Oligoclonal bands. Pract Neurol 2024;24:400–6. <a href="https://doi.org/10.1136/pn-2023-003814">doi:10.1136/pn-2023-003814</a></li><li id="r-37">● Hoshina Y, et al. Matched oligoclonal bands: diagnostic utility and clinical characteristics. Ann Clin Transl Neurol 2024;11:2846–54. <a href="https://doi.org/10.1002/acn3.52162">doi:10.1002/acn3.52162</a></li><li id="r-38">○ Caudie C, et al. Diagnosis and biological monitoring of 6 neurosyphilis cases (tiếng Pháp). Ann Biol Clin (Paris) 2003. <a href="https://pubmed.ncbi.nlm.nih.gov/14671754/">PMID 14671754</a></li><li id="r-39">● Djukic M, et al. Cerebrospinal fluid findings in adults with acute Lyme neuroborreliosis. J Neurol 2012;259:630–6. <a href="https://doi.org/10.1007/s00415-011-6221-8">doi:10.1007/s00415-011-6221-8</a></li><li id="r-40">○ Grimaldi LM, et al. An isoelectric focusing study in herpes simplex virus encephalitis. Ann Neurol 1988;24:227–32. <a href="https://doi.org/10.1002/ana.410240209">doi:10.1002/ana.410240209</a></li><li id="r-41">○ Jamieson DG, et al. Oligoclonal immunoglobulin bands in cerebrospinal fluid of a patient with lymphocytic choriomeningitis. Ann Neurol 1986. <a href="https://doi.org/10.1002/ana.410190414">doi:10.1002/ana.410190414</a></li><li id="r-42">○ Grimaldi LM, et al. Oligoclonal IgG bands in cerebrospinal fluid and serum during asymptomatic HIV infection. Ann Neurol 1988. <a href="https://doi.org/10.1002/ana.410240219">doi:10.1002/ana.410240219</a></li><li id="r-43">○ Burgoon MP, et al. Cloning the antibody response in humans with inflammatory central nervous system disease. J Immunol 1999. <a href="https://pubmed.ncbi.nlm.nih.gov/10477623/">PMID 10477623</a></li><li id="r-44">● Jarius S, et al. Cerebrospinal fluid findings in COVID-19: a multicenter study of 150 lumbar punctures in 127 patients. J Neuroinflammation 2022;19:19. <a href="https://doi.org/10.1186/s12974-021-02339-0">doi:10.1186/s12974-021-02339-0</a></li><li id="r-45">○ Arun T, et al. Distinguishing neurosarcoidosis from multiple sclerosis based on CSF analysis. Neurology 2020;94:e2545–54. <a href="https://doi.org/10.1212/WNL.0000000000009491">doi:10.1212/WNL.0000000000009491</a></li><li id="r-46">● Vlad B, et al. Differentiating neurosarcoidosis from multiple sclerosis using combined analysis of basic CSF parameters and MRZ reaction. Front Neurol 2023;14:1135392. <a href="https://doi.org/10.3389/fneur.2023.1135392">doi:10.3389/fneur.2023.1135392</a></li><li id="r-47">○ Saruhan-Direskeneli G, et al. Intrathecal oligoclonal IgG bands are infrequently found in neuro-Behçet’s disease. Clin Exp Rheumatol 2013. <a href="https://pubmed.ncbi.nlm.nih.gov/23558092/">PMID 23558092</a></li><li id="r-48">○ Shosha E, et al. Headache as the sole neurological symptom in autoimmune GFAP astrocytopathy. Front Neurol 2024;15:1366263. <a href="https://doi.org/10.3389/fneur.2024.1366263">doi:10.3389/fneur.2024.1366263</a></li><li id="r-49">○ Weller M, et al. Comparative analysis of cytokine patterns in immunological, infectious, and oncological neurological disorders. J Neurol Sci 1991. <a href="https://doi.org/10.1016/0022-510x(91)90313-v">doi:10.1016/0022-510x(91)90313-v</a></li><li id="r-50">○ Aurelius E, et al. Long-term valacyclovir suppressive treatment after herpes simplex virus type 2 meningitis. Clin Infect Dis 2012;54:1304–13. <a href="https://doi.org/10.1093/cid/cis031">doi:10.1093/cid/cis031</a></li><li id="r-51">○ Bộ Y tế. Quyết định 162/QĐ-BYT ngày 19/01/2024: Hướng dẫn chẩn đoán, điều trị và dự phòng bệnh lao.</li><li id="r-52">● Donovan J, et al. Genotype-stratified adjunctive dexamethasone for tuberculous meningitis in HIV-negative adults (LAST ACT). Nat Med 2026. <a href="https://doi.org/10.1038/s41591-025-04138-z">doi:10.1038/s41591-025-04138-z</a></li><li id="r-53">○ WHO consolidated guidelines on tuberculosis. Module 4: treatment and care. Geneva; 2025. Khuyến cáo corticoid trong lao màng não. <a href="https://www.who.int/publications/i/item/9789240107243">who.int</a></li><li id="r-54">○ Donovan J, et al. Adjunctive dexamethasone for tuberculous meningitis in HIV-positive adults (ACT HIV). N Engl J Med 2023;389:1357–67. <a href="https://doi.org/10.1056/NEJMoa2216218">doi:10.1056/NEJMoa2216218</a></li><li id="r-55">○ Meya DB, et al. Trial of high-dose oral rifampin in adults with tuberculous meningitis. N Engl J Med 2025. <a href="https://doi.org/10.1056/NEJMoa2502866">doi:10.1056/NEJMoa2502866</a></li><li id="r-56">○ Beardsley J, et al. Adjunctive dexamethasone in HIV-associated cryptococcal meningitis. N Engl J Med 2016;374:542–54. <a href="https://doi.org/10.1056/NEJMoa1509024">doi:10.1056/NEJMoa1509024</a></li><li id="r-57">○ Hiraoka T, et al. Meningitis patients with Angiostrongylus cantonensis may present without eosinophilia in the cerebrospinal fluid in northern Vietnam. PLoS Negl Trop Dis 2020;14:e0008937. <a href="https://doi.org/10.1371/journal.pntd.0008937">doi:10.1371/journal.pntd.0008937</a></li></ol>
+
+</main>
+</div>
+
+<div id="hlbtn">Đánh dấu</div>
+
+<script>
+(function(){
+  const content = document.getElementById('content');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const progress = document.getElementById('progress');
+  const readpct = document.getElementById('readpct');
+  const tocEl = document.getElementById('toc');
+  const hlbtn = document.getElementById('hlbtn');
+  const hlcount = document.getElementById('hlcount');
+  const clearHlBtn = document.getElementById('clearHl');
+  const STORAGE_KEY = 'hl-viem-mang-nao-lympho-ocb';
+
+  menuBtn.addEventListener('click', ()=>{ sidebar.classList.add('open'); overlay.classList.add('show'); });
+  overlay.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+
+  const headings = Array.from(content.querySelectorAll('h2, h3, h4'));
+  const links = [];
+  headings.forEach(h=>{
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#'+h.id;
+    a.textContent = h.textContent;
+    a.className = h.tagName === 'H2' ? 'lvl2' : (h.tagName === 'H3' ? 'lvl3' : 'lvl4');
+    a.addEventListener('click', ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+    li.appendChild(a);
+    tocEl.appendChild(li);
+    links.push({id:h.id, el:a});
+  });
+
+  function onScroll(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop/docHeight)*100)) : 0;
+    progress.style.width = pct + '%';
+    readpct.textContent = 'Đã đọc: ' + pct + '%';
+    let currentId = links[0] ? links[0].id : null;
+    for (const h of headings){
+      const rect = h.getBoundingClientRect();
+      if (rect.top - 90 <= 0) currentId = h.id;
+    }
+    links.forEach(l=> l.el.classList.toggle('active', l.id === currentId));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const blocks = Array.from(content.querySelectorAll('p, li, td'));
+  blocks.forEach((el, i)=>{ el.setAttribute('data-hid', 'b'+i); });
+
+  function getTextOffset(container, node, offset){
+    let total = 0; let found = false;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while(n = walker.nextNode()){
+      if (n === node){ total += offset; found = true; break; }
+      total += n.textContent.length;
+    }
+    return found ? total : null;
+  }
+
+  function wrapRange(container, start, end, hlid){
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let pos = 0; let n; const toWrap = [];
+    while(n = walker.nextNode()){
+      const len = n.textContent.length;
+      const nStart = pos, nEnd = pos+len;
+      if (nEnd > start && nStart < end){
+        const wStart = Math.max(0, start-nStart);
+        const wEnd = Math.min(len, end-nStart);
+        toWrap.push({node:n, wStart, wEnd});
+      }
+      pos += len;
+      if (pos >= end) break;
+    }
+    toWrap.reverse().forEach(({node, wStart, wEnd})=>{
+      const range = document.createRange();
+      range.setStart(node, wStart);
+      range.setEnd(node, wEnd);
+      const mark = document.createElement('mark');
+      mark.className = 'hl';
+      mark.setAttribute('data-hlid', hlid);
+      mark.title = 'Bấm để xoá highlight';
+      try{ range.surroundContents(mark); }catch(e){}
+    });
+  }
+
+  function loadHighlights(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list.forEach(item=>{
+      const container = content.querySelector('[data-hid="'+item.bid+'"]');
+      if (container) wrapRange(container, item.start, item.end, item.id);
+    });
+    updateHlCount();
+  }
+
+  function saveHighlight(bid, start, end, text){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    list.push({id, bid, start, end, text});
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateHlCount();
+  }
+
+  function removeHighlight(hlid){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    list = list.filter(x=>x.id !== hlid);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    document.querySelectorAll('mark.hl[data-hlid="'+hlid+'"]').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  }
+
+  function updateHlCount(){
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ list = []; }
+    hlcount.textContent = list.length + ' đoạn đã highlight';
+  }
+
+  content.addEventListener('click', (e)=>{
+    if (e.target.tagName === 'MARK' && e.target.classList.contains('hl')){
+      const hlid = e.target.getAttribute('data-hlid');
+      removeHighlight(hlid);
+    }
+  });
+
+  clearHlBtn.addEventListener('click', ()=>{
+    if (clearHlBtn.dataset.ok!=='1'){clearHlBtn.dataset.ok='1';const o=clearHlBtn.textContent;clearHlBtn.textContent='Bấm lần nữa để xoá hết';setTimeout(()=>{clearHlBtn.dataset.ok='';clearHlBtn.textContent=o;},3000);return;}
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('mark.hl').forEach(m=>{
+      const parent = m.parentNode;
+      while(m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+    updateHlCount();
+  });
+
+  let pendingSelection = null;
+  document.addEventListener('mouseup', (e)=>{
+    if (e.target === hlbtn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0){ hlbtn.style.display='none'; return; }
+    const range = sel.getRangeAt(0);
+    const container = range.commonAncestorContainer;
+    const el = container.nodeType === 1 ? container : container.parentElement;
+    const block = el.closest ? el.closest('[data-hid]') : null;
+    if (!block || !content.contains(block)){ hlbtn.style.display='none'; return; }
+    const start = getTextOffset(block, range.startContainer, range.startOffset);
+    const end = getTextOffset(block, range.endContainer, range.endOffset);
+    if (start === null || end === null || end <= start){ hlbtn.style.display='none'; return; }
+    pendingSelection = { bid: block.getAttribute('data-hid'), start, end, text: sel.toString() };
+    const rect = range.getBoundingClientRect();
+    hlbtn.style.left = (window.scrollX + rect.left + rect.width/2 - 34) + 'px';
+    hlbtn.style.top = (window.scrollY + rect.top - 38) + 'px';
+    hlbtn.style.display = 'block';
+  });
+
+  hlbtn.addEventListener('mousedown', (e)=> e.preventDefault());
+  hlbtn.addEventListener('click', ()=>{
+    if (!pendingSelection) return;
+    const { bid, start, end } = pendingSelection;
+    const container = content.querySelector('[data-hid="'+bid+'"]');
+    const id = 'h'+Date.now()+Math.floor(Math.random()*1000);
+    if (container) wrapRange(container, start, end, id);
+    saveHighlight(bid, start, end, pendingSelection.text);
+    window.getSelection().removeAllRanges();
+    hlbtn.style.display = 'none';
+    pendingSelection = null;
+  });
+
+  document.addEventListener('mousedown', (e)=>{
+    if (e.target !== hlbtn) hlbtn.style.display = 'none';
+  });
+
+  loadHighlights();
+})();
+</script>
+<script>document.querySelectorAll('.stack').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent);t.querySelectorAll('tr').forEach(r=>[...r.querySelectorAll('td')].forEach((c,i)=>{if(i)c.dataset.l=h[i]}))})</script>
+</body>
+</html>
